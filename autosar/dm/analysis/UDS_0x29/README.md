@@ -47,6 +47,7 @@ ISO 单向 ACR（`0x05` / `0x06`）。R25 无标准落点，下列文档是**项
 |------|----------------|
 | [ISO_14229-1_2020_UDS_0x29_Translation_Full_Spec.md](./ISO_14229-1_2020_UDS_0x29_Translation_Full_Spec.md) | ISO §10.6 全量摘译：§10.6.2 APCE、§10.6.3 ACR，以及通用请求/响应/NRC/消息流 |
 | [AUTOSAR_AP_DM_R25_Authentication_State_and_API_Reference.md](./AUTOSAR_AP_DM_R25_Authentication_State_and_API_Reference.md) | 认证状态、Role / DAL、连接粒度、`ara::diag` 认证相关 C++ 约束。机制不绑定某条子功能；APCE 与项目 ACR 落地都依赖它 |
+| [AUTOSAR_AP_DM_R25_AuthRole_AccessPermission_Config_Notes.md](./AUTOSAR_AP_DM_R25_AuthRole_AccessPermission_Config_Notes.md) | `bitPosition` / `isDefault`、认证门三态、与会话/安全等级的模型差异、JSON 导出和项目校验建议 |
 
 ---
 

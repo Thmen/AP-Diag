@@ -1113,6 +1113,7 @@ private:
 | [ACR 配置与 API 缺口分析](./AUTOSAR_AP_DM_R25_UDS_0x29_ACR_Config_API_Gap.md) | ACR 在 DEXT/Manifest/`ara::diag` 三层的缺口。本文 §1.5、§2.5 展开了其 §4.4"ExternalAuthentication 是关键着力点"的机制细节 |
 | [ACR 增量实现模块拆分](./UDS_0x29_ACR_Unidirectional_Incremental_Module_Breakdown.md) | 从既有栈出发的模块与需求拆分。本文 §3.3 对应其 M04（事务状态机）、§4/§5 对应其 M09（授权模型） |
 | [0x29 DEXT 与 AP Manifest 配置项清单](./AUTOSAR_AP_DM_R25_0x29_DEXT_Manifest_Config.md) | `0x29` 配置元类清单。本文 §4 的 Role 链条与 §4.5 的 `constr_10038` 与之互补 |
+| [认证角色与 AccessPermission 配置笔记](./AUTOSAR_AP_DM_R25_AuthRole_AccessPermission_Config_Notes.md) | `bitPosition`、`isDefault`、认证门三态与 JSON 导出的讨论归档。本文 §4.3 的算例与之一致；笔记另给出项目校验建议 |
 | [ISO 14229-1:2020 UDS 0x29 全量中文译本](./ISO_14229-1_2020_UDS_0x29_Translation_Full_Spec.md) | ISO 侧 `0x29` 全集，含 §10.6.3/10.6.4 与 ACR 三子功能 |
 | [AUTOSAR IdsM 技术调研报告](../AUTOSAR_AP_IdsM_Technical_Research.md) | **本文 §3.5 的完整展开**：IdsM 功能簇定位与文档族、27 对 SecurityEvent 需求、context data 格式、强制性分层、无 IdsM 时的分阶段策略。注意该文一半内容为二手调研，引用前需核对官方 PDF |
 | [AUTOSAR AP DM R25 vs R19 五大技术方向](../AUTOSAR_AP_DM_R25_vs_R19_Five_Directions.md) | 方向 3「安全与访问控制」 |

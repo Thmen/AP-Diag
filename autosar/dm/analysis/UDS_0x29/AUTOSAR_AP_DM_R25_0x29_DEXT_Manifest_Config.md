@@ -139,7 +139,7 @@ AP 侧 CEID 的业务动作（信任域、安装/轮换/撤销）由应用 `ara:
 |---|---|---|
 | `shortName`（Identifiable） | — | 应用 `ClientAuthentication::Authenticate()` 传入的 Role 字符串来源 |
 | `isDefault` | 0..1 | `TRUE` → `kDeAuthenticated` 时的默认 Role 集合 `[SWS_DM_01204]` |
-| `bitPosition` | 0..1 | Role 在位域中的位置（协议/OEM 用法；非 AP API 强制字段） |
+| `bitPosition` | 0..1 | Role 在位域中的位置（协议/OEM 用法；非 AP API 强制字段）。位号类型、默认角色集与 JSON 形态见 [认证角色配置笔记](./AUTOSAR_AP_DM_R25_AuthRole_AccessPermission_Config_Notes.md) |
 
 推荐包：`DiagnosticAuthRoles`。规范不保证至少存在一个默认 Role。
 
