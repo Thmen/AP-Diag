@@ -321,6 +321,7 @@ AP SWS Diagnostics R25-11 的处理方式印证了本文的分类，同时说明
 - 跨版本演进背景：[`AUTOSAR_AP_DM_Evolution_Report_R19-R25.md`](AUTOSAR_AP_DM_Evolution_Report_R19-R25.md)
 - 五大技术方向（本文对应"事件/DTC 能力增强"与"安全与访问控制"）：[`AUTOSAR_AP_DM_R25_vs_R19_Five_Directions.md`](AUTOSAR_AP_DM_R25_vs_R19_Five_Directions.md)
 - `0x29` 专题（A 类中结构最复杂的服务）：[`UDS_0x29/`](UDS_0x29/)
+- 常用 SID 的 Figure 5/6 检查链、Specific SID Check 图与 Supported NRC 表号：[`ISO_14229-1_2020_UDS_NRC_Check_Chain.md`](ISO_14229-1_2020_UDS_NRC_Check_Chain.md)
 
 ## 10. 数据来源与版本
 
