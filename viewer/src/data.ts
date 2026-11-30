@@ -1,0 +1,288 @@
+import { glossaryRegex } from "./hast";
+import type { BlockMeta, Caption, HexMode, Lang, Nrc, Service, SpecData, SpecNode, ZhData } from "./types";
+
+export const SUB16 = "\u2081\u2086";
+const HEX_RE = /([0-9A-F]{2,8})\u2081\u2086/g;
+
+export function fmtHex(s: string, mode: HexMode): string {
+  return mode === "0x" ? s.replace(HEX_RE, "0x$1") : s;
+}
+
+export function specUrl(repoRelative: string): string {
+  return "/spec/" + repoRelative.replace(/^autosar\/dm\//, "").split("/").map(encodeURIComponent).join("/");
+}
+
+/** Comparable key for matching the same passage in rendered Markdown and the PDF text layer. */
+export function textKey(s: string): string {
+  return s
+    .replace(/0x([0-9a-f]{2,8})/gi, "$116")
+    .replace(/\u2081\u2086/g, "16")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+export interface GlossaryEntry {
+  kind: "term" | "abbr" | "nrc" | "service";
+  title: string;
+  body: string;
+  titleZh?: string;
+  bodyZh?: string;
+  target: { id: string; anchor?: string };
+}
+
+const PG_RE = /^<div class="pg"/;
+const BLOCK_SPLIT = /\n\s*\n/;
+const CAPTION_RE = /<p class="caption" id="([^"]+)">(Table|Figure)\s+([\w.]+)\s+[—–-]\s*[\s\S]*?<\/p>/g;
+
+const GENERIC_TERMS = new Set(["record", "security", "server", "client", "tester"]);
+
+export function plainText(md: string): string {
+  return md
+    .replace(/<[^>]+>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/[*_`|#>]+/g, " ")
+    .replace(/&[a-z]+;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export class Spec {
+  readonly data: SpecData;
+  readonly byId = new Map<string, SpecNode>();
+  readonly order: string[];
+  readonly roots: string[];
+  readonly captionById = new Map<string, Caption>();
+  readonly serviceBySid = new Map<string, Service>();
+  readonly serviceByNode = new Map<string, Service>();
+  readonly nrcByCode = new Map<string, Nrc>();
+  readonly pdfUrl: string;
+  readonly mdBase: string;
+  readonly glossary = new Map<string, GlossaryEntry>();
+  readonly zh: ZhData | null;
+  /** Current reading language; set by the app shell before rendering. */
+  lang: Lang = "en";
+  private textCache = new Map<string, string>();
+  private blockCache = new Map<string, string[]>();
+
+  constructor(data: SpecData, zh: ZhData | null = null) {
+    this.zh = zh;
+    this.data = data;
+    this.order = data.nodes.map((n) => n.id);
+    for (const n of data.nodes) this.byId.set(n.id, n);
+    this.roots = data.nodes.filter((n) => !n.parent).map((n) => n.id);
+    for (const c of data.captions) this.captionById.set(c.id, c);
+    for (const s of data.services) {
+      this.serviceBySid.set(s.sid, s);
+      this.serviceByNode.set(s.node, s);
+    }
+    for (const n of data.nrcs) if (!n.end) this.nrcByCode.set(n.code, n);
+    this.pdfUrl = specUrl(data.meta.pdf);
+    this.mdBase = specUrl(data.meta.markdown).replace(/[^/]+$/, "");
+    this.buildGlossary();
+  }
+
+  private _glossaryRe: RegExp | null | undefined;
+  get glossaryRe(): RegExp | null {
+    if (this._glossaryRe === undefined) this._glossaryRe = glossaryRegex(this.glossary.keys());
+    return this._glossaryRe;
+  }
+
+  private buildGlossary() {
+    const add = (surface: string, e: GlossaryEntry) => {
+      if (surface.length >= 2 && !this.glossary.has(surface)) this.glossary.set(surface, e);
+    };
+    for (const t of this.data.terms ?? []) {
+      const e: GlossaryEntry = {
+        kind: t.kind,
+        title: t.kind === "term" ? `${t.term}${t.alias.length ? ` (${t.alias.join(", ")})` : ""}` : `${t.term} — ${t.def}`,
+        body: t.kind === "term" ? t.def : "",
+        target: { id: t.ref.includes(".") ? "3" : t.ref },
+      };
+      const z = this.zh?.terms[t.term];
+      if (z) {
+        e.titleZh = t.kind === "term" ? `${z.name}（${t.term}）` : `${t.term} — ${z.name}`;
+        e.bodyZh = t.kind === "term" ? z.def : z.def === t.def ? "" : z.def;
+      }
+      if (t.kind === "term" && GENERIC_TERMS.has(t.term)) continue;
+      add(t.term, e);
+      if (t.kind === "term" && /^[a-z]/.test(t.term)) add(t.term[0].toUpperCase() + t.term.slice(1), e);
+      for (const a of t.alias) add(a, e);
+      if (z && t.kind === "term" && z.name.length >= 3) add(z.name, e);
+    }
+    for (const s of this.data.services)
+      add(s.name, {
+        kind: "service",
+        title: `${s.name} — SID ${s.sid}${SUB16}`,
+        body: `${s.node} · 正响应 SID ${s.rsid ?? ""}${SUB16} · ${s.subfunctions?.length ?? 0} 个子功能`,
+        target: { id: s.node },
+      });
+    for (const n of this.data.nrcs)
+      if (!n.end && /^[a-zA-Z]+[A-Z][a-zA-Z-]+$/.test(n.name))
+        add(n.name, {
+          kind: "nrc",
+          title: `${n.name} — NRC ${n.code}${SUB16} (${n.mnemonic})`,
+          body: n.desc.slice(0, 280),
+          titleZh: this.zh?.nrcs[n.code] ? `${n.name}（${this.zh.nrcs[n.code]}）— NRC ${n.code}${SUB16}` : undefined,
+          target: { id: "A.1", anchor: "tbl-A-1" },
+        });
+  }
+
+  get translated(): boolean {
+    return this.lang !== "en" && !!this.zh;
+  }
+
+  title(n: SpecNode): string {
+    return (this.translated && this.zh!.titles[n.id]) || n.title;
+  }
+
+  nrcZh(code: string): string | undefined {
+    return this.zh?.nrcs[code];
+  }
+
+  /** Source blocks of a node, split exactly like the build scripts do. */
+  blocks(id: string): string[] {
+    let b = this.blockCache.get(id);
+    if (!b) {
+      b = (this.byId.get(id)?.md ?? "").split(BLOCK_SPLIT);
+      this.blockCache.set(id, b);
+    }
+    return b;
+  }
+
+  /** Where a block's translation lives and its review state, for reviewers. */
+  blockMeta(id: string, k: number): BlockMeta {
+    const m = this.zh?.blockInfo?.[id]?.[String(k)];
+    if (!m) return { key: `${id}#${k}`, hash: null, file: null, reviewed: "", state: "?" };
+    const file = m[1] >= 0 && this.zh!.files ? `viewer/i18n/zh/blocks/${this.zh!.files[m[1]]}` : null;
+    return { key: `${id}#${k}`, hash: m[0], file, reviewed: m[2], state: m[3] as BlockMeta["state"] };
+  }
+
+  enBlockText(id: string, k: number): string {
+    return plainText(this.blocks(id)[k] ?? "");
+  }
+
+  private zhCaption(md: string, keepId: boolean): string {
+    return md.replace(CAPTION_RE, (all, anchor: string, kind: string, num: string) => {
+      const zh = this.zh?.captions[anchor];
+      if (!zh) return keepId ? all : all.replace(/ id="[^"]+"/, "");
+      return `<p class="caption"${keepId ? ` id="${anchor}"` : ""}>${kind === "Table" ? "表" : "图"} ${num} — ${zh}</p>`;
+    });
+  }
+
+  /**
+   * Markdown of a node for the given language. Every content block is preceded by
+   * <div class="bk" data-k="i">, so a rendered block can be traced back to its English source block.
+   */
+  nodeMd(id: string, lang: Lang): string {
+    const zh = lang !== "en" ? this.zh?.blocks[id] ?? {} : {};
+    return this.blocks(id)
+      .map((b, i) => {
+        if (PG_RE.test(b) || !b.trim()) return b;
+        const marker = `<div class="bk" data-k="${i}"></div>`;
+        const t = zh[String(i)];
+        if (lang === "en") return `${marker}\n\n${b}`;
+        const passThrough = /^!\[/.test(b) || /^<p class="caption"[^>]*>[\s\S]*<\/p>$/.test(b.trim());
+        if (lang === "zh")
+          return `${marker}\n\n${t !== undefined || passThrough ? this.zhCaption(t ?? b, true) : `<div class="untr">\n\n${this.zhCaption(b, true)}\n\n</div>`}`;
+        const pair = t !== undefined && t !== b ? `\n\n<div class="zh-pair">\n\n${this.zhCaption(t, false)}\n\n</div>` : "";
+        return `${marker}\n\n${b}${pair}`;
+      })
+      .join("\n\n");
+  }
+
+  /** True if at least one block of the node has a real translation (not just reused identifiers). */
+  hasZh(id: string): boolean {
+    const z = this.zh?.blocks[id];
+    if (!z) return false;
+    const src = this.blocks(id);
+    return Object.entries(z).some(([k, v]) => v !== src[Number(k)]);
+  }
+
+  textZh(id: string): string {
+    const z = this.zh?.blocks[id];
+    return z ? plainText(this.zhCaption(Object.values(z).join("\n\n"), false)) : "";
+  }
+
+  node(id: string): SpecNode | undefined {
+    return this.byId.get(id);
+  }
+
+  ancestors(id: string): SpecNode[] {
+    const out: SpecNode[] = [];
+    let cur = this.byId.get(id);
+    while (cur?.parent) {
+      cur = this.byId.get(cur.parent);
+      if (cur) out.unshift(cur);
+    }
+    return out;
+  }
+
+  /** Reading unit: a level-1 clause (e.g. 10.2) with all descendants, or the node itself if shallower. */
+  unitOf(id: string): SpecNode | undefined {
+    const n = this.byId.get(id);
+    if (!n) return undefined;
+    if (n.level <= 1) return n;
+    return this.ancestors(id).find((a) => a.level === 1) ?? n;
+  }
+
+  descendants(id: string): SpecNode[] {
+    const out: SpecNode[] = [];
+    const walk = (nid: string) => {
+      for (const c of this.byId.get(nid)?.children ?? []) {
+        out.push(this.byId.get(c)!);
+        walk(c);
+      }
+    };
+    walk(id);
+    return out;
+  }
+
+  /** Last page covered by a node (start page of the next node in document order). */
+  endPage(id: string): number {
+    const idx = this.order.indexOf(id);
+    const n = this.byId.get(id)!;
+    for (let i = idx + 1; i < this.order.length; i++) {
+      const next = this.byId.get(this.order[i])!;
+      if (!next.id.startsWith(id + ".")) return Math.max(n.page, next.page);
+    }
+    return this.data.meta.pageCount;
+  }
+
+  private pageKeys: string[] | null = null;
+
+  /** PDF page (near `hint`) whose text layer contains the passage; falls back to `hint`. */
+  pageOfText(text: string, hint: number): number {
+    this.pageKeys ??= this.data.pages.map(textKey);
+    const key = textKey(text);
+    for (const sig of [key.slice(0, 40), key.slice(10, 50)]) {
+      if (sig.length < 10) continue;
+      const p = [hint, hint + 1, hint - 1].find((x) => this.pageKeys![x - 1]?.includes(sig));
+      if (p) return p;
+    }
+    return hint;
+  }
+
+  text(id: string): string {
+    let t = this.textCache.get(id);
+    if (t === undefined) {
+      t = plainText(this.byId.get(id)?.md ?? "");
+      this.textCache.set(id, t);
+    }
+    return t;
+  }
+
+  label(n: SpecNode, mode: HexMode): string {
+    const t = this.title(n);
+    return fmtHex(n.num ? `${n.num} ${t}` : t, mode);
+  }
+}
+
+export async function loadSpec(url: string, zhUrl: string): Promise<Spec> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`加载 ${url} 失败：HTTP ${res.status}`);
+  const data = (await res.json()) as SpecData;
+  const zhRes = await fetch(zhUrl).catch(() => null);
+  const zh = zhRes?.ok ? ((await zhRes.json()) as ZhData) : null;
+  if (zh && zh.source !== data.meta.generated) console.warn("中文译文基于旧版索引生成，请重新运行 i18n build");
+  return new Spec(data, zh);
+}

@@ -1,0 +1,43 @@
+# 术语 => 中文名 => 中文定义（第 3 章术语，第 4 章缩略语）
+boot memory partition => 引导存储分区 => 服务器存储器中存放引导软件的区域
+boot software => 引导软件 => 在服务器存储器的特殊区域中执行的软件，主要用于引导 ECU 并执行服务器编程。注 1：该存储区在正常编程过程中不被擦除；当服务器应用程序缺失或被判定无效时执行，以始终保证对服务器重新编程的能力。注 2：见 17.3.1.1。
+client => 客户端 => 作为测试设备一部分、使用诊断服务的功能。注 1：测试设备通常还会使用数据库管理、特定解析、人机界面等其他功能。
+diagnostic channel => 诊断通道 => 从客户端到服务器、用于诊断通信的专用传输路径。注 1：同时连接到同一服务器的多个客户端可通过各自的测试设备源地址加以区分。
+diagnostic data => 诊断数据 => 位于电子控制单元存储器中、可由测试设备查看和/或修改的数据。注 1：诊断数据包括模拟量输入输出、数字量输入输出、中间值以及各类状态信息。注 2：诊断数据示例有车速、节气门开度、后视镜位置、系统状态等；诊断数据分为三类值：当前值（ECU 正常运行当前使用或产生的值）、存储值（在特定时刻——如发生故障时或周期性地——由 ECU 制作的当前值内部副本）、静态值（如 VIN）。服务器不必为诊断目的保存数据的内部副本，此时测试设备只能请求当前值。注 3：定义维修站诊断会话或开发测试会话会选择不同的服务器功能（例如仅在开发测试会话中允许访问全部存储位置）。
+diagnostic service => 诊断服务 => 由客户端发起的信息交换，用于向服务器请求诊断信息和/或出于诊断目的修改其行为
+diagnostic session => 诊断会话 => 服务器内的一种状态，在该状态下启用一组特定的诊断服务和功能
+diagnostic trouble code => 诊断故障码 => 车载诊断系统识别出的故障状况的通用数字标识
+ECU => 电子控制单元 => 提供所连接传感器及控制网络相关信息的电子控制单元。注 1：被视为电子控制单元的系统包括防抱死制动系统（ABS）和发动机管理系统。
+functional unit => 功能单元 => 一组功能相近或互补的诊断服务
+local server => 本地服务器 => 与客户端连接在同一本地网络上、并与客户端处于同一地址空间的服务器
+permanent DTC => 永久 DTC => 即使收到清除 DTC 的请求，也一直保存在非易失性存储器中，直到满足其他（通常为法规规定的）条件（例如每个 DTC 的相应监测项均已成功通过）为止的诊断故障码。注 1：全部必要要求参见相关法规。
+record => 记录 => 通过同一标识手段共同引用的一个或多个诊断数据元素。注 1：包含若干输入/输出数据和故障码的快照即是一种记录。
+remote server => 远程服务器 => 不直接连接到主诊断网络的服务器。注 1：远程服务器通过远程地址标识；远程地址构成独立于主网络地址的自有地址空间。注 2：远程服务器经由主网络上的本地服务器访问；主网络上的每个本地服务器都可作为通往一组独立远程服务器的网关，因此始终由一对地址标识一个远程服务器：标识通往远程网络之网关的本地地址，以及标识远程服务器本身的远程地址。
+remote client => 远程客户端 => 不直接连接到主诊断网络的客户端。注 1：远程客户端通过远程地址标识。注 2：远程地址构成独立于主网络地址的自有地址空间。
+reprogramming software => 重编程软件 => 引导软件中用于对电子控制单元重新编程的部分
+security => 安保 => 防止车辆模块经由车辆诊断数据链路遭受“未授权”入侵的机制
+server => 服务器 => 作为电子控制单元一部分、提供诊断服务的功能。注 1：本文件区分服务器（即功能）与电子控制单元，以保证与具体实现无关。
+supported DTC => 受支持的 DTC => 当前已配置/标定，并已使能在预定车辆条件下运行的诊断故障码
+tester => 测试设备 => 控制测试、检查、监测或诊断等功能的系统，作用对象为车上的电子控制单元，可专供某类操作人员使用（例如供修理厂技师使用的非车载诊断仪、供装配厂使用的非车载测试工具，或车载测试设备）。注 1：测试设备也称为客户端。
+A_PCI => 应用层协议控制信息 => application layer protocol control information
+ACR => 基于挑战–响应的认证 => Authentication with Challenge-Response
+APCE => 基于 PKI 证书交换的认证 => Authentication with PKI Certificate Exchange
+BER => 基本编码规则（依据 ITU-T X.690） => Basic Encoding Rules according to ITU-T X.690
+CMAC => 基于分组密码的消息认证码 => Cipher-based Message Authentication Code
+CVC => 卡可验证证书 => Card Verifiable Certificate
+EDR => 事件数据记录器 => event data recorder
+GMAC => Galois 消息认证码 => Galois Message Authentication Code
+HMAC => 基于哈希的消息认证码 => Hash-based Message Authentication Code
+N/A => 不适用 => not applicable
+NR_SI => 否定响应服务标识符 => negative response service identifier
+NRC => 否定响应码 => negative response code
+OID => 对象标识符（依据 ISO/IEC 9834-1） => Object Identifier according to ISO/IEC 9834-1
+OSI => 开放系统互连 => open systems interconnection
+PKCS => 公钥密码学标准 => Public-Key Cryptography Standards
+PKI => 公钥基础设施 => Public-Key Infrastructure
+POWN => 所有权证明 => Proof of Ownership
+RA => 远程地址 => remote address
+SA => 源地址 => source address
+SI => 服务标识符 => service identifier
+TA => 目标地址 => target address
+X.509 => PKI 标准（依据 ISO/IEC 9594-8） => PKI standard according to ISO/IEC 9594-8

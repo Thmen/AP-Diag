@@ -1,0 +1,31 @@
+{
+  "name": "ap-dm-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local interactive reader for ISO / AUTOSAR specs (outline tree, full-text search, Markdown + PDF side by side).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "index": "uv run --project ../scripts ../scripts/build_iso_viewer_index.py"
+  },
+  "dependencies": {
+    "minisearch": "^7.2.0",
+    "pdfjs-dist": "^5.4.296",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-markdown": "^10.1.0",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.4",
+    "@types/node": "^26.4.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@vitejs/plugin-react": "^6.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
+  }
+}

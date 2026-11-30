@@ -1,0 +1,264 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { loadSpec, textKey, type Spec } from "./data";
+import { useRoute } from "./route";
+import { SpecSearch } from "./search";
+import type { HexMode, Lang, Route, TextAnchor } from "./types";
+import { SidePanel } from "./components/SidePanel";
+import { Reader } from "./components/Reader";
+import { PdfPane } from "./components/PdfPane";
+import { Palette } from "./components/Palette";
+import { Matrix } from "./components/Matrix";
+
+const DATA_URL = "/data/ISO_14229-1-2020.json";
+const ZH_URL = "/data/ISO_14229-1-2020.zh.json";
+const FALLBACK: Route = { view: "node", id: "1" };
+
+function usePersisted<T>(key: string, init: T): [T, (v: T) => void] {
+  const [v, setV] = useState<T>(() => {
+    const s = localStorage.getItem(key);
+    return s === null ? init : (JSON.parse(s) as T);
+  });
+  return [
+    v,
+    (nv: T) => {
+      localStorage.setItem(key, JSON.stringify(nv));
+      setV(nv);
+    },
+  ];
+}
+
+export default function App() {
+  const [spec, setSpec] = useState<Spec | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    loadSpec(DATA_URL, ZH_URL).then(setSpec, (e) => setErr(String(e)));
+  }, []);
+  if (err) return <div className="error pad">{err}（请先运行 pnpm index 生成数据）</div>;
+  if (!spec) return <div className="muted pad">正在加载规范索引…</div>;
+  return <Viewer spec={spec} />;
+}
+
+function Viewer({ spec }: { spec: Spec }) {
+  const search = useMemo(() => new SpecSearch(spec), [spec]);
+  const [route, go] = useRoute(FALLBACK);
+  const [mode, setMode] = usePersisted<HexMode>("viewer.hex", "0x");
+  const [langPref, setLang] = usePersisted<Lang>("viewer.lang", "en");
+  const lang: Lang = spec.zh ? langPref : "en";
+  spec.lang = lang;
+  const [showPdf, setShowPdf] = usePersisted("viewer.pdf", true);
+  const [follow, setFollow] = usePersisted("viewer.follow", true);
+  const [sideW, setSideW] = usePersisted("viewer.sideW", 320);
+  const [pdfW, setPdfW] = usePersisted("viewer.pdfW", 560);
+  const [pdfPage, setPdfPage] = useState(1);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [palette, setPalette] = useState<string | null>(null);
+  const [locate, setLocate] = useState<TextAnchor | null>(null);
+  const [seek, setSeek] = useState<(TextAnchor & { retry?: boolean }) | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(null), 2500);
+    return () => clearTimeout(t);
+  }, [notice]);
+
+  const q = route.view === "node" ? route.q ?? "" : "";
+  const terms = useMemo(() => search.highlightTerms(q), [q, search]);
+  const nodeId = route.view === "node" && spec.node(route.id) ? route.id : "1";
+
+  useEffect(() => {
+    if (route.view !== "node") return;
+    const cap = route.anchor ? spec.data.captions.find((c) => c.anchor === route.anchor) : undefined;
+    setPdfPage(cap?.page ?? spec.node(nodeId)?.page ?? 1);
+  }, [route, nodeId, spec]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement).closest("input, textarea");
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPalette(q);
+      } else if (e.key === "/" && !typing) {
+        e.preventDefault();
+        setPalette("");
+      }
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [q]);
+
+  const open = useCallback((id: string, anchor?: string) => go({ view: "node", id, anchor }), [go]);
+  const onActive = useCallback((id: string) => setActiveId(id), []);
+  const followHold = useRef(0);
+  const onReadPage = useCallback((p: number) => {
+    if (follow && Date.now() > followHold.current) setPdfPage(p);
+  }, [follow]);
+
+  const onSeekResult = useCallback(
+    (found: boolean) => {
+      if (!seek) return;
+      if (found) return setSeek(null);
+      if (seek.retry) {
+        setSeek(null);
+        return setNotice("正文中未找到与该处 PDF 文字对应的段落");
+      }
+      const key = textKey(seek.text).slice(0, 28);
+      const covering = spec.data.nodes.filter((n) => n.page <= seek.page && seek.page <= spec.endPage(n.id));
+      const best =
+        [...covering].reverse().find((n) => textKey(spec.text(n.id)).includes(key)) ??
+        [...covering].sort((a, b) => b.level - a.level || b.page - a.page)[0];
+      if (!best) return setSeek(null);
+      go({ view: "node", id: best.id });
+      setSeek({ ...seek, retry: true, seq: seek.seq + 1 });
+    },
+    [seek, spec, go],
+  );
+
+  const st = spec.data.meta.stats;
+  return (
+    <div className="app" style={{ gridTemplateColumns: `${sideW}px 4px 1fr ${showPdf ? `4px ${pdfW}px` : ""}` }}>
+      <header className="top">
+        <div className="brand">
+          <b>{spec.data.meta.short}</b>
+          <span className="muted"> UDS — Application layer</span>
+        </div>
+        <button className="search-btn" onClick={() => setPalette(q)}>
+          <span>搜索或跳转…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <div className="seg" title="十六进制显示方式">
+          <button className={mode === "0x" ? "on" : ""} onClick={() => setMode("0x")}>
+            0x27
+          </button>
+          <button className={mode === "iso" ? "on" : ""} onClick={() => setMode("iso")}>
+            27<sub>16</sub>
+          </button>
+        </div>
+        {spec.zh && (
+          <div className="seg" title="正文语言：EN 原文 / 中文（未译段落保留英文）/ 中英对照">
+            {(
+              [
+                ["en", "EN"],
+                ["zh", "中文"],
+                ["bi", "对照"],
+              ] as [Lang, string][]
+            ).map(([k, label]) => (
+              <button key={k} className={lang === k ? "on" : ""} onClick={() => setLang(k)}>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+        <button className={`tool${route.view === "matrix" ? " on" : ""}`} onClick={() => go(route.view === "matrix" ? FALLBACK : { view: "matrix" })}>
+          服务×NRC 矩阵
+        </button>
+        <button className={`tool${showPdf ? " on" : ""}`} onClick={() => setShowPdf(!showPdf)}>
+          PDF 原文
+        </button>
+      </header>
+
+      <SidePanel spec={spec} mode={mode} lang={lang} activeId={route.view === "node" ? activeId : null} onOpen={open} />
+      <Splitter value={sideW} sign={1} min={220} max={560} onChange={setSideW} />
+      <main className="main">
+        {route.view === "matrix" ? (
+          <Matrix spec={spec} mode={mode} onOpen={open} />
+        ) : (
+          <Reader
+            spec={spec}
+            targetId={nodeId}
+            anchor={route.anchor}
+            terms={terms}
+            mode={mode}
+            lang={lang}
+            seek={seek}
+            onActive={onActive}
+            onReadPage={onReadPage}
+            onOpen={open}
+            onPdfPage={(p) => {
+              setShowPdf(true);
+              setPdfPage(p);
+            }}
+            onLocate={(a) => {
+              const page = spec.pageOfText(a.text, a.page);
+              followHold.current = Date.now() + 2000;
+              setShowPdf(true);
+              setPdfPage(page);
+              setLocate({ ...a, page });
+            }}
+            onSeekResult={onSeekResult}
+          />
+        )}
+      </main>
+      {showPdf && (
+        <>
+          <Splitter value={pdfW} sign={-1} min={320} max={1100} onChange={setPdfW} />
+          <PdfPane
+            url={spec.pdfUrl}
+            page={pdfPage}
+            pageCount={spec.data.meta.pageCount}
+            terms={terms}
+            follow={follow}
+            locate={locate}
+            onFollow={setFollow}
+            onPage={setPdfPage}
+            onTextClick={(a) => {
+              if (route.view !== "node") go({ view: "node", id: nodeId });
+              setSeek(a);
+            }}
+          />
+        </>
+      )}
+
+      <footer className="foot muted">
+        来源：{spec.data.meta.pdf}（书签 {st.outlineEntries} 条 → 章节 {st.nodes}）· {spec.data.meta.markdown}（对齐 {st.alignedNodes}/
+        {st.nodes}）· 表 {st.tables} / 图 {st.figures} · 生成于 {spec.data.meta.generated.slice(0, 10)}
+        {spec.zh &&
+          ` · 中文译文：标题 ${spec.zh.stats.titles}/${st.nodes}，正文 ${spec.zh.stats.blocks}/${spec.zh.stats.blocksTotal} 块，已审 ${spec.zh.stats.reviewed ?? 0} 块`}
+        {" "}· 正文为机器转换、译文仅供参考，以 PDF 为准 · ISO 授权副本，仅限本地使用
+      </footer>
+
+      {notice && <div className="notice">{notice}</div>}
+
+      {palette !== null && (
+        <Palette
+          search={search}
+          mode={mode}
+          lang={lang}
+          initial={palette}
+          onClose={() => setPalette(null)}
+          onJump={(j) => {
+            setPalette(null);
+            if ("page" in j.target) {
+              setShowPdf(true);
+              setPdfPage(j.target.page);
+            } else go({ view: "node", id: j.target.id, anchor: j.target.anchor });
+          }}
+          onHit={(h, query) => {
+            setPalette(null);
+            go({ view: "node", id: h.id, q: query });
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function Splitter({ value, sign, min, max, onChange }: { value: number; sign: 1 | -1; min: number; max: number; onChange: (v: number) => void }) {
+  return (
+    <div
+      className="splitter"
+      onMouseDown={(e) => {
+        const x0 = e.clientX;
+        const move = (ev: MouseEvent) => onChange(Math.min(max, Math.max(min, value + sign * (ev.clientX - x0))));
+        const up = () => {
+          removeEventListener("mousemove", move);
+          removeEventListener("mouseup", up);
+          document.body.classList.remove("dragging");
+        };
+        document.body.classList.add("dragging");
+        addEventListener("mousemove", move);
+        addEventListener("mouseup", up);
+      }}
+    />
+  );
+}

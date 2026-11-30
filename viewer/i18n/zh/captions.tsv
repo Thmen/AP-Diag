@@ -1,0 +1,348 @@
+# ISO 14229-1:2020 表/图标题中文模板。占位符同 titles.tsv。
+The services and the protocol => 服务与协议
+Application layer service primitives – Unconfirmed service => 应用层服务原语——非确认服务
+A_PDU parameter conventions => A_PDU 参数约定
+Request A_PDU definition without SubFunction => 不带 SubFunction 的请求 A_PDU 定义
+SubFunction parameter structure => SubFunction 参数结构
+Request message SubFunction parameter definition => 请求消息 SubFunction 参数定义
+Supported negative response codes => 支持的否定响应码
+Request message flow example => 请求消息流示例
+Diagnostic and communication management functional unit => 诊断与通信管理功能单元
+sessionParameterRecord definition => sessionParameterRecord 定义
+Positive response message definition => 肯定响应消息定义
+Response message data-parameter definition => 响应消息数据参数定义
+Request message definition - SubFunction = sendKey => 请求消息定义——SubFunction = sendKey
+<SVC> positive response message flow example #N – step #N => <SVC> 肯定响应消息流示例 #N——步骤 #N
+Request message definition => 请求消息定义
+Request message data-parameter definition => 请求消息数据参数定义
+<SVC> positive response message flow example => <SVC> 肯定响应消息流示例
+<SVC> request message flow example => <SVC> 请求消息流示例
+<SVC> sequence with Challenge-Response (ACR) => 基于挑战–响应（ACR）的 <SVC> 时序
+Request message definition - SubFunction = verifyCertificateBidirectional => 请求消息定义——SubFunction = verifyCertificateBidirectional
+Request message definition - SubFunction = transmitCertificate => 请求消息定义——SubFunction = transmitCertificate
+Request message definition - SubFunction = requestChallengeForAuthentication => 请求消息定义——SubFunction = requestChallengeForAuthentication
+Request message definition - SubFunction = verifyProofOfOwnershipUnidirectional => 请求消息定义——SubFunction = verifyProofOfOwnershipUnidirectional
+Request message definition - SubFunction = verifyProofOfOwnershipBidirectional => 请求消息定义——SubFunction = verifyProofOfOwnershipBidirectional
+Request message definition - SubFunction = authenticationConfiguration => 请求消息定义——SubFunction = authenticationConfiguration
+Response message definition - SubFunction = deAuthenticate => 响应消息定义——SubFunction = deAuthenticate
+Response message definition - SubFunction = verifyCertificateBidirectional => 响应消息定义——SubFunction = verifyCertificateBidirectional
+Response message definition - SubFunction = requestChallengeForAuthentication => 响应消息定义——SubFunction = requestChallengeForAuthentication
+Response message definition - SubFunction = verifyProofOfOwnershipBidirectional => 响应消息定义——SubFunction = verifyProofOfOwnershipBidirectional
+Unidirectional <SVC> with PKI Certificate Exchange without session key establishment positive response message flow example #N - step #N => 基于 PKI 证书交换、不建立会话密钥的单向 <SVC>：肯定响应消息流示例 #N——步骤 #N
+Unidirectional <SVC> with PKI Certificate Exchange without session key establishment request message flow example #N – step #N => 基于 PKI 证书交换、不建立会话密钥的单向 <SVC>：请求消息流示例 #N——步骤 #N
+Unidirectional <SVC> with PKI Certificate Exchange without session key establishment request message flow example #N - step #N => 基于 PKI 证书交换、不建立会话密钥的单向 <SVC>：请求消息流示例 #N——步骤 #N
+<SVC> response message after successful <SVC> request message attempt – example #N - step #N => <SVC> 请求成功后的 <SVC> 响应消息——示例 #N——步骤 #N
+<SVC> request message after failed <SVC> request message attempt – example #N - step #N => <SVC> 请求失败后的 <SVC> 请求消息——示例 #N——步骤 #N
+<SVC> response message after failed <SVC> request message attempt – example #N - step #N => <SVC> 请求失败后的 <SVC> 响应消息——示例 #N——步骤 #N
+Transmit Certificate request message flow example #N - step #N => 传输证书请求消息流示例 #N——步骤 #N
+Transmit Certificate positive response message flow example #N - step #N => 传输证书肯定响应消息流示例 #N——步骤 #N
+Unidirectional <SVC> using Challenge-Response with asymmetric cryptography without session key establishment request message flow example #N - step #N => 使用非对称密码学挑战–响应、不建立会话密钥的单向 <SVC>：请求消息流示例 #N——步骤 #N
+Unidirectional <SVC> using Challenge-Response with asymmetric cryptography without session key establishment negative response message flow example #N - step #N => 使用非对称密码学挑战–响应、不建立会话密钥的单向 <SVC>：否定响应消息流示例 #N——步骤 #N
+Unidirectional <SVC> using Challenge-Response (ACR) with symmetric cryptography without session key establishment request message flow example #N - step #N => 使用对称密码学挑战–响应（ACR）、不建立会话密钥的单向 <SVC>：请求消息流示例 #N——步骤 #N
+Unidirectional <SVC> using Challenge-Response (ACR) with symmetric cryptography without session key establishment positive response message flow example #N - step #N => 使用对称密码学挑战–响应（ACR）、不建立会话密钥的单向 <SVC>：肯定响应消息流示例 #N——步骤 #N
+Unidirectional <SVC> using Challenge-Response (ACR) with symmetric cryptography without session key establishment negative response message flow example #N - step #N => 使用对称密码学挑战–响应（ACR）、不建立会话密钥的单向 <SVC>：否定响应消息流示例 #N——步骤 #N
+<SVC> request message flow example #N => <SVC> 请求消息流示例 #N
+<SVC> positive response message flow example #N => <SVC> 肯定响应消息流示例 #N
+Sampling of data identifiers => 数据标识符的采样
+Recommended services to be used with the <SVC> service => 推荐与 <SVC> 服务配合使用的服务
+Localization of value 16 bit bitfield parameter definition => 16 位位域参数中数值位置的定义
+<SVC> initial positive response message flow example #N => <SVC> 初始肯定响应消息流示例 #N
+Start of <SVC> request message flow example #N => 启动 <SVC> 的请求消息流示例 #N
+<SVC> final positive response message flow example #N => <SVC> 最终肯定响应消息流示例 #N
+Finite event window - multiple events during active event window => 有限事件窗口——事件窗口有效期间发生多个事件
+<SVC> request message example #N => <SVC> 请求消息示例 #N
+<SVC> positive response message example #N => <SVC> 肯定响应消息示例 #N
+Request message definition (linkControlType = verifyModeTransitionWithSpecificParameter) => 请求消息定义（linkControlType = verifyModeTransitionWithSpecificParameter）
+Request message definition (linkControlType = transitionMode) => 请求消息定义（linkControlType = transitionMode）
+<SVC> request message flow example #N - step #N => <SVC> 请求消息流示例 #N——步骤 #N
+<SVC> positive response message flow example #N - step #N => <SVC> 肯定响应消息流示例 #N——步骤 #N
+Data Transmission functional unit => 数据传输功能单元
+NRC handling for <SVC> service => <SVC> 服务的 NRC 处理
+Example data definition => 示例数据定义
+Periodic data response message data definition => 周期数据响应消息的数据定义
+Periodic message data-parameter definition => 周期消息数据参数定义
+<SVC> request message flow example – step #N => <SVC> 请求消息流示例——步骤 #N
+<SVC> initial positive response message flow example – step #N => <SVC> 初始肯定响应消息流示例——步骤 #N
+<SVC> subsequent positive response message #N flows – step #N => <SVC> 后续肯定响应消息 #N 流——步骤 #N
+<SVC> positive response message flow example – step #N => <SVC> 肯定响应消息流示例——步骤 #N
+Example #N: Periodic scheduler table for scheduler type 2 => 示例 #N：调度器类型 2 的周期调度表
+Example #N: Periodic scheduler table for scheduler type 1 => 示例 #N：调度器类型 1 的周期调度表
+Example #N: Periodic scheduler table => 示例 #N：周期调度表
+Request message definition - SubFunction = defineByIdentifier => 请求消息定义——SubFunction = defineByIdentifier
+Request message definition - SubFunction = defineByMemoryAddress => 请求消息定义——SubFunction = defineByMemoryAddress
+Composite data blocks - DataIdentifier definitions => 复合数据块——DataIdentifier 定义
+Elemental data records - DID definitions => 基本数据记录——DID 定义
+Memory data records - Memory address definitions => 存储器数据记录——存储器地址定义
+<SVC> request DDDDI F30116 message flow example #N => <SVC> 请求 DDDDI F301₁₆ 消息流示例 #N
+<SVC> positive response DDDDI F30116 message flow example #N => <SVC> 肯定响应 DDDDI F301₁₆ 消息流示例 #N
+<SVC> request DDDDI F30216 message flow example #N => <SVC> 请求 DDDDI F302₁₆ 消息流示例 #N
+<SVC> positive response DDDDI F30216 message flow example #N => <SVC> 肯定响应 DDDDI F302₁₆ 消息流示例 #N
+<SVC> request DDDDI F2E716 message flow example #N => <SVC> 请求 DDDDI F2E7₁₆ 消息流示例 #N
+<SVC> positive response DDDDI F2E716 message flow example #N => <SVC> 肯定响应 DDDDI F2E7₁₆ 消息流示例 #N
+<SVC> initial positive message flow example #N => <SVC> 初始肯定消息流示例 #N
+<SVC> periodic data response #N DDDDI F2E716 message flow example #N => <SVC> 周期数据响应 #N DDDDI F2E7₁₆ 消息流示例 #N
+<SVC> periodic data response #n DDDDI F2E716 message flow example #N => <SVC> 周期数据响应 #n DDDDI F2E7₁₆ 消息流示例 #N
+<SVC> request clear DDDDI F30316 message flow example #N => <SVC> 请求清除 DDDDI F303₁₆ 消息流示例 #N
+<SVC> positive response clear DDDDI F30316 message flow example #N => <SVC> 肯定响应清除 DDDDI F303₁₆ 消息流示例 #N
+<SVC> request DDDI F30116 message flow example #N definition of 1st portion (defineByIdentifier) => <SVC> 请求 DDDI F301₁₆ 消息流示例 #N：定义第 1 部分（defineByIdentifier）
+<SVC> positive response DDDI F30116 message flow example #N definition of first portion (defineByIdentifier) => <SVC> 肯定响应 DDDI F301₁₆ 消息流示例 #N：定义第 1 部分（defineByIdentifier）
+<SVC> request DDDDI F30116 message flow example #N definition of 2nd portion (defineByMemoryAddress) => <SVC> 请求 DDDDI F301₁₆ 消息流示例 #N：定义第 2 部分（defineByMemoryAddress）
+<SVC> positive response DDDI F30116 message flow example #N => <SVC> 肯定响应 DDDI F301₁₆ 消息流示例 #N
+<SVC> request DDDI F30116 message flow example #N definition of 3rd portion (defineByIdentifier) => <SVC> 请求 DDDI F301₁₆ 消息流示例 #N：定义第 3 部分（defineByIdentifier）
+<SVC> request clear DDDDI F30116 message flow example #N => <SVC> 请求清除 DDDDI F301₁₆ 消息流示例 #N
+<SVC> positive response clear DDDDI F30116 message flow example #N => <SVC> 肯定响应清除 DDDDI F301₁₆ 消息流示例 #N
+Stored data transmission functional unit => 存储数据传输功能单元
+Request message definition - SubFunction = reportDTCExtDataRecordByDTCNumber => 请求消息定义——SubFunction = reportDTCExtDataRecordByDTCNumber
+Request message definition - SubFunction = reportNumberOfDTCBySeverityMaskRecord, reportDTCSeverityInformation => 请求消息定义——SubFunction = reportNumberOfDTCBySeverityMaskRecord、reportDTCSeverityInformation
+Request message definition - SubFunction = reportSeverityInformationOfDTC => 请求消息定义——SubFunction = reportSeverityInformationOfDTC
+Request message definition - SubFunction = reportSupportedDTC, reportFirstTestFailedDTC, reportFirstConfirmedDTC, reportMostRecentTestFailedDTC, reportMostRecentConfirmedDTC, reportDTCFaultDetectionCounter, reportDTCWithPermanentStatus => 请求消息定义——SubFunction = reportSupportedDTC、reportFirstTestFailedDTC、reportFirstConfirmedDTC、reportMostRecentTestFailedDTC、reportMostRecentConfirmedDTC、reportDTCFaultDetectionCounter、reportDTCWithPermanentStatus
+Request message definition - SubFunction = reportDTCExtDataRecordByRecordNumber => 请求消息定义——SubFunction = reportDTCExtDataRecordByRecordNumber
+Request message definition - SubFunction = reportUserDefMemoryDTCByStatusMask => 请求消息定义——SubFunction = reportUserDefMemoryDTCByStatusMask
+Request message definition - SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber => 请求消息定义——SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber
+Request message definition - SubFunction = reportSupportedDTCExtDataRecord => 请求消息定义——SubFunction = reportSupportedDTCExtDataRecord
+Request message definition - SubFunction = reportWWHOBDDTCByMaskRecord => 请求消息定义——SubFunction = reportWWHOBDDTCByMaskRecord
+Request message definition - SubFunction = reportWWHOBDDTCWithPermanentStatus => 请求消息定义——SubFunction = reportWWHOBDDTCWithPermanentStatus
+Request message definition - SubFunction = reportDTCInformationByDTCReadinessGroupIdentifier => 请求消息定义——SubFunction = reportDTCInformationByDTCReadinessGroupIdentifier
+Request message SubFunction definition => 请求消息 SubFunction 定义
+Request data-parameter definition => 请求数据参数定义
+Response message definition - SubFunction = reportNumberOfDTCByStatusMask, reportNumberOfDTCBySeverityMaskRecord => 响应消息定义——SubFunction = reportNumberOfDTCByStatusMask、reportNumberOfDTCBySeverityMaskRecord
+Response message definition - SubFunction = reportDTCByStatusMask, reportSupportedDTCs, reportFirstTestFailedDTC, reportFirstConfirmedDTC, reportMostRecentTestFailedDTC, reportMostRecentConfirmedDTC, reportDTCWithPermanentStatus => 响应消息定义——SubFunction = reportDTCByStatusMask、reportSupportedDTCs、reportFirstTestFailedDTC、reportFirstConfirmedDTC、reportMostRecentTestFailedDTC、reportMostRecentConfirmedDTC、reportDTCWithPermanentStatus
+Response message definition - SubFunction = reportDTCSnapshotRecordByDTCNumber => 响应消息定义——SubFunction = reportDTCSnapshotRecordByDTCNumber
+Response message definition - SubFunction = reportUserDefMemoryDTCByStatusMask => 响应消息定义——SubFunction = reportUserDefMemoryDTCByStatusMask
+Response message definition - SubFunction = reportUserDefMemoryDTCExtDataRecordByDTCNumber => 响应消息定义——SubFunction = reportUserDefMemoryDTCExtDataRecordByDTCNumber
+Response message definition - SubFunction = reportWWHOBDDTCWithPermanentStatus => 响应消息定义——SubFunction = reportWWHOBDDTCWithPermanentStatus
+statusOfDTC = 2416 of DTC P0805-11 => DTC P0805-11 的 statusOfDTC = 24₁₆
+statusOfDTC = 2616 of DTC P0A9B-17 => DTC P0A9B-17 的 statusOfDTC = 26₁₆
+statusOfDTC = 2F16 of DTC P2522-1F => DTC P2522-1F 的 statusOfDTC = 2F₁₆
+<SVC>, SubFunction = reportNumberOfDTCByStatusMask, positive response, example #N => <SVC>，SubFunction = reportNumberOfDTCByStatusMask，肯定响应，示例 #N
+statusOfDTC= 2416 of DTC P0A9B-17 => DTC P0A9B-17 的 statusOfDTC = 24₁₆
+statusOfDTC = 0016 of DTC P2522-1F => DTC P2522-1F 的 statusOfDTC = 00₁₆
+statusOfDTC = 2F16 of DTC P0805-11 => DTC P0805-11 的 statusOfDTC = 2F₁₆
+<SVC>, SubFunction = reportDTCByStatusMask, request message flow example #N => <SVC>，SubFunction = reportDTCByStatusMask，请求消息流示例 #N
+<SVC>, SubFunction = reportDTCByStatusMask, positive response, example #N => <SVC>，SubFunction = reportDTCByStatusMask，肯定响应，示例 #N
+statusOfDTC= 2416 of DTC P2522-1F => DTC P2522-1F 的 statusOfDTC = 24₁₆
+statusOfDTC = 0016 of DTC P0A9B-17 => DTC P0A9B-17 的 statusOfDTC = 00₁₆
+<SVC>, SubFunction = reportDTCSnapshotIdentification, request message flow example #N => <SVC>，SubFunction = reportDTCSnapshotIdentification，请求消息流示例 #N
+DTCSnapshot record content => DTCSnapshot 记录内容
+<SVC>, SubFunction = reportDTCSnapshotRecordByDTCNumber, request message flow example #N => <SVC>，SubFunction = reportDTCSnapshotRecordByDTCNumber，请求消息流示例 #N
+<SVC>, SubFunction = reportDTCSnapshotRecordByDTCNumber, positive response, example #N => <SVC>，SubFunction = reportDTCSnapshotRecordByDTCNumber，肯定响应，示例 #N
+DTCStoredData record content => DTCStoredData 记录内容
+<SVC>, SubFunction = reportDTCStoredDataByRecordNumber, request message flow example #N => <SVC>，SubFunction = reportDTCStoredDataByRecordNumber，请求消息流示例 #N
+DTCExtDataRecordNumber 0516 content => DTCExtDataRecordNumber 05₁₆ 的内容
+DTCExtDataRecordNumber 1016 content => DTCExtDataRecordNumber 10₁₆ 的内容
+<SVC>, SubFunction = reportDTCExtDataRecordByDTCNumber, request message flow example #N => <SVC>，SubFunction = reportDTCExtDataRecordByDTCNumber，请求消息流示例 #N
+<SVC>, SubFunction = reportDTCExtDataRecordByDTCNumber, positive response, example #N => <SVC>，SubFunction = reportDTCExtDataRecordByDTCNumber，肯定响应，示例 #N
+statusOfDTC = 2416 of DTC P0A9B-17 => DTC P0A9B-17 的 statusOfDTC = 24₁₆
+<SVC>, SubFunction = reportNumberOfDTCBySeverityMaskRecord, request message flow example #N => <SVC>，SubFunction = reportNumberOfDTCBySeverityMaskRecord，请求消息流示例 #N
+<SVC>, SubFunction = reportNumberOfDTCBySeverityMaskRecord, positive response, example #N => <SVC>，SubFunction = reportNumberOfDTCBySeverityMaskRecord，肯定响应，示例 #N
+<SVC>, SubFunction = reportDTCBySeverityMaskRecord, request message flow example #N => <SVC>，SubFunction = reportDTCBySeverityMaskRecord，请求消息流示例 #N
+<SVC>, SubFunction = reportDTCBySeverityMaskRecord, positive response, example #N => <SVC>，SubFunction = reportDTCBySeverityMaskRecord，肯定响应，示例 #N
+<SVC>, SubFunction = reportSeverityInformationOfDTC, request message flow example #N => <SVC>，SubFunction = reportSeverityInformationOfDTC，请求消息流示例 #N
+<SVC>, SubFunction = reportSeverityInformationOfDTC, positive response, example #N => <SVC>，SubFunction = reportSeverityInformationOfDTC，肯定响应，示例 #N
+statusOfDTC = 2416 => statusOfDTC = 24₁₆
+statusOfDTC = 0016 => statusOfDTC = 00₁₆
+statusOfDTC = 2F16 => statusOfDTC = 2F₁₆
+<SVC>, SubFunction = reportSupportedDTCs, request message flow example #N => <SVC>，SubFunction = reportSupportedDTCs，请求消息流示例 #N
+<SVC>, SubFunction = readSupportedDTCs, positive response, example #N => <SVC>，SubFunction = readSupportedDTCs，肯定响应，示例 #N
+statusOfDTC = 2616 => statusOfDTC = 26₁₆
+<SVC>, SubFunction = reportFirstTestFailedDTC, request message flow example #N => <SVC>，SubFunction = reportFirstTestFailedDTC，请求消息流示例 #N
+<SVC>, SubFunction = reportFirstTestFailedDTC, positive response, example #N => <SVC>，SubFunction = reportFirstTestFailedDTC，肯定响应，示例 #N
+<SVC>, SubFunction = reportDTCFaultDetectionCounter, request message flow example #N => <SVC>，SubFunction = reportDTCFaultDetectionCounter，请求消息流示例 #N
+DTCExtDataRecordNumber 0516 content for DTC 12345616 => DTC 123456₁₆ 的 DTCExtDataRecordNumber 05₁₆ 内容
+DTCExtDataRecordNumber 0516 content for DTC 23456116 => DTC 234561₁₆ 的 DTCExtDataRecordNumber 05₁₆ 内容
+<SVC>, SubFunction = reportDTCExtDataRecordByRecordNumber, request message flow example #N => <SVC>，SubFunction = reportDTCExtDataRecordByRecordNumber，请求消息流示例 #N
+<SVC>, SubFunction = reportDTCExtDataRecordByRecordNumber, positive response, example #N => <SVC>，SubFunction = reportDTCExtDataRecordByRecordNumber，肯定响应，示例 #N
+<SVC>, SubFunction = reportDTCExtendedDataRecordIdentification, request message flow, example #N => <SVC>，SubFunction = reportDTCExtendedDataRecordIdentification，请求消息流，示例 #N
+<SVC>, SubFunction = reportDTCExtendedDataRecordIdentification, positive response, example #N => <SVC>，SubFunction = reportDTCExtendedDataRecordIdentification，肯定响应，示例 #N
+<SVC> request, SubFunction = reportNumberOfDTCByStatusMask => <SVC> 请求，SubFunction = reportNumberOfDTCByStatusMask
+<SVC> response, SubFunction = reportOBDDTCByStatusMask => <SVC> 响应，SubFunction = reportOBDDTCByStatusMask
+<SVC>, SubFunction = reportWWHOBDDTCWithPermanentStatus, request message flow example #N => <SVC>，SubFunction = reportWWHOBDDTCWithPermanentStatus，请求消息流示例 #N
+<SVC>, SubFunction = reportWWHOBDDTCWithPermanentStatus, positive response, example #N => <SVC>，SubFunction = reportWWHOBDDTCWithPermanentStatus，肯定响应，示例 #N
+<SVC>, SubFunction = reportDTCByReadinessGroupIdentifier, request message flow, example #N => <SVC>，SubFunction = reportDTCByReadinessGroupIdentifier，请求消息流，示例 #N
+InputOutput Control functional unit => 输入输出控制功能单元
+Composite data blocks – DataIdentifier definitions – Example #N => 复合数据块——DataIdentifier 定义——示例 #N
+ControlEnableMaskRecord– Example #N => ControlEnableMaskRecord——示例 #N
+<SVC> request message flow example #N – Case #N => <SVC> 请求消息流示例 #N——情形 #N
+<SVC> positive response message flow example #N – Case #N => <SVC> 肯定响应消息流示例 #N——情形 #N
+Routine functional unit => 例程功能单元
+<SVC> request message flow - example #N => <SVC> 请求消息流——示例 #N
+positive response message flow - example #N => 肯定响应消息流——示例 #N
+<SVC> positive response message flow - example #N => <SVC> 肯定响应消息流——示例 #N
+RequestRoutineResults request message flow – example #N => RequestRoutineResults 请求消息流——示例 #N
+Upload Download functional unit => 上传下载功能单元
+Definition of transferRequestParameter values => transferRequestParameter 取值定义
+Definition of transferResponseParameter value => transferResponseParameter 取值定义
+NRC handling for requestFileTransfer service => requestFileTransfer 服务的 NRC 处理
+Definition <SVC> message parameter values => <SVC> 消息参数取值定义
+<SVC> request message example => <SVC> 请求消息示例
+<SVC> positive response request message example => <SVC> 肯定响应消息示例
+Security sub-layer implementation => 安全子层实现
+Physical communication during defaultSession - with SOM.ind and security sub-layer => defaultSession 期间的物理通信——含 SOM.ind 和安全子层
+Physical communication during defaultSession - with enhanced response timing and security sub-layer => defaultSession 期间的物理通信——含增强响应时序和安全子层
+Definition of Administrative Parameter => 管理参数（Administrative Parameter）定义
+<SVC> response message flow example #N => <SVC> 响应消息流示例 #N
+Post-programming step of phase 1 (STP3) => 阶段 1 的编程后步骤（STP3）
+Preprogramming step of phase 2 (STP4) => 阶段 2 的编程前步骤（STP4）
+Programming step of phase 2 (STP5) => 阶段 2 的编程步骤（STP5）
+Boot software diagnostic service support during post-programming step of phase #N => 阶段 #N 编程后步骤中引导软件对诊断服务的支持
+routineIdentifiers for non-volatile memory access => 用于非易失性存储器访问的 routineIdentifier
+StartDiagnosticSessionControl(extendedSession) => StartDiagnosticSessionControl(extendedSession)
+<SVC>(off) => <SVC>(off)
+<SVC>(disableRxAndTx in the application) => <SVC>（应用中的 disableRxAndTx）
+<SVC>(programmingSession) => <SVC>(programmingSession)
+<SVC>(requestSeed) => <SVC>(requestSeed)
+<SVC>(sendKey) => <SVC>(sendKey)
+<SVC>(eraseMemory) => <SVC>(eraseMemory)
+<SVC> — Module #N => <SVC>——模块 #N
+<SVC> — Module #N (block #N) => <SVC>——模块 #N（数据块 #N）
+<SVC>(validate application) => <SVC>（校验应用）
+<SVC> — dataIdentifier = VIN => <SVC>——dataIdentifier = VIN
+Definition of communicationType and subnetNumber byte => communicationType 与 subnetNumber 字节定义
+Definition of linkControlModeIdentifier values => linkControlModeIdentifier 取值定义
+authenticationReturnParameter definitions => authenticationReturnParameter 定义
+DID data-parameter definitions => DID 数据参数定义
+scalingByte (Low Nibble) parameter definition => scalingByte（低半字节）参数定义
+scalingByteExtension for bitMappedReportedWithOutMask => bitMappedReportedWithOutMask 的 scalingByteExtension
+scalingByteExtension Bytes for formula => formula 的 scalingByteExtension 字节
+formulaIdentifier encoding => formulaIdentifier 编码
+Two byte real number format => 双字节实数格式
+Unit/format scalingByteExtension encoding => unit/format 的 scalingByteExtension 编码
+Encoding of scalingByte High Nibble of stateAndConnectionType => stateAndConnectionType 的 scalingByte 高半字节编码
+transmissionMode parameter definitions => transmissionMode 参数定义
+Coding of UDS edition version number DID FF0016 – 4 bytes unsigned value => UDS 版本号 DID FF00₁₆ 的编码——4 字节无符号值
+DID FF0016 UDS edition version values of this document => 本文件的 DID FF00₁₆ UDS 版本取值
+Definition of groupOfDTC and range of DTC numbers => groupOfDTC 及 DTC 编号范围的定义
+Pseudocode data dictionary => 伪代码数据字典
+DTC status bit 1 testFailedThisOperationCycle definitions => DTC 状态位 1 testFailedThisOperationCycle 定义
+DTC status bit 3 confirmedDTC definitions => DTC 状态位 3 confirmedDTC 定义
+DTC status bit 4 testNotCompletedSinceLastClear definitions => DTC 状态位 4 testNotCompletedSinceLastClear 定义
+DTC status bit 7 WarningIndicator requested logic => DTC 状态位 7 WarningIndicator 请求逻辑
+DTCSeverityMask/DTCSeverity byte definition => DTCSeverityMask/DTCSeverity 字节定义
+DTC severity bit definitions (bit 7 to 5) => DTC 严重度位定义（位 7 至位 5）
+GTR DTC Class definition (bit 4 to 0) => GTR DTC 类别定义（位 4 至位 0）
+Definition of DTCFormatIdentifier (DTCFID_) => DTCFormatIdentifier（DTCFID_）定义
+Definition of FunctionalGroupIdentifiers (FGID_) => FunctionalGroupIdentifier（FGID_）定义
+DTCExtendedDataRecordNumber value definition => DTCExtendedDataRecordNumber 取值定义
+Definition of modeOfOperation values => modeOfOperation 取值定义
+addressAndLengthFormatIdentifier example => addressAndLengthFormatIdentifier 示例
+State transitions – parameters => 状态转换——参数
+Example vehicle topology with onboard clients => 含车载客户端的车辆拓扑示例
+Use case (UC) matrix of multiple client scenarios to be addressed => 待处理的多客户端场景用例（UC）矩阵
+Evaluation of multiple client use cases => 多客户端用例评估
+Example of diagnostic/programming specifications applicable to the OSI layers => 适用于 OSI 各层的诊断/编程规范示例
+Implementation of UDS document reference according to OSI model => UDS 系列文件按 OSI 模型的对应关系
+Application layer service primitives – Confirmed service => 应用层服务原语——确认服务
+Service identifier values => 服务标识符取值
+Negative response A\_PDU => 否定响应 A_PDU
+General server response behaviour => 服务器的一般响应行为
+General server response behaviour for request messages with SubFunction parameter => 带 SubFunction 参数的请求消息的服务器一般响应行为
+Physically addressed request message with SubFunction parameter and server response behaviour => 物理寻址、带 SubFunction 参数的请求消息及服务器响应行为
+Functionally addressed request message with SubFunction parameter and server response behaviour => 功能寻址、带 SubFunction 参数的请求消息及服务器响应行为
+Physically addressed request message without SubFunction parameter and server response behaviour => 物理寻址、不带 SubFunction 参数的请求消息及服务器响应行为
+Functionally addressed request message without SubFunction parameter and server response behaviour => 功能寻址、不带 SubFunction 参数的请求消息及服务器响应行为
+Request A\_PDU definition with SubFunction => 带 SubFunction 的请求 A_PDU 定义
+SubFunction parameter conventions => SubFunction 参数约定
+Calculation of the SubFunction byte value => SubFunction 字节值的计算
+Positive response A\_PDU => 肯定响应 A_PDU
+Response data-parameter definition => 响应数据参数定义
+Positive response message flow example => 肯定响应消息流示例
+Negative response message flow example => 否定响应消息流示例
+Server diagnostic session state diagram => 服务器诊断会话状态图
+Services allowed during default and non-default diagnostic session => 默认与非默认诊断会话中允许的服务
+sessionParameterRecord content definition => sessionParameterRecord 内容定义
+Request message definition - SubFunction = requestSeed => 请求消息定义——SubFunction = requestSeed
+<SVC> request message flow example #N – step #N => <SVC> 请求消息流示例 #N——步骤 #N
+Overview over the <SVC> service security concepts => <SVC> 服务安全概念总览
+<SVC> sequence with PKI Certificate Exchange (APCE) => 基于 PKI 证书交换（APCE）的 <SVC> 时序
+Request message definition - SubFunction = deAuthenticate => 请求消息定义——SubFunction = deAuthenticate
+Request message definition - SubFunction = verifyCertificateUnidirectional => 请求消息定义——SubFunction = verifyCertificateUnidirectional
+Request message definition - SubFunction = proofOfOwnership => 请求消息定义——SubFunction = proofOfOwnership
+Response message definition - SubFunction = verifyCertificateUnidirectional => 响应消息定义——SubFunction = verifyCertificateUnidirectional
+Response message definition - SubFunction = proofOfOwnership => 响应消息定义——SubFunction = proofOfOwnership
+Response message definition - SubFunction = transmitCertificate => 响应消息定义——SubFunction = transmitCertificate
+Response message definition - SubFunction = verifyProofOfOwnershipUnidirectional => 响应消息定义——SubFunction = verifyProofOfOwnershipUnidirectional
+Response message definition - SubFunction = authenticationConfiguration => 响应消息定义——SubFunction = authenticationConfiguration
+Evaluation sequence for <SVC> service NRCs => <SVC> 服务 NRC 的判定顺序
+<SVC> request message after successful <SVC> request message attempt – example #N - step #N => <SVC> 请求成功后的 <SVC> 请求消息——示例 #N——步骤 #N
+Unidirectional <SVC> with PKI Certificate Exchange without session key establishment negative response message flow example #N - step #N => 基于 PKI 证书交换、不建立会话密钥的单向 <SVC>：否定响应消息流示例 #N——步骤 #N
+Unidirectional <SVC> using Challenge-Response with asymmetric cryptography without session key establishment request message flow example #N – step #N => 使用非对称密码学挑战–响应、不建立会话密钥的单向 <SVC>：请求消息流示例 #N——步骤 #N
+Unidirectional <SVC> using Challenge-Response with asymmetric cryptography without session key establishment positive response message flow example #N – step #N => 使用非对称密码学挑战–响应、不建立会话密钥的单向 <SVC>：肯定响应消息流示例 #N——步骤 #N
+Unidirectional <SVC> using Challenge-Response with asymmetric cryptography without session key establishment positive response message flow example #N - step #N => 使用非对称密码学挑战–响应、不建立会话密钥的单向 <SVC>：肯定响应消息流示例 #N——步骤 #N
+<SVC> service – Client and server behaviour => <SVC> 服务——客户端与服务器行为
+Concurrent requests when the event occurs => 事件发生时的并发请求
+Event occurrence during a message in progress => 消息处理过程中发生事件
+eventType SubFunction bit 6 definition - storageState => eventType SubFunction 位 6 定义——storageState
+SubFunction onComparisonOfValues parameters definition => SubFunction onComparisonOfValues 参数定义
+Comparison logic parameter definition => 比较逻辑参数定义
+Positive response message definition for all SubFunctions but reportActivatedEvents => 除 reportActivatedEvents 外所有 SubFunction 的肯定响应消息定义
+Positive response message definition for SubFunction = reportActivatedEvents => SubFunction = reportActivatedEvents 的肯定响应消息定义
+Setup of <SVC> request message flow example #N => 设置 <SVC> 的请求消息流示例 #N
+<SVC> request number of active events message flow example #N => <SVC> 请求激活事件数量的消息流示例 #N
+<SVC> reportActivatedEvents positive response message flow example #N => <SVC> reportActivatedEvents 肯定响应消息流示例 #N
+Finite event window – No event during active event window => 有限事件窗口——事件窗口有效期间无事件
+Infinite event window – No event during active event window => 无限事件窗口——事件窗口有效期间无事件
+Infinite event window – Multiple events during active event window => 无限事件窗口——事件窗口有效期间发生多个事件
+Request message definition (linkControlType = verifyModeTransitionWithFixedParameter) => 请求消息定义（linkControlType = verifyModeTransitionWithFixedParameter）
+<SVC> first positive response message, example #N => <SVC> 首个肯定响应消息，示例 #N
+Example #N – periodicDataIdentifiers scheduled at medium rate => 示例 #N——以中速调度的 periodicDataIdentifier
+Example #N – periodicDataIdentifiers scheduled at fast and medium rate => 示例 #N——以快速和中速调度的 periodicDataIdentifier
+Request message definition - SubFunction = clearDynamicallyDefinedDataIdentifier => 请求消息定义——SubFunction = clearDynamicallyDefinedDataIdentifier
+<SVC> positive response DDDDI F301₁₆ message flow example #N => <SVC> 肯定响应 DDDDI F301₁₆ 消息流示例 #N
+<SVC> positive response DDDDI F302₁₆ message flow example #N => <SVC> 肯定响应 DDDDI F302₁₆ 消息流示例 #N
+<SVC> request DDDDI F2E7₁₆ message flow example #N => <SVC> 请求 DDDDI F2E7₁₆ 消息流示例 #N
+Request message definition - SubFunction = reportNumberOfDTCByStatusMask, reportDTCByStatusMask => 请求消息定义——SubFunction = reportNumberOfDTCByStatusMask、reportDTCByStatusMask
+Request message definition - SubFunction = reportDTCSnapshotIdentification, reportDTCSnapshotRecordByDTCNumber => 请求消息定义——SubFunction = reportDTCSnapshotIdentification、reportDTCSnapshotRecordByDTCNumber
+Request message definition - SubFunction = reportDTCStoredDataByRecordNumber => 请求消息定义——SubFunction = reportDTCStoredDataByRecordNumber
+Request message definition - SubFunction = reportUserDefMemoryDTCExtDataRecordByDTCNumber => 请求消息定义——SubFunction = reportUserDefMemoryDTCExtDataRecordByDTCNumber
+Response message definition - SubFunction = reportSnapshotIdentification => 响应消息定义——SubFunction = reportSnapshotIdentification
+Response message definition - SubFunction = reportDTCStoredDataByRecordNumber => 响应消息定义——SubFunction = reportDTCStoredDataByRecordNumber
+Response message definition - SubFunction = reportDTCExtDataRecordByDTCNumber => 响应消息定义——SubFunction = reportDTCExtDataRecordByDTCNumber
+Response message definition - SubFunction = reportDTCBySeverityMaskRecord, reportSeverityInformationOfDTC => 响应消息定义——SubFunction = reportDTCBySeverityMaskRecord、reportSeverityInformationOfDTC
+Response message definition - SubFunction = reportDTCFaultDetectionCounter => 响应消息定义——SubFunction = reportDTCFaultDetectionCounter
+Response message definition - SubFunction = reportDTCExtDataRecordByRecordNumber => 响应消息定义——SubFunction = reportDTCExtDataRecordByRecordNumber
+Response message definition - SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber => 响应消息定义——SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber
+Response message definition - SubFunction = reportSupportedDTCExtDataRecord => 响应消息定义——SubFunction = reportSupportedDTCExtDataRecord
+Response message definition - SubFunction = reportWWHOBDDTCByMaskRecord => 响应消息定义——SubFunction = reportWWHOBDDTCByMaskRecord
+Response message definition - SubFunction = reportDTCByReadinessGroupIdentifier => 响应消息定义——SubFunction = reportDTCByReadinessGroupIdentifier
+<SVC>, SubFunction = reportNumberOfDTCByStatusMask, request message flow example #N => <SVC>，SubFunction = reportNumberOfDTCByStatusMask，请求消息流示例 #N
+<SVC>, SubFunction = reportDTCSnapshotIdentification, positive response, example #N => <SVC>，SubFunction = reportDTCSnapshotIdentification，肯定响应，示例 #N
+<SVC>, SubFunction = reportDTCStoredDataByRecordNumber, positive response, example #N => <SVC>，SubFunction = reportDTCStoredDataByRecordNumber，肯定响应，示例 #N
+<SVC>, SubFunction = reportDTCFaultDetectionCounter, positive response, example #N => <SVC>，SubFunction = reportDTCFaultDetectionCounter，肯定响应，示例 #N
+<SVC> response, SubFunction = reportWWHOBDDTCByStatusMask => <SVC> 响应，SubFunction = reportWWHOBDDTCByStatusMask
+statusOfDTC = 2F&lt;sub&gt;16&lt;/sub&gt; of DTC P0805-11 => DTC P0805-11 的 statusOfDTC = 2F₁₆
+<SVC>, SubFunction = reportDTCByReadinessGroupIdentifier, positive response, example #N => <SVC>，SubFunction = reportDTCByReadinessGroupIdentifier，肯定响应，示例 #N
+RequestRoutineResults positive response message flow - example #N => RequestRoutineResults 肯定响应消息流——示例 #N
+Security sub-layer – Server response behaviour => 安全子层——服务器响应行为
+Definition of Signature/Encryption calculation parameter => 签名/加密计算参数定义
+Non-volatile server memory programming process overview => 服务器非易失性存储器编程过程概览
+Preprogramming step of phase 1 (STP1) => 阶段 1 的编程前步骤（STP1）
+Programming step of phase 1 (STP2) => 阶段 1 的编程步骤（STP2）
+Post-programming step of phase 2 (STP6) => 阶段 2 的编程后步骤（STP6）
+Example of typical interaction and transitions between application and boot software => 应用软件与引导软件之间典型交互与切换的示例
+Boot software diagnostic service support during preprogramming step of phase #N => 阶段 #N 编程前步骤中引导软件对诊断服务的支持
+Boot software diagnostic service support during programming step of phase #N => 阶段 #N 编程步骤中引导软件对诊断服务的支持
+<SVC> — hardReset => <SVC>——hardReset
+Negative Response Code (NRC) definition and values => 否定响应码（NRC）定义及取值
+Definition of eventWindowTime parameter values => eventWindowTime 参数取值定义
+Definition of nodeIdentificationNumber values => nodeIdentificationNumber 取值定义
+scalingByte (High Nibble) parameter definitions => scalingByte（高半字节）参数定义
+DTC status bit 0 testFailed definitions => DTC 状态位 0 testFailed 定义
+DTC status bit 0 testFailed logic => DTC 状态位 0 testFailed 逻辑
+DTC status bit 1 testFailedThisOperationCycle logic => DTC 状态位 1 testFailedThisOperationCycle 逻辑
+DTC status bit 2 pendingDTC definitions => DTC 状态位 2 pendingDTC 定义
+DTC status bit 2 pendingDTC logic => DTC 状态位 2 pendingDTC 逻辑
+DTC status bit 3 confirmedDTC logic => DTC 状态位 3 confirmedDTC 逻辑
+DTC status bit 4 testNotCompletedSinceLastClear logic => DTC 状态位 4 testNotCompletedSinceLastClear 逻辑
+DTC status bit 5 testFailedSinceLastClear definitions => DTC 状态位 5 testFailedSinceLastClear 定义
+DTC status bit 5 testFailedSinceLastClear logic => DTC 状态位 5 testFailedSinceLastClear 逻辑
+DTC status bit 6 testNotCompletedThisOperationCycle definitions => DTC 状态位 6 testNotCompletedThisOperationCycle 定义
+DTC status bit 6 testNotCompletedThisOperationCycle logic => DTC 状态位 6 testNotCompletedThisOperationCycle 逻辑
+DTC status bit 7 WarningIndicator requested definitions => DTC 状态位 7 WarningIndicator 请求定义
+Example of a two operation cycle emissions-related OBD DTC => 两个操作周期的排放相关 OBD DTC 示例
+Example of DTCFaultDetectionCounter operation for non-emissions related server => 非排放相关服务器的 DTCFaultDetectionCounter 运行示例
+DTCAgingCounter example => DTCAgingCounter 示例
+inputOutputControlParameter definitions => inputOutputControlParameter 定义
+routineIdentifier definition => routineIdentifier 定义
+<SVC> state chart => <SVC> 状态图
+State transitions – disjunctive normal form representation => 状态转换——析取范式表示
+Multiple client handling flow => 多客户端处理流程

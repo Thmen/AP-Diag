@@ -1,0 +1,301 @@
+# ISO 14229-1:2020 章节标题中文模板。占位符 <SVC>=服务名、(XX)=十六进制 SID、#N=编号，构建时按原文顺序回填。
+Foreword => 前言
+Introduction => 引言
+Scope => 范围
+Normative references => 规范性引用文件
+Terms and definitions => 术语和定义
+Symbols and abbreviated terms => 符号和缩略语
+Conventions => 约定
+Document overview => 文件概览
+Application layer services => 应用层服务
+General => 概述
+Format description of application layer services => 应用层服务的格式说明
+Format description of service primitives => 服务原语的格式说明
+General definition => 一般定义
+Service request and service indication primitives => 服务请求原语与服务指示原语
+Service response and service confirm primitives => 服务响应原语与服务确认原语
+Service request-confirm and service response-confirm primitives => 服务请求确认原语与服务响应确认原语
+Service data unit specification => 服务数据单元规范
+Mandatory parameters => 必选参数
+A_Mtype, application layer message type => A_Mtype，应用层消息类型
+A_SA, application layer source address => A_SA，应用层源地址
+A_TA, application layer target address => A_TA，应用层目标地址
+A_TA_Type, application layer target address type => A_TA_Type，应用层目标地址类型
+A_Result => A_Result
+A_Length => A_Length
+A_Data => A_Data
+Vehicle system requirements => 车辆系统要求
+Optional parameters - A_AE, application layer remote address => 可选参数——A_AE，应用层远程地址
+Application layer protocol => 应用层协议
+A_PDU, application protocol data unit => A_PDU，应用协议数据单元
+A_PCI, application protocol control information => A_PCI，应用协议控制信息
+SI, service identifier => SI，服务标识符
+A_NR_SI, Negative response service identifier => A_NR_SI，否定响应服务标识符
+Negative response/confirmation service primitive => 否定响应/确认服务原语
+Server response implementation rules => 服务器响应实现规则
+General definitions => 一般定义
+General server response behaviour => 服务器响应的一般行为
+Request message with SubFunction parameter and server response behaviour => 带 SubFunction 参数的请求消息及服务器响应行为
+General server response behaviour for request messages with SubFunction parameter => 带 SubFunction 参数的请求消息的服务器一般响应行为
+Physically addressed client request message => 物理寻址的客户端请求消息
+Functionally addressed client request message => 功能寻址的客户端请求消息
+Request message without SubFunction parameter and server response behaviour => 不带 SubFunction 参数的请求消息及服务器响应行为
+General server response behaviour for request messages without SubFunction parameter => 不带 SubFunction 参数的请求消息的服务器一般响应行为
+Pseudo code example of server response behaviour => 服务器响应行为的伪代码示例
+Multiple concurrent request messages with physical and functional addressing => 物理寻址与功能寻址的多个并发请求消息
+Service description conventions => 服务描述约定
+Service description => 服务描述
+Request message => 请求消息
+Request message definition => 请求消息定义
+Request message SubFunction parameter $Level (LEV_) definition => 请求消息 SubFunction 参数 $Level（LEV_）定义
+Request message data-parameter definition => 请求消息数据参数定义
+Positive response message => 肯定响应消息
+Positive response message definition => 肯定响应消息定义
+Positive response message data-parameter definition => 肯定响应消息数据参数定义
+Supported negative response codes (NRC_) => 支持的否定响应码（NRC_）
+Message flow examples => 消息流示例
+Diagnostic and communication management functional unit => 诊断与通信管理功能单元
+Overview => 概览
+<SVC> (XX) service => <SVC> (XX) 服务
+Message flow example(s) <SVC> – Start programmingSession => <SVC> 消息流示例——启动 programmingSession
+Request message SubFunction Parameter $Level (LEV_) definition => 请求消息 SubFunction 参数 $Level（LEV_）定义
+Message flow example <SVC> => <SVC> 消息流示例
+Message flow example(s) <SVC> => <SVC> 消息流示例
+Assumptions => 假设条件
+Example #N - server is in a “locked” state => 示例 #N——服务器处于“锁定”状态
+Step #N: Request the Seed => 步骤 #N：请求种子（Seed）
+Step #N: Send the Key => 步骤 #N：发送密钥（Key）
+Example #N - server is in an “unlocked” state => 示例 #N——服务器处于“解锁”状态
+Message flow example <SVC> (disable transmission of network management messages) => <SVC> 消息流示例（禁止发送网络管理报文）
+Message flow example <SVC> (switch a remote network into the diagnostic-only scheduling mode where the node with address 000A16 is connected to) => <SVC> 消息流示例（将地址为 000A₁₆ 的节点所连接的远程网络切换到仅诊断调度模式）
+Message flow example <SVC> (switch to application scheduling mode with enhanced address information, the node 000A16, which is connected to a sub-network, is addressed) => <SVC> 消息流示例（使用增强地址信息切换到应用调度模式，寻址连接在子网上的节点 000A₁₆）
+Service overview => 服务概览
+<SVC> with PKI Certificate Exchange (APCE) => 基于 PKI 证书交换的认证（APCE）
+<SVC> with Challenge-Response (ACR) => 基于挑战–响应的认证（ACR）
+Common requirements => 通用要求
+Example #N - Unidirectional <SVC> with PKI Certificate Exchange without session key establishment (happy path) => 示例 #N——基于 PKI 证书交换的单向 <SVC>，不建立会话密钥（正常路径）
+Step #N: Request <SVC> Configuration => 步骤 #N：请求认证配置（<SVC> Configuration）
+Step #N: Send Certificate Client => 步骤 #N：发送客户端证书
+Step #N: Validate the Proof of Ownership => 步骤 #N：验证所有权证明
+Step #N: Attempt to send a random secured service => 步骤 #N：尝试发送任意受保护服务
+Example #N - Unidirectional <SVC> with PKI Certificate Exchange without session key establishment (failure path) => 示例 #N——基于 PKI 证书交换的单向 <SVC>，不建立会话密钥（失败路径）
+Example #N – Transmit Certificate after <SVC> with PKI Certificate Exchange (happy path) => 示例 #N——基于 PKI 证书交换完成 <SVC> 后传输证书（正常路径）
+Step #N: Send Certificate => 步骤 #N：发送证书
+Example #N - Unidirectional <SVC> using Challenge-Response with asymmetric cryptography without session key establishment (happy path) => 示例 #N——使用非对称密码学挑战–响应的单向 <SVC>，不建立会话密钥（正常路径）
+Step #N: Request the Challenge => 步骤 #N：请求挑战值
+Example #N - Unidirectional <SVC> using Challenge-Response (ACR) with asymmetric cryptography without session key establishment (failure path) => 示例 #N——使用非对称密码学挑战–响应（ACR）的单向 <SVC>，不建立会话密钥（失败路径）
+Example #N Unidirectional <SVC> using Challenge-Response (ACR) with symmetric cryptography without session key establishment (happy path) => 示例 #N——使用对称密码学挑战–响应（ACR）的单向 <SVC>，不建立会话密钥（正常路径）
+Step #N: Request challenge for <SVC> => 步骤 #N：请求用于 <SVC> 的挑战值
+Step #N: Verify Proof of Ownership Unidirectional => 步骤 #N：单向验证所有权证明
+Example #N Unidirectional <SVC> using Challenge-Response (ACR) with symmetric cryptography without session key establishment (failure path) => 示例 #N——使用对称密码学挑战–响应（ACR）的单向 <SVC>，不建立会话密钥（失败路径）
+Example #N - <SVC> (suppressPosRspMsgIndicationBit = FALSE) => 示例 #N——<SVC>（suppressPosRspMsgIndicationBit = FALSE）
+Example #N - <SVC> (suppressPosRspMsgIndicationBit = TRUE) => 示例 #N——<SVC>（suppressPosRspMsgIndicationBit = TRUE）
+Example #N - <SVC> (DTCSettingType = off) => 示例 #N——<SVC>（DTCSettingType = off）
+Example #N - <SVC> ( DTCSettingType = on) => 示例 #N——<SVC>（DTCSettingType = on）
+Request message SubFunction Parameter $Level (LEV_) Definition => 请求消息 SubFunction 参数 $Level（LEV_）定义
+<SVC> request message SubFunction Parameter definition => <SVC> 请求消息 SubFunction 参数定义
+Detailed request message SubFunction onDTCStatusChange parameters specification => 请求消息 SubFunction onDTCStatusChange 参数详细规范
+Detailed request message SubFunction reportMostRecentDtcOnStatusChange parameters specification => 请求消息 SubFunction reportMostRecentDtcOnStatusChange 参数详细规范
+Detailed request message SubFunction reportDTCRecordInformationOnDtcStatusChange parameters specification => 请求消息 SubFunction reportDTCRecordInformationOnDtcStatusChange 参数详细规范
+Detailed request message SubFunction onChangeOfDataIdentifier parameters specification => 请求消息 SubFunction onChangeOfDataIdentifier 参数详细规范
+Detailed request message SubFunction onComparisonOfValues parameters specification => 请求消息 SubFunction onComparisonOfValues 参数详细规范
+Example #N - <SVC> (finite event window) => 示例 #N——<SVC>（有限事件窗口）
+Example #N - <SVC> (infinite event window) => 示例 #N——<SVC>（无限事件窗口）
+Example #N - <SVC> (infinite event window) – SubFunction parameter “onComparisonOfValues” => 示例 #N——<SVC>（无限事件窗口）——SubFunction 参数“onComparisonOfValues”
+Example #N - <SVC> request message (reportMostRecentDtcOnStatusChange) => 示例 #N——<SVC> 请求消息（reportMostRecentDtcOnStatusChange）
+Example #N - <SVC> request message (reportDTCRecordInformationOnDtcStatusChange) => 示例 #N——<SVC> 请求消息（reportDTCRecordInformationOnDtcStatusChange）
+Example #N - Transition baudrate to fixed baudrate (PC baudrate 115,2 kBit/s) => 示例 #N——将波特率切换到固定波特率（PC 波特率 115.2 kBit/s）
+Step#N: Verify if all criteria are met for a baudrate switch => 步骤 #N：校验是否满足切换波特率的全部条件
+Step#N: Transition the baudrate => 步骤 #N：切换波特率
+Example #N - Transition baudrate to specific baudrate (150 kBit/s) => 示例 #N——将波特率切换到指定波特率（150 kBit/s）
+Example #N - Transition FlexRay cycle design to 'programming' => 示例 #N——将 FlexRay 周期设计切换为“programming”
+Step#N: Verify if all criteria are met for a scheduler switch => 步骤 #N：校验是否满足切换调度表的全部条件
+Step#N: Transition to programming scheduler => 步骤 #N：切换到编程调度表
+Data transmission functional unit => 数据传输功能单元
+Request message SubFunction parameter $Level (LEV_) Definition => 请求消息 SubFunction 参数 $Level（LEV_）定义
+Example #N: read single dataIdentifier F19016 (VIN number) => 示例 #N：读取单个 dataIdentifier F190₁₆（VIN 号）
+Example #N: Read multiple dataIdentifiers 010A16 and 011016 => 示例 #N：读取多个 dataIdentifier 010A₁₆ 和 0110₁₆
+Example #N: <SVC> - 4-byte (32-bit) addressing => 示例 #N：<SVC>——4 字节（32 位）寻址
+Example #N: <SVC> - 2-byte (16-bit) addressing. => 示例 #N：<SVC>——2 字节（16 位）寻址
+Example #N: <SVC>, 3-byte (24-bit) addressing => 示例 #N：<SVC>，3 字节（24 位）寻址
+Example #N: readScalingDataByIdentifier wth dataIdentifier F19016 (VIN number) => 示例 #N：以 dataIdentifier F190₁₆（VIN 号）执行 readScalingDataByIdentifier
+Example #N: readScalingDataByIdentifier wth dataIdentifier 010516 (Vehicle Speed) => 示例 #N：以 dataIdentifier 0105₁₆（车速）执行 readScalingDataByIdentifier
+Example #N: readScalingDataByIdentifier wth dataIdentifier 096716 => 示例 #N：以 dataIdentifier 0967₁₆ 执行 readScalingDataByIdentifier
+General assumptions => 一般假设条件
+Example #N - Read multiple periodicDataIdentifiers E316 and 2416 at medium rate => 示例 #N——以中速读取多个 periodicDataIdentifier E3₁₆ 和 24₁₆
+Step #N: Request periodic transmission of the periodicDataIdentifiers => 步骤 #N：请求周期发送这些 periodicDataIdentifier
+Step #N: Stop the transmission of the periodicDataIdentifiers => 步骤 #N：停止发送这些 periodicDataIdentifier
+Example #N - Graphical and tabular example of <SVC> service periodic schedule rates => 示例 #N——<SVC> 服务周期调度速率的图示与表格示例
+<SVC> example overview => <SVC> 示例概览
+Example #N – Read multiple periodicDataIdentifiers E316 and 2416 at medium rate => 示例 #N——以中速读取多个 periodicDataIdentifier E3₁₆ 和 24₁₆
+Read multiple periodicDataIdentifiers at different periodic rates => 以不同周期速率读取多个 periodicDataIdentifier
+Example #N - Tabular example of <SVC> service periodic schedule rates => 示例 #N——<SVC> 服务周期调度速率的表格示例
+Message flow examples <SVC> => <SVC> 消息流示例
+Example #N: <SVC>, SubFunction = defineByIdentifier => 示例 #N：<SVC>，SubFunction = defineByIdentifier
+Example #N: <SVC>, SubFunction = defineByMemoryAddress => 示例 #N：<SVC>，SubFunction = defineByMemoryAddress
+Example #N: <SVC>, SubFunction = clearDynamicallyDefined-DataIdentifier => 示例 #N：<SVC>，SubFunction = clearDynamicallyDefinedDataIdentifier
+Example #N: <SVC>, concatenation of definitions (defineByIdentifier/defineByAddress) => 示例 #N：<SVC>，多次定义的拼接（defineByIdentifier/defineByAddress）
+Step #N: <SVC>, SubFunction = defineByIdentifier (1 st portion) => 步骤 #N：<SVC>，SubFunction = defineByIdentifier（第 1 部分）
+Step #N: <SVC>, SubFunction = defineByMemoryAddress (2 nd portion) => 步骤 #N：<SVC>，SubFunction = defineByMemoryAddress（第 2 部分）
+Step #N: <SVC>, SubFunction = defineByIdentifier (3 rd portion) => 步骤 #N：<SVC>，SubFunction = defineByIdentifier（第 3 部分）
+Step #N: <SVC> - dataIdentifier = DDDDI F30116 => 步骤 #N：<SVC>——dataIdentifier = DDDDI F301₁₆
+Step #N: <SVC> - clear definition of DDDDI F30116 => 步骤 #N：<SVC>——清除 DDDDI F301₁₆ 的定义
+Example #N: write dataIdentifier F19016 (VIN) => 示例 #N：写入 dataIdentifier F190₁₆（VIN）
+Example #N: <SVC>, 2-byte (16-bit) addressing => 示例 #N：<SVC>，2 字节（16 位）寻址
+Example #N: <SVC>, 4-byte (32-bit) addressing => 示例 #N：<SVC>，4 字节（32 位）寻址
+Stored data transmission functional unit => 存储数据传输功能单元
+General description => 一般描述
+Retrieving the number of DTCs that match a client defined status mask (SubFunction = 0116 reportNumberOfDTCByStatusMask) => 读取与客户端指定状态掩码匹配的 DTC 数量（SubFunction = 01₁₆ reportNumberOfDTCByStatusMask）
+Retrieving the list of DTCs that match a client defined status mask (SubFunction = 0216 reportDTCByStatusMask) => 读取与客户端指定状态掩码匹配的 DTC 列表（SubFunction = 02₁₆ reportDTCByStatusMask）
+Retrieving DTCSnapshot record identification (SubFunction = 0316 reportDTCSnapshotIdentification) => 读取 DTCSnapshot 记录标识（SubFunction = 03₁₆ reportDTCSnapshotIdentification）
+Retrieving DTCSnapshot record data for a client defined DTC mask (SubFunction = 0416 reportDTCSnapshotRecordByDTCNumber) => 读取客户端指定 DTC 掩码对应的 DTCSnapshot 记录数据（SubFunction = 04₁₆ reportDTCSnapshotRecordByDTCNumber）
+Retrieving DTCStoredData record data for a client defined record number (SubFunction = 0516 reportDTCStoredDataByRecordNumber) => 读取客户端指定记录号对应的 DTCStoredData 记录数据（SubFunction = 05₁₆ reportDTCStoredDataByRecordNumber）
+Retrieving DTCExtendedData record data for a client defined DTC mask and a client defined DTCExtendedData record number (SubFunction = 0616 reportDTCExtDataRecordByDTCNumber) => 读取客户端指定 DTC 掩码及 DTCExtendedData 记录号对应的 DTCExtendedData 记录数据（SubFunction = 06₁₆ reportDTCExtDataRecordByDTCNumber）
+Retrieving the number of DTCs that match a client defined severity mask record (SubFunction = 0716 reportNumberOfDTCBySeverityMaskRecord) => 读取与客户端指定严重度掩码记录匹配的 DTC 数量（SubFunction = 07₁₆ reportNumberOfDTCBySeverityMaskRecord）
+Retrieving severity and functional unit information that match a client defined severity mask record (SubFunction = 0816 reportDTCBySeverityMaskRecord) => 读取与客户端指定严重度掩码记录匹配的严重度及功能单元信息（SubFunction = 08₁₆ reportDTCBySeverityMaskRecord）
+Retrieving severity and functional unit information for a client defined DTC (SubFunction = 0916 reportSeverityInformationOfDTC) => 读取客户端指定 DTC 的严重度及功能单元信息（SubFunction = 09₁₆ reportSeverityInformationOfDTC）
+Retrieving the status of all DTCs supported by the server (SubFunction = 0A16 reportSupportedDTC) => 读取服务器所支持的全部 DTC 的状态（SubFunction = 0A₁₆ reportSupportedDTC）
+Retrieving the first/most recent failed DTC (SubFunction = 0B16 reportFirstTestFailedDTC, SubFunction = 0D16 reportMostRecentTestFailedDTC) => 读取首个/最近一个测试失败的 DTC（SubFunction = 0B₁₆ reportFirstTestFailedDTC，SubFunction = 0D₁₆ reportMostRecentTestFailedDTC）
+Retrieving the first/most recently detected confirmed DTC (SubFunction = 0C16 reportFirstConfirmedDTC,SubFunction = 0E16 reportMostRecentConfirmedDTC) => 读取首个/最近检测到的已确认 DTC（SubFunction = 0C₁₆ reportFirstConfirmedDTC，SubFunction = 0E₁₆ reportMostRecentConfirmedDTC）
+Retrieving a list of "prefailed" DTC status (SubFunction = 1416 reportDTCFaultDetection-Counter) => 读取处于“预失败”状态的 DTC 列表（SubFunction = 14₁₆ reportDTCFaultDetectionCounter）
+Retrieving a list of DTCs with "permanent DTC" status (SubFunction = 1516 reportDTCWithPermanentStatus) => 读取具有“永久 DTC”状态的 DTC 列表（SubFunction = 15₁₆ reportDTCWithPermanentStatus）
+Retrieving DTCExtendedData record data for a client defined DTCExtendedData record number (SubFunction = 1616 reportDTCExtDataRecordByRecordNumber) => 读取客户端指定 DTCExtendedData 记录号对应的 DTCExtendedData 记录数据（SubFunction = 16₁₆ reportDTCExtDataRecordByRecordNumber）
+Retrieving the list of DTCs out of the server's user defined DTC memory that match a client defined DTC status mask (SubFunction = 1716 reportUserDefMemoryDTCByStatusMask) => 从服务器用户自定义 DTC 存储区读取与客户端指定 DTC 状态掩码匹配的 DTC 列表（SubFunction = 17₁₆ reportUserDefMemoryDTCByStatusMask）
+Retrieving user defined memory DTCSnapshot record data for a client defined DTC mask and a client defined DTCSnapshotNumber out of the DTC user defined memory (SubFunction = 1816 reportUserDefMemoryDTCSnapshotRecordByDTCNumber) => 从 DTC 用户自定义存储区读取客户端指定 DTC 掩码及 DTCSnapshot 编号对应的 DTCSnapshot 记录数据（SubFunction = 18₁₆ reportUserDefMemoryDTCSnapshotRecordByDTCNumber）
+Retrieving user defined memory DTCExtendedData record data for a client defined DTC mask and a client defined DTCExtendedData record number out of the DTC memory (SubFunction = 1916 reportUserDefMemoryDTCExtDataRecordByDTCNumber) => 从 DTC 存储区读取客户端指定 DTC 掩码及 DTCExtendedData 记录号对应的用户自定义存储区 DTCExtendedData 记录数据（SubFunction = 19₁₆ reportUserDefMemoryDTCExtDataRecordByDTCNumber）
+Retrieving the list of all DTCs that supports an specific DTCExtendedDataRecord (SubFunction = 1A16 reportSupportedDTCExtDataRecord) => 读取支持指定 DTCExtendedDataRecord 的全部 DTC 列表（SubFunction = 1A₁₆ reportSupportedDTCExtDataRecord）
+Retrieving the list of VOBD DTCs from a functional group that match a client defined status mask (SubFunction = 4216 reportWWHOBDDTCByMaskRecord) => 读取某功能组中与客户端指定状态掩码匹配的 VOBD DTC 列表（SubFunction = 42₁₆ reportWWHOBDDTCByMaskRecord）
+Retrieving a list of VOBD DTCs with "permanent DTC" status (SubFunction = 5516 reportWWHOBDDTCWithPermanentStatus) => 读取具有“永久 DTC”状态的 VOBD DTC 列表（SubFunction = 55₁₆ reportWWHOBDDTCWithPermanentStatus）
+Retrieve DTC information for a client defined DTCReadinessGroupIdentifier (SubFunction = 5616 reportDTCInformationByDTCReadinessGroupIdentifier) => 读取客户端指定 DTCReadinessGroupIdentifier 的 DTC 信息（SubFunction = 56₁₆ reportDTCInformationByDTCReadinessGroupIdentifier）
+Message flow examples – <SVC> => <SVC> 消息流示例
+General asumption => 一般假设条件
+Example #N - <SVC>, SubFunction = reportNumberOfDTCByStatusMask => 示例 #N——<SVC>，SubFunction = reportNumberOfDTCByStatusMask
+Example #N overview => 示例 #N 概览
+Example #N assumptions => 示例 #N 假设条件
+Example #N message flow => 示例 #N 消息流
+Example #N - <SVC>, SubFunction = reportDTCByStatusMask, matching DTCs returned => 示例 #N——<SVC>，SubFunction = reportDTCByStatusMask，返回匹配的 DTC
+Example #N - <SVC>, SubFunction = reportDTCByStatusMask, no matching DTCs returned => 示例 #N——<SVC>，SubFunction = reportDTCByStatusMask，无匹配 DTC 返回
+Example #N - <SVC>, SubFunction = reportDTCSnapshotIdentification => 示例 #N——<SVC>，SubFunction = reportDTCSnapshotIdentification
+Example #N - <SVC>, SubFunction = reportDTCSnapshotRecord-ByDTCNumber => 示例 #N——<SVC>，SubFunction = reportDTCSnapshotRecordByDTCNumber
+Example #N - <SVC>, SubFunction = reportDTCStoredDataByRecordNumber => 示例 #N——<SVC>，SubFunction = reportDTCStoredDataByRecordNumber
+Example #N - <SVC>, SubFunction = reportDTCExtDataRecordByDTCNumber => 示例 #N——<SVC>，SubFunction = reportDTCExtDataRecordByDTCNumber
+Example #N - <SVC>, SubFunction = reportNumberOfDTC-BySeverityMaskRecord => 示例 #N——<SVC>，SubFunction = reportNumberOfDTCBySeverityMaskRecord
+Example #N - <SVC>, SubFunction = reportDTCBySeverityMaskRecord => 示例 #N——<SVC>，SubFunction = reportDTCBySeverityMaskRecord
+Example #N - <SVC>, SubFunction = reportSeverityInformationOfDTC => 示例 #N——<SVC>，SubFunction = reportSeverityInformationOfDTC
+Example #N – <SVC> - SubFunction = reportSupportedDTCs => 示例 #N——<SVC>，SubFunction = reportSupportedDTCs
+Example #N - <SVC>, SubFunction = reportFirstTestFailedDTC, information available => 示例 #N——<SVC>，SubFunction = reportFirstTestFailedDTC，有可用信息
+Example #N - <SVC>, SubFunction = reportFirstTestFailedDTC, no information available => 示例 #N——<SVC>，SubFunction = reportFirstTestFailedDTC，无可用信息
+Example #N - <SVC>, SubFunction = reportDTCFaultDetectionCounter => 示例 #N——<SVC>，SubFunction = reportDTCFaultDetectionCounter
+Example #N - <SVC>, SubFunction = reportDTCExtDataRecordByRecordNumber => 示例 #N——<SVC>，SubFunction = reportDTCExtDataRecordByRecordNumber
+Example #N – <SVC> - SubFunction = reportDTCExtendedDataRecordIdentification => 示例 #N——<SVC>，SubFunction = reportDTCExtendedDataRecordIdentification
+Example #N - <SVC>, SubFunction = reportWWHOBDDTCByMaskRecord => 示例 #N——<SVC>，SubFunction = reportWWHOBDDTCByMaskRecord
+Example #N - <SVC>, SubFunction = reportOBDDTCWithPermanentStatus, matching DTCs returned => 示例 #N——<SVC>，SubFunction = reportOBDDTCWithPermanentStatus，返回匹配的 DTC
+Example #N – <SVC> - SubFunction = reportDTCByReadinessGroupIdentifier => 示例 #N——<SVC>，SubFunction = reportDTCByReadinessGroupIdentifier
+InputOutput control functional unit => 输入输出控制功能单元
+Example #N - "Air Inlet Door Position" shortTermAdjustment => 示例 #N——“进气门位置”的 shortTermAdjustment
+Step #N: <SVC> => 步骤 #N：<SVC>
+Step #N: shortTermAdjustment => 步骤 #N：shortTermAdjustment
+Step #N: returnControlToECU => 步骤 #N：returnControlToECU
+Step #N: freezeCurrentState => 步骤 #N：freezeCurrentState
+Example #N – EGR and IAC shortTermAdjustment => 示例 #N——EGR 与 IAC 的 shortTermAdjustment
+Case #N: Control IAC Pintle Position only => 情形 #N：仅控制 IAC 阀针位置
+Case #N: Control RPM Only => 情形 #N：仅控制转速
+Case #N: Control both Pedal Position A and EGR Duty Cycle => 情形 #N：同时控制踏板位置 A 和 EGR 占空比
+Case #N: Return control of all parameters to the ECU => 情形 #N：将全部参数的控制权交还 ECU
+Routine functional unit => 例程功能单元
+Start a routine referenced by a routineIdentifier => 启动由 routineIdentifier 指定的例程
+Stop a routine referenced by a routineIdentifier => 停止由 routineIdentifier 指定的例程
+Request routine results referenced by a routineIdentifier => 请求由 routineIdentifier 指定的例程的结果
+Example #N: SubFunction = startRoutine => 示例 #N：SubFunction = startRoutine
+Example #N: SubFunction = stopRoutine => 示例 #N：SubFunction = stopRoutine
+Example #N: SubFunction = requestRoutineResults => 示例 #N：SubFunction = requestRoutineResults
+Example #N: SubFunction = startRoutine with routineControlOption => 示例 #N：带 routineControlOption 的 SubFunction = startRoutine
+Upload download functional unit => 上传下载功能单元
+Message flow example(s) for downloading/uploading data => 数据下载/上传的消息流示例
+Download data to a server => 向服务器下载数据
+Step #N: Request for download => 步骤 #N：请求下载
+Step #N: Transfer data => 步骤 #N：传输数据
+Step #N: Request Transfer exit => 步骤 #N：请求退出传输
+Upload data from a server => 从服务器上传数据
+Step #N: Request for upload => 步骤 #N：请求上传
+Request file transfer => 请求文件传输
+Security sub-layer definition => 安全子层定义
+Purpose => 目的
+Security sub-layer description => 安全子层描述
+Security sub-layer access => 安全子层访问
+Positive response message for successful internal message => 内部消息成功时的肯定响应消息
+Positive response message definition for successful internal message => 内部消息成功时的肯定响应消息定义
+Positive response message definition for unsuccessful internal message => 内部消息不成功时的肯定响应消息定义
+Example #N: <SVC> to Write DID => 示例 #N：通过 <SVC> 写入 DID
+Non-volatile server memory programming process => 服务器非易失性存储器编程过程
+General information => 一般信息
+Detailed programming sequence => 编程时序详述
+Programming phase #N — Download of application software and/or application data => 编程阶段 #N——下载应用软件和/或应用数据
+Pre-Programming step of phase #N — Setup of vehicle network for programming => 阶段 #N 的编程前步骤——为编程配置车辆网络
+Programming step of phase #N — Download of application software and data => 阶段 #N 的编程步骤——下载应用软件和数据
+Post-Programming step of phase #N — Re-synchronisation of vehicle network => 阶段 #N 的编程后步骤——车辆网络重新同步
+Preprogramming step of phase #N — Server configuration => 阶段 #N 的编程前步骤——服务器配置
+Programming step of phase #N — Final server configuration => 阶段 #N 的编程步骤——服务器最终配置
+Post-programming step of phase #N — Re-synchronisation of vehicle network => 阶段 #N 的编程后步骤——车辆网络重新同步
+Server reprogramming requirements => 服务器重编程要求
+Requirements for servers to support programming => 服务器支持编程的要求
+Boot software description and requirements => 引导软件描述与要求
+Boot software general requirements => 引导软件一般要求
+Boot software diagnostic service requirements => 引导软件诊断服务要求
+Security requirements => 安保要求
+Software, data identification and fingerprints => 软件、数据标识与指纹
+Software and data identification => 软件与数据标识
+Software and data fingerprints => 软件与数据指纹
+Server routine access => 服务器例程访问
+Non-volatile server memory programming message flow examples => 服务器非易失性存储器编程消息流示例
+Programming phase #N — Pre-Programming step => 编程阶段 #N——编程前步骤
+Programming phase #N — Programming step => 编程阶段 #N——编程步骤
+Programming phase #N — Post-Programming step => 编程阶段 #N——编程后步骤
+Negative response codes => 否定响应码
+communicationType parameter definition => communicationType 参数定义
+eventWindowTime parameter definition => eventWindowTime 参数定义
+linkControlModeIdentifier parameter definition => linkControlModeIdentifier 参数定义
+nodeIdentificationNumber parameter definition => nodeIdentificationNumber 参数定义
+AuthenticationReturnParameter definitions => AuthenticationReturnParameter 定义
+DID parameter definitions => DID 参数定义
+scalingByte parameter definitions => scalingByte 参数定义
+scalingByteExtension parameter definitions => scalingByteExtension 参数定义
+scalingByteExtension for scalingByte high nibble of bitMappedReportedWithOutMask => scalingByte 高半字节为 bitMappedReportedWithOutMask 时的 scalingByteExtension
+scalingByteExtension for scalingByte high nibble of formula => scalingByte 高半字节为 formula 时的 scalingByteExtension
+scalingByteExtension for scalingByte high nibble of unit/format => scalingByte 高半字节为 unit/format 时的 scalingByteExtension
+scalingByteExtension for scalingByte high nibble of stateAndConnectionType => scalingByte 高半字节为 stateAndConnectionType 时的 scalingByteExtension
+transmissionMode parameter definitions => transmissionMode 参数定义
+Coding of UDS edition version number => UDS 版本号的编码
+groupOfDTC parameter definition => groupOfDTC 参数定义
+DTCStatusMask and statusOfDTC bit definitions => DTCStatusMask 与 statusOfDTC 位定义
+Convention and definition => 约定与定义
+Pseudocode data dictionary => 伪代码数据字典
+DTC status bit definitions => DTC 状态位定义
+Example for operation of DTC Status Bits => DTC 状态位运行示例
+DTC severity and class definition => DTC 严重度与类别定义
+DTC severity and class byte definition => DTC 严重度与类别字节定义
+DTC severity bit definition => DTC 严重度位定义
+DTC class definition => DTC 类别定义
+DTCFormatIdentifier definition => DTCFormatIdentifier 定义
+FunctionalGroupIdentifier definition => FunctionalGroupIdentifier 定义
+DTCFaultDetectionCounter operation implementation example => DTCFaultDetectionCounter 运行实现示例
+DTCAgingCounter example => DTCAgingCounter 示例
+DTCExtendedDataRecordNumber value definition => DTCExtendedDataRecordNumber 取值定义
+Disjunctive normal form based state transition definitions => 基于析取范式的状态转换定义
+Implementation specific limitations => 实现相关的限制
+Use cases relevant for system design => 与系统设计相关的用例
+Use case evaluation => 用例评估
+Multiple client server level implementation => 服务器侧多客户端实现
+Definition of diagnostic protocol => 诊断协议的定义
+Multiple client handling flow => 多客户端处理流程
+Bibliography => 参考文献
+(normative) Global parameter definitions => （规范性）全局参数定义
+(normative) Diagnostic and communication management functional unit data-parameter definitions => （规范性）诊断与通信管理功能单元数据参数定义
+(normative) Data transmission functional unit data-parameter definitions => （规范性）数据传输功能单元数据参数定义
+(normative) Stored data transmission functional unit data-parameter definitions => （规范性）存储数据传输功能单元数据参数定义
+(normative) Input output control functional unit data-parameter definitions => （规范性）输入输出控制功能单元数据参数定义
+(normative) Routine functional unit data-parameter definitions => （规范性）例程功能单元数据参数定义
+(normative) Upload and download functional unit data-parameter => （规范性）上传下载功能单元数据参数定义
+(informative) Examples for addressAndLengthFormatIdentifier parameter values => （资料性）addressAndLengthFormatIdentifier 参数取值示例
+(normative) Security access state chart => （规范性）安全访问状态图
+(informative) Recommended implementation for multiple client environments => （资料性）多客户端环境的推荐实现
