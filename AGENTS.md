@@ -87,9 +87,11 @@ AP-DM/
 - 默认 PDF 目录：`autosar/dm/autosar`。该目录现含 **AP SWS 全版本 + Manifest TPS + DEXT TPS + CP DCM**（远超 3 个）。**默认扫描会拒绝**，除非显式 `-AllowMany`（且会按 stem **清空已有 markdown 再写**）。
 - **只转一份或一小批**：把 PDF 复制到 gitignore 的 `.convert_<name>/`（无空格 stem），再 `-PdfDir` 指向该目录。ISO 文件名含空格时同样处理。
 - 默认输出：`autosar/dm/markdown/<stem>/<stem>.md`（及图片资源）
-- 默认 API：`http://192.168.12.29:8000`（异步 `/tasks`）
+- 默认 API：`http://10.24.195.54:8000`（异步 `/tasks`；与脚本 `-ApiBase` 默认值一致）
+- 本机 `curl.exe` 只认环境变量 `HTTP_PROXY` / `NO_PROXY`，不读 Windows「忽略代理」列表。`NO_PROXY` 必须包含完整地址 `10.24.195.54`；`10.24.*` 不会匹配该地址，请求会被公司代理拦成 403。
 - 推荐参数：`backend=pipeline`，`parse_method=txt`，分页块转换（避免 OOM）
 - 环境：Windows PowerShell 5.1（`powershell.exe`）；页数统计 / Python 脚本优先 `uv run --project scripts ...`
+- 远端服务：见下方「远端 MinerU 服务」。未监听时先拉起，再跑转换脚本。
 - 排队：`Wait-ServerIdle` 在 **processing+queued < max_concurrent_requests** 时即提交下一块（部分 MinerU 主机会在 zip 下载后仍报 `processing_tasks=1`；不必空等 30 分钟）。
 - 可选后处理：加 `-PostProcess` 会 `uv run --project scripts scripts/fix_dm_markdown.py --stem <pdf stem>`。通用噪声清洗可用于 SWS/TPS/DCM；**仅 AP SWS Diagnostics stem 会补丁缺失 `[SWS_DM_*]`**。
 - 转换出图后须打包再提交：`uv run --project scripts scripts/pack_markdown_images.py`（增量；仅变更的 stem 会重写 `images.tar.xz`）
@@ -111,6 +113,23 @@ uv run --project scripts scripts/pack_markdown_images.py
 ```
 
 勿默认改用 `hybrid-engine`（该环境曾因设备配置失败）。改 API 地址或转换策略须经用户确认。
+
+#### 远端 MinerU 服务
+
+主机 `10.24.195.54`（本机 SSH 配置 Host `linux-dev`，用户 `root`）。MinerU 3.4.4 装在 `/home/03-MinerU/.venv`，模型配置在 `/root/mineru.json`。服务没有注册成 systemd，主机重启后需要重新拉起。必须监听 `0.0.0.0:8000`；不要加 API Key，转换脚本没有鉴权参数。
+
+```bash
+# 在服务器上拉起（已在监听则不要重复启动）
+ssh linux-dev 'ss -lnt | grep -q ":8000" || setsid /home/03-MinerU/.venv/bin/mineru-api --host 0.0.0.0 --port 8000 >/var/log/mineru-api.log 2>&1 </dev/null &'
+```
+
+本机确认（`NO_PROXY` 已包含 `10.24.195.54` 时可直接访问）：
+
+```powershell
+curl.exe http://10.24.195.54:8000/health
+```
+
+正常返回 JSON，且 `"status"` 为 `healthy`。若进程只绑在 `127.0.0.1:8000`，外部连不上，先停掉该进程再按上面的命令重启。日志在服务器 `/var/log/mineru-api.log`。
 
 ### B. Markdown 图片包（LFS）
 

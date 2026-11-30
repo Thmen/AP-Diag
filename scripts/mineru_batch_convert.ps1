@@ -6,7 +6,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$ApiBase = "http://192.168.12.29:8000",
+    [string]$ApiBase = "http://10.24.195.54:8000",
     [string]$PdfDir = "",
     [string]$OutDir = "",
     [int]$PollSeconds = 10,
