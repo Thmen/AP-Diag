@@ -3,6 +3,7 @@ import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { annotations } from "./server/annotations";
 
 const SPEC_ROOT = path.resolve(__dirname, "../autosar/dm");
 
@@ -50,8 +51,14 @@ function specFiles(): Plugin {
   };
 }
 
+// Local only by default. For a trusted LAN: `vite preview --host 0.0.0.0` (or set VIEWER_HOST);
+// open it by hostname with VIEWER_ALLOWED_HOSTS=name1,name2 (IP addresses are always accepted).
+const host = process.env.VIEWER_HOST || undefined;
+const allowedHosts = process.env.VIEWER_ALLOWED_HOSTS?.split(",").map((s) => s.trim()).filter(Boolean);
+const net = { port: 5180, host, ...(allowedHosts?.length ? { allowedHosts } : {}) };
+
 export default defineConfig({
-  plugins: [react(), specFiles()],
-  server: { port: 5180 },
-  preview: { port: 5180 },
+  plugins: [react(), specFiles(), annotations({ dataDir: path.resolve(__dirname, "data") })],
+  server: net,
+  preview: net,
 });

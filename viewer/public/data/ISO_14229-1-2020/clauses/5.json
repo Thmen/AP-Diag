@@ -1,0 +1,83 @@
+{
+  "root": "5",
+  "nodes": [
+    {
+      "id": "5",
+      "num": "5",
+      "title": "Conventions",
+      "titleZh": "约定",
+      "page": 17,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 17},
+        {
+          "key": "5#1",
+          "en": "This document is based on the conventions discussed in the OSI service conventions (ISO/IEC 10731) as they apply for diagnostic services.",
+          "zh": "本文件以 OSI 服务约定（ISO/IEC 10731）中适用于诊断服务的约定为基础。",
+          "state": "t",
+          "hash": "f88d06a5",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "5#2",
+          "en": "These conventions specify the interactions between the service user and the service provider. Information is passed between the service user and the service provider by service primitives, which may convey parameters.",
+          "zh": "这些约定规定了服务用户与服务提供者之间的交互。服务用户与服务提供者之间通过服务原语传递信息，服务原语可以携带参数。",
+          "state": "t",
+          "hash": "fb7cd46b",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "5#3",
+          "en": "The distinction between service and protocol is summarised in <a class=\"xref\" data-ref=\"figure:1\">Figure 1</a>.",
+          "zh": "服务与协议之间的区别概括于<a class=\"xref\" data-ref=\"figure:1\">图 1</a>。",
+          "state": "t",
+          "hash": "359afcc9",
+          "file": "00-front-1-6.md"
+        },
+        {"page": 18},
+        {
+          "key": "5#5",
+          "en": [
+            "![](./images/c00_e31ec87b8354927abc4d7ea522f2d7d43cd511cd7d1e741014e9119ab686e893.jpg)  ",
+            "<p class=\"caption\" id=\"fig-1\">Figure 1 — The services and the protocol</p>"
+          ]
+        },
+        {
+          "key": "5#6",
+          "en": "This document defines both confirmed and unconfirmed services.",
+          "zh": "本文件同时定义了确认服务和非确认服务。",
+          "state": "t",
+          "hash": "6f310eb0",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "5#7",
+          "en": "The confirmed services use the six service primitives request, req\\_confirm, indication, response, rsp\\_confirm and confirmation.",
+          "zh": "确认服务使用 request、req\\_confirm、indication、response、rsp\\_confirm 和 confirmation 共六个服务原语。",
+          "state": "t",
+          "hash": "e2141e72",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "5#8",
+          "en": "The unconfirmed services use only the request, req\\_confirm and indication service primitives.",
+          "zh": "非确认服务只使用 request、req\\_confirm 和 indication 服务原语。",
+          "state": "t",
+          "hash": "af6056b9",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "5#9",
+          "en": "For all services defined in this document, the request and indication service primitives always have the same format and parameters. Consequently, for all services, the response and confirmation service primitives (except req\\_confirm and rsp\\_confirm) always have the same format and parameters. When the service primitives are defined in this document, only the request and response service primitives are listed.",
+          "zh": "对本文件定义的所有服务，request 与 indication 服务原语始终具有相同的格式和参数。因此，对所有服务而言，response 与 confirmation 服务原语（req\\_confirm 和 rsp\\_confirm 除外）也始终具有相同的格式和参数。本文件定义服务原语时，只列出 request 和 response 服务原语。",
+          "state": "t",
+          "hash": "3c15db17",
+          "file": "00-front-1-6.md"
+        }
+      ]
+    }
+  ]
+}

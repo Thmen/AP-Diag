@@ -1,0 +1,912 @@
+{
+  "root": "16",
+  "nodes": [
+    {
+      "id": "16",
+      "num": "16",
+      "title": "Security sub-layer definition",
+      "titleZh": "安全子层定义",
+      "page": 365,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": ["16.1", "16.2"],
+      "blocks": [
+        {"key": "16#0", "en": "", "state": "s", "hash": "da39a3ee"}
+      ]
+    },
+    {
+      "id": "16.1",
+      "num": "16.1",
+      "title": "General",
+      "titleZh": "概述",
+      "page": 365,
+      "kind": "clause",
+      "parent": "16",
+      "level": 1,
+      "children": ["16.1.1", "16.1.2", "16.1.3", "16.1.4"],
+      "blocks": [
+        {"key": "16.1#0", "en": "", "state": "s", "hash": "da39a3ee"}
+      ]
+    },
+    {
+      "id": "16.1.1",
+      "num": "16.1.1",
+      "title": "Purpose",
+      "titleZh": "目的",
+      "page": 365,
+      "kind": "clause",
+      "parent": "16.1",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 365},
+        {
+          "key": "16.1.1#1",
+          "en": "The purpose of the security sub-layer is to transmit data that is protected against attacks from third parties - which could endanger data security.",
+          "zh": "安全子层的目的是传输受保护的数据，使其免受可能危及数据安保的第三方攻击。",
+          "state": "t",
+          "hash": "fa69091d",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.1.2",
+      "num": "16.1.2",
+      "title": "Security sub-layer description",
+      "titleZh": "安全子层描述",
+      "page": 365,
+      "kind": "clause",
+      "parent": "16.1",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 365},
+        {
+          "key": "16.1.2#1",
+          "en": "<a class=\"xref\" data-ref=\"figure:36\">Figure 36</a> illustrates the security sub-layer. The security sub-layer shall be added in the server and client application for the purpose of performing diagnostic services in a secured mode.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:36\">图 36</a> 图示了安全子层。为了以安保模式执行诊断服务，应在服务器和客户端应用中增加安全子层。",
+          "state": "t",
+          "hash": "0bceadeb",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.2#2",
+          "en": "![](./images/c11_cb31d3003b7223a419407c7dea04eb2a2d33cdbf7cf85e9ae719b0f0c258a4fa.jpg)"
+        },
+        {"page": 366},
+        {
+          "key": "16.1.2#4",
+          "en": "<p class=\"caption\" id=\"fig-36\">Figure 36 — Security sub-layer implementation</p>"
+        },
+        {
+          "key": "16.1.2#5",
+          "en": "There are two methods to perform diagnostic service data transfer between the client and server(s):",
+          "zh": "在客户端与服务器之间执行诊断服务数据传输有两种方法：",
+          "state": "t",
+          "hash": "e554a226",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.2#6",
+          "en": "— Unsecured data transmission mode",
+          "zh": "— 非安保数据传输模式",
+          "state": "t",
+          "hash": "b1af0709",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.2#7",
+          "en": "The application uses the diagnostic services and application layer service primitives with A\\_Mtype set either to diagnostic or to remote diagnostics defined in this document to exchange data between a client and a server. The message of SecureDataTransmission is not allowed. All other messages bypass the security sub-layer and are processed as regular messages.",
+          "zh": "应用使用本文件所定义的诊断服务和应用层服务原语（A\\_Mtype 设为 diagnostic 或 remote diagnostics），在客户端与服务器之间交换数据。不允许使用 SecureDataTransmission 消息。所有其他消息绕过安全子层，作为常规消息处理。",
+          "state": "t",
+          "hash": "18e4d8bb",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.2#8",
+          "en": "**— Secured data transmission mode**",
+          "zh": "**— 安保数据传输模式**",
+          "state": "t",
+          "hash": "40439e66",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.2#9",
+          "en": "The application uses the diagnostic services and application layer service primitives with A\\_Mtype set either to secure diagnostic or to secure remote diagnostics defined in this document to exchange data between a client and a server. The security sub-layer uses the SecuredDataTransmission service for the transmission/reception of the secured data. Depending on the key distribution secured links may be point-to-point communication only.",
+          "zh": "应用使用本文件所定义的诊断服务和应用层服务原语（A\\_Mtype 设为 secure diagnostic 或 secure remote diagnostics），在客户端与服务器之间交换数据。安全子层使用 SecuredDataTransmission 服务发送/接收受保护的数据。取决于密钥分发方式，受保护的链路可能仅限于点对点通信。",
+          "state": "t",
+          "hash": "d6bf5455",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.2#10",
+          "en": "The task of the security sub-layer when performing a diagnostic service in a secured mode is to encrypt data provided by the \"Application Layer\", to decrypt data provided by the \"Network Layer\", to add an authentication code, to verify an authentication code, and to add, check, and remove security specific data elements. The security sub-layer uses the SecuredDataTransmission (84₁₆) request message of the application layer to transmit and receive the entire diagnostic message or message according to an external protocol (request and response), which shall be exchanged in a secured mode.",
+          "zh": "以安保模式执行诊断服务时，安全子层的任务是：对“应用层”提供的数据加密，对“网络层”提供的数据解密，添加认证码，校验认证码，以及添加、检查和移除安保专用数据元素。安全子层使用应用层的 SecuredDataTransmission（84₁₆）请求消息来发送和接收应以安保模式交换的完整诊断消息或符合外部协议的消息（请求和响应）。",
+          "state": "t",
+          "hash": "3447379f",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.1.3",
+      "num": "16.1.3",
+      "title": "Security sub-layer access",
+      "titleZh": "安全子层访问",
+      "page": 366,
+      "kind": "clause",
+      "parent": "16.1",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 366},
+        {
+          "key": "16.1.3#1",
+          "en": "The concept of accessing the security sub-layer for a secured service execution is similar to the application layer interface as described in this document. The security sub-layer makes use of the application layer service primitives.",
+          "zh": "为安保服务执行而访问安全子层的概念，与本文件所述的应用层接口类似。安全子层使用应用层服务原语。",
+          "state": "t",
+          "hash": "e0b44287",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.3#2",
+          "en": "The following describes the execution of confirmed diagnostic service in a secured mode:",
+          "zh": "下面描述以安保模式执行需确认的诊断服务的过程：",
+          "state": "t",
+          "hash": "da2d77d4",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.3#3",
+          "en": "The client application uses the security sub-layer SecuredServiceExecution service request to perform a diagnostic service in a secured mode (A\\_Mtype = secureDiag). The security sub-layer performs the required action to establish a link with the server(s), adds the specific security related parameters, encrypts the service data of the diagnostic service to be executed in a secured mode if needed and uses the application layer SecuredDataTransmission service request message to transmit the secured data to the server.",
+          "zh": "客户端应用使用安全子层的 SecuredServiceExecution 服务请求，以安保模式（A\\_Mtype = secureDiag）执行诊断服务。安全子层执行与服务器建立链路所需的动作，添加特定的安保相关参数，必要时对要以安保模式执行的诊断服务的服务数据加密，并使用应用层 SecuredDataTransmission 服务请求消息将受保护的数据发送给服务器。",
+          "state": "t",
+          "hash": "abb13262",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.3#4",
+          "en": "The server receives an application layer SecuredDataTransmission service indication, which is handled by the security sub-layer of the server. The security sub-layer of the server checks the security specific parameters decrypts encrypted data, confirms authenticity of the message and presents the data of the service to be executed in a secured mode to the application with message type set to secureDiag. The application service cannot be the SecuredDataTransmission (84₁₆) service request message.",
+          "zh": "服务器收到应用层 SecuredDataTransmission 服务指示，由服务器的安全子层处理。服务器的安全子层检查安保专用参数，解密已加密的数据，确认消息的真实性，并将要以安保模式执行的服务数据以消息类型 secureDiag 提交给应用。该应用服务不能是 SecuredDataTransmission（84₁₆）服务请求消息。",
+          "state": "t",
+          "hash": "ef34e7d0",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.3#5",
+          "en": "When the authentication of the SecuredDataTransmission service failed a regular negative response message is responded with using the SecuredDataTransmission (84₁₆) request message service identifier and a NRC",
+          "zh": "当 SecuredDataTransmission 服务的认证失败时，以常规否定响应消息作答，使用 SecuredDataTransmission（84₁₆）请求消息服务标识符和一个 NRC。",
+          "state": "t",
+          "hash": "efc4cb26",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.3#6",
+          "en": "The application executes the service and uses the Mtype = secureDiag to respond to the service in a secured mode. The security sub-layer of the server adds the specific security related parameters, encrypts the response message data if needed and uses the application layer SecuredDataTransmission service response message to transmit the response data to the client.",
+          "zh": "应用执行该服务，并使用 Mtype = secureDiag 以安保模式响应该服务。服务器的安全子层添加特定的安保相关参数，必要时对响应消息数据加密，并使用应用层 SecuredDataTransmission 服务响应消息将响应数据发送给客户端。",
+          "state": "t",
+          "hash": "9c8c6fe0",
+          "file": "16.md"
+        },
+        {"page": 367},
+        {
+          "key": "16.1.3#8",
+          "en": "The client receives an application layer SecuredDataTransmission service confirmation primitive, which is handled by the security sub-layer of the client. The security sub-layer of the client checks the security specific parameters, decrypts encrypted response data and presents the data via the security sub-layer SecuredServiceExecution confirmation to the application.",
+          "zh": "客户端收到应用层 SecuredDataTransmission 服务确认原语，由客户端的安全子层处理。客户端的安全子层检查安保专用参数，解密已加密的响应数据，并经由安全子层 SecuredServiceExecution 确认将数据提交给应用。",
+          "state": "t",
+          "hash": "9819872c",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.3#9",
+          "en": "The ∆P2 timing highly varies with each ECU due to the used security algorithm and performance of the ECU. On timeout the message transmission had failed and the client application can assume that the request is not processed in the server.",
+          "zh": "由于所用安保算法和 ECU 性能不同，∆P2 定时在各 ECU 之间差异很大。超时即表示消息传输失败，客户端应用可以认为该请求未在服务器中处理。",
+          "state": "t",
+          "hash": "bff84387",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.3#10",
+          "en": "<a class=\"xref\" data-ref=\"figure:37\">Figure 37</a> and <a class=\"xref\" data-ref=\"figure:38\">Figure 38</a> show the physical communication flow with normal and enhanced response timing.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:37\">图 37</a> 和<a class=\"xref\" data-ref=\"figure:38\">图 38</a> 给出了采用正常响应定时和增强型响应定时的物理通信流程。",
+          "state": "t",
+          "hash": "36b5dc84",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.3#11",
+          "en": [
+            "![](./images/c11_c9b4900b76645a8e7d2540d7de298fd6ef145012bb7b1524e06458d600a777bd.jpg)  ",
+            "<p class=\"caption\" id=\"fig-37\">Figure 37 — Physical communication during defaultSession - with SOM.ind and security sublayer</p>"
+          ]
+        },
+        {"page": 368},
+        {
+          "key": "16.1.3#13",
+          "en": [
+            "![](./images/c11_bf4afd3e3f71574c0e4ddc06bd614d9d650db9435cf38936a7656ed9ca3448ea.jpg)  ",
+            "<p class=\"caption\" id=\"fig-38\">Figure 38 — Physical communication during defaultSession - with enhanced response timing and security sub-layer</p>"
+          ]
+        },
+        {
+          "key": "16.1.3#14",
+          "en": "IMPORTANT — The client shall process messages with A\\_Mtype = secureDiag in the security sub-layer. The server shall process the SecuredDataTransmission service in the security sub-layer. The SecuredDataTransmission service does not have any state or timing behaviour like the P2 timing. Therefore, for complex security layer calculations, the value of ∆P2 shall be considered. Additionally, the server and the client only meet the request and response message behaviour as specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a> for SID 84₁₆ . . The SecuredDataTransmission service is also not aware of any session or security level restrictions.",
+          "zh": "重要——客户端应在安全子层中处理 A\\_Mtype = secureDiag 的消息。服务器应在安全子层中处理 SecuredDataTransmission 服务。SecuredDataTransmission 服务不具有任何类似 P2 定时的状态或定时行为。因此，对于复杂的安全层计算，应考虑 ∆P2 的值。此外，服务器和客户端仅对 SID 84₁₆ 满足 8.7 所规定的请求消息与响应消息行为。SecuredDataTransmission 服务也不感知任何会话或安全等级限制。",
+          "state": "t",
+          "hash": "e0451e05",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.1.4",
+      "num": "16.1.4",
+      "title": "General server response behaviour",
+      "titleZh": "服务器响应的一般行为",
+      "page": 368,
+      "kind": "clause",
+      "parent": "16.1",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 368},
+        {
+          "key": "16.1.4#1",
+          "en": "The general server response behaviour specified in Figure 39 is mandatory for all request messages in case the SecureDataTransmission service is supported. The validation steps start with the reception of the request message.",
+          "zh": "若支持 SecureDataTransmission 服务，则图 39 所规定的一般服务器响应行为对所有请求消息都是必选的。验证步骤从收到请求消息开始。",
+          "state": "t",
+          "hash": "fd4cba42",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.4#2",
+          "en": "![](./images/c11_dfa373b31ffbeb44702cabc8d74eccb36124f9fb530330a9d1d7f3084891c054.jpg)"
+        },
+        {"page": 369},
+        {
+          "key": "16.1.4#4",
+          "en": "1 diagnostic request cannot be accepted because another security task is already requested and in progress",
+          "zh": "1 诊断请求无法接受，因为已请求另一安保任务且该任务正在进行",
+          "state": "t",
+          "hash": "375c27a1",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.4#5",
+          "en": "2 minimum length: (9 + signature length) byte",
+          "zh": "2 最小长度：（9 + 签名长度）字节",
+          "state": "t",
+          "hash": "b48ddfac",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.4#6",
+          "en": "3 diagnostic request cannot be accepted because another diagnostic task is already requested and in progress by a different client",
+          "zh": "3 诊断请求无法接受，因为另一客户端已请求另一诊断任务且该任务正在进行",
+          "state": "t",
+          "hash": "618c4f43",
+          "file": "16.md"
+        },
+        {
+          "key": "16.1.4#7",
+          "en": "4 refer to the response behaviour (supported negative response codes) of each service",
+          "zh": "4 参见各服务的响应行为（支持的否定响应码）",
+          "state": "t",
+          "hash": "3c438e84",
+          "file": "16.md"
+        },
+        {"page": 370},
+        {
+          "key": "16.1.4#9",
+          "en": "<p class=\"caption\" id=\"fig-39\">Figure 39 — Security sub-layer – Server response behaviour</p>",
+          "captionsZh": {"fig-39": "安全子层——服务器响应行为"}
+        }
+      ]
+    },
+    {
+      "id": "16.2",
+      "num": "16.2",
+      "title": "SecuredDataTransmission (84₁₆) service",
+      "titleZh": "SecuredDataTransmission (84₁₆) 服务",
+      "page": 370,
+      "kind": "clause",
+      "parent": "16",
+      "level": 1,
+      "children": ["16.2.1", "16.2.2", "16.2.3", "16.2.4", "16.2.5"],
+      "blocks": [
+        {"key": "16.2#0", "en": "", "state": "s", "hash": "da39a3ee"}
+      ]
+    },
+    {
+      "id": "16.2.1",
+      "num": "16.2.1",
+      "title": "Service description",
+      "titleZh": "服务描述",
+      "page": 370,
+      "kind": "clause",
+      "parent": "16.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 370},
+        {
+          "key": "16.2.1#1",
+          "en": "The SecuredDataTransmission service is applicable if a client intends to use diagnostic services defined in this document in a secured mode. It may also be used to transmit external data, which conform to some other application protocol, in a secured mode between a client and a server. A secured mode in this context means that the data transmitted is protected by cryptographic methods.",
+          "zh": "当客户端打算以安保模式使用本文件所定义的诊断服务时，适用 SecuredDataTransmission 服务。该服务也可用于在客户端与服务器之间以安保模式传输符合其他某种应用协议的外部数据。此处的安保模式是指所传输的数据受密码学方法保护。",
+          "state": "t",
+          "hash": "0b89dc0e",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.2.2",
+      "num": "16.2.2",
+      "title": "Request message",
+      "titleZh": "请求消息",
+      "page": 370,
+      "kind": "clause",
+      "parent": "16.2",
+      "level": 2,
+      "children": ["16.2.2.1", "16.2.2.2", "16.2.2.3"],
+      "blocks": [
+        {"key": "16.2.2#0", "en": "", "state": "s", "hash": "da39a3ee"}
+      ]
+    },
+    {
+      "id": "16.2.2.1",
+      "num": "16.2.2.1",
+      "title": "Request message definition",
+      "titleZh": "请求消息定义",
+      "page": 370,
+      "kind": "clause",
+      "parent": "16.2.2",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 370},
+        {
+          "key": "16.2.2.1#1",
+          "en": "The security sub-layer generates the application layer SecuredDataTransmission request message parameters.",
+          "zh": "安全子层生成应用层 SecuredDataTransmission 请求消息参数。",
+          "state": "t",
+          "hash": "04cb2b75",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.2.1#2",
+          "en": "<a class=\"xref\" data-ref=\"table:488\">Table 488</a> specifies the request message using plain text (unencrypted).",
+          "zh": "<a class=\"xref\" data-ref=\"table:488\">表 488</a> 规定了使用明文（未加密）的请求消息。",
+          "state": "t",
+          "hash": "022c69ed",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.2.1#3",
+          "en": "NOTE: Encrypted messages would make the internal SID unreadable without decryption.",
+          "zh": "注：加密后的消息在未解密时，其内部 SID 不可读。",
+          "state": "t",
+          "hash": "3af44112",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.2.1#4",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-488\">Table 488 — Request message definition</p>",
+            "<table><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 84₁₆ </td><td rowspan=1 colspan=1>SDT</td></tr><tr><td rowspan=1 colspan=1>#2#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=1>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=1>Internal Message Service Request ID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>INTMSGREQID</td></tr><tr><td rowspan=1 colspan=1>#9+n</td><td rowspan=1 colspan=1>Service Specific Parameters #1:Service Specific Parameters #n</td><td rowspan=1 colspan=1>UU</td><td rowspan=1 colspan=1>00₁₆ to FF₁₆:0016 to FF₁₆ </td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr><tr><td rowspan=1 colspan=1> # 9 + n + 1  # 9 + n + m </td><td rowspan=1 colspan=1>Signature/MAC Byte #1•.Signature/MAC Byte #m</td><td rowspan=1 colspan=1>UU</td><td rowspan=1 colspan=1>00₁₆ to FF₁₆•: 00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>SIGMACBYTE</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-488\">Table 488 — Request message definition</p>",
+            "<table><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission 请求 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>84₁₆</td><td rowspan=1 colspan=1>SDT</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter（管理参数） = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation（签名/加密计算）</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5<br>#6</td><td rowspan=1 colspan=1>Signature Length（签名长度） = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7<br>#8</td><td rowspan=1 colspan=1>Anti-replay Counter（防重放计数器） = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=1>Internal Message Service Request ID（内部消息服务请求 ID）</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>INTMSGREQID</td></tr><tr><td rowspan=1 colspan=1>.<br>.<br>#9+n</td><td rowspan=1 colspan=1>Service Specific Parameters #1（服务专用参数）<br>:<br>Service Specific Parameters #n</td><td rowspan=1 colspan=1>U<br>:<br>U</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr><tr><td rowspan=1 colspan=1>#9+n+1<br>:<br>#9+n+m</td><td rowspan=1 colspan=1>Signature/MAC Byte #1（签名/MAC 字节）<br>:<br>Signature/MAC Byte #m</td><td rowspan=1 colspan=1>U<br>:<br>U</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>SIGMACBYTE</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "9f1e3069",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.2.2.2",
+      "num": "16.2.2.2",
+      "title": "Request message SubFunction parameter $Level (LEV_) definition",
+      "titleZh": "请求消息 SubFunction 参数 $Level（LEV_）定义",
+      "page": 371,
+      "kind": "clause",
+      "parent": "16.2.2",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 371},
+        {
+          "key": "16.2.2.2#1",
+          "en": "This service does not use a SubFunction parameter.",
+          "zh": "本服务不使用 SubFunction 参数。",
+          "state": "t",
+          "hash": "417e104d",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.2.2.3",
+      "num": "16.2.2.3",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 371,
+      "kind": "clause",
+      "parent": "16.2.2",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 371},
+        {
+          "key": "16.2.2.3#1",
+          "en": "<a class=\"xref\" data-ref=\"table:489\">Table 489</a> specifies the data-parameters of the request message.",
+          "zh": "<a class=\"xref\" data-ref=\"table:489\">表 489</a> 规定了请求消息的数据参数。",
+          "state": "t",
+          "hash": "ba06ed26",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.2.3#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-489\">Table 489 — Request message data-parameter definition</p>",
+            "<table><tr><td>Definition</td></tr><tr><td>Administrative Parameter</td></tr><tr><td>This parameter identifies the features of security used in the message.</td></tr><tr><td>Signature/Encryption Calculation</td></tr><tr><td>This parameter contains an identifier for the algorithm used to sign or encrypt the message.</td></tr><tr><td>Signature Length</td></tr><tr><td>This parameter identifies the length of the signature portion of the message.</td></tr><tr><td>Anti-replay Counter This parameter is an always incrementing counter to prevent a replay attack. It shall be reset to 0 after maximum limit value has been reached. The synchronisation and consistency mechanism between the client and the server(s) depend on the security algorithm and are manufacturer specific.</td></tr><tr><td>Internal Message Service Request ID This parameter is the internal Service Request ID for the message being encapsulated.</td></tr><tr><td>Service Specific Parameters</td></tr><tr><td>This parameter contains any additional data required by the internal Service Request. Signature/MAC Byte</td></tr><tr><td>This parameter contains the signature used to verify the message.</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-489\">Table 489 — Request message data-parameter definition</p>",
+            "<table><tr><td>定义</td></tr><tr><td><b>Administrative Parameter</b></td></tr><tr><td>该参数标识消息中所使用的安保特性。</td></tr><tr><td><b>Signature/Encryption Calculation</b></td></tr><tr><td>该参数包含用于对消息签名或加密的算法的标识符。</td></tr><tr><td><b>Signature Length</b></td></tr><tr><td>该参数标识消息中签名部分的长度。</td></tr><tr><td><b>Anti-replay Counter</b><br>该参数是一个始终递增的计数器，用于防止重放攻击。达到最大限值后应复位为 0。客户端与服务器之间的同步和一致性机制取决于安保算法，由制造商规定。</td></tr><tr><td><b>Internal Message Service Request ID</b><br>该参数是被封装消息的内部服务请求 ID。</td></tr><tr><td><b>Service Specific Parameters</b></td></tr><tr><td>该参数包含内部服务请求所需的任何附加数据。</td></tr><tr><td><b>Signature/MAC Byte</b></td></tr><tr><td>该参数包含用于校验消息的签名。</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "f2bbd550",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.2.3#3",
+          "en": "The Administrative Parameter is a bit string of 16 bits length. The bit assignment shall be according to <a class=\"xref\" data-ref=\"table:490\">Table 490</a>. If a bit is set to 1 then the corresponding feature is requested. If it is set to 0 then the corresponding feature is not requested.",
+          "zh": "Administrative Parameter 是长度为 16 位的位串。位分配应符合<a class=\"xref\" data-ref=\"table:490\">表 490</a>。若某位置 1，则请求相应特性；若置 0，则不请求相应特性。",
+          "state": "t",
+          "hash": "fd723f77",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.2.3#4",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-490\">Table 490 — Definition of Administrative Parameter</p>",
+            "<table><tr><td rowspan=1 colspan=1>Bit number</td><td rowspan=1 colspan=1>Meaning</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>Message is request message. (If not, it is a response message.)</td></tr><tr><td rowspan=1 colspan=1>1 to 2</td><td rowspan=1 colspan=1>ISO Reserved – Backwards Compatibility</td></tr><tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>A pre-established key is used. (If not, a key established in a secured link setup is used.)</td></tr><tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>Message is encrypted.</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>Message is signed.</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>Signature on the response is requested.</td></tr><tr><td rowspan=1 colspan=1>7 to 10</td><td rowspan=1 colspan=1>ISO reserved – Backwards compatibility</td></tr><tr><td rowspan=1 colspan=1>11 to 15</td><td rowspan=1 colspan=1>ISO reserved</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-490\">Table 490 — Definition of Administrative Parameter</p>",
+            "<table><tr><td rowspan=1 colspan=1>位号</td><td rowspan=1 colspan=1>含义</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>消息为请求消息。（否则为响应消息。）</td></tr><tr><td rowspan=1 colspan=1>1 至 2</td><td rowspan=1 colspan=1>ISO 保留——向后兼容</td></tr><tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>使用预先建立的密钥。（否则使用在受保护链路建立过程中建立的密钥。）</td></tr><tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>消息已加密。</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>消息已签名。</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>请求对响应签名。</td></tr><tr><td rowspan=1 colspan=1>7 至 10</td><td rowspan=1 colspan=1>ISO 保留——向后兼容</td></tr><tr><td rowspan=1 colspan=1>11 至 15</td><td rowspan=1 colspan=1>ISO 保留</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "29c70c0d",
+          "file": "16.md"
+        },
+        {"page": 372},
+        {
+          "key": "16.2.2.3#6",
+          "en": "Table 491 specifies Definition of Signature/Encryption calculation parameter.",
+          "zh": "表 491 规定了签名/加密计算参数的定义。",
+          "state": "t",
+          "hash": "4f136665",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.2.3#7",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-491\">Table 491 — Definition of Signature/Encryption calculation parameter</p>",
+            "<table><tr><td rowspan=1 colspan=1>Range</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>00₁₆ to 7F₁₆</td><td rowspan=1 colspan=1>VehicleManufacturerSpecificThis range of values shall be used to reference vehicle manufacturer specific signature/encryption calculation parameter.</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1> 80₁₆ to 8F₁₆ </td><td rowspan=1 colspan=1>SystemSupplierThis range of values shall be used to reference system supplier specific signature/encryption calculation parameter.</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>SSS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ to FF₁₆</td><td rowspan=1 colspan=1>ISOSAEReservedThis range of values shall be reserved by this document for future definition.</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-491\">Table 491 — Definition of Signature/Encryption calculation parameter</p>",
+            "<table><tr><td rowspan=1 colspan=1>范围</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆ 至 7F₁₆</td><td rowspan=1 colspan=1><b>VehicleManufacturerSpecific</b><br>该取值范围应用于引用车辆制造商专用的签名/加密计算参数。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1>80₁₆ 至 8F₁₆</td><td rowspan=1 colspan=1><b>SystemSupplier</b><br>该取值范围应用于引用系统供应商专用的签名/加密计算参数。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>SSS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>本文件应保留该取值范围，供将来定义。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "01269114",
+          "file": "16.md",
+          "captionsZh": {"tbl-491": "签名/加密计算参数定义"}
+        }
+      ]
+    },
+    {
+      "id": "16.2.3",
+      "num": "16.2.3",
+      "title": "Positive response message for successful internal message",
+      "titleZh": "内部消息成功时的肯定响应消息",
+      "page": 372,
+      "kind": "clause",
+      "parent": "16.2",
+      "level": 2,
+      "children": ["16.2.3.1", "16.2.3.2", "16.2.3.3", "16.2.3.4"],
+      "blocks": [
+        {"key": "16.2.3#0", "en": "", "state": "s", "hash": "da39a3ee"}
+      ]
+    },
+    {
+      "id": "16.2.3.1",
+      "num": "16.2.3.1",
+      "title": "Positive response message definition for successful internal message",
+      "titleZh": "内部消息成功时的肯定响应消息定义",
+      "page": 372,
+      "kind": "clause",
+      "parent": "16.2.3",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 372},
+        {
+          "key": "16.2.3.1#1",
+          "en": "<a class=\"xref\" data-ref=\"table:492\">Table 492</a> specifies the positive response message where the internal service request is successful.",
+          "zh": "<a class=\"xref\" data-ref=\"table:492\">表 492</a> 规定了内部服务请求成功时的肯定响应消息。",
+          "state": "t",
+          "hash": "6787ded2",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.3.1#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-492\">Table 492 — Positive response message definition</p>",
+            "| A_Data byte | Parameter Name | Cvt | Byte value | Mnemonic |",
+            "| --- | --- | --- | --- | --- |",
+            "| 1 | SecuredDataTransmission Response SID | M | C4₁₆ | SDTPR |",
+            "| #2 | Apar - Administrative Parameter = [ byte#1 (MSB) | M | 00₁₆ to FF₁₆ | APAR |",
+            "| #3 | byte#2] |  | 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ | SIGENCRYPT |",
+            "| #4 | Signature/Encryption Calculation Signature Length = [ | M M |  | SIGLEN |",
+            "| #5 #6 | byte#1 (MSB) byte#2] Anti-replay Counter = [ | M | 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ | ANTIREPLAYCNT |",
+            "| #7 #8 | byte#1 (MSB) byte#2] |  | 00₁₆ to FF₁₆ |  |",
+            "| #9 | Internal Message Service Response ID | M | 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ | INTMSGRSPID |",
+            "| #9+1 | Response Specific Parameters #1 | U | 00₁₆ to FF₁₆ | RSPSPECPARAM |",
+            "| : |  |  |  |  |",
+            "|  | • | . | : |  |",
+            "| #9+n | Response Specific Parameters #n | • U | : 00₁₆ to FF₁₆ |  |",
+            "| #9+n+1 | Signature/MAC Byte #1 | U | 00₁₆ to FF₁₆ | SIGMACBYTE |",
+            "|  | • |  |  |  |",
+            "|  |  |  |  |  |",
+            "| #9+n+m | Signature/MAC Byte #m | U | 00₁₆ to FF₁₆ |  |"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-492\">Table 492 — Positive response message definition</p>",
+            "<table><tr><td>A_Data 字节</td><td>参数名</td><td>Cvt</td><td>字节值</td><td>助记符</td></tr><tr><td>1</td><td>SecuredDataTransmission 响应 SID</td><td>M</td><td>C4₁₆</td><td>SDTPR</td></tr><tr><td>#2<br>#3</td><td>Apar - Administrative Parameter（管理参数） = [<br>byte#1（MSB）<br>byte#2 ]</td><td>M</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>APAR</td></tr><tr><td>#4</td><td>Signature/Encryption Calculation（签名/加密计算）</td><td>M</td><td>00₁₆ 至 FF₁₆</td><td>SIGENCRYPT</td></tr><tr><td>#5<br>#6</td><td>Signature Length（签名长度） = [<br>byte#1（MSB）<br>byte#2 ]</td><td>M</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>SIGLEN</td></tr><tr><td>#7<br>#8</td><td>Anti-replay Counter（防重放计数器） = [<br>byte#1（MSB）<br>byte#2 ]</td><td>M</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>ANTIREPLAYCNT</td></tr><tr><td>#9</td><td>Internal Message Service Response ID（内部消息服务响应 ID）</td><td>M</td><td>00₁₆ 至 FF₁₆</td><td>INTMSGRSPID</td></tr><tr><td>#9+1<br>:<br>#9+n</td><td>Response Specific Parameters #1（响应专用参数）<br>:<br>Response Specific Parameters #n</td><td>U<br>:<br>U</td><td>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>RSPSPECPARAM</td></tr><tr><td>#9+n+1<br>:<br>#9+n+m</td><td>Signature/MAC Byte #1（签名/MAC 字节）<br>:<br>Signature/MAC Byte #m</td><td>U<br>:<br>U</td><td>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>SIGMACBYTE</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "c49a5cca",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.2.3.2",
+      "num": "16.2.3.2",
+      "title": "Positive response message data-parameter definition",
+      "titleZh": "肯定响应消息数据参数定义",
+      "page": 373,
+      "kind": "clause",
+      "parent": "16.2.3",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 373},
+        {
+          "key": "16.2.3.2#1",
+          "en": "<a class=\"xref\" data-ref=\"table:493\">Table 493</a> specifies the data-parameter of the positive response message.",
+          "zh": "<a class=\"xref\" data-ref=\"table:493\">表 493</a> 规定了肯定响应消息的数据参数。",
+          "state": "t",
+          "hash": "5f8037de",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.3.2#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-493\">Table 493 — Response message data-parameter definition</p>",
+            "<table><tr><td>Definition</td></tr><tr><td>Administrative Parameter</td></tr><tr><td>This parameter identifies the features of security used in the message.</td></tr><tr><td>Signature/Encryption Calculation</td></tr><tr><td>This parameter contains an identifier for the algorithm used to sign or encrypt the message. Signature Length</td></tr><tr><td>This parameter identifies the length of the signature portion of the message.</td></tr><tr><td>Anti-replay Counter</td></tr><tr><td>This parameter is an always incrementing counter to prevent a replay attack. In this response message it is an echo of the Anti-replay Counter value used in the request message. Internal Message Service Response ID</td></tr><tr><td>This parameter is the internal Service Response ID for the message being encapsulated. Response Specific Parameters</td></tr><tr><td>This parameter contains any additional data required by the internal Service Request.</td></tr><tr><td></td></tr><tr><td>Signature/MAC Byte This parameter contains the signature used to verify the message.</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-493\">Table 493 — Response message data-parameter definition</p>",
+            "<table><tr><td>定义</td></tr><tr><td><b>Administrative Parameter</b></td></tr><tr><td>该参数标识消息中所使用的安保特性。</td></tr><tr><td><b>Signature/Encryption Calculation</b></td></tr><tr><td>该参数包含用于对消息签名或加密的算法的标识符。</td></tr><tr><td><b>Signature Length</b></td></tr><tr><td>该参数标识消息中签名部分的长度。</td></tr><tr><td><b>Anti-replay Counter</b></td></tr><tr><td>该参数是一个始终递增的计数器，用于防止重放攻击。在本响应消息中，它是请求消息所用 Anti-replay Counter 值的回显。</td></tr><tr><td><b>Internal Message Service Response ID</b></td></tr><tr><td>该参数是被封装消息的内部服务响应 ID。</td></tr><tr><td><b>Response Specific Parameters</b></td></tr><tr><td>该参数包含内部服务请求所需的任何附加数据。</td></tr><tr><td><b>Signature/MAC Byte</b><br>该参数包含用于校验消息的签名。（转换文本截断，详见 PDF）</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "5418087e",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.2.3.3",
+      "num": "16.2.3.3",
+      "title": "Positive response message definition for unsuccessful internal message",
+      "titleZh": "内部消息不成功时的肯定响应消息定义",
+      "page": 373,
+      "kind": "clause",
+      "parent": "16.2.3",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 373},
+        {
+          "key": "16.2.3.3#1",
+          "en": "<a class=\"xref\" data-ref=\"table:494\">Table 494</a> specifies the positive response message where the internal service request is successful.",
+          "zh": "<a class=\"xref\" data-ref=\"table:494\">表 494</a> 规定了内部服务请求成功时的肯定响应消息。",
+          "state": "t",
+          "hash": "0b2d937d",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.3.3#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-494\">Table 494 — Positive response message definition</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"1\" rowspan=\"1\">Parameter Name</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">SecuredDataTransmission Response SID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> C4₁₆ </td><td colspan=\"1\" rowspan=\"1\">SDTPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2#3</td><td colspan=\"1\" rowspan=\"1\">Apar - Administrative Parameter = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">APAR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"1\" rowspan=\"1\">Signature/Encryption Calculation</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGENCRYPT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#5#6</td><td colspan=\"1\" rowspan=\"1\">Signature Length = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGLEN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#7#8</td><td colspan=\"1\" rowspan=\"1\">Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆ 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">ANTIREPLAYCNT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9</td><td colspan=\"1\" rowspan=\"1\">Internal Message Negative Response SID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 7F₁₆ </td><td colspan=\"1\" rowspan=\"1\">INTMSGNRSPID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#10</td><td colspan=\"1\" rowspan=\"1\">Internal Message Service Request ID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGREQID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#11</td><td colspan=\"1\" rowspan=\"1\">Internal Message responseCode</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">INTMSGRSPCODE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#12• #12+m</td><td colspan=\"1\" rowspan=\"1\">Signature/MAC Byte #1:Signature/MAC Byte #m</td><td colspan=\"1\" rowspan=\"1\">U:• U</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆:0016 to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGMACBYTE</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-494\">Table 494 — Positive response message definition</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data 字节</td><td colspan=\"1\" rowspan=\"1\">参数名</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">SecuredDataTransmission 响应 SID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">C4₁₆</td><td colspan=\"1\" rowspan=\"1\">SDTPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2<br>#3</td><td colspan=\"1\" rowspan=\"1\">Apar - Administrative Parameter（管理参数） = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">APAR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"1\" rowspan=\"1\">Signature/Encryption Calculation（签名/加密计算）</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGENCRYPT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#5<br>#6</td><td colspan=\"1\" rowspan=\"1\">Signature Length（签名长度） = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGLEN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#7<br>#8</td><td colspan=\"1\" rowspan=\"1\">Anti-replay Counter（防重放计数器） = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">ANTIREPLAYCNT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9</td><td colspan=\"1\" rowspan=\"1\">Internal Message Negative Response SID（内部消息否定响应 SID）</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">7F₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGNRSPID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#10</td><td colspan=\"1\" rowspan=\"1\">Internal Message Service Request ID（内部消息服务请求 ID）</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGREQID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#11</td><td colspan=\"1\" rowspan=\"1\">Internal Message responseCode（内部消息响应码）</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGRSPCODE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#12<br>:<br>#12+m</td><td colspan=\"1\" rowspan=\"1\">Signature/MAC Byte #1（签名/MAC 字节）<br>:<br>Signature/MAC Byte #m</td><td colspan=\"1\" rowspan=\"1\">U<br>:<br>U</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGMACBYTE</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "e725a92d",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.2.3.4",
+      "num": "16.2.3.4",
+      "title": "Positive response message data-parameter definition",
+      "titleZh": "肯定响应消息数据参数定义",
+      "page": 374,
+      "kind": "clause",
+      "parent": "16.2.3",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 374},
+        {
+          "key": "16.2.3.4#1",
+          "en": "<a class=\"xref\" data-ref=\"table:495\">Table 495</a> specifies the data-parameter of the positive response message.",
+          "zh": "<a class=\"xref\" data-ref=\"table:495\">表 495</a> 规定了肯定响应消息的数据参数。",
+          "state": "t",
+          "hash": "96e43646",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.3.4#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-495\">Table 495 — Response message data-parameter definition</p>",
+            "<table><tr><td>Definition</td></tr><tr><td>Administrative Parameter</td></tr><tr><td>This parameter identifies the features of security used in the message.</td></tr><tr><td>Signature/Encryption Calculation</td></tr><tr><td>This parameter contains an identifier for the algorithm used to sign or encrypt the message.</td></tr><tr><td>Signature Length</td></tr><tr><td>This parameter identifies the length of the signature portion of the message.</td></tr><tr><td>Anti-replay Counter This parameter is an always incrementing counter to prevent a replay attack. It shall be reset to 0 after maximum limit value has been reached. The synchronisation and consistency mechanism between the client and the</td></tr><tr><td>server(s) depend on the security algorithm and are manufacturer-specific.</td></tr><tr><td>Signature/MAC Byte</td></tr><tr><td>This parameter contains the signature used to verify the message. It shall be calculated using the Anti-replay Counter, the Internal Message Service and the Service Specific</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-495\">Table 495 — Response message data-parameter definition</p>",
+            "<table><tr><td>定义</td></tr><tr><td><b>Administrative Parameter</b></td></tr><tr><td>该参数标识消息中所使用的安保特性。</td></tr><tr><td><b>Signature/Encryption Calculation</b></td></tr><tr><td>该参数包含用于对消息签名或加密的算法的标识符。</td></tr><tr><td><b>Signature Length</b></td></tr><tr><td>该参数标识消息中签名部分的长度。</td></tr><tr><td><b>Anti-replay Counter</b><br>该参数是一个始终递增的计数器，用于防止重放攻击。达到最大限值后应复位为 0。客户端与服务器之间的同步和一致性机制取决于安保算法，由制造商规定。</td></tr><tr><td><b>Signature/MAC Byte</b></td></tr><tr><td>该参数包含用于校验消息的签名。它应使用 Anti-replay Counter、Internal Message Service 和 Service Specific Parameters 计算。（转换文本截断，详见 PDF）</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "b64d1ba1",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.2.4",
+      "num": "16.2.4",
+      "title": "Supported negative response codes (NRC_)",
+      "titleZh": "支持的否定响应码（NRC_）",
+      "page": 374,
+      "kind": "clause",
+      "parent": "16.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 374},
+        {
+          "key": "16.2.4#1",
+          "en": "The following negative response codes shall be implemented for this service. The circumstances under which each response code would occur are documented in <a class=\"xref\" data-ref=\"table:496\">Table 496</a>. The listed negative responses shall be used if the error scenario applies to the server.",
+          "zh": "本服务应实现以下否定响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:496\">表 496</a>。若错误场景适用于服务器，则应使用所列的否定响应。",
+          "state": "t",
+          "hash": "72631e8c",
+          "file": "16.md"
+        },
+        {"page": 375},
+        {
+          "key": "16.2.4#3",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-496\">Table 496 — Supported negative response codes</p>",
+            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1>incorrectMessageLengthOrInvalidFormatThe server shall use this response code, if the length of the request A_PDU is not correct.</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1> 3A₁₆ </td><td rowspan=1 colspan=1>secureDataVerificationFailedThis NRC indicates that the message failed in the security sub-layer.</td><td rowspan=1 colspan=1>SDVF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-496\">Table 496 — Supported negative response codes</p>",
+            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果请求 A_PDU 的长度不正确，服务器应使用此响应码。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>3A₁₆</td><td rowspan=1 colspan=1><b>secureDataVerificationFailed</b><br>此 NRC 表示消息在安全子层中处理失败。</td><td rowspan=1 colspan=1>SDVF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "5ad36997",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.4#4",
+          "en": "NOTE 1 The response codes listed above apply to the SecuredDataTransmission ≤ft( 84₁₆ ) service. In case the internal diagnostic service performed in a secured mode requires a negative response then this negative response is sent to the client in a secured mode via a SecuredDataTransmission positive response message.",
+          "zh": "注 1：上面列出的响应码适用于 SecuredDataTransmission（84₁₆）服务。如果以安保模式执行的内部诊断服务需要否定响应，则该否定响应经由 SecuredDataTransmission 肯定响应消息以安保模式发送给客户端。",
+          "state": "t",
+          "hash": "acbaa78f",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.4#5",
+          "en": "NOTE 2 The negative response code secureDataTransmissionRequired (38₁₆) can be used for other diagnostic services if the requested action is required to be sent using a secured communication channel. The negative response code secureDataTransmissionNotAllowed (39₁₆) can be used for internal message service if the requested action is not allowed to be sent using a secured communication channel.",
+          "zh": "注 2：如果所请求的动作要求使用受保护的通信信道发送，则其他诊断服务能使用否定响应码 secureDataTransmissionRequired（38₁₆）。如果所请求的动作不允许使用受保护的通信信道发送，则内部消息服务能使用否定响应码 secureDataTransmissionNotAllowed（39₁₆）。",
+          "state": "t",
+          "hash": "3fbaa1d8",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.2.5",
+      "num": "16.2.5",
+      "title": "Message flow example SecuredDataTransmission",
+      "titleZh": "SecuredDataTransmission 消息流示例",
+      "page": 375,
+      "kind": "clause",
+      "parent": "16.2",
+      "level": 2,
+      "children": ["16.2.5.1", "16.2.5.2", "16.2.5.3"],
+      "blocks": [
+        {"key": "16.2.5#0", "en": "", "state": "s", "hash": "da39a3ee"}
+      ]
+    },
+    {
+      "id": "16.2.5.1",
+      "num": "16.2.5.1",
+      "title": "Assumptions",
+      "titleZh": "假设条件",
+      "page": 375,
+      "kind": "clause",
+      "parent": "16.2.5",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 375},
+        {
+          "key": "16.2.5.1#1",
+          "en": "For the example messages, the message will send a signed, but unencrypted message. The signature calculation used was 1’s complement.",
+          "zh": "在示例消息中，发送的是已签名但未加密的消息。所用的签名计算为反码（1 的补码）。",
+          "state": "t",
+          "hash": "3e35f208",
+          "file": "16.md"
+        }
+      ]
+    },
+    {
+      "id": "16.2.5.2",
+      "num": "16.2.5.2",
+      "title": "Example #1: SecuredDataTransmission to Write DID",
+      "titleZh": "示例 #1：通过 SecuredDataTransmission 写入 DID",
+      "page": 375,
+      "kind": "clause",
+      "parent": "16.2.5",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 375},
+        {
+          "key": "16.2.5.2#1",
+          "en": "The security sub-layer generates the application layer SecuredDataTransmission request message parameters. This example shows the request and a positive response.",
+          "zh": "安全子层生成应用层 SecuredDataTransmission 请求消息参数。本示例给出请求和肯定响应。",
+          "state": "t",
+          "hash": "980fead4",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.5.2#2",
+          "en": "<a class=\"xref\" data-ref=\"table:497\">Table 497</a> specifies the request message.",
+          "zh": "<a class=\"xref\" data-ref=\"table:497\">表 497</a> 规定了请求消息。",
+          "state": "t",
+          "hash": "bd8add10",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.5.2#3",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-497\">Table 497 — SecuredDataTransmission request message flow example #1</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"1\" rowspan=\"1\">Parameter Name</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"1\" rowspan=\"1\">SecuredDataTransmission Request SID</td><td colspan=\"1\" rowspan=\"1\"> 84₁₆ </td><td colspan=\"1\" rowspan=\"1\">SDT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2#3</td><td colspan=\"1\" rowspan=\"1\">Apar - Administrative Parameter = Message is a RequestMessage, Message is signed, Signature on the response is requested</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆  61₁₆ </td><td colspan=\"1\" rowspan=\"1\">APAR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"1\" rowspan=\"1\">Signature/Encryption Calculation</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ </td><td colspan=\"1\" rowspan=\"1\">SIGENCRYPT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#5#6</td><td colspan=\"1\" rowspan=\"1\">Signature Length = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆  06₁₆ </td><td colspan=\"1\" rowspan=\"1\">SIGLEN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#7#8</td><td colspan=\"1\" rowspan=\"1\">Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\"> 01r<sub>16</sub>  24₁₆ </td><td colspan=\"1\" rowspan=\"1\">ANTIREPLAYCNT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9</td><td colspan=\"1\" rowspan=\"1\">Internal Message Service Request ID</td><td colspan=\"1\" rowspan=\"1\"> 2E₁₆ </td><td colspan=\"1\" rowspan=\"1\">INTMSGREQID</td></tr><tr><td>#10</td><td>Service Specific Parameters #1 – DID MSB</td><td> F1₁₆ </td><td>SRVSPECPARAM</td></tr><tr><td>#11</td><td>Service Specific Parameters #2 – DID LSB</td><td> 23₁₆ </td><td></td></tr><tr><td>#12</td><td>Service Specific Parameters #3 – Data</td><td> AA₁₆ </td><td></td></tr><tr><td>#13</td><td>Service Specific Parameters #4 – Data</td><td> 55₁₆ </td><td>SIGMACBYTE</td></tr><tr><td>#14</td><td>Signature/MAC Byte #1</td><td> DB₁₆ </td><td></td></tr><tr><td>#15</td><td>Signature/MAC Byte #2</td><td> D1₁₆ </td><td></td></tr><tr><td>#16</td><td>Signature/MAC Byte #3</td><td> 0E₁₆ </td><td></td></tr><tr><td>#17</td><td>Signature/MAC Byte #4</td><td> DC₁₆ </td><td></td></tr><tr><td>#18</td><td>Signature/MAC Byte #5</td><td> 55₁₆ </td><td></td></tr><tr><td>#19</td><td>Signature/MAC Byte #6</td><td> AA₁₆ </td><td></td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-497\">Table 497 — SecuredDataTransmission request message flow example #1</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data 字节</td><td colspan=\"1\" rowspan=\"1\">参数名</td><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"1\" rowspan=\"1\">SecuredDataTransmission 请求 SID</td><td colspan=\"1\" rowspan=\"1\">84₁₆</td><td colspan=\"1\" rowspan=\"1\">SDT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2<br>#3</td><td colspan=\"1\" rowspan=\"1\">Apar - Administrative Parameter = 消息为请求消息，消息已签名，请求对响应签名</td><td colspan=\"1\" rowspan=\"1\">00₁₆<br>61₁₆</td><td colspan=\"1\" rowspan=\"1\">APAR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"1\" rowspan=\"1\">Signature/Encryption Calculation</td><td colspan=\"1\" rowspan=\"1\">00₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGENCRYPT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#5<br>#6</td><td colspan=\"1\" rowspan=\"1\">Signature Length = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">00₁₆<br>06₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGLEN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#7<br>#8</td><td colspan=\"1\" rowspan=\"1\">Anti-replay Counter = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">01₁₆<br>24₁₆</td><td colspan=\"1\" rowspan=\"1\">ANTIREPLAYCNT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9</td><td colspan=\"1\" rowspan=\"1\">Internal Message Service Request ID</td><td colspan=\"1\" rowspan=\"1\">2E₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGREQID</td></tr><tr><td>#10<br>#11<br>#12<br>#13</td><td>Service Specific Parameters #1 – DID MSB<br>Service Specific Parameters #2 – DID LSB<br>Service Specific Parameters #3 – 数据<br>Service Specific Parameters #4 – 数据</td><td>F1₁₆<br>23₁₆<br>AA₁₆<br>55₁₆</td><td>SRVSPECPARAM</td></tr><tr><td>#14<br>#15<br>#16<br>#17<br>#18<br>#19</td><td>Signature/MAC Byte #1<br>Signature/MAC Byte #2<br>Signature/MAC Byte #3<br>Signature/MAC Byte #4<br>Signature/MAC Byte #5<br>Signature/MAC Byte #6</td><td>DB₁₆<br>D1₁₆<br>0E₁₆<br>DC₁₆<br>55₁₆<br>AA₁₆</td><td>SIGMACBYTE</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "5ef4e28d",
+          "file": "16.md"
+        },
+        {"page": 376},
+        {
+          "key": "16.2.5.2#5",
+          "en": "Table 498 specifies the SecuredDataTransmission positive response message flow example #1.",
+          "zh": "表 498 规定了 SecuredDataTransmission 肯定响应消息流示例 #1。",
+          "state": "t",
+          "hash": "fd41e1fc",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.5.2#6",
+          "en": "<table><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Parameter Name</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1> C4₁₆ </td><td rowspan=1 colspan=1>SDTPR</td></tr><tr><td rowspan=1 colspan=1>#2#3</td><td rowspan=1 colspan=2>Apar - Administrative Parameter Message is signed</td><td rowspan=1 colspan=1> 00₁₆  20₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>Signature/Encryption Calculation</td><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=2>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 00₁₆  06₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7#8</td><td rowspan=1 colspan=2>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 01₁₆  24₁₆ </td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=2>Internal Message Service Response ID</td><td rowspan=1 colspan=1> 6E₁₆ </td><td rowspan=1 colspan=1>INTMSGRSPID</td></tr><tr><td rowspan=1 colspan=1>#10#11</td><td rowspan=1 colspan=2>Service Specific Parameters #1Service Specific Parameters #2</td><td rowspan=1 colspan=1> F1₁₆  23₁₆ </td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr><tr><td rowspan=3 colspan=1>#12#13#14#15#16#17</td><td rowspan=3 colspan=2>Signature/MAC Byte #1Signature/MAC Byte #2Signature/MAC Byte #3Signature/MAC Byte #4Signature/MAC Byte #5Signature/MAC Byte #6</td><td rowspan=2 colspan=1> FE₁₆  DB₁₆  91₁₆  0E₁₆  DC₁₆ </td><td rowspan=3 colspan=1>SIGMACBYTE</td></tr><tr><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1> FF₁₆ </td></tr></table>",
+          "zh": "<table><tr><td>A_Data 字节</td><td>参数名</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>SecuredDataTransmission 请求 SID</td><td>C4₁₆</td><td>SDTPR</td></tr><tr><td>#2<br>#3</td><td>Apar - Administrative Parameter：消息已签名</td><td>00₁₆<br>20₁₆</td><td>APAR</td></tr><tr><td>#4</td><td>Signature/Encryption Calculation</td><td>00₁₆</td><td>SIGENCRYPT</td></tr><tr><td>#5<br>#6</td><td>Signature Length = [<br>byte#1（MSB）<br>byte#2 ]</td><td>00₁₆<br>06₁₆</td><td>SIGLEN</td></tr><tr><td>#7<br>#8</td><td>Anti-replay Counter = [<br>byte#1（MSB）<br>byte#2 ]</td><td>01₁₆<br>24₁₆</td><td>ANTIREPLAYCNT</td></tr><tr><td>#9</td><td>Internal Message Service Response ID</td><td>6E₁₆</td><td>INTMSGRSPID</td></tr><tr><td>#10<br>#11</td><td>Service Specific Parameters #1<br>Service Specific Parameters #2</td><td>F1₁₆<br>23₁₆</td><td>SRVSPECPARAM</td></tr><tr><td>#12<br>#13<br>#14<br>#15<br>#16<br>#17</td><td>Signature/MAC Byte #1<br>Signature/MAC Byte #2<br>Signature/MAC Byte #3<br>Signature/MAC Byte #4<br>Signature/MAC Byte #5<br>Signature/MAC Byte #6</td><td>FE₁₆<br>DB₁₆<br>91₁₆<br>0E₁₆<br>DC₁₆<br>FF₁₆</td><td>SIGMACBYTE</td></tr></table>",
+          "state": "t",
+          "hash": "c1d54c87",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.5.2#7",
+          "en": "<p class=\"caption\" id=\"tbl-498\">Table 498 — SecuredDataTransmission response message flow example #1</p>",
+          "captionsZh": {"tbl-498": "SecuredDataTransmission 响应消息流示例 #1"}
+        }
+      ]
+    },
+    {
+      "id": "16.2.5.3",
+      "num": "16.2.5.3",
+      "title": "Example #2: SecuredDataTransmission to Write DID",
+      "titleZh": "示例 #2：通过 SecuredDataTransmission 写入 DID",
+      "page": 376,
+      "kind": "clause",
+      "parent": "16.2.5",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 376},
+        {
+          "key": "16.2.5.3#1",
+          "en": "The security sub-layer generates the application layer SecuredDataTransmission request message parameters. This example shows the request and a negative response to the internal service request. The reject occurs because the data size for writing the VIN (DID F190₁₆ is too short (only two bytes length).",
+          "zh": "安全子层生成应用层 SecuredDataTransmission 请求消息参数。本示例给出请求以及对内部服务请求的否定响应。被拒绝的原因是写入 VIN（DID F190₁₆）的数据长度过短（仅两个字节）。",
+          "state": "t",
+          "hash": "a17dd3f0",
+          "file": "16.md"
+        },
+        {"page": 377},
+        {
+          "key": "16.2.5.3#3",
+          "en": "<a class=\"xref\" data-ref=\"table:499\">Table 499</a> specifies the request message.",
+          "zh": "<a class=\"xref\" data-ref=\"table:499\">表 499</a> 规定了请求消息。",
+          "state": "t",
+          "hash": "e9bb5172",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.5.3#4",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-499\">Table 499 — SecuredDataTransmission request message flow example #2</p>",
+            "<table><tr><td rowspan=1 colspan=3>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=3>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1> 84₁₆ </td><td rowspan=1 colspan=1>SDT</td></tr><tr><td rowspan=1 colspan=3>#2#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter = Message is RequestMessage, Message is signed, Signature on the response is requested</td><td rowspan=1 colspan=1> 00₁₆  61₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=3>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=3>#5#6</td><td rowspan=1 colspan=1>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 00₁₆  06₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=3>#7#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 01r<sub>16</sub>  36₁₆ </td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=3>#9</td><td rowspan=1 colspan=1>Internal Message Service Request ID</td><td rowspan=1 colspan=1> 2E₁₆ </td><td rowspan=1 colspan=1>INTMSGREQID</td></tr><tr><td rowspan=1 colspan=3>#10#11#12#13</td><td rowspan=1 colspan=1>Service Specific Parameters #1 – DID MSBService Specific Parameters #2 – DID LSBService Specific Parameters #3 – DataService Specific Parameters #4 – Data</td><td rowspan=1 colspan=1> F1₁₆  90₁₆  57₁₆  30₁₆ </td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr><tr><td rowspan=6 colspan=3>#14#15#16#17#18#19</td><td rowspan=4 colspan=1>Signature/MAC Byte #1Signature/MAC Byte #2Signature/MAC Byte #3Signature/MAC Byte #4</td><td rowspan=1 colspan=1> C9₁₆  D1₁₆ </td><td rowspan=6 colspan=1>SIGMACBYTE</td></tr><tr><td rowspan=3 colspan=2></td><td rowspan=1 colspan=1> 0E₁₆ </td></tr><tr><td rowspan=2 colspan=1> 6F₁₆ </td></tr><tr><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>Signature/MAC Byte #5</td><td rowspan=1 colspan=1> A8₁₆ </td></tr><tr><td rowspan=1 colspan=1>Signature/MAC Byte #6</td><td rowspan=1 colspan=1> CF₁₆ </td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-499\">Table 499 — SecuredDataTransmission request message flow example #2</p>",
+            "<table><tr><td>A_Data 字节</td><td>参数名</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>SecuredDataTransmission 请求 SID</td><td>84₁₆</td><td>SDT</td></tr><tr><td>#2<br>#3</td><td>Apar - Administrative Parameter = 消息为请求消息，消息已签名，请求对响应签名</td><td>00₁₆<br>61₁₆</td><td>APAR</td></tr><tr><td>#4</td><td>Signature/Encryption Calculation</td><td>00₁₆</td><td>SIGENCRYPT</td></tr><tr><td>#5<br>#6</td><td>Signature Length = [<br>byte#1（MSB）<br>byte#2 ]</td><td>00₁₆<br>06₁₆</td><td>SIGLEN</td></tr><tr><td>#7<br>#8</td><td>Anti-replay Counter = [<br>byte#1（MSB）<br>byte#2 ]</td><td>01₁₆<br>36₁₆</td><td>ANTIREPLAYCNT</td></tr><tr><td>#9</td><td>Internal Message Service Request ID</td><td>2E₁₆</td><td>INTMSGREQID</td></tr><tr><td>#10<br>#11<br>#12<br>#13</td><td>Service Specific Parameters #1 – DID MSB<br>Service Specific Parameters #2 – DID LSB<br>Service Specific Parameters #3 – 数据<br>Service Specific Parameters #4 – 数据</td><td>F1₁₆<br>90₁₆<br>57₁₆<br>30₁₆</td><td>SRVSPECPARAM</td></tr><tr><td>#14<br>#15<br>#16<br>#17<br>#18<br>#19</td><td>Signature/MAC Byte #1<br>Signature/MAC Byte #2<br>Signature/MAC Byte #3<br>Signature/MAC Byte #4<br>Signature/MAC Byte #5<br>Signature/MAC Byte #6</td><td>C9₁₆<br>D1₁₆<br>0E₁₆<br>6F₁₆<br>A8₁₆<br>CF₁₆</td><td>SIGMACBYTE</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "ef289613",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.5.3#5",
+          "en": "<a class=\"xref\" data-ref=\"table:500\">Table 500</a> specifies the SecuredDataTransmission positive response message flow example #2.",
+          "zh": "<a class=\"xref\" data-ref=\"table:500\">表 500</a> 规定了 SecuredDataTransmission 肯定响应消息流示例 #2。",
+          "state": "t",
+          "hash": "93a30e5f",
+          "file": "16.md"
+        },
+        {"page": 378},
+        {
+          "key": "16.2.5.3#7",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-500\">Table 500 — SecuredDataTransmission response message flow example #2</p>",
+            "<table><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1> C4₁₆ </td><td rowspan=1 colspan=1>SDTPR</td></tr><tr><td rowspan=1 colspan=1>#2#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter Message is signed</td><td rowspan=1 colspan=1> 00₁₆  20₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=1>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 00₁₆  06₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 01₁₆  36 . 6<sub>16</sub> </td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9#10#11</td><td rowspan=1 colspan=1>Internal Message Negative Response IDInternal Message Negative Request IDInternal Message Negative Response Code</td><td rowspan=1 colspan=1>7F₁₆ 2E₁₆  13₁₆ </td><td rowspan=1 colspan=1>INTMSGNRSPID</td></tr><tr><td rowspan=1 colspan=1>#12#13#14#15#16#17</td><td rowspan=1 colspan=1>Signature/MAC Byte #1Signature/MAC Byte #2Signature/MAC Byte #3Signature/MAC Byte #4Signature/MAC Byte #5Signature/MAC Byte #6</td><td rowspan=1 colspan=1>FE₁₆ C9₁₆ A1168016EC16FF16</td><td rowspan=1 colspan=1>SIGMACBYTE</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-500\">Table 500 — SecuredDataTransmission response message flow example #2</p>",
+            "<table><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission 请求 SID</td><td rowspan=1 colspan=1>C4₁₆</td><td rowspan=1 colspan=1>SDTPR</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter：消息已签名</td><td rowspan=1 colspan=1>00₁₆<br>20₁₆</td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5<br>#6</td><td rowspan=1 colspan=1>Signature Length = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1>00₁₆<br>06₁₆</td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7<br>#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1>01₁₆<br>36₁₆</td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9<br>#10<br>#11</td><td rowspan=1 colspan=1>Internal Message Negative Response ID（内部消息否定响应 ID）<br>Internal Message Negative Request ID（内部消息否定请求 ID）<br>Internal Message Negative Response Code（内部消息否定响应码）</td><td rowspan=1 colspan=1>7F₁₆<br>2E₁₆<br>13₁₆</td><td rowspan=1 colspan=1>INTMSGNRSPID</td></tr><tr><td rowspan=1 colspan=1>#12<br>#13<br>#14<br>#15<br>#16<br>#17</td><td rowspan=1 colspan=1>Signature/MAC Byte #1<br>Signature/MAC Byte #2<br>Signature/MAC Byte #3<br>Signature/MAC Byte #4<br>Signature/MAC Byte #5<br>Signature/MAC Byte #6</td><td rowspan=1 colspan=1>FE₁₆<br>C9₁₆<br>A1₁₆<br>80₁₆<br>EC₁₆<br>FF₁₆</td><td rowspan=1 colspan=1>SIGMACBYTE</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "5ba9e495",
+          "file": "16.md"
+        }
+      ]
+    }
+  ]
+}

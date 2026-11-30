@@ -1,0 +1,550 @@
+{
+  "root": "3",
+  "nodes": [
+    {
+      "id": "3",
+      "num": "3",
+      "title": "Terms and definitions",
+      "titleZh": "术语和定义",
+      "page": 14,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 14},
+        {
+          "key": "3#1",
+          "en": "For the purposes of this document, the following terms and definitions apply.",
+          "zh": "下列术语和定义适用于本文件。",
+          "state": "t",
+          "hash": "ee953a2a",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#2",
+          "en": "ISO and IEC maintain terminological databases for use in standardization at the following addresses:",
+          "zh": "ISO 和 IEC 在以下地址维护用于标准化的术语数据库：",
+          "state": "t",
+          "hash": "86cdbb62",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#3",
+          "en": "— ISO Online browsing platform: available at https://www.iso.org/obp",
+          "zh": "— ISO 在线浏览平台：https://www.iso.org/obp",
+          "state": "t",
+          "hash": "48a0ecf0",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#4",
+          "en": "— IEC Electropedia: available at http://www.electropedia.org/",
+          "zh": "— IEC Electropedia：http://www.electropedia.org/",
+          "state": "t",
+          "hash": "f266072c",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#5", "en": "**3.1**", "state": "s", "hash": "8b6245cd"},
+        {
+          "key": "3#6",
+          "en": "**boot memory partition**",
+          "zh": "**引导存储分区**（boot memory partition）",
+          "state": "t",
+          "hash": "29ca394f",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#7",
+          "en": "area of the server (3.18) memory in which the boot software (3.2) is located",
+          "zh": "服务器（3.18）存储器中存放引导软件（3.2）的区域",
+          "state": "t",
+          "hash": "4966ee79",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#8", "en": "**3.2**", "state": "s", "hash": "cf992e39"},
+        {
+          "key": "3#9",
+          "en": "**boot software**",
+          "zh": "**引导软件**（boot software）",
+          "state": "t",
+          "hash": "7fc67586",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#10",
+          "en": "software which is executed in a special part of server (3.18) memory which is used primarily to boot the ECU (3.9) and perform server programming",
+          "zh": "在服务器（3.18）存储器的特殊区域中执行的软件，主要用于引导 ECU（3.9）并执行服务器编程",
+          "state": "t",
+          "hash": "b49275f1",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#11",
+          "en": "Note 1 to entry: This area of memory is not erased during a normal programming sequence and executes when the server application is missing or otherwise deemed invalid to always ensure the capability to reprogram the server.",
+          "zh": "注 1：该存储区在正常编程过程中不被擦除；当服务器应用程序缺失或被判定无效时执行，以始终保证对服务器重新编程的能力。",
+          "state": "t",
+          "hash": "0286b0dc",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#12",
+          "en": "Note 2 to entry: See 0 and <a class=\"xref\" data-ref=\"node:17.3.1.1\">17.3.1.1</a>.",
+          "zh": "注 2：见 0 和<a class=\"xref\" data-ref=\"node:17.3.1.1\">17.3.1.1</a>。",
+          "state": "t",
+          "hash": "572e73e2",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#13", "en": "**3.3**", "state": "s", "hash": "bcbdb15d"},
+        {
+          "key": "3#14",
+          "en": "**client**",
+          "zh": "**客户端**（client）",
+          "state": "t",
+          "hash": "d7e08495",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#15",
+          "en": "function that is part of the tester (3.20) and that makes use of the diagnostic services (3.6)",
+          "zh": "作为测试设备（3.20）的一部分、使用诊断服务（3.6）的功能",
+          "state": "t",
+          "hash": "04cb768a",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#16",
+          "en": "Note 1 to entry: A tester normally makes use of other functions such as data base management, specific interpretation, human-machine interface.",
+          "zh": "注 1：测试设备通常还会使用数据库管理、特定解析、人机界面等其他功能。",
+          "state": "t",
+          "hash": "f4885621",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#17", "en": "**3.4**", "state": "s", "hash": "e77a5106"},
+        {
+          "key": "3#18",
+          "en": "**diagnostic channel**",
+          "zh": "**诊断通道**（diagnostic channel）",
+          "state": "t",
+          "hash": "36ebca95",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#19",
+          "en": "dedicated transmission path from client (3.3) to server (3.18) for diagnostic communication",
+          "zh": "从客户端（3.3）到服务器（3.18）、用于诊断通信的专用传输路径",
+          "state": "t",
+          "hash": "ae7c6d1b",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#20",
+          "en": "Note 1 to entry: Several simultaneously connected clients to one server can be differentiated by an individua tester (3.20) source address.",
+          "zh": "注 1：同时连接到同一服务器的多个客户端，可以通过各自的测试设备（3.20）源地址加以区分。",
+          "state": "t",
+          "hash": "768f5acd",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#21", "en": "**3.5**", "state": "s", "hash": "d882a58f"},
+        {
+          "key": "3#22",
+          "en": "**diagnostic data**",
+          "zh": "**诊断数据**（diagnostic data）",
+          "state": "t",
+          "hash": "54647208",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#23",
+          "en": "data that is located in the memory of an electronic control unit (3.9) which may be inspected and/or possibly modified by the tester (3.20)",
+          "zh": "位于电子控制单元（3.9）存储器中、可由测试设备（3.20）查看和/或修改的数据",
+          "state": "t",
+          "hash": "c144ed8a",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#24",
+          "en": "Note 1 to entry: Diagnostic data includes analogue inputs and outputs, digital inputs and outputs, intermediate values and various status information.",
+          "zh": "注 1：诊断数据包括模拟量输入和输出、数字量输入和输出、中间值以及各类状态信息。",
+          "state": "t",
+          "hash": "65410f91",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#25",
+          "en": "Note 2 to entry: Examples of diagnostic data are vehicle speed, throttle angle, mirror position, system status, etc. Three types of values are defined for diagnostic data:",
+          "zh": "注 2：诊断数据的示例有车速、节气门开度、后视镜位置、系统状态等。诊断数据定义了三类值：",
+          "state": "t",
+          "hash": "cfdd0bf2",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#26",
+          "en": "the current value: the value currently used by (or resulting from) the normal operation of the electronic control unit;",
+          "zh": "当前值：电子控制单元在正常运行中当前使用（或由正常运行产生）的值；",
+          "state": "t",
+          "hash": "bf6818f1",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#27",
+          "en": "a stored value: an internal copy of the current value made at specific moments (e.g. when a malfunction occurs or periodically); this copy is made under the control of the electronic control unit;",
+          "zh": "存储值：在特定时刻（例如发生故障时或周期性地）制作的当前值内部副本；该副本在电子控制单元的控制下制作；",
+          "state": "t",
+          "hash": "014920c9",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#28",
+          "en": "— a static value: e.g. VIN.",
+          "zh": "— 静态值：例如 VIN。",
+          "state": "t",
+          "hash": "50daf8a2",
+          "file": "00-front-1-6.md"
+        },
+        {"page": 15},
+        {
+          "key": "3#30",
+          "en": "The server (3.18) is not obliged to keep internal copies of its data for diagnostic purposes, in which case the tester may only request the current value.",
+          "zh": "服务器（3.18）没有义务为诊断目的保存其数据的内部副本，此时测试设备只能请求当前值。",
+          "state": "t",
+          "hash": "58e43a5d",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#31",
+          "en": [
+            "Note 3 to entry: Defining a repair shop or development testing session selects different server functionality (e.g.   ",
+            "access to all memory locations may only be allowed in the development testing session)."
+          ],
+          "zh": "注 3：定义维修站会话或开发测试会话，会选择不同的服务器功能（例如，可能只有在开发测试会话中才允许访问全部存储位置）。",
+          "state": "t",
+          "hash": "c39b43bf",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#32", "en": "**3.6**", "state": "s", "hash": "aaafb4ea"},
+        {
+          "key": "3#33",
+          "en": "**diagnostic service**",
+          "zh": "**诊断服务**（diagnostic service）",
+          "state": "t",
+          "hash": "8cd46dc4",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#34",
+          "en": "information exchange initiated by a client (3.3) in order to require diagnostic information from a server (3.18) or/and to modify its behaviour for diagnostic purpose",
+          "zh": "由客户端（3.3）发起的信息交换，用于向服务器（3.18）请求诊断信息和/或出于诊断目的修改其行为",
+          "state": "t",
+          "hash": "ac7d7ef4",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#35", "en": "**3.7**", "state": "s", "hash": "82211a71"},
+        {
+          "key": "3#36",
+          "en": "**diagnostic session**",
+          "zh": "**诊断会话**（diagnostic session）",
+          "state": "t",
+          "hash": "8bb11d37",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#37",
+          "en": "state within the server (3.18) in which a specific set of diagnostic services (3.6) and functionality is enabled",
+          "zh": "服务器（3.18）内的一种状态，在该状态下启用一组特定的诊断服务（3.6）和功能",
+          "state": "t",
+          "hash": "527f5c6c",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#38", "en": "**3.8**", "state": "s", "hash": "4ed7cdb6"},
+        {
+          "key": "3#39",
+          "en": "**diagnostic trouble code**",
+          "zh": "**诊断故障码**（diagnostic trouble code）",
+          "state": "t",
+          "hash": "6595a88d",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#40", "en": "**DTC**", "state": "s", "hash": "fe39ab55"},
+        {
+          "key": "3#41",
+          "en": "numerical common identifier for a fault condition identified by the on-board diagnostic system",
+          "zh": "车载诊断系统所识别出的故障状况的通用数字标识",
+          "state": "t",
+          "hash": "0b4d7270",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#42", "en": "**3.9**", "state": "s", "hash": "b9bba075"},
+        {"key": "3#43", "en": "**ECU**", "state": "s", "hash": "1cd5d1b2"},
+        {
+          "key": "3#44",
+          "en": "electronic control unit unit providing information regarding the connected sensor and control network",
+          "zh": "电子控制单元：提供所连接传感器及控制网络相关信息的单元",
+          "state": "t",
+          "hash": "7cd1f9dd",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#45",
+          "en": "Note 1 to entry: Systems considered as electronic control units include anti-lock braking system (ABS) and engine management system.",
+          "zh": "注 1：被视为电子控制单元的系统包括防抱死制动系统（ABS）和发动机管理系统。",
+          "state": "t",
+          "hash": "20b8b5af",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#46", "en": "**3.10**", "state": "s", "hash": "68777e00"},
+        {
+          "key": "3#47",
+          "en": "**functional unit**",
+          "zh": "**功能单元**（functional unit）",
+          "state": "t",
+          "hash": "e9a726bf",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#48",
+          "en": "set of functionally close or complementary diagnostic services (3.6)",
+          "zh": "一组功能相近或互补的诊断服务（3.6）",
+          "state": "t",
+          "hash": "f025a7c5",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#49", "en": "**3.11**", "state": "s", "hash": "bfd25412"},
+        {
+          "key": "3#50",
+          "en": "**local server**",
+          "zh": "**本地服务器**（local server）",
+          "state": "t",
+          "hash": "7996ec82",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#51",
+          "en": "server (3.18) that is connected to the same local network as the client (3.3) and is part of the same address space as the client",
+          "zh": "与客户端（3.3）连接在同一本地网络上、并与客户端处于同一地址空间的服务器（3.18）",
+          "state": "t",
+          "hash": "ad4e0ac8",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#52", "en": "**3.12**", "state": "s", "hash": "95320942"},
+        {
+          "key": "3#53",
+          "en": "**permanent DTC**",
+          "zh": "**永久 DTC**（permanent DTC）",
+          "state": "t",
+          "hash": "343e2e0a",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#54",
+          "en": "diagnostic trouble code (3.8) that remains in non-volatile memory, even after a clear DTC request, until other criteria (typically regulatory) are met (e.g. the appropriate monitors for each DTC have successfully passed)",
+          "zh": "即使收到清除 DTC 的请求，仍保存在非易失性存储器中，直到满足其他（通常为法规规定的）条件（例如每个 DTC 的相应监测项均已成功通过）为止的诊断故障码（3.8）",
+          "state": "t",
+          "hash": "57d42ee7",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#55",
+          "en": "Note 1 to entry: Refer to the relevant legislation for all necessary requirements.",
+          "zh": "注 1：全部必要要求参见相关法规。",
+          "state": "t",
+          "hash": "defb43bf",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#56", "en": "**3.13**", "state": "s", "hash": "e112bb55"},
+        {
+          "key": "3#57",
+          "en": "**record**",
+          "zh": "**记录**（record）",
+          "state": "t",
+          "hash": "97b77e80",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#58",
+          "en": "one or more diagnostic data (3.5) elements that are referred to together by a single means of identification",
+          "zh": "通过同一标识手段共同引用的一个或多个诊断数据（3.5）元素",
+          "state": "t",
+          "hash": "a86fd949",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#59",
+          "en": "Note 1 to entry: A snapshot including various input/output data and trouble codes is an example of a record.",
+          "zh": "注 1：包含若干输入/输出数据和故障码的快照即是一种记录。",
+          "state": "t",
+          "hash": "910779d6",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#60", "en": "**3.14**", "state": "s", "hash": "053ec417"},
+        {
+          "key": "3#61",
+          "en": "remote server",
+          "zh": "**远程服务器**（remote server）",
+          "state": "t",
+          "hash": "58712df3",
+          "file": "00-front-1-6.md"
+        },
+        {"page": 16},
+        {
+          "key": "3#63",
+          "en": "server (3.18) that is not directly connected to the main diagnostic network",
+          "zh": "不直接连接到主诊断网络的服务器（3.18）",
+          "state": "t",
+          "hash": "d62f70b0",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#64",
+          "en": "Note 1 to entry: A remote server is identified by means of a remote address. Remote addresses represent an own address space that is independent from the addresses on the main network.",
+          "zh": "注 1：远程服务器通过远程地址标识。远程地址构成独立于主网络地址的自有地址空间。",
+          "state": "t",
+          "hash": "1e373a76",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#65",
+          "en": "Note 2 to entry: A remote server is reached via a local server (3.11) on the main network. Each local server on the main network can act as a gate to one independent set of remote servers. A pair of addresses therefore always identifies a remote server: one local address that identifies the gate to the remote network and one remote address identifying the remote server itself.",
+          "zh": "注 2：远程服务器经由主网络上的本地服务器（3.11）访问。主网络上的每个本地服务器都可作为通往一组独立远程服务器的网关。因此，一个远程服务器始终由一对地址标识：一个本地地址，标识通往远程网络的网关；一个远程地址，标识远程服务器本身。",
+          "state": "t",
+          "hash": "9a049bd4",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#66", "en": "**3.15**", "state": "s", "hash": "3beeb407"},
+        {
+          "key": "3#67",
+          "en": "**remote client**",
+          "zh": "**远程客户端**（remote client）",
+          "state": "t",
+          "hash": "65b657f4",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#68",
+          "en": "client (3.3) that is not directly connected to the main diagnostic network",
+          "zh": "不直接连接到主诊断网络的客户端（3.3）",
+          "state": "t",
+          "hash": "c0fe66ce",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#69",
+          "en": "Note 1 to entry: A remote client is identified by means of a remote address.",
+          "zh": "注 1：远程客户端通过远程地址标识。",
+          "state": "t",
+          "hash": "6eb72b99",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#70",
+          "en": "Note 2 to entry: Remote addresses represent an own address space that is independent from the addresses on the main network.",
+          "zh": "注 2：远程地址构成独立于主网络地址的自有地址空间。",
+          "state": "t",
+          "hash": "384f74a8",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#71", "en": "**3.16**", "state": "s", "hash": "a1883df3"},
+        {
+          "key": "3#72",
+          "en": "**reprogramming software**",
+          "zh": "**重编程软件**（reprogramming software）",
+          "state": "t",
+          "hash": "f03d145b",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#73",
+          "en": "part of the boot software (3.2) that allows for reprogramming of the electronic control unit (3.9)",
+          "zh": "引导软件（3.2）中用于对电子控制单元（3.9）重新编程的部分",
+          "state": "t",
+          "hash": "4a4a8ce4",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#74", "en": "**3.17**", "state": "s", "hash": "c836c056"},
+        {
+          "key": "3#75",
+          "en": "**security**",
+          "zh": "**安保**（security）",
+          "state": "t",
+          "hash": "eea4ea0b",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#76",
+          "en": "mechanism for protecting vehicle modules from \"unauthorized\" intrusion through a vehicle diagnostic data (3.5) link",
+          "zh": "防止车辆模块经由车辆诊断数据（3.5）链路遭受“未授权”入侵的机制",
+          "state": "t",
+          "hash": "08bedc02",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#77", "en": "**3.18**", "state": "s", "hash": "9219b0fa"},
+        {
+          "key": "3#78",
+          "en": "**server**",
+          "zh": "**服务器**（server）",
+          "state": "t",
+          "hash": "d3c7a723",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#79",
+          "en": "function that is part of an electronic control unit (3.9) and that provides the diagnostic services (3.6)",
+          "zh": "作为电子控制单元（3.9）的一部分、提供诊断服务（3.6）的功能",
+          "state": "t",
+          "hash": "82144210",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#80",
+          "en": "Note 1 to entry: This document differentiates between the server (i.e. the function) and the electronic control unit to ensure independence from implementation.",
+          "zh": "注 1：本文件区分服务器（即功能）与电子控制单元，以保证与具体实现无关。",
+          "state": "t",
+          "hash": "6b238f89",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#81", "en": "**3.19**", "state": "s", "hash": "7b517e4c"},
+        {
+          "key": "3#82",
+          "en": "**supported DTC**",
+          "zh": "**受支持的 DTC**（supported DTC）",
+          "state": "t",
+          "hash": "b631d28d",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#83",
+          "en": "diagnostic trouble code (3.8) which is currently configured/calibrated and enabled to execute under predefined vehicle conditions.",
+          "zh": "当前已配置/标定、并已使能在预定车辆条件下运行的诊断故障码（3.8）。",
+          "state": "t",
+          "hash": "35040d30",
+          "file": "00-front-1-6.md"
+        },
+        {"key": "3#84", "en": "**3.20**", "state": "s", "hash": "f22e650f"},
+        {
+          "key": "3#85",
+          "en": "**tester**",
+          "zh": "**测试设备**（tester）",
+          "state": "t",
+          "hash": "74b2b329",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#86",
+          "en": "system that controls functions such as test, inspection, monitoring, or diagnosis of an on-vehicle electronic control unit (3.9) and can be dedicated to a specific type of operator (e.g. an off-board scan tool dedicated to garage mechanics, an off-board test tool dedicated to assembly plants, or an on-board tester)",
+          "zh": "控制车上电子控制单元（3.9）的测试、检查、监测或诊断等功能的系统，可专供某类操作人员使用（例如供修理厂技师使用的非车载诊断仪、供装配厂使用的非车载测试工具，或车载测试设备）",
+          "state": "t",
+          "hash": "ccc269e6",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "3#87",
+          "en": "Note 1 to entry: The tester is also referenced as the client (3.3).",
+          "zh": "注 1：测试设备也称为客户端（3.3）。",
+          "state": "t",
+          "hash": "d53119b5",
+          "file": "00-front-1-6.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "root": "back:bibliography",
+  "nodes": [
+    {
+      "id": "back:bibliography",
+      "num": "",
+      "title": "Bibliography",
+      "titleZh": "参考文献",
+      "page": 476,
+      "kind": "back",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 476},
+        {
+          "key": "back:bibliography#1",
+          "en": "[1] ISO 4092:1988/Cor.1:1991, Road vehicles — Diagnostic systems for motor vehicles — Vocabulary — Technical Corrigendum 1",
+          "zh": "[1] ISO 4092:1988/Cor.1:1991，道路车辆——机动车辆诊断系统——词汇——技术勘误 1",
+          "state": "t",
+          "hash": "e1ec5c1c",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#2",
+          "en": "[2] ISO/IEC 7498-1, Information technology — Open Systems Interconnection — Basic Reference Model: The Basic Model",
+          "zh": "[2] ISO/IEC 7498-1，信息技术——开放系统互连——基本参考模型：基本模型",
+          "state": "t",
+          "hash": "46fc40e5",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#3",
+          "en": "[3] ISO/IEC 7618-8:2006, Identification cards — Integrated circuit cards",
+          "zh": "[3] ISO/IEC 7618-8:2006，识别卡——集成电路卡",
+          "state": "t",
+          "hash": "0be8a553",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#4",
+          "en": "[4] ISO/TR 8509:1987, Information processing systems — Open Systems Interconnection — Service conventions",
+          "zh": "[4] ISO/TR 8509:1987，信息处理系统——开放系统互连——服务约定",
+          "state": "t",
+          "hash": "b82c0a9d",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#5",
+          "en": "[5] ISO/IEC 9798-2, IT Security techniques — Entity authentication — Part 2: Mechanisms using authenticated encryption",
+          "zh": "[5] ISO/IEC 9798-2，IT 安全技术——实体鉴别——第 2 部分：采用认证加密的机制",
+          "state": "t",
+          "hash": "990d674d",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#6",
+          "en": "[6] ISO/IEC 9798-3, IT Security techniques — Entity authentication — Part 3: Mechanisms using digital signature techniques",
+          "zh": "[6] ISO/IEC 9798-3，IT 安全技术——实体鉴别——第 3 部分：采用数字签名技术的机制",
+          "state": "t",
+          "hash": "3d483099",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#7",
+          "en": "[7] ISO/IEC 9798-4, Information technology — Security techniques — Entity authentication — Part 4: Mechanisms using a cryptographic check function",
+          "zh": "[7] ISO/IEC 9798-4，信息技术——安全技术——实体鉴别——第 4 部分：采用密码校验函数的机制",
+          "state": "t",
+          "hash": "e6036215",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#8",
+          "en": "[8] ISO/IEC 10731, Information technology — Open Systems Interconnection — Basic Reference Model — Conventions for the definition of OSI services",
+          "zh": "[8] ISO/IEC 10731，信息技术——开放系统互连——基本参考模型——OSI 服务定义约定",
+          "state": "t",
+          "hash": "f62537ba",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#9",
+          "en": "[9] ISO 11992-4, Road vehicles — Interchange of digital information on electrical connections between towing and towed vehicles — Part 4: Diagnostics",
+          "zh": "[9] ISO 11992-4，道路车辆——牵引车与被牵引车之间电气连接上的数字信息交换——第 4 部分：诊断",
+          "state": "t",
+          "hash": "f7f4ca2b",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#10",
+          "en": "[10] ISO 14229-3, Road vehicles — Unified diagnostic services (UDS) — Part 3: Unified diagnostic services on CAN implementation (UDSonCAN)",
+          "zh": "[10] ISO 14229-3，道路车辆——统一诊断服务（UDS）——第 3 部分：在 CAN 上实现统一诊断服务（UDSonCAN）",
+          "state": "t",
+          "hash": "1d7437e6",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#11",
+          "en": "[11] ISO 14229-4, Road vehicles — Unified diagnostic services (UDS) — Part 4: Unified diagnostic services on FlexRay implementation (UDSonFR)",
+          "zh": "[11] ISO 14229-4，道路车辆——统一诊断服务（UDS）——第 4 部分：在 FlexRay 上实现统一诊断服务（UDSonFR）",
+          "state": "t",
+          "hash": "4746d741",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#12",
+          "en": "[12] ISO 14229-5, Road vehicles — Unified diagnostic services (UDS) — Part 5: Unified diagnostic services on Internet Protocol implementation (UDSonIP)",
+          "zh": "[12] ISO 14229-5，道路车辆——统一诊断服务（UDS）——第 5 部分：在互联网协议上实现统一诊断服务（UDSonIP）",
+          "state": "t",
+          "hash": "ddf1e8fc",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#13",
+          "en": "[13] ISO 14229-6, Road vehicles — Unified diagnostic services (UDS) — Part 6: Unified diagnostic services on K-Line implementation (UDSonK-Line)",
+          "zh": "[13] ISO 14229-6，道路车辆——统一诊断服务（UDS）——第 6 部分：在 K 线上实现统一诊断服务（UDSonK-Line）",
+          "state": "t",
+          "hash": "1155459a",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#14",
+          "en": "[14] ISO 14229-7, Road vehicles — Unified diagnostic services (UDS) — Part 7: UDS on local interconnect network (UDSonLIN)",
+          "zh": "[14] ISO 14229-7，道路车辆——统一诊断服务（UDS）——第 7 部分：在局域互联网络上实现 UDS（UDSonLIN）",
+          "state": "t",
+          "hash": "a95aa362",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#15",
+          "en": "[15] ISO 14229-8, Road vehicles — Unified diagnostic services (UDS) — Part 8: Unified diagnostic services on clock extension peripheral interface implementation (UDSonCXPI)",
+          "zh": "[15] ISO 14229-8，道路车辆——统一诊断服务（UDS）——第 8 部分：在时钟扩展外设接口上实现统一诊断服务（UDSonCXPI）",
+          "state": "t",
+          "hash": "64dcb2ea",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#16",
+          "en": "[16] ISO 15031-2, Road vehicles — Communication between vehicle and external equipment for emissions-related diagnostics — Part 2: Guidance on terms, definitions, abbreviations and acronyms",
+          "zh": "[16] ISO 15031-2，道路车辆——车辆与外部设备之间排放相关诊断的通信——第 2 部分：术语、定义、缩略语和首字母缩略词指南",
+          "state": "t",
+          "hash": "2b888dc2",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#17",
+          "en": "[17] ISO 15031-6, Road vehicles — Communication between vehicle and external equipment for emissions-related diagnostics — Part 6: Diagnostic trouble code definitions",
+          "zh": "[17] ISO 15031-6，道路车辆——车辆与外部设备之间排放相关诊断的通信——第 6 部分：诊断故障码定义",
+          "state": "t",
+          "hash": "9dbce18e",
+          "file": "annex-D-J_front_back.md"
+        },
+        {"page": 477},
+        {
+          "key": "back:bibliography#19",
+          "en": "[18] ISO 15765-4, Road vehicles — Diagnostic communication over Controller Area Network (DoCAN) — Part 4: Requirements for emissions-related systems",
+          "zh": "[18] ISO 15765-4，道路车辆——基于控制器局域网的诊断通信（DoCAN）——第 4 部分：排放相关系统的要求",
+          "state": "t",
+          "hash": "c420965b",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#20",
+          "en": "[19] ISO 22901-1, Road vehicles — Open diagnostic data exchange (ODX) — Part 1: Data model specification",
+          "zh": "[19] ISO 22901-1，道路车辆——开放式诊断数据交换（ODX）——第 1 部分：数据模型规范",
+          "state": "t",
+          "hash": "a7acb4ad",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#21",
+          "en": "[20] ISO 26021-2, Road vehicles — End-of-life activation of on-board pyrotechnic devices — Part 2: Communication requirements",
+          "zh": "[20] ISO 26021-2，道路车辆——车载烟火装置的报废激活——第 2 部分：通信要求",
+          "state": "t",
+          "hash": "228e44ba",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#22",
+          "en": "[21] ISO 27145-2, Road vehicles — Implementation of World-Wide Harmonized On-Board Diagnostics (VOBD) communication requirements — Part 2: Common data dictionary",
+          "zh": "[21] ISO 27145-2，道路车辆——全球统一车载诊断（VOBD）通信要求的实施——第 2 部分：通用数据字典",
+          "state": "t",
+          "hash": "ab7f9277",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#23",
+          "en": "[22] ISO 27145-3, Road vehicles — Implementation of World-Wide Harmonized On-Board Diagnostics (VOBD) communication requirements — Part 3: Common message dictionary",
+          "zh": "[22] ISO 27145-3，道路车辆——全球统一车载诊断（VOBD）通信要求的实施——第 3 部分：通用消息字典",
+          "state": "t",
+          "hash": "b846947c",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#24",
+          "en": "[23] SAE J1939:2011, Serial Control and Communications Heavy Duty Vehicle Network — Top Level Document",
+          "zh": "[23] SAE J1939:2011，重型车辆串行控制与通信网络——顶层文件",
+          "state": "t",
+          "hash": "d2c73f87",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#25",
+          "en": "[24] SAE J1939-73:2010, Application Layer — Diagnostics",
+          "zh": "[24] SAE J1939-73:2010，应用层——诊断",
+          "state": "t",
+          "hash": "eb1f5d94",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#26",
+          "en": "[25] ISO 10681-2, Road vehicles — Communication on FlexRay — Part 2: Communication layer services",
+          "zh": "[25] ISO 10681-2，道路车辆——基于 FlexRay 的通信——第 2 部分：通信层服务",
+          "state": "t",
+          "hash": "0fe075ba",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#27",
+          "en": "[26] ISO 11898-1, Road vehicles — Controller area network (CAN) — Part 1: Data link layer and physical signalling",
+          "zh": "[26] ISO 11898-1，道路车辆——控制器局域网（CAN）——第 1 部分：数据链路层和物理信令",
+          "state": "t",
+          "hash": "36038d16",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#28",
+          "en": "[27] ISO 11898-2, Road vehicles — Controller area network (CAN) — Part 2: High-speed medium access unit",
+          "zh": "[27] ISO 11898-2，道路车辆——控制器局域网（CAN）——第 2 部分：高速媒体访问单元",
+          "state": "t",
+          "hash": "41af6eea",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#29",
+          "en": "[28] ISO 13400-2, Road vehicles — Diagnostic communication over Internet Protocol (DoIP) — Part 2: Transport protocol and network layer services",
+          "zh": "[28] ISO 13400-2，道路车辆——基于互联网协议的诊断通信（DoIP）——第 2 部分：传输协议与网络层服务",
+          "state": "t",
+          "hash": "bbdb17f3",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#30",
+          "en": "[29] ISO 13400-3, Road vehicles — Diagnostic communication over Internet Protocol (DoIP) — Part 3: Wired vehicle interface based on IEEE 802.3",
+          "zh": "[29] ISO 13400-3，道路车辆——基于互联网协议的诊断通信（DoIP）——第 3 部分：基于 IEEE 802.3 的有线车辆接口",
+          "state": "t",
+          "hash": "baf3cb12",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#31",
+          "en": "[30] ISO 14230-1, Road vehicles — Diagnostic communication over K-Line (DoK-Line) — Part 1: Physical layer",
+          "zh": "[30] ISO 14230-1，道路车辆——基于 K 线的诊断通信（DoK-Line）——第 1 部分：物理层",
+          "state": "t",
+          "hash": "83420135",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#32",
+          "en": "[31] ISO 14230-2, Road vehicles — Diagnostic communication over K-Line (DoK-Line) — Part 2: Data link layer",
+          "zh": "[31] ISO 14230-2，道路车辆——基于 K 线的诊断通信（DoK-Line）——第 2 部分：数据链路层",
+          "state": "t",
+          "hash": "8faa09b3",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#33",
+          "en": "[32] ISO 15031-4, Road vehicles — Communication between vehicle and external equipment for emissions-related diagnostics — Part 4: External test equipment",
+          "zh": "[32] ISO 15031-4，道路车辆——车辆与外部设备之间排放相关诊断的通信——第 4 部分：外部测试设备",
+          "state": "t",
+          "hash": "1e74d895",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#34",
+          "en": "[33] ISO 15031-5, Road vehicles — Communication between vehicle and external equipment for emissions-related diagnostics — Part 5: Emissions-related diagnostic services",
+          "zh": "[33] ISO 15031-5，道路车辆——车辆与外部设备之间排放相关诊断的通信——第 5 部分：排放相关诊断服务",
+          "state": "t",
+          "hash": "effe8d4e",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#35",
+          "en": "[34] ISO 15765-2, Road vehicles — Diagnostic communication over Controller Area Network (DoCAN) — Part 2: Transport protocol and network layer services",
+          "zh": "[34] ISO 15765-2，道路车辆——基于控制器局域网的诊断通信（DoCAN）——第 2 部分：传输协议与网络层服务",
+          "state": "t",
+          "hash": "756c2692",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#36",
+          "en": "[35] ISO 16844-7, Road vehicles — Tachograph systems — Part 7: Parameters",
+          "zh": "[35] ISO 16844-7，道路车辆——行车记录仪系统——第 7 部分：参数",
+          "state": "t",
+          "hash": "945c6b0d",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#37",
+          "en": "[36] ISO 17458-2, Road vehicles — FlexRay communications system — Part 2: Data link layer specification",
+          "zh": "[36] ISO 17458-2，道路车辆——FlexRay 通信系统——第 2 部分：数据链路层规范",
+          "state": "t",
+          "hash": "5305efc7",
+          "file": "annex-D-J_front_back.md"
+        },
+        {"page": 478},
+        {
+          "key": "back:bibliography#39",
+          "en": "[37] ISO 17458-4, Road vehicles — FlexRay communications system — Part 4: Electrical physical layer specification",
+          "zh": "[37] ISO 17458-4，道路车辆——FlexRay 通信系统——第 4 部分：电气物理层规范",
+          "state": "t",
+          "hash": "b3abaa9c",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#40",
+          "en": "[38] ISO 17987-2, Road vehicles — Local Interconnect Network (LIN) — Part 2: Transport protocol and network layer services",
+          "zh": "[38] ISO 17987-2，道路车辆——局域互联网络（LIN）——第 2 部分：传输协议与网络层服务",
+          "state": "t",
+          "hash": "7f56f5da",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#41",
+          "en": "[39] ISO 17987-3, Road vehicles — Local Interconnect Network (LIN) — Part 3: Protocol specification",
+          "zh": "[39] ISO 17987-3，道路车辆——局域互联网络（LIN）——第 3 部分：协议规范",
+          "state": "t",
+          "hash": "ed118e52",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#42",
+          "en": "[40] ISO 17987-4, Road vehicles — Local Interconnect Network (LIN) — Part 4: Electrical physical layer (EPL) specification 12 V/24 V",
+          "zh": "[40] ISO 17987-4，道路车辆——局域互联网络（LIN）——第 4 部分：12 V/24 V 电气物理层（EPL）规范",
+          "state": "t",
+          "hash": "986a86cc",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#43",
+          "en": "[41] ISO 20794-3, Road vehicles — Clock extension peripheral interface (CXPI) — Part 3: Transport and network layer",
+          "zh": "[41] ISO 20794-3，道路车辆——时钟扩展外设接口（CXPI）——第 3 部分：传输层与网络层",
+          "state": "t",
+          "hash": "a21a7ce6",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#44",
+          "en": "[42] ISO 20794-4, Road vehicles — Clock extension peripheral interface (CXPI) — Part 4: Data link layer and physical layer",
+          "zh": "[42] ISO 20794-4，道路车辆——时钟扩展外设接口（CXPI）——第 4 部分：数据链路层与物理层",
+          "state": "t",
+          "hash": "d8e0318e",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#45",
+          "en": "[43] ISO 26021-2, Road vehicles — End-of-life activation of on-board pyrotechnic devices — Part 2: Communication requirements",
+          "zh": "[43] ISO 26021-2，道路车辆——车载烟火装置的报废激活——第 2 部分：通信要求",
+          "state": "t",
+          "hash": "222c3490",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#46",
+          "en": "[44] ISO 27145-4, Road vehicles — Implementation of World-Wide Harmonized On-Board Diagnostics (WWH-OBD) communication requirements — Part 4: Connection between vehicle and test equipment",
+          "zh": "[44] ISO 27145-4，道路车辆——全球统一车载诊断（WWH-OBD）通信要求的实施——第 4 部分：车辆与测试设备之间的连接",
+          "state": "t",
+          "hash": "c1e1b4dd",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#47",
+          "en": "[45] IEEE 802.3, IEEE Standard for Ethernet",
+          "zh": "[45] IEEE 802.3，IEEE 以太网标准",
+          "state": "t",
+          "hash": "feedfb0f",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#48",
+          "en": "[46] SAE J1978, OBD II Scan Tool — Equivalent to ISO/DIS 15031-4:December 14, 2001",
+          "zh": "[46] SAE J1978，OBD II 扫描工具——等同于 ISO/DIS 15031-4（2001 年 12 月 14 日）",
+          "state": "t",
+          "hash": "7a5810b8",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#49",
+          "en": "[47] SAE J1979, E/E Diagnostic Test Modes",
+          "zh": "[47] SAE J1979，电气/电子诊断测试模式",
+          "state": "t",
+          "hash": "209ce7ae",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#50",
+          "en": "[48] SAE J1979-2, Compliant OBDII Scan Tool",
+          "zh": "[48] SAE J1979-2，合规的 OBD II 扫描工具",
+          "state": "t",
+          "hash": "3ed5a918",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#51",
+          "en": "[49] SAE J1979-DA, Digital Annex of E/E Diagnostic Test Modes",
+          "zh": "[49] SAE J1979-DA，电气/电子诊断测试模式数字附录",
+          "state": "t",
+          "hash": "f8f7591e",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#52",
+          "en": "[50] SAE J2012, Diagnostic Trouble Code Definitions",
+          "zh": "[50] SAE J2012，诊断故障码定义",
+          "state": "t",
+          "hash": "4198bb81",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#53",
+          "en": "[51] SAE J2534, Recommended Practice for Pass-Thru Vehicle Programming (STABILIZED Jul 2019)",
+          "zh": "[51] SAE J2534，直通式车辆编程推荐规程（2019 年 7 月起为 STABILIZED 状态）",
+          "state": "t",
+          "hash": "5d6a7997",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "back:bibliography#54",
+          "en": "[52] ISO 15765-5, Road vehicles — Diagnostic communication over Controller Area Network (DoCAN) — Part 5: Specification for an in-vehicle network connected to the diagnostic link connector",
+          "zh": "[52] ISO 15765-5，道路车辆——基于控制器局域网的诊断通信（DoCAN）——第 5 部分：连接到诊断链路连接器的车载网络规范",
+          "state": "t",
+          "hash": "b1c313ea",
+          "file": "annex-D-J_front_back.md"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ export interface SpecNode {
   parent: string | null;
   level: number;
   children: string[];
+  /** Body blocks in source order (index = block k); page markers are `<div class="pg" data-page="N"></div>`. */
+  blocks: string[];
   md: string;
 }
 
@@ -109,16 +111,48 @@ export type HexMode = "iso" | "0x";
 export type Lang = "en" | "zh" | "bi";
 
 export interface ZhData {
-  source: string;
   titles: Record<string, string>;
   captions: Record<string, string>; // caption anchor → Chinese title
   terms: Record<string, { name: string; def: string }>;
   nrcs: Record<string, string>;
   blocks: Record<string, Record<string, string>>; // node → block index → Chinese Markdown
-  files?: string[]; // translation-memory files under viewer/i18n/zh/blocks/
-  /** node → block index → [source hash, files index (-1 = none), reviewed tag, state t|s|u|x] */
-  blockInfo?: Record<string, Record<string, [string, number, string, string]>>;
+  /** node → block index → [source hash, translation-memory file under viewer/i18n/zh/blocks/, reviewed tag, state t|s|u|x] */
+  blockInfo: Record<string, Record<string, [string, string | null, string, BlockMeta["state"]]>>;
   stats: Record<string, number>;
+}
+
+/** Text stored in the dataset files: a string, or a list of lines when it contains line breaks. */
+export type StoredText = string | string[];
+
+/** One entry of a node's "blocks" in viewer/public/data/<stem>/clauses/*.json. */
+export type StoredBlock =
+  | { page: number }
+  | {
+      key: string;
+      en: StoredText;
+      zh?: StoredText;
+      state?: "t" | "s" | "u" | "x";
+      hash?: string;
+      file?: string;
+      reviewed?: string;
+      captionsZh?: Record<string, string>;
+    };
+
+export interface StoredNode extends Omit<SpecNode, "blocks" | "md"> {
+  titleZh?: string;
+  blocks: StoredBlock[];
+}
+
+/** viewer/public/data/<stem>/index.json */
+export interface StoredIndex {
+  format: number;
+  meta: SpecData["meta"];
+  zh?: { memory: string; stats: Record<string, number> };
+  chapters: { root: string; file: string; nodes: number }[];
+  captions: (Caption & { titleZh?: string })[];
+  services: Service[];
+  nrcs: (Nrc & { nameZh?: string })[];
+  terms: (Term & { nameZh?: string; defZh?: string })[];
 }
 
 export interface BlockMeta {

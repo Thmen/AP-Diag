@@ -1,0 +1,44 @@
+{
+  "root": "F",
+  "nodes": [
+    {
+      "id": "F",
+      "num": "Annex F",
+      "title": "(normative) Routine functional unit data-parameter definitions",
+      "titleZh": "（规范性）例程功能单元数据参数定义",
+      "page": 457,
+      "kind": "annex",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 457},
+        {
+          "key": "F#1",
+          "en": "**Routine functional unit data-parameter definitions**",
+          "zh": "**例程功能单元数据参数定义**",
+          "state": "t",
+          "hash": "543d2428",
+          "file": "F.md"
+        },
+        {
+          "key": "F#2",
+          "en": [
+            "Table F.1 specifies the routineIdentifier.  ",
+            "<p class=\"caption\" id=\"tbl-F-1\">Table F.1 — routineIdentifier definition</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0000₁₆ to 00FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">ISOSAEReservedThis value shall be reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0100₁₆ - 01FF₁₆</td><td colspan=\"1\" rowspan=\"1\">TachographTestIdsThis range of values is reserved to represent Tachograph test result values.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">TACHORI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0200₁₆ to DFFF₁₆ </td><td colspan=\"1\" rowspan=\"1\">vehicleManufacturerSpecificThis range of values is reserved for vehicle manufacturer specific use.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">VMS_</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E000₁₆ E1FF₁₆</td><td colspan=\"1\" rowspan=\"1\">OBDTestIdsThis range of values is reserved to represent OBD/EOBD test result values.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">OBDRI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E200₁₆</td><td colspan=\"1\" rowspan=\"1\">Execute SPLThis value shall be used to convert a program module to an executable form</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">EXSPLRI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E201₁₆</td><td colspan=\"1\" rowspan=\"1\">DeployLoopRoutineIDThis value shall be used to initiate the deployment of the previously selected ignition loop.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">DLRI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E202₁₆ to E2FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SafetySystemRoutineIDsThis range of values shall be reserved by this document for future definition of routines implemented by safety related systems.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">SASRI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> E300₁₆ to EFFF₁₆ </td><td colspan=\"1\" rowspan=\"1\">ISOSAEReservedThis value shall be reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">F000₁₆ - FEFF₁₆</td><td colspan=\"1\" rowspan=\"1\">systemSupplierSpecificThis range of values is reserved for system supplier specific use.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">SSS_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> FF00₁₆ </td><td colspan=\"1\" rowspan=\"1\">eraseMemoryThis value shall be used to start the server's memory erase routine. The Control option and status record format shall be ECU specific and defined by the vehicle manufacturer.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">EM_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> FF01₁₆ </td><td colspan=\"1\" rowspan=\"1\">checkProgrammingDependenciesThis value shall be used to check the server's memory programming dependencies. The Control option and status record format shall be ECU specific and defined by the vehicle manufacturer.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">CPD_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> FF02₁₆ to FFFF₁₆ </td><td colspan=\"1\" rowspan=\"1\">ISOSAEReservedThis value shall be reserved by this document for future definition.NOTE  FF02₁₆ was formerly used for eraseMirrorMemoryDTCs.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
+          ],
+          "zh": [
+            "表 F.1 规定了 routineIdentifier。  ",
+            "<p class=\"caption\" id=\"tbl-F-1\">Table F.1 — routineIdentifier definition</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0000₁₆ 至 00FF₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>本文件应保留该取值，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0100₁₆ - 01FF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>TachographTestIds</b><br>该取值范围保留用于表示行驶记录仪（Tachograph）测试结果值。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">TACHORI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0200₁₆ 至 DFFF₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>vehicleManufacturerSpecific</b><br>该取值范围保留给车辆制造商专用。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">VMS_</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E000₁₆ - E1FF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>OBDTestIds</b><br>该取值范围保留用于表示 OBD/EOBD 测试结果值。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">OBDRI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E200₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Execute SPL</b><br>该值应用于将程序模块转换为可执行形式</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">EXSPLRI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E201₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>DeployLoopRoutineID</b><br>该值应用于启动对先前所选点火回路的展开（起爆）。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">DLRI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E202₁₆ 至 E2FF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SafetySystemRoutineIDs</b><br>本文件应保留该取值范围，供将来定义由安全相关系统实现的例程。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">SASRI_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> E300₁₆ 至 EFFF₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>本文件应保留该取值，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">F000₁₆ - FEFF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>systemSupplierSpecific</b><br>该取值范围保留给系统供应商专用。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">SSS_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> FF00₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>eraseMemory</b><br>该值应用于启动服务器的存储器擦除例程。控制选项和状态记录的格式应为 ECU 专用，并由车辆制造商定义。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">EM_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> FF01₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>checkProgrammingDependencies</b><br>该值应用于检查服务器的存储器编程依赖关系。控制选项和状态记录的格式应为 ECU 专用，并由车辆制造商定义。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">CPD_</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> FF02₁₆ 至 FFFF₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>本文件应保留该取值，供将来定义。<br>注：FF02₁₆ 以前用于 eraseMirrorMemoryDTCs。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "40084f70",
+          "file": "F.md",
+          "captionsZh": {"tbl-F-1": "routineIdentifier 定义"}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1349 @@
+{
+  "root": "D",
+  "nodes": [
+    {
+      "id": "D",
+      "num": "Annex D",
+      "title": "(normative) Stored data transmission functional unit data-parameter definitions",
+      "titleZh": "（规范性）存储数据传输功能单元数据参数定义",
+      "page": 434,
+      "kind": "annex",
+      "parent": null,
+      "level": 0,
+      "children": ["D.1", "D.2", "D.3", "D.4", "D.5", "D.6", "D.7", "D.8"],
+      "blocks": [
+        {"page": 434},
+        {
+          "key": "D#1",
+          "en": "**Stored data transmission functional unit data-parameter definitions**",
+          "zh": "**存储数据传输功能单元数据参数定义**",
+          "state": "t",
+          "hash": "30822b7b",
+          "file": "D.md"
+        }
+      ]
+    },
+    {
+      "id": "D.1",
+      "num": "D.1",
+      "title": "groupOfDTC parameter definition",
+      "titleZh": "groupOfDTC 参数定义",
+      "page": 434,
+      "kind": "clause",
+      "parent": "D",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 434},
+        {
+          "key": "D.1#1",
+          "en": "<a class=\"xref\" data-ref=\"table:D.1\">Table D.1</a> provides group of DTC definitions.",
+          "zh": "<a class=\"xref\" data-ref=\"table:D.1\">表 D.1</a> 给出了 DTC 组定义。",
+          "state": "t",
+          "hash": "36f90bb5",
+          "file": "D.md"
+        },
+        {
+          "key": "D.1#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-1\">Table D.1 — Definition of groupOfDTC and range of DTC numbers</p>",
+            "<table><tr><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>000000160000FF16</td><td rowspan=1 colspan=1>This range of values is reserved for future legislative requirements.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>RFLU</td></tr><tr><td rowspan=8 colspan=1>tobedeterminedbyvehiclemanufacturer</td><td rowspan=1 colspan=1>Powertrain Group: engine and transmission</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>PG</td></tr><tr><td rowspan=1 colspan=1>Powertrain DTCs</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>PDTC_</td></tr><tr><td rowspan=1 colspan=1>Chassis Group</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>CG</td></tr><tr><td rowspan=1 colspan=1>Chassis DTCs</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>CDTC_</td></tr><tr><td rowspan=1 colspan=1>Body Group</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>BG</td></tr><tr><td rowspan=1 colspan=1>Body DTCs</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>BDTC_</td></tr><tr><td rowspan=1 colspan=1>Network Communication Group</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>NCG</td></tr><tr><td rowspan=1 colspan=1>Network Communication DTCs</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>NCDTC_</td></tr><tr><td rowspan=1 colspan=1>FFFF0016FFFFFE16</td><td rowspan=1 colspan=1>The lower byte shall always be the FunctionalGroupIdentifier as defined in <a class=\"xref\" data-ref=\"table:D.15\">Table D.15</a>. For example, a value of FFFF33₁₆ shall equal the EmissionsGroup and a value of FFFFD0₁₆ shall equal the Safety Group.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>FGID_</td></tr><tr><td rowspan=1 colspan=1>FFFFFF₁₆</td><td rowspan=1 colspan=1>All Groups (all DTCs)</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>AG</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-1\">Table D.1 — Definition of groupOfDTC and range of DTC numbers</p>",
+            "<table><tr><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>000000₁₆ 至 0000FF₁₆</td><td rowspan=1 colspan=1>该取值范围保留给将来的法规要求。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>RFLU</td></tr><tr><td rowspan=8 colspan=1>由车辆制造商确定</td><td rowspan=1 colspan=1>动力总成组：发动机和变速器</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>PG</td></tr><tr><td rowspan=1 colspan=1>动力总成 DTC</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>PDTC_</td></tr><tr><td rowspan=1 colspan=1>底盘组</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>CG</td></tr><tr><td rowspan=1 colspan=1>底盘 DTC</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>CDTC_</td></tr><tr><td rowspan=1 colspan=1>车身组</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>BG</td></tr><tr><td rowspan=1 colspan=1>车身 DTC</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>BDTC_</td></tr><tr><td rowspan=1 colspan=1>网络通信组</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>NCG</td></tr><tr><td rowspan=1 colspan=1>网络通信 DTC</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>NCDTC_</td></tr><tr><td rowspan=1 colspan=1>FFFF00₁₆ 至 FFFFFE₁₆</td><td rowspan=1 colspan=1>低字节应始终为<a class=\"xref\" data-ref=\"table:D.15\">表 D.15</a> 所定义的 FunctionalGroupIdentifier。例如，值 FFFF33₁₆ 应等同于排放组（EmissionsGroup），值 FFFFD0₁₆ 应等同于安全组（Safety Group）。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>FGID_</td></tr><tr><td rowspan=1 colspan=1>FFFFFF₁₆</td><td rowspan=1 colspan=1>所有组（所有 DTC）</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>AG</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "2c489dcd",
+          "file": "D.md"
+        }
+      ]
+    },
+    {
+      "id": "D.2",
+      "num": "D.2",
+      "title": "DTCStatusMask and statusOfDTC bit definitions",
+      "titleZh": "DTCStatusMask 与 statusOfDTC 位定义",
+      "page": 434,
+      "kind": "clause",
+      "parent": "D",
+      "level": 1,
+      "children": ["D.2.1", "D.2.2", "D.2.3", "D.2.4"],
+      "blocks": [
+        {"key": "D.2#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "D.md"}
+      ]
+    },
+    {
+      "id": "D.2.1",
+      "num": "D.2.1",
+      "title": "Convention and definition",
+      "titleZh": "约定与定义",
+      "page": 434,
+      "kind": "clause",
+      "parent": "D.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 434},
+        {
+          "key": "D.2.1#1",
+          "en": "This subclause specifies the mapping of the DTCStatusMask/statusOfDTC parameters used with the ReadDTCInformation service. Every server shall adhere to the convention for storing bit-packed DTC status information as defined in the table below. Actual usage of the bit-fields shall be defined in the implementation standards.",
+          "zh": "本条规定与 ReadDTCInformation 服务一同使用的 DTCStatusMask/statusOfDTC 参数的映射。每个服务器都应遵守下表所定义的、按位打包存储 DTC 状态信息的约定。各位域的实际用法应在实施标准中定义。",
+          "state": "t",
+          "hash": "550be920",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#2",
+          "en": "The status of the TestFailed bit shall not directly be linked to the failsafe behaviour associated with the monitor status. That means for triggering of the failsafe behaviour which is associated with the status of a certain monitor a separate set of status bits needs to be maintained. The vehicle manufacturer shall define if and how any synchronisation mechanism between DTC status and failsafe relevant monitor status is applied and implemented.",
+          "zh": "TestFailed 位的状态不应与监控器状态所关联的失效安全行为直接挂钩。也就是说，若要触发与某个监控器状态相关联的失效安全行为，需要另外维护一组状态位。DTC 状态与失效安全相关监控器状态之间是否采用、以及如何采用和实现某种同步机制，应由车辆制造商定义。",
+          "state": "t",
+          "hash": "a9fa4fc8",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#3",
+          "en": "The following is a list of definitions used for the description of the DTC status bit definitions.",
+          "zh": "以下是描述 DTC 状态位定义时所用的定义列表。",
+          "state": "t",
+          "hash": "c1f4829e",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#4",
+          "en": "— Test: A test is an on-board diagnostic software algorithm that determines the malfunction status of a component or system typically within a single operation cycle. Some tests run only once during an operation cycle. Other tests can run every program loop, sampling as often as every few milliseconds. The end result of a test represents a completely matured/qualified condition (i.e. passed or failed). That means a test which needs a failing condition over a specific time or evaluation of additional plausibility checks before a component is considered to be failing will return a “Failed” condition only after all maturation criteria have been fulfilled. Each DTC is associated with a test representing a detectable fault symptom.",
+          "zh": "— 测试（Test）：测试是一种车载诊断软件算法，通常在单个操作周期内判定某个部件或系统的故障状态。有些测试在一个操作周期中只运行一次；另一些测试可在每个程序循环中运行，采样频率可高达每几毫秒一次。测试的最终结果代表一个完全成熟/确认的状况（即通过或失败）。这意味着，若某测试需要故障状况持续特定时间，或需要评估额外的合理性检查后才认定部件失效，则只有在全部成熟判据都满足之后，该测试才返回“Failed”状况。每个 DTC 都与一个代表可检测故障症状的测试相关联。",
+          "state": "t",
+          "hash": "cfd68515",
+          "file": "D.md"
+        },
+        {"page": 435},
+        {
+          "key": "D.2.1#6",
+          "en": "Test Sample: A test sample represents the 'pass' or 'fail' result from a single instance of a DTC test execution when the test run criteria are met. This represents a single sample and therefore not generally a fully matured/qualified condition. For an ECU supporting the DTC Fault Detection Counter a test sample representing a fail will increase the DTC Fault Detection Counter by a specific amount and a test sample representing a pass will decrease the DTC Fault Detection Counter by a specific amount.",
+          "zh": "测试样本（Test Sample）：测试样本表示在满足测试运行判据时，DTC 测试单次执行所得的“通过”或“失败”结果。它代表单个样本，因此通常不是完全成熟/确认的状况。对于支持 DTC 故障检测计数器（DTC Fault Detection Counter）的 ECU，表示失败的测试样本将使 DTC 故障检测计数器增加特定量，表示通过的测试样本将使其减少特定量。",
+          "state": "t",
+          "hash": "2639c891",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#7",
+          "en": "Complete: Complete is an indication that a test was able to determine whether a malfunction exists or does not exist for the current operation cycle (complete does not imply failed).",
+          "zh": "完成（Complete）：“完成”表示测试已能够判定当前操作周期中是否存在故障（完成并不意味着失败）。",
+          "state": "t",
+          "hash": "b1e3eee2",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#8",
+          "en": "— Test results: While a test runs or after it has completed it may indicate one the following results to the internal failure handler:",
+          "zh": "— 测试结果（Test results）：测试运行期间或完成之后，可以向内部故障处理程序指示以下结果之一：",
+          "state": "t",
+          "hash": "c2b443cd",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#9",
+          "en": "— PreFailed: This status may be used by tests in ECUs to indicate that the test is currently maturing a failure condition. One use case for this information is in manufacturing to speed up failure detection for optimised workflow while maintaining fault tolerance in the field.",
+          "zh": "— PreFailed：ECU 中的测试可用此状态表示该测试当前正在使某个失败状况成熟。此信息的一个用例是在生产制造中加快故障检测以优化工作流程，同时在现场使用中保持故障容忍度。",
+          "state": "t",
+          "hash": "a9fe9dc9",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#10",
+          "en": "— Failed: This status is available after a test has run to its completion and indicates a completely matured failing condition.",
+          "zh": "— Failed：此状态在测试运行至完成后可用，表示一个完全成熟的失败状况。",
+          "state": "t",
+          "hash": "523c5833",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#11",
+          "en": "— Passed: This status is available after a test has run to its completion and indicates that the system or component is not failing.",
+          "zh": "— Passed：此状态在测试运行至完成后可用，表示系统或部件未失效。",
+          "state": "t",
+          "hash": "d5d58ba6",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#12",
+          "en": "Failure: A failure is the inability of a component or system to meet its intended function. A failure has occurred when fault conditions have been detected for a sufficient period of time, implying that a test returned a “Failed” result. The terms \"failure\" and \"malfunction\" are interchangeable.",
+          "zh": "失效（Failure）：失效是指部件或系统无法实现其预期功能。当故障状况被检测到并持续足够长的时间（意味着某测试返回了“Failed”结果）时，即发生了失效。术语“failure”与“malfunction”可互换使用。",
+          "state": "t",
+          "hash": "10aff9c0",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#13",
+          "en": "— Monitor: A monitor consists of one or more tests used to determine the proper functioning of a component or system.",
+          "zh": "— 监控器（Monitor）：监控器由一个或多个用于判定部件或系统是否正常工作的测试组成。",
+          "state": "t",
+          "hash": "ab31e99f",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#14",
+          "en": "Monitoring cycle: A monitoring cycle is the time in which a monitor runs to its completeness. This is a manufacturer defined set of conditions during which the tests of a monitor can run. A monitoring cycle may be executed several times during an operation cycle or once over several operation cycles.",
+          "zh": "监控循环（Monitoring cycle）：监控循环是监控器运行至完成所用的时间。它是由制造商定义的一组条件，在此期间监控器的测试可以运行。一个监控循环可以在一个操作周期内执行多次，也可以跨越多个操作周期执行一次。",
+          "state": "t",
+          "hash": "4404d9cd",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#15",
+          "en": "Operation Cycle: An operation cycle specifies the start and end conditions for monitors to run. During an operation cycle several monitoring cycles may have completed (regardless of their test results). An ECU may support several operation cycles. For body and chassis ECUs it is up to the manufacturer to define an operation cycle (e.g. time between powering up and powering down the ECU or between ignition on and ignition off). For powertrain ECUs, there are additional criteria defining an operation cycle. Emissions-related powertrain ECUs use an engine-running or engineoff time period to define an operation cycle which is referred to as driving cycle. If a reset condition for a DTC status bit is associated with the beginning of the operation cycle, it might also be considered the end of the previous cycle (i.e. it is not always possible to distinguish the beginning versus the end of each operation cycle).",
+          "zh": "操作周期（Operation Cycle）：操作周期规定监控器运行的开始和结束条件。在一个操作周期中，可能已完成若干个监控循环（无论其测试结果如何）。一个 ECU 可以支持多个操作周期。对于车身和底盘 ECU，操作周期由制造商定义（例如从 ECU 上电到下电之间的时间，或从点火开关接通到断开之间的时间）。对于动力总成 ECU，还有定义操作周期的附加判据。排放相关的动力总成 ECU 使用发动机运行或发动机关闭时间段来定义操作周期，称为驾驶循环。如果某个 DTC 状态位的复位条件与操作周期的开始相关联，那么它也可以被视为上一个循环的结束（即并非总能区分每个操作周期的开始与结束）。",
+          "state": "t",
+          "hash": "fe0cc731",
+          "file": "D.md"
+        },
+        {"page": 436},
+        {
+          "key": "D.2.1#17",
+          "en": "NOTE For emissions-related monitors, the criteria for the beginning and the end of an operation cycle are defined by legislation.",
+          "zh": "注：对于排放相关的监控器，操作周期开始和结束的判据由法规定义。",
+          "state": "t",
+          "hash": "86b1ef99",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#18",
+          "en": "Pending: The pending status of a failure is defined as a test having reported a “Failed” result for this test during the current operation cycle or during the last completed operation cycle. Once the test has reported a “Passed” condition for a complete operation cycle of this failure, the pending status is reset.",
+          "zh": "待定（Pending）：失效的待定状态定义为：某测试在当前操作周期或上一个已完成的操作周期中针对该测试报告了“Failed”结果。一旦该测试在此失效的一个完整操作周期内报告了“Passed”状况，待定状态即被复位。",
+          "state": "t",
+          "hash": "980e852a",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#19",
+          "en": "Confirmation Threshold: The confirmed status of a failure is defined as a test having reported 'Failed' for this test for a given number of operation cycles where the test has run to completion. Typically for non-OBD use cases the threshold for operation cycles is defined as one. For OBD use cases this threshold is typically greater than one. Implementations may use a Trip Counter (see Figure D.9) as a trigger for changing the confirmed status from 0 to 1. The Trip Counter counts the number of operation cycles (driving cycles) where a malfunction occurred. If the counter reaches the threshold (e.g. 2 driving cycles) the confirmed bit changes from 0 to 1.",
+          "zh": "确认阈值（Confirmation Threshold）：失效的确认状态定义为：在给定数量的、测试已运行至完成的操作周期中，该测试均报告了“Failed”。对于非 OBD 用例，操作周期阈值通常定义为一；对于 OBD 用例，该阈值通常大于一。实现可以使用行程计数器（Trip Counter，见图 D.9）作为将确认状态从 0 变为 1 的触发条件。行程计数器统计发生故障的操作周期（驾驶循环）数。若计数器达到阈值（例如 2 个驾驶循环），则确认位从 0 变为 1。",
+          "state": "t",
+          "hash": "08c7ff11",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#20",
+          "en": "Aging Threshold: The aging of a DTC is defined as a test having reported no 'Failed' result for a given number of vehicle manufacturer or regulation defined operation cylces and it is vehicle manufacturer specific if the respective cycle triggers incrementing the aging counter depending on whether the test has run to completion or not during the cycle. Implementations may use an aging counter (see Figure D.11) as a trigger for changing the confirmed status from 1 to 0 and erasing the DTC information from non-volatile memory. The aging counter counts the number of cycles (e.g. warm-up cycles) meeting the previously mentioned criteria. If this counter reaches the threshold (e.g. 40 warm-up cycles) the confirmed bit changes from 1 to 0.",
+          "zh": "老化阈值（Aging Threshold）：DTC 的老化定义为：在给定数量的、由车辆制造商或法规定义的操作周期中，某测试均未报告“Failed”结果；至于相应循环是否按测试在该循环中是否运行至完成来触发老化计数器递增，由车辆制造商规定。实现可以使用老化计数器（见图 D.11）作为将确认状态从 1 变为 0、并从非易失性存储器中擦除 DTC 信息的触发条件。老化计数器统计满足前述判据的循环（例如暖机循环）数。若该计数器达到阈值（例如 40 个暖机循环），则确认位从 1 变为 0。",
+          "state": "t",
+          "hash": "f34f5824",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#21",
+          "en": "Driving cycle: A specific type of operation cycle used for emissions-related ECUs. Refer to “OperationCycle” for further details. In emissions-related ECUs only one operation cycle shall be supported, which is identical to the driving cycle as defined by legislation.",
+          "zh": "驾驶循环（Driving cycle）：用于排放相关 ECU 的一种特定类型的操作周期。详见“OperationCycle”。在排放相关 ECU 中，应只支持一个操作周期，该操作周期与法规所定义的驾驶循环相同。",
+          "state": "t",
+          "hash": "8932fcd8",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#22",
+          "en": "— Monitor Level Enable Conditions: The criteria/conditions for when a monitor is allowed to run and report a test result.",
+          "zh": "— 监控器级使能条件（Monitor Level Enable Conditions）：允许监控器运行并报告测试结果的判据/条件。",
+          "state": "t",
+          "hash": "07960c61",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#23",
+          "en": "DTC Status Update Condition: A condition where all DTC status bits are allowed to be updated by the monitor (e.g. controlDTCSetting DTCSettingType does not equal 'off\"). This generic condition applies to all DTC status bit transitions [i.e. if this condition is false none of the transitions depicted in Figure D.1 to <a class=\"xref\" data-ref=\"figure:D.8\">Figure D.8</a> shall be allowed except reset of the status bits triggered by the reception of a clearDiagnosticInformation command (see <a class=\"xref\" data-ref=\"node:10.8.1\">10.8.1</a> and <a class=\"xref\" data-ref=\"node:12.2.1\">12.2.1</a>)].",
+          "zh": "DTC 状态更新条件（DTC Status Update Condition）：允许监控器更新全部 DTC 状态位的条件（例如 controlDTCSetting 的 DTCSettingType 不等于“off”）。这一通用条件适用于所有 DTC 状态位转换 [即如果此条件为假，则除收到 clearDiagnosticInformation 命令所触发的状态位复位外（见<a class=\"xref\" data-ref=\"node:10.8.1\">10.8.1</a> 和<a class=\"xref\" data-ref=\"node:12.2.1\">12.2.1</a>），图 D.1 至<a class=\"xref\" data-ref=\"figure:D.8\">图 D.8</a> 所示的任何转换都不应被允许]。",
+          "state": "t",
+          "hash": "a9ec45ec",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.1#24",
+          "en": "DTC Storage Condition: A condition defined by the vehicle manufacturer indicating whether the relevant DTC status bits and the related DTC data (e.g. DTC Extended or Snapshot data) that is capable of being updated is updated and stored in non-volatile memory.",
+          "zh": "DTC 存储条件（DTC Storage Condition）：由车辆制造商定义的条件，指示相关 DTC 状态位以及可被更新的相关 DTC 数据（例如 DTC 扩展数据或快照数据）是否被更新并存储到非易失性存储器中。",
+          "state": "t",
+          "hash": "7b234a31",
+          "file": "D.md"
+        }
+      ]
+    },
+    {
+      "id": "D.2.2",
+      "num": "D.2.2",
+      "title": "Pseudocode data dictionary",
+      "titleZh": "伪代码数据字典",
+      "page": 436,
+      "kind": "clause",
+      "parent": "D.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 436},
+        {
+          "key": "D.2.2#1",
+          "en": "The pseudocode data dictionary defines variables used in the pseudocode definition for each statusOfDTC bit.",
+          "zh": "伪代码数据字典定义了每个 statusOfDTC 位的伪代码定义中所用的变量。",
+          "state": "t",
+          "hash": "789e981a",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.2#2",
+          "en": "<a class=\"xref\" data-ref=\"table:D.2\">Table D.2</a> specifies the Pseudocode data dictionary.",
+          "zh": "<a class=\"xref\" data-ref=\"table:D.2\">表 D.2</a> 规定了伪代码数据字典。",
+          "state": "t",
+          "hash": "cba610cf",
+          "file": "D.md"
+        },
+        {"page": 437},
+        {
+          "key": "D.2.2#4",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-2\">Table D.2 — Pseudocode data dictionary</p>",
+            "<table><tr><td rowspan=1 colspan=1>Variable</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>initializationFlag_TFinitializationFlag_TFTOCinitializationFlag_PDTCinitializationFlag_CDTCinitializationFlag_TNCSLCinitializationFlag_TFSLCinitializationFlag_TNCTOCinitializationFlag_WIR</td><td rowspan=1 colspan=1>Flags used within the following pseudocode to ensure that the DTC status bit initialization operations are only performed once. At a minimum, it is expected that the flags are defaulted to a value of FALSE prior to the first power-up of theECU. The variables shall remain latched at TRUE until ECU software is reset or any other such vehicle manufacturer specific reset is performed.FALSE = initialization not performedTRUE = initialization performed</td></tr><tr><td rowspan=1 colspan=1>lastOperationCycle</td><td rowspan=1 colspan=1>Storage variable used to record the most recently completed operation cycle. A value shall be assigned to the variable during the respective initialization phase of operation given in the following pseudocode.</td></tr><tr><td rowspan=1 colspan=1>currentOperationCycle</td><td rowspan=1 colspan=1>Storage variable used to record the current operation cycle. Updated continuously outside the scope of the DTC status bit logic.</td></tr><tr><td rowspan=1 colspan=1>failedOperationCycle</td><td rowspan=1 colspan=1>Storage variable used to record the most recently failed operation cycle. A value shall be assigned to the variable during the respective initialization phase of operation given in the following pseudocode.</td></tr><tr><td rowspan=1 colspan=1>confirmStage</td><td rowspan=1 colspan=1>Storage variable used to record the stage of operation of the confirmedDTC status bit pseudocode.</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-2\">Table D.2 — Pseudocode data dictionary</p>",
+            "<table><tr><td rowspan=1 colspan=1>变量</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>initializationFlag_TF<br>initializationFlag_TFTOC<br>initializationFlag_PDTC<br>initializationFlag_CDTC<br>initializationFlag_TNCSLC<br>initializationFlag_TFSLC<br>initializationFlag_TNCTOC<br>initializationFlag_WIR</td><td rowspan=1 colspan=1>以下伪代码中使用的标志，用于确保 DTC 状态位的初始化操作只执行一次。至少应在 ECU 首次上电之前将这些标志默认设为 FALSE。这些变量应保持锁存为 TRUE，直到 ECU 软件复位或执行其他此类车辆制造商专用的复位为止。<br>FALSE = 未执行初始化<br>TRUE = 已执行初始化</td></tr><tr><td rowspan=1 colspan=1>lastOperationCycle</td><td rowspan=1 colspan=1>存储变量，用于记录最近一次完成的操作周期。应在以下伪代码给出的相应初始化阶段为该变量赋值。</td></tr><tr><td rowspan=1 colspan=1>currentOperationCycle</td><td rowspan=1 colspan=1>存储变量，用于记录当前操作周期。在 DTC 状态位逻辑范围之外持续更新。</td></tr><tr><td rowspan=1 colspan=1>failedOperationCycle</td><td rowspan=1 colspan=1>存储变量，用于记录最近一次失败的操作周期。应在以下伪代码给出的相应初始化阶段为该变量赋值。</td></tr><tr><td rowspan=1 colspan=1>confirmStage</td><td rowspan=1 colspan=1>存储变量，用于记录 confirmedDTC 状态位伪代码的运行阶段。</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "1e8d72fc",
+          "file": "D.md"
+        }
+      ]
+    },
+    {
+      "id": "D.2.3",
+      "num": "D.2.3",
+      "title": "DTC status bit definitions",
+      "titleZh": "DTC 状态位定义",
+      "page": 437,
+      "kind": "clause",
+      "parent": "D.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 437},
+        {
+          "key": "D.2.3#1",
+          "en": "Table D.3 specifies the DTC status bit '0' testFailed.",
+          "zh": "表 D.3 规定了 DTC 状态位“0”testFailed。",
+          "state": "t",
+          "hash": "2ef86e78",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-3\">Table D.3 — DTC status bit 0 testFailed definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>Bit</td><td rowspan=1 colspan=2>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=7 colspan=1>0</td><td rowspan=1 colspan=2>testFailed</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TF</td></tr><tr><td rowspan=1 colspan=4>This bit shall indicate the result of the most recently performed test. A logical &#x27;1&#x27; shall indicate that the last test failed meaning that the failure is completely matured. Reset to logical &#x27;0&#x27; if the result of the most recently completed test returns a “Passed&quot; result meaning that the failure is no longer present.</td></tr><tr><td rowspan=1 colspan=2>Bit state after a successfull ClearDiagnosticInformation service</td><td rowspan=1 colspan=2>logical &#x27;0&#x27;</td></tr><tr><td rowspan=1 colspan=4>Reset to logical &#x27;0&#x27; if a call has been made to ClearDiagnosticInformation.</td></tr><tr><td rowspan=1 colspan=4>Bit state definition:&#x27;0&#x27; = most recent result from DTC test indicated no failure detected.&#x27;1&#x27; = most recent result from DTC test indicated a matured failing result.</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>Pseudocode Operation</td></tr><tr><td rowspan=1 colspan=1>1234567</td><td rowspan=1 colspan=3>IF(initializationFlag TF == FALSE)Set initializationFlag TF = TRUESet testFailed = 0IF((most recent test result == PASSED) OR(ClearDiagnosticInformation requested == TRUE)Set testFailed = 0ELSE IF (most recent test result == FAILED)Set testFailed = 1</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-3\">Table D.3 — DTC status bit 0 testFailed definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=7 colspan=1>0</td><td rowspan=1 colspan=2>testFailed</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TF</td></tr><tr><td rowspan=1 colspan=4>该位应指示最近一次执行的测试的结果。逻辑“1”应表示上一次测试失败，即该失效已完全成熟。如果最近一次完成的测试返回“Passed”结果（即失效已不再存在），则复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = DTC 测试的最近结果表明未检测到失效。<br>“1” = DTC 测试的最近结果表明为已成熟的失败结果。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2<br>3<br>4<br>5<br>6<br>7</td><td rowspan=1 colspan=3>IF(initializationFlag_TF == FALSE)<br>Set initializationFlag_TF = TRUE<br>Set testFailed = 0<br>IF((most recent test result == PASSED) OR (ClearDiagnosticInformation requested == TRUE)<br>Set testFailed = 0<br>ELSE IF (most recent test result == FAILED)<br>Set testFailed = 1</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "1dbbb582",
+          "file": "D.md",
+          "captionsZh": {"tbl-D-3": "DTC 状态位 0 testFailed 定义"}
+        },
+        {"page": 438},
+        {
+          "key": "D.2.3#4",
+          "en": "Figure D.1 specifies the DTC status bit '0' testFailed logic.",
+          "zh": "图 D.1 规定了 DTC 状态位“0”testFailed 的逻辑。",
+          "state": "t",
+          "hash": "058dadc0",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#5",
+          "en": [
+            "![](./images/c13_2b1d51dbcc272a01c7b60d3b9ea1ad3e73b6569fdc9fc182edf04cf513e0d2f3.jpg)  ",
+            "<p class=\"caption\" id=\"fig-D-1\">Figure D.1 — DTC status bit 0 testFailed logic</p>"
+          ],
+          "captionsZh": {"fig-D-1": "DTC 状态位 0 testFailed 逻辑"}
+        },
+        {
+          "key": "D.2.3#6",
+          "en": "<a class=\"xref\" data-ref=\"table:D.4\">Table D.4</a> specifies the DTC status bit '1' testFailedThisOperationCycle.",
+          "zh": "<a class=\"xref\" data-ref=\"table:D.4\">表 D.4</a> 规定了 DTC 状态位“1”testFailedThisOperationCycle。",
+          "state": "t",
+          "hash": "8993c007",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#7",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-4\">Table D.4 — DTC status bit 1 testFailedThisOperationCycle definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>Bit</td><td rowspan=1 colspan=2>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=9 colspan=1>1</td><td rowspan=1 colspan=2>testFailedThisOperationCycle</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TFTOC</td></tr><tr><td rowspan=1 colspan=4>This bit shall indicate whether or not a diagnostic test has reported a testFailed result at any time during the current operation cycle (or that a testFailed result has been reported during the current operation cycle and after the last time a call was made to ClearDiagnosticInformation). Reset to logical &#x27;0&#x27; when a new operation cycle is initiated or after a call to ClearDiagnosticInformation.If this bit is set to logical &#x27;1&#x27;, it shall remain a &#x27;1&#x27; until a new operation cycle is started.</td></tr><tr><td rowspan=1 colspan=2>Bit state after a successful ClearDiagnosticInformation service</td><td rowspan=1 colspan=2>logical &#x27;0&#x27;</td></tr><tr><td rowspan=1 colspan=4>Reset to a logical &#x27;0&#x27; after a call to ClearDiagnosticInformation.</td></tr><tr><td rowspan=1 colspan=4>Bit state definition:&#x27;0&#x27; = testFailed: result has not been reported during the current operation cycle or after a call was made toClearDiagnosticInformation during the current operation cycle.&#x27;1&#x27; = testFailed: result was reported at least once during the current operation cycle.</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>Pseudocode Operation</td></tr><tr><td rowspan=1 colspan=1>123</td><td rowspan=3 colspan=3>IF(initializationFlag TFTOC == FALSE)Set initializationFlag TFTOC = TRUESet testFailedThisOperationCycle = 0Set lastOperationCycle = currentOperationCycleIF((currentOperationCycle != lastOperationCycle) OR(ClearDiagnosticInformation requested == TRUE))Set lastOperationCycle = currentOperationCycleSet testFailedThisOperationCycle = 0ELSE IF (most recent test result == FAILED)Set testFailedThisOperationCycle = 1</td></tr><tr><td rowspan=1 colspan=1>4567</td></tr><tr><td rowspan=1 colspan=1>89</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-4\">Table D.4 — DTC status bit 1 testFailedThisOperationCycle definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=9 colspan=1>1</td><td rowspan=1 colspan=2>testFailedThisOperationCycle</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TFTOC</td></tr><tr><td rowspan=1 colspan=4>该位应指示在当前操作周期中的任何时刻，诊断测试是否报告过 testFailed 结果（或者在当前操作周期中、且在最近一次调用 ClearDiagnosticInformation 之后，是否报告过 testFailed 结果）。新的操作周期开始时，或调用 ClearDiagnosticInformation 后，复位为逻辑“0”。<br>如果该位被置为逻辑“1”，则应保持为“1”，直到新的操作周期开始。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = 在当前操作周期中，或在当前操作周期中调用 ClearDiagnosticInformation 之后，未报告过 testFailed 结果。<br>“1” = 在当前操作周期中至少报告过一次 testFailed 结果。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2<br>3</td><td rowspan=3 colspan=3>IF(initializationFlag_TFTOC == FALSE)<br>Set initializationFlag_TFTOC = TRUE<br>Set testFailedThisOperationCycle = 0<br>Set lastOperationCycle = currentOperationCycle<br>IF((currentOperationCycle != lastOperationCycle) OR (ClearDiagnosticInformation requested == TRUE))<br>Set lastOperationCycle = currentOperationCycle<br>Set testFailedThisOperationCycle = 0<br>ELSE IF (most recent test result == FAILED)<br>Set testFailedThisOperationCycle = 1</td></tr><tr><td rowspan=1 colspan=1>4<br>5<br>6<br>7</td></tr><tr><td rowspan=1 colspan=1>8<br>9</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "e9f4ce9a",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#8",
+          "en": "Figure D.2 specifies the DTC status bit '1' testFailedThisOperationCycle logic.",
+          "zh": "图 D.2 规定了 DTC 状态位“1”testFailedThisOperationCycle 的逻辑。",
+          "state": "t",
+          "hash": "73da42f5",
+          "file": "D.md"
+        },
+        {"page": 439},
+        {
+          "key": "D.2.3#10",
+          "en": [
+            "![](./images/c13_aad2cb11159f7f632d7cb9e1ed12e794015abb3c9227749bf6c6f209b36fa3b1.jpg)  ",
+            "<p class=\"caption\" id=\"fig-D-2\">Figure D.2 — DTC status bit 1 testFailedThisOperationCycle logic</p>"
+          ],
+          "captionsZh": {"fig-D-2": "DTC 状态位 1 testFailedThisOperationCycle 逻辑"}
+        },
+        {
+          "key": "D.2.3#11",
+          "en": "Table D.5 specifies the DTC status bit '2' pendingDTC.",
+          "zh": "表 D.5 规定了 DTC 状态位“2”pendingDTC。",
+          "state": "t",
+          "hash": "cce683c1",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#12",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-5\">Table D.5 — DTC status bit 2 pendingDTC definitions</p>",
+            "<table><tr><td>Bit</td><td colspan=\"2\">Description</td><td>Cvt</td><td>Mnemonic</td></tr><tr><td>2</td><td colspan=\"2\">pendingDTC</td><td>U</td><td>PDTC</td></tr><tr><td rowspan=\"8\"></td><td colspan=\"5\">This bit shall indicate whether or not a diagnostic test has reported a testFailed result at any time during the current or last completed operation cycle. The status shall only be updated if the test runs and completes. The criteria to set the pendingDTC bit and the TestFailedThisOperationCycle bit are the same. The difference is that the testFailedThisOperationCycle is cleared at the beginning of each operation cycle</td></tr><tr><td colspan=\"2\">and the pendingDTC bit is not cleared until an operation cycle has completed where the test has passed at least once and never failed. If the test did not complete during the current operation cycle, the status bit shall not be changed. For</td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td colspan=\"2\">example, if a monitor stops running after a confirmed DTC is set, the pendingDTC shall remain set = &#x27;1&#x27;. For an OBD DTC, a pending DTC is required to be stored after a malfunction is detected during the first driving</td></tr><tr><td colspan=\"2\">cycle. Bit state after a successful ClearDiagnosticInformation service</td><td colspan=\"2\">logical &#x27;0&#x27;</td></tr><tr><td colspan=\"2\">Reset to a logical &#x27;0&#x27; after a call to ClearDiagnosticInformation.</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">Bit state definition: &#x27;0&#x27; = This bit shall be set to 0 after completing an operation cycle during which the test completed and a malfunction was not detected or upon a call to the ClearDiagnosticInformation service. &#x27;1&#x27; = This bit shall be set to 1 and latched if a malfunction is detected during the current operation cycle.</td></tr><tr><td># Pseudocode Operation 1 IF (initializationFlag PDTC == FALSE)</td><td colspan=\"3\"></td></tr><tr><td>2 3 4 5</td><td colspan=\"3\">Set initializationFlag PDTC = TRUE Set pendingDTC = 0 IF (ClearDiagnosticInformation requested == TRUE) Set pendingDTC = 0</td></tr><tr><td>6 7 8</td><td colspan=\"3\">ELSE IF (most recent test result == FAILED) Set pendingDTC = 1 ELSE IF ((currentOperationCycle == stop) AND</td></tr><tr><td>9 Set pendingDTC = 0</td><td colspan=\"3\">(testNotCompletedThisOperationCycle == 0) AND (testFailedThisOperationCycle == 0))</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-5\">Table D.5 — DTC status bit 2 pendingDTC definitions</p>",
+            "<table><tr><td>位</td><td colspan=\"2\">描述</td><td>Cvt</td><td>助记符</td></tr><tr><td>2</td><td colspan=\"2\">pendingDTC</td><td>U</td><td>PDTC</td></tr><tr><td rowspan=\"8\"></td><td colspan=\"5\">该位应指示在当前或上一个已完成的操作周期中的任何时刻，诊断测试是否报告过 testFailed 结果。只有当测试运行并完成时，才应更新该状态。置位 pendingDTC 位与置位 TestFailedThisOperationCycle 位的判据相同。区别在于 testFailedThisOperationCycle 在每个操作周期开始时被清除，</td></tr><tr><td colspan=\"2\">而 pendingDTC 位要等到某个操作周期完成、且在该循环中测试至少通过一次且从未失败后才被清除。如果测试在当前操作周期中未完成，则不应改变该状态位。例如，</td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td colspan=\"2\">如果监控器在已确认 DTC 被置位后停止运行，pendingDTC 应保持置位 = “1”。对于 OBD DTC，要求在第一个驾驶</td></tr><tr><td colspan=\"2\">循环中检测到故障后即存储待定 DTC。成功执行 ClearDiagnosticInformation 服务后的位状态</td><td colspan=\"2\">逻辑“0”</td></tr><tr><td colspan=\"2\">调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">位状态定义：“0” = 在完成一个测试已完成且未检测到故障的操作周期之后，或在调用 ClearDiagnosticInformation 服务时，该位应置为 0。“1” = 如果在当前操作周期中检测到故障，该位应置为 1 并锁存。</td></tr><tr><td># 伪代码操作 1 IF (initializationFlag_PDTC == FALSE)</td><td colspan=\"3\"></td></tr><tr><td>2 3 4 5</td><td colspan=\"3\">Set initializationFlag_PDTC = TRUE Set pendingDTC = 0 IF (ClearDiagnosticInformation requested == TRUE) Set pendingDTC = 0</td></tr><tr><td>6 7 8</td><td colspan=\"3\">ELSE IF (most recent test result == FAILED) Set pendingDTC = 1 ELSE IF ((currentOperationCycle == stop) AND</td></tr><tr><td>9 Set pendingDTC = 0</td><td colspan=\"3\">(testNotCompletedThisOperationCycle == 0) AND (testFailedThisOperationCycle == 0))</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "937363cf",
+          "file": "D.md",
+          "captionsZh": {"tbl-D-5": "DTC 状态位 2 pendingDTC 定义"}
+        },
+        {"page": 440},
+        {
+          "key": "D.2.3#14",
+          "en": "Figure D.3 specifies the DTC status bit '2' pendingDTC logic.",
+          "zh": "图 D.3 规定了 DTC 状态位“2”pendingDTC 的逻辑。",
+          "state": "t",
+          "hash": "4172f2e9",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#15",
+          "en": [
+            "![](./images/c13_a29439800323181d336b5516eb15bd50a2ab55ecdefc716b01a3de3ec79b5c7a.jpg)  ",
+            "<p class=\"caption\" id=\"fig-D-3\">Figure D.3 — DTC status bit 2 pendingDTC logic</p>"
+          ],
+          "captionsZh": {"fig-D-3": "DTC 状态位 2 pendingDTC 逻辑"}
+        },
+        {
+          "key": "D.2.3#16",
+          "en": "<a class=\"xref\" data-ref=\"table:D.6\">Table D.6</a> specifies the DTC status bit \" 3 \" confirmedDTC.",
+          "zh": "<a class=\"xref\" data-ref=\"table:D.6\">表 D.6</a> 规定了 DTC 状态位“3”confirmedDTC。",
+          "state": "t",
+          "hash": "2b81636b",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#17",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-6\">Table D.6 — DTC status bit 3 confirmedDTC definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>Bit</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=5 colspan=1>3</td><td rowspan=1 colspan=1>confirmedDTC</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>CDTC</td></tr><tr><td rowspan=1 colspan=3>This bit shall indicate whether a malfunction was detected enough times to warrant that the DTC is desired to be stored in long-term memory.A confirmedDTC does not always indicate that the malfunction is present at the time of the request.(testFailed can be used to determine if a malfunction is present at the time of the request).Reset to logical &#x27;0&#x27; after a call to ClearDiagnosticInformation or after aging threshold has been satisfied (e.g.40 engine warm-ups without another detected malfunction). Furthermore, this bit is reset when the fault record associated with this DTC is overwritten by a newer DTC based upon vehicle manufacturer specific fault memory overflow requirements.DTC confirmation threshold and aging threshold are defined by the vehicle manufacturer or mandated byOn Board Diagnostic regulations.</td></tr><tr><td rowspan=1 colspan=1>Bit state after a successfull ClearDiagnosticInformation service</td><td rowspan=1 colspan=2>logical &#x27;0&#x27;</td></tr><tr><td rowspan=1 colspan=3>Reset to a logical &#x27;0&#x27; after a call to ClearDiagnosticInformation.</td></tr><tr><td rowspan=1 colspan=3>Bit state definition&#x27;0&#x27; = DTC has never been confirmed since the last call to ClearDiagnosticInformation or after the aging criteria have been satisfied for the DTC (or DTC has been erased due to fault memory overflow).&#x27;1&#x27; = DTC confirmed at least once since the last call to ClearDiagnosticInformation and aging criteria have not yet been satisfied.</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-6\">Table D.6 — DTC status bit 3 confirmedDTC definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=5 colspan=1>3</td><td rowspan=1 colspan=1>confirmedDTC</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>CDTC</td></tr><tr><td rowspan=1 colspan=3>该位应指示故障被检测到的次数是否已足以确保该 DTC 应被存储到长期存储器中。<br>confirmedDTC 并不总是表示在请求时刻故障仍然存在（可用 testFailed 判断请求时刻是否存在故障）。<br>调用 ClearDiagnosticInformation 后，或满足老化阈值后（例如 40 次发动机暖机期间未再检测到故障），复位为逻辑“0”。此外，当与该 DTC 关联的故障记录根据车辆制造商专用的故障存储器溢出要求被较新的 DTC 覆盖时，该位也被复位。<br>DTC 确认阈值和老化阈值由车辆制造商定义，或由车载诊断（On Board Diagnostic）法规强制规定。</td></tr><tr><td rowspan=1 colspan=1>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=3>调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=3>位状态定义：<br>“0” = 自最近一次调用 ClearDiagnosticInformation 以来，或在该 DTC 满足老化判据之后，该 DTC 从未被确认（或该 DTC 已因故障存储器溢出而被擦除）。<br>“1” = 自最近一次调用 ClearDiagnosticInformation 以来，该 DTC 至少被确认过一次，且尚未满足老化判据。</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "57c59922",
+          "file": "D.md"
+        },
+        {"page": 441},
+        {
+          "key": "D.2.3#19",
+          "en": [
+            "**Pseudocode Operation**",
+            "1 IF (initializationFlag\\_CDTC == FALSE)   ",
+            "2 Set initializationFlag\\_CDTC = TRUE   ",
+            "3 Set confirmedDTC = 0   ",
+            "4 Set confirmStage = INITIAL\\_MONITOR   ",
+            "5 IF (confirmStage == INITIAL\\_MONITOR)   ",
+            "6 IF (confirmation threshold == TRUE)   ",
+            "7 Set confirmedDTC = 1   ",
+            "8 Reset aging status   ",
+            "9 Set confirmStage = AGING\\_MONITOR   ",
+            "10 ELSE   ",
+            "11 Set confirmedDTC = 0   ",
+            "12 IF (confirmStage == AGING\\_MONITOR)   ",
+            "13 IF ((ClearDiagnosticInformation requested == TRUE) OR (aging   ",
+            "threshold satisfied == TRUE))   ",
+            "14 Set confirmedDTC = 0   ",
+            "15 Set confirmStage = INITIAL\\_MONITOR   ",
+            "16 ELSE IF (most recent test result == FAILED)   ",
+            "17 Reset aging status   ",
+            "18 ELSE   ",
+            "19 Update aging status as appropriate  ",
+            "Figure D.4 specifies the DTC status bit '3' confirmedDTC logic."
+          ],
+          "zh": [
+            "**伪代码操作**",
+            "1 IF (initializationFlag\\_CDTC == FALSE)   ",
+            "2 Set initializationFlag\\_CDTC = TRUE   ",
+            "3 Set confirmedDTC = 0   ",
+            "4 Set confirmStage = INITIAL\\_MONITOR   ",
+            "5 IF (confirmStage == INITIAL\\_MONITOR)   ",
+            "6 IF (confirmation threshold == TRUE)   ",
+            "7 Set confirmedDTC = 1   ",
+            "8 Reset aging status   ",
+            "9 Set confirmStage = AGING\\_MONITOR   ",
+            "10 ELSE   ",
+            "11 Set confirmedDTC = 0   ",
+            "12 IF (confirmStage == AGING\\_MONITOR)   ",
+            "13 IF ((ClearDiagnosticInformation requested == TRUE) OR (aging   ",
+            "threshold satisfied == TRUE))   ",
+            "14 Set confirmedDTC = 0   ",
+            "15 Set confirmStage = INITIAL\\_MONITOR   ",
+            "16 ELSE IF (most recent test result == FAILED)   ",
+            "17 Reset aging status   ",
+            "18 ELSE   ",
+            "19 Update aging status as appropriate  ",
+            "图 D.4 规定了 DTC 状态位“3”confirmedDTC 的逻辑。"
+          ],
+          "state": "t",
+          "hash": "e8909a48",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#20",
+          "en": [
+            "![](./images/c13_89371b013f3b7bb2710a8d7f2c9e27282940eb0de1df4607d5d2822d8a1c5368.jpg)  ",
+            "<p class=\"caption\" id=\"fig-D-4\">Figure D.4 — DTC status bit 3 confirmedDTC logic</p>"
+          ],
+          "captionsZh": {"fig-D-4": "DTC 状态位 3 confirmedDTC 逻辑"}
+        },
+        {"page": 442},
+        {
+          "key": "D.2.3#22",
+          "en": "<a class=\"xref\" data-ref=\"table:D.7\">Table D.7</a> specifies the DTC status bit '4' testNotCompletedSinceLastClear.",
+          "zh": "<a class=\"xref\" data-ref=\"table:D.7\">表 D.7</a> 规定了 DTC 状态位“4”testNotCompletedSinceLastClear。",
+          "state": "t",
+          "hash": "196be5af",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#23",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-7\">Table D.7 — DTC status bit 4 testNotCompletedSinceLastClear definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>Bit</td><td rowspan=1 colspan=2>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=7 colspan=1>4</td><td rowspan=1 colspan=2>testNotCompletedSinceLastClear</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TNCSLC</td></tr><tr><td rowspan=1 colspan=4>This bit shall indicate whether a DTC test has ever run and completed since the last time a call was made toClearDiagnosticInformation. One (&#x27;1&#x27;) shall indicate that the DTC test has not run to completion. If the test runs and passes or if the test runs and fails (e.g. testFailedThisOperationCycle = &#x27;1&#x27;) then the bit shall be set to a &#x27;0&#x27; (and latched).</td></tr><tr><td rowspan=1 colspan=2>Bit state after a successfull ClearDiagnosticInformation service</td><td rowspan=1 colspan=2>logical &#x27;1&#x27;</td></tr><tr><td rowspan=1 colspan=4>Reset to a logical &#x27;1&#x27;after a call to ClearDiagnosticInformation.</td></tr><tr><td rowspan=1 colspan=4>Bit state definition&#x27;0&#x27;= DTC test has returned either a passed or failed test result at least one time since the last time diagnostic information was cleared.&#x27;1&#x27; = DTC test has not run to completion since the last time diagnostic information was cleared.</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>Pseudocode Operation</td></tr><tr><td rowspan=1 colspan=1>1234567</td><td rowspan=1 colspan=3>IF (initializationFlag TNCSLC == FALSE)Set initializationFlag TNCSLC = TRUESet testNotCompletedSinceLastClear = 1IF(ClearDiagnosticInformation requested = TRUE)Set testNotCompletedSinceLastClear = 1ELSE IF ((most recent test result = PASSED) OR (most recent test result= FAILED))Set testNotCompletedSinceLastClear = 0</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-7\">Table D.7 — DTC status bit 4 testNotCompletedSinceLastClear definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=7 colspan=1>4</td><td rowspan=1 colspan=2>testNotCompletedSinceLastClear</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TNCSLC</td></tr><tr><td rowspan=1 colspan=4>该位应指示自最近一次调用 ClearDiagnosticInformation 以来，DTC 测试是否曾运行并完成。“1”应表示 DTC 测试尚未运行至完成。如果测试运行并通过，或测试运行并失败（例如 testFailedThisOperationCycle = “1”），则该位应置为“0”（并锁存）。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“1”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“1”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = 自最近一次清除诊断信息以来，DTC 测试至少返回过一次通过或失败的测试结果。<br>“1” = 自最近一次清除诊断信息以来，DTC 测试尚未运行至完成。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2<br>3<br>4<br>5<br>6<br>7</td><td rowspan=1 colspan=3>IF (initializationFlag_TNCSLC == FALSE)<br>Set initializationFlag_TNCSLC = TRUE<br>Set testNotCompletedSinceLastClear = 1<br>IF(ClearDiagnosticInformation requested = TRUE)<br>Set testNotCompletedSinceLastClear = 1<br>ELSE IF ((most recent test result = PASSED) OR (most recent test result = FAILED))<br>Set testNotCompletedSinceLastClear = 0</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "5714a310",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#24",
+          "en": "Figure D.5 specifies the DTC status bit '4' testNotCompletedSinceLastClear logic.",
+          "zh": "图 D.5 规定了 DTC 状态位“4”testNotCompletedSinceLastClear 的逻辑。",
+          "state": "t",
+          "hash": "3ad94384",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#25",
+          "en": [
+            "![](./images/c13_3d604c7c7a5697a5523764168933b9ac79b1af3a8b271db006c1343fe6429fc5.jpg)  ",
+            "<p class=\"caption\" id=\"fig-D-5\">Figure D.5 — DTC status bit 4 testNotCompletedSinceLastClear logic</p>"
+          ],
+          "captionsZh": {"fig-D-5": "DTC 状态位 4 testNotCompletedSinceLastClear 逻辑"}
+        },
+        {"page": 443},
+        {
+          "key": "D.2.3#27",
+          "en": "Table D.8 specifies the DTC status bit '5' testFailedSinceLastClear.",
+          "zh": "表 D.8 规定了 DTC 状态位“5”testFailedSinceLastClear。",
+          "state": "t",
+          "hash": "51559c21",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#28",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-8\">Table D.8 — DTC status bit 5 testFailedSinceLastClear definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>Bit</td><td rowspan=1 colspan=2>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=7 colspan=1>5</td><td rowspan=1 colspan=2>testFailedSinceLastClear</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TFSLC</td></tr><tr><td rowspan=1 colspan=4>This bit shall indicate whether a DTC test has completed with a failed result since the last time a call was made to ClearDiagnosticInformation (i.e. this is a latched testFailedThisOperationCycle = &#x27;1&#x27;).Zero (&#x27;0&#x27;) shall indicate that the test has not run or that the DTC test ran and passed (but never failed). If the test runs and fails then the bit shall remain latched at a &#x27;1&#x27;. It is the responsibility of the vehicle manufacturer to specify whether or not this bit is reset by aging-criteria or reset due to an overflow of the fault memory.</td></tr><tr><td rowspan=1 colspan=2>Bit state after a successfull ClearDiagnosticInformation service</td><td rowspan=1 colspan=2>logical &#x27;0&#x27;</td></tr><tr><td rowspan=1 colspan=4>Reset to a logical &#x27;0&#x27; after a call to ClearDiagnosticInformation.</td></tr><tr><td rowspan=1 colspan=4>Bit state definition&#x27;0&#x27; = DTC test has not indicated a failed result since the last time diagnostic information was cleared. It is the responsibility of the vehicle manufacturer if this bit shall also be reset to zero (&#x27;0&#x27;) in case aging threshold is fulfilled or an overflow of the fault memory occurs.&#x27;1&#x27; = DTC test returned a failed result at least once since the last time diagnostic information was cleared.</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>Pseudocode Operation</td></tr><tr><td rowspan=1 colspan=1>1234567</td><td rowspan=1 colspan=3>IF(initializationFlag TFSLC == FALSE)Set initializationFlag TFSLC = TRUESet testFailedSinceLastClear = 0IF(ClearDiagnosticInformation requested == TRUE)/* optional:OR (aging threshold satisfied == TRUE)/* optional:OR (overflow criteria satisfied == TRUE)Set testFailedSinceLastClear = 0ELSE IF (most recent test result == FAILED)Set testFailedSinceLastClear = 1</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-8\">Table D.8 — DTC status bit 5 testFailedSinceLastClear definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=7 colspan=1>5</td><td rowspan=1 colspan=2>testFailedSinceLastClear</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TFSLC</td></tr><tr><td rowspan=1 colspan=4>该位应指示自最近一次调用 ClearDiagnosticInformation 以来，DTC 测试是否以失败结果完成过（即这是锁存的 testFailedThisOperationCycle = “1”）。<br>“0”应表示测试尚未运行，或 DTC 测试已运行并通过（但从未失败）。如果测试运行并失败，则该位应保持锁存为“1”。该位是否因老化判据而复位、或因故障存储器溢出而复位，由车辆制造商负责规定。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = 自最近一次清除诊断信息以来，DTC 测试未指示过失败结果。在满足老化阈值或发生故障存储器溢出时，该位是否也应复位为“0”，由车辆制造商负责规定。<br>“1” = 自最近一次清除诊断信息以来，DTC 测试至少返回过一次失败结果。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2<br>3<br>4<br>5<br>6<br>7</td><td rowspan=1 colspan=3>IF(initializationFlag_TFSLC == FALSE)<br>Set initializationFlag_TFSLC = TRUE<br>Set testFailedSinceLastClear = 0<br>IF(ClearDiagnosticInformation requested == TRUE)<br>/* optional: OR (aging threshold satisfied == TRUE)<br>/* optional: OR (overflow criteria satisfied == TRUE)<br>Set testFailedSinceLastClear = 0<br>ELSE IF (most recent test result == FAILED)<br>Set testFailedSinceLastClear = 1</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "87d132da",
+          "file": "D.md",
+          "captionsZh": {"tbl-D-8": "DTC 状态位 5 testFailedSinceLastClear 定义"}
+        },
+        {
+          "key": "D.2.3#29",
+          "en": "Figure D.6 specifies the DTC status bit '5' testFailedSinceLastClear logic.",
+          "zh": "图 D.6 规定了 DTC 状态位“5”testFailedSinceLastClear 的逻辑。",
+          "state": "t",
+          "hash": "64c15fcd",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#30",
+          "en": [
+            "![](./images/c13_a1ef7df3ecc1dc383ce3fb189bbf312f9553db1d1caa9bb5288f423d4bdbc24d.jpg)  ",
+            "<p class=\"caption\" id=\"fig-D-6\">Figure D.6 — DTC status bit 5 testFailedSinceLastClear logic</p>"
+          ],
+          "captionsZh": {"fig-D-6": "DTC 状态位 5 testFailedSinceLastClear 逻辑"}
+        },
+        {"page": 444},
+        {
+          "key": "D.2.3#32",
+          "en": "**Table D.9 specifies the DTC status bit '6' testNotCompletedThisOperationCycle.**",
+          "zh": "**表 D.9 规定了 DTC 状态位“6”testNotCompletedThisOperationCycle。**",
+          "state": "t",
+          "hash": "aa25afe4",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#33",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-9\">Table D.9 — DTC status bit 6 testNotCompletedThisOperationCycle definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>Bit</td><td rowspan=1 colspan=2>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=17 colspan=1>6</td><td rowspan=1 colspan=2>testNotCompletedThisOperationCycle</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TNCTOC</td></tr><tr><td rowspan=1 colspan=4>This bit shall indicate whether a DTC test has ever run and completed during the current operation cycle(or completed during the current operation cycle after the last time a call was made toClearDiagnosticInformation).A logical &#x27;1&#x27; shall indicate that the DTC test has not run to completion during the current operation cycle. If the test runs and passes or fails then the bit shall be set (and latched) to &#x27;0&#x27; until a new operation cycle is started.</td></tr><tr><td rowspan=1 colspan=2>Bit state after a successfull ClearDiagnosticInformation service</td><td rowspan=1 colspan=2>logical &#x27;1&#x27;</td></tr><tr><td rowspan=1 colspan=4>Reset to a logical &#x27;1&#x27;after a call to ClearDiagnosticInformation.</td></tr><tr><td rowspan=1 colspan=4>Bit state definition&#x27;0&#x27; = DTC test has returned either a passed or testFailedThisOperationCycle = &#x27;1&#x27; result during the current drive cycle (or since the last time diagnostic information was cleared during the current operation cycle).&#x27;1&#x27; = DTC test has not run to completion this operation cycle (or since the last time diagnostic information was cleared this operation cycle).</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>Pseudocode Operation</td></tr><tr><td rowspan=1 colspan=1>12</td><td rowspan=11 colspan=3>IF(initializationFlag TNCTOC == FALSE)Set initializationFlag TNCTOC = TRUESet testNotCompletedThisOperationCycle = 1Set lastOperationCycle = currentOperationCycleIF (ClearDiagnosticInformation requested == TRUE)Set testNotCompletedThisOperationCycle = 1ELSE IF(currentOperationCycle != lastOperationCycle)Set lastOperationCycle = currentOperationCycleSet testNotCompletedThisOperationCycle = 1ELSE IF ((most recent test result == PASSED) OR(most recent test result == FAILED))Set testNotCompletedThisOperationCycle = 0</td></tr><tr><td rowspan=1 colspan=1>3</td></tr><tr><td rowspan=1 colspan=1>4</td></tr><tr><td rowspan=1 colspan=1>5</td></tr><tr><td rowspan=1 colspan=1>6</td></tr><tr><td rowspan=1 colspan=1>7</td></tr><tr><td rowspan=1 colspan=1>8</td></tr><tr><td rowspan=1 colspan=1>9</td></tr><tr><td rowspan=1 colspan=1>10</td></tr><tr><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>11</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-9\">Table D.9 — DTC status bit 6 testNotCompletedThisOperationCycle definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=17 colspan=1>6</td><td rowspan=1 colspan=2>testNotCompletedThisOperationCycle</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TNCTOC</td></tr><tr><td rowspan=1 colspan=4>该位应指示在当前操作周期中（或在当前操作周期中、最近一次调用 ClearDiagnosticInformation 之后），DTC 测试是否曾运行并完成。<br>逻辑“1”应表示 DTC 测试在当前操作周期中尚未运行至完成。如果测试运行并通过或失败，则该位应置为“0”（并锁存），直到新的操作周期开始。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“1”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“1”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = 在当前驾驶循环中（或在当前操作周期中、最近一次清除诊断信息之后），DTC 测试已返回通过结果或 testFailedThisOperationCycle = “1”结果。<br>“1” = 在本操作周期中（或在本操作周期中、最近一次清除诊断信息之后），DTC 测试尚未运行至完成。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2</td><td rowspan=11 colspan=3>IF(initializationFlag_TNCTOC == FALSE)<br>Set initializationFlag_TNCTOC = TRUE<br>Set testNotCompletedThisOperationCycle = 1<br>Set lastOperationCycle = currentOperationCycle<br>IF (ClearDiagnosticInformation requested == TRUE)<br>Set testNotCompletedThisOperationCycle = 1<br>ELSE IF(currentOperationCycle != lastOperationCycle)<br>Set lastOperationCycle = currentOperationCycle<br>Set testNotCompletedThisOperationCycle = 1<br>ELSE IF ((most recent test result == PASSED) OR (most recent test result == FAILED))<br>Set testNotCompletedThisOperationCycle = 0</td></tr><tr><td rowspan=1 colspan=1>3</td></tr><tr><td rowspan=1 colspan=1>4</td></tr><tr><td rowspan=1 colspan=1>5</td></tr><tr><td rowspan=1 colspan=1>6</td></tr><tr><td rowspan=1 colspan=1>7</td></tr><tr><td rowspan=1 colspan=1>8</td></tr><tr><td rowspan=1 colspan=1>9</td></tr><tr><td rowspan=1 colspan=1>10</td></tr><tr><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>11</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "1a10ff24",
+          "file": "D.md",
+          "captionsZh": {"tbl-D-9": "DTC 状态位 6 testNotCompletedThisOperationCycle 定义"}
+        },
+        {"page": 445},
+        {
+          "key": "D.2.3#35",
+          "en": [
+            "Figure D.7 specifies the DTC status bit '6' testNotCompletedThisOperationCycle logic.  ",
+            "![](./images/c13_10b29cf91ec19888eddb25254ff64e8e7442c0cbe0b3eb29cf9a9ba39be69bf8.jpg)  ",
+            "<p class=\"caption\" id=\"fig-D-7\">Figure D.7 — DTC status bit 6 testNotCompletedThisOperationCycle logic</p>"
+          ],
+          "zh": [
+            "图 D.7 规定了 DTC 状态位“6”testNotCompletedThisOperationCycle 的逻辑。  ",
+            "![](./images/c13_10b29cf91ec19888eddb25254ff64e8e7442c0cbe0b3eb29cf9a9ba39be69bf8.jpg)  ",
+            "<p class=\"caption\" id=\"fig-D-7\">Figure D.7 — DTC status bit 6 testNotCompletedThisOperationCycle logic</p>"
+          ],
+          "state": "t",
+          "hash": "5abac0ef",
+          "file": "D.md",
+          "captionsZh": {"fig-D-7": "DTC 状态位 6 testNotCompletedThisOperationCycle 逻辑"}
+        },
+        {
+          "key": "D.2.3#36",
+          "en": "Table D.10 specifies the DTC status bit '7' WarningIndicator requested.",
+          "zh": "表 D.10 规定了 DTC 状态位“7”WarningIndicator requested。",
+          "state": "t",
+          "hash": "c04703b4",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#37",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-10\">Table D.10 — DTC status bit 7 WarningIndicator requested definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>Bit</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=5 colspan=1>7</td><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>WIR</td></tr><tr><td rowspan=1 colspan=3>This bit shall report the status of any warning indicators associated with a particular DTC. Warning outputs may consist of indicator lamp(s), displayed text information, etc. If no warning indicators exist for a particular DTC, this status shall default to a logic &#x27;0&#x27; state.Conditions for activating the warning indicator shall be defined by the vehicle manufacturer/implementation, but if the warning indicator is on for a given DTC, then confirmedDTC shall also be set to &#x27;1&#x27; (with the exception described below).</td></tr><tr><td rowspan=1 colspan=1>Bit state after a successfull ClearDiagnosticInformation service</td><td rowspan=1 colspan=2>logical &#x27;0&#x27;</td></tr><tr><td rowspan=1 colspan=3>Reset to a logical &#x27;0&#x27;after a call to ClearDiagnosticInformation. Some ECUs may latch the failsafe strategy associated with a particular confirmed fault for the current operation cycle. If the warning indicator is still requested due to this latched failsafe following a call to ClearDiagnosticInformation, this bit shall not be cleared to a logical &#x27;0&#x27;. Rather, this bit shall remain set to logical &#x27;1&#x27; until the failsafe strategy is no longer active (e.g. test completes and passes). Additional reset conditions shall be defined by the vehicle manufacturer/implementation.</td></tr><tr><td rowspan=1 colspan=3>Bit state definition&#x27;0&#x27; = Server is not requesting warningIndicator to be active&#x27;1&#x27; = Server is requesting warningIndicator to be active</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-10\">Table D.10 — DTC status bit 7 WarningIndicator requested definitions</p>",
+            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=5 colspan=1>7</td><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>WIR</td></tr><tr><td rowspan=1 colspan=3>该位应报告与特定 DTC 相关联的任何警告指示器的状态。警告输出可以包括指示灯、显示的文本信息等。如果某个 DTC 不存在警告指示器，则该状态应默认为逻辑“0”状态。<br>激活警告指示器的条件应由车辆制造商/实现定义；但如果某个 DTC 的警告指示器处于点亮状态，则 confirmedDTC 也应被置为“1”（下述例外情况除外）。</td></tr><tr><td rowspan=1 colspan=1>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=3>调用 ClearDiagnosticInformation 后复位为逻辑“0”。某些 ECU 可能会在当前操作周期内锁存与特定已确认故障相关联的失效安全策略。如果在调用 ClearDiagnosticInformation 后，由于该锁存的失效安全策略仍在请求警告指示器，则该位不应被清除为逻辑“0”，而应保持为逻辑“1”，直到失效安全策略不再激活为止（例如测试完成并通过）。其他复位条件应由车辆制造商/实现定义。</td></tr><tr><td rowspan=1 colspan=3>位状态定义：<br>“0” = 服务器未请求激活 warningIndicator<br>“1” = 服务器正在请求激活 warningIndicator</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "a895f3a6",
+          "file": "D.md",
+          "captionsZh": {"tbl-D-10": "DTC 状态位 7 WarningIndicator 请求定义"}
+        },
+        {"page": 446},
+        {
+          "key": "D.2.3#39",
+          "en": [
+            "**Pseudocode Operation**",
+            "1 IF (initializationFlag\\_WIR == FALSE)   ",
+            "2 Set initializationFlag\\_WIR = TRUE   ",
+            "3 Set warningIndicatorRequested = 0   ",
+            "4 IF (((ClearDiagnosticInformation requested == TRUE) OR (TestResult ==   ",
+            "Passed)   ",
+            "OR (vehicle manufacturer or implementation-specific warning indicator   ",
+            "disable criteria are satisfied))   ",
+            "AND ((warning indicator not requested on due to latched failsafe for   ",
+            "particular DTC) OR (warning indicator not requested on by   ",
+            "legislation)))   ",
+            "5 Set warningIndicatorRequested = 0   ",
+            "6 ELSE IF (((TestResult == Failed) AND (warning indicator exists for the   ",
+            "particular DTC)   ",
+            "AND ((confirmedDTC == 1)   ",
+            "OR (vehicle manufacturer or implementation-specific warning indicator   ",
+            "enable criteria are satisfied)))   ",
+            "7 Set warningIndicatorRequested = 1  ",
+            "<a class=\"xref\" data-ref=\"figure:D.8\">Figure D.8</a> specifies the DTC status bit '7' WarningIndicator requested logic."
+          ],
+          "zh": [
+            "**伪代码操作**",
+            "1 IF (initializationFlag\\_WIR == FALSE)   ",
+            "2 Set initializationFlag\\_WIR = TRUE   ",
+            "3 Set warningIndicatorRequested = 0   ",
+            "4 IF (((ClearDiagnosticInformation requested == TRUE) OR (TestResult ==   ",
+            "Passed)   ",
+            "OR (vehicle manufacturer or implementation-specific warning indicator   ",
+            "disable criteria are satisfied))   ",
+            "AND ((warning indicator not requested on due to latched failsafe for   ",
+            "particular DTC) OR (warning indicator not requested on by   ",
+            "legislation)))   ",
+            "5 Set warningIndicatorRequested = 0   ",
+            "6 ELSE IF (((TestResult == Failed) AND (warning indicator exists for the   ",
+            "particular DTC)   ",
+            "AND ((confirmedDTC == 1)   ",
+            "OR (vehicle manufacturer or implementation-specific warning indicator   ",
+            "enable criteria are satisfied)))   ",
+            "7 Set warningIndicatorRequested = 1  ",
+            "<a class=\"xref\" data-ref=\"figure:D.8\">图 D.8</a> 规定了 DTC 状态位“7”WarningIndicator requested 的逻辑。"
+          ],
+          "state": "t",
+          "hash": "5536520d",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.3#40",
+          "en": [
+            "![](./images/c13_39871663e2653c6fb687c31564721a25d4c15169125eda21440eecd0196f5a3d.jpg)  ",
+            "1 WarningIndicatorOnCriteriaFulfilled = warning indicator exists for particular DTC AND (confirmedDTC = 1 OR vehicle manufacturer or implementation-specific warning indicator enable criteria are satisfied)  ",
+            "<p class=\"caption\" id=\"fig-D-8\">Figure D.8 — DTC status bit 7 WarningIndicator requested logic</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D.2.4",
+      "num": "D.2.4",
+      "title": "Example for operation of DTC Status Bits",
+      "titleZh": "DTC 状态位运行示例",
+      "page": 446,
+      "kind": "clause",
+      "parent": "D.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 446},
+        {
+          "key": "D.2.4#1",
+          "en": "This example provides an overview on the operation of the DTC status bits in a two operation cycle emissions-related OBD DTC. The figure shows the handling for a two operation cycle emissions-related OBD DTC. The handling can also be applied to non-emissions-related OBD DTCs and is shown here for general informational purposes.",
+          "zh": "本示例概述了一个两操作周期的排放相关 OBD DTC 中 DTC 状态位的运作方式。图中展示了两操作周期的排放相关 OBD DTC 的处理过程。该处理方式也可应用于非排放相关的 OBD DTC，此处展示仅供一般参考。",
+          "state": "t",
+          "hash": "9c1ac620",
+          "file": "D.md"
+        },
+        {"page": 447},
+        {
+          "key": "D.2.4#3",
+          "en": [
+            "3,4,5,6 the related diagnostic monitor reported a sufficient number of failed test samples fulfilling DTC failed criteria  testFailed, testFailedThisMonitoringCycle, pendingDTC and testFailedSinceLastClear bits change from 0 to 1 indicating a malfunction has been detected but the malfunction has not been confirmed over 2 operation cycles   ",
+            "7 the related diagnostic monitor reported a sufficient number of passed test samples fulfilling DTC passed criteria  testFailed bit changes from 1 to 0 indicating the malfunction is currently not active"
+          ],
+          "zh": [
+            "3、4、5、6 相关诊断监控器报告了足够数量、满足 DTC 失败判据的失败测试样本 → testFailed、testFailedThisMonitoringCycle、pendingDTC 和 testFailedSinceLastClear 位从 0 变为 1，表示已检测到故障，但该故障尚未在 2 个操作周期内得到确认   ",
+            "7 相关诊断监控器报告了足够数量、满足 DTC 通过判据的通过测试样本 → testFailed 位从 1 变为 0，表示该故障当前未激活"
+          ],
+          "state": "t",
+          "hash": "d69e873b",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.4#4",
+          "en": [
+            "Figure D.9 defines an example of a two operation cycle emissions-related OBD DTC.",
+            "<table><tr><td rowspan=\"9\">Y 1 Operation Cycle 0 1 8 0 1 B 0</td><td colspan=\"2\">0</td><td colspan=\"4\">Operation Cycle 1</td><td colspan=\"2\">stop start</td><td colspan=\"4\">Operation Cycle 2</td></tr><tr><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td></td><td></td><td></td><td></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"2\">passed testResult: no result failed</td><td rowspan=\"2\"></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td rowspan=\"2\"></td><td rowspan=\"2\">3</td></tr><tr><td></td><td></td><td>7</td><td>8</td><td></td><td>11</td><td></td><td></td><td>13</td></tr><tr><td rowspan=\"2\">testFailed (Bit 0)</td><td rowspan=\"2\"></td><td></td><td rowspan=\"2\">4</td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\">9</td><td colspan=\"2\" rowspan=\"2\"></td><td colspan=\"2\" rowspan=\"2\">14</td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td></td><td></td></tr><tr><td rowspan=\"2\">testFailedThis- OperationCycle (Bit 1)</td><td rowspan=\"2\"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td colspan=\"2\"></td><td></td></tr><tr><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\">5</td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td></td></tr><tr><td rowspan=\"2\">confirmedDTC (Bit 3)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\">15</td><td rowspan=\"2\"></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"2\">testNotCompleted- SinceLastClear (Bit 4)</td><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"2\">testFailedSince-LastClear (Bit 5)</td><td></td><td></td><td></td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>1 E 0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"4\">testNotCompleted- ThisOperationCycle (Bit 6)</td><td>80</td><td></td><td>2</td><td></td><td></td><td></td><td></td><td>10</td><td></td><td>12</td><td></td><td></td></tr><tr><td>1 0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2 1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan=\"2\">16</td><td></td></tr><tr><td>發</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"4\">TripCounter</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>"
+          ],
+          "zh": [
+            "图 D.9 定义了一个两操作周期的排放相关 OBD DTC 示例。",
+            "<table><tr><td rowspan=\"9\">Y 1 操作周期 0 1 8 0 1 B 0</td><td colspan=\"2\">0</td><td colspan=\"4\">操作周期 1</td><td colspan=\"2\">停止 启动</td><td colspan=\"4\">操作周期 2</td></tr><tr><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td></td><td></td><td></td><td></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"2\">通过 testResult：无结果 失败</td><td rowspan=\"2\"></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td rowspan=\"2\"></td><td rowspan=\"2\">3</td></tr><tr><td></td><td></td><td>7</td><td>8</td><td></td><td>11</td><td></td><td></td><td>13</td></tr><tr><td rowspan=\"2\">testFailed（位 0）</td><td rowspan=\"2\"></td><td></td><td rowspan=\"2\">4</td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\">9</td><td colspan=\"2\" rowspan=\"2\"></td><td colspan=\"2\" rowspan=\"2\">14</td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td></td><td></td></tr><tr><td rowspan=\"2\">testFailedThis- OperationCycle（位 1）</td><td rowspan=\"2\"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td colspan=\"2\"></td><td></td></tr><tr><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\">5</td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td></td></tr><tr><td rowspan=\"2\">confirmedDTC（位 3）</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td><td rowspan=\"2\">15</td><td rowspan=\"2\"></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"2\">testNotCompleted- SinceLastClear（位 4）</td><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"2\">testFailedSince-LastClear（位 5）</td><td></td><td></td><td></td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>1 E 0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"4\">testNotCompleted- ThisOperationCycle（位 6）</td><td>80</td><td></td><td>2</td><td></td><td></td><td></td><td></td><td>10</td><td></td><td>12</td><td></td><td></td></tr><tr><td>1 0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2 1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan=\"2\">16</td><td></td></tr><tr><td>發</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan=\"4\">TripCounter</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "e50d553d",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.4#5",
+          "en": "Manufacturer specific bit state",
+          "zh": "制造商专用的位状态",
+          "state": "t",
+          "hash": "b0985be3",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.4#6",
+          "en": "0 ClearDiagnosticInformation received  initialization of DTC status byte.",
+          "zh": "0 收到 ClearDiagnosticInformation → DTC 状态字节初始化。",
+          "state": "t",
+          "hash": "02ba236d",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.4#7",
+          "en": "1, 2 the related diagnostic monitor reported a sufficient number of passed test samples fulfilling the DTC pass criteria  testNotCompleted bits (4 and 6) change from 1 to 0, indicating the monitor has run to completion and the DTC readiness has been reached since last clear and for operation cycle 1",
+          "zh": "1、2 相关诊断监控器报告了足够数量、满足 DTC 通过判据的通过测试样本 → testNotCompleted 位（位 4 和位 6）从 1 变为 0，表示自上次清除以来以及在操作周期 1 中，监控器已运行至完成并已达到 DTC 就绪状态",
+          "state": "t",
+          "hash": "00e0cec8",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.4#8",
+          "en": "8 the related diagnostic monitor reported a sufficient number of failed test samples fulfilling DTC failed criteria  testFailed bit changes from 0 to 1 indicating a malfunction has been detected repeatedly in operation cycle 1",
+          "zh": "8 相关诊断监控器报告了足够数量、满足 DTC 失败判据的失败测试样本 → testFailed 位从 0 变为 1，表示在操作周期 1 中再次检测到故障",
+          "state": "t",
+          "hash": "22e28817",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.4#9",
+          "en": "9, 10 operation cycle 1 ends and operation cycle 2 starts, testFailedthisOperationCycle changes from 1 to 0 and testNotCompleteThisOperationCycle changes from 0 to 1; it is manufacturer specific if this reset is executed at the very end of the operation cycle or at the immediately after starting the new cycle",
+          "zh": "9、10 操作周期 1 结束、操作周期 2 开始，testFailedthisOperationCycle 从 1 变为 0，testNotCompleteThisOperationCycle 从 0 变为 1；该复位是在操作周期的最末尾执行，还是在新循环开始后立即执行，由制造商规定",
+          "state": "t",
+          "hash": "d2978f08",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.4#10",
+          "en": "11 After a new operation cycle has started the state of Bit 0 is retained from the previous operation cycle.",
+          "zh": "11 新的操作周期开始后，位 0 的状态沿用上一个操作周期的状态。",
+          "state": "t",
+          "hash": "e5871614",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.4#11",
+          "en": "12 after a new operation cycle has started the related diagnostic monitor reported a sufficient number of passed",
+          "zh": "12 新的操作周期开始后，相关诊断监控器报告了足够数量的通过",
+          "state": "t",
+          "hash": "754d49ac",
+          "file": "D.md"
+        },
+        {
+          "key": "D.2.4#12",
+          "en": [
+            "test samples fulfilling DTC passed criteria  testNotCompleteThisOperationCycle bit changes from 1 to 0, indicating the monitor has run to completion at least once during the new operation cycle   ",
+            "13, 14 the related diagnostic monitor reported a sufficient number of failed test samples fulfilling DTC failed criteria  testFailed, testFailedThisMonitoringCycle bits change from 0 to 1 indicating a malfunction has been detected during the new operation cycle   ",
+            "15 the confirmedDTC bit changes from 0 to 1 indicating that the related malfunction detected during the last operation cycle is still present   ",
+            "16 TripCounter spikes to '2' at the time DTC status changes to confirmedDTC and then immediately resets to '0 according to Figure D.4"
+          ],
+          "zh": [
+            "测试样本，满足 DTC 通过判据 → testNotCompleteThisOperationCycle 位从 1 变为 0，表示在新的操作周期中监控器至少已运行至完成一次   ",
+            "13、14 相关诊断监控器报告了足够数量、满足 DTC 失败判据的失败测试样本 → testFailed、testFailedThisMonitoringCycle 位从 0 变为 1，表示在新的操作周期中检测到了故障   ",
+            "15 confirmedDTC 位从 0 变为 1，表示上一个操作周期中检测到的相关故障仍然存在   ",
+            "16 在 DTC 状态变为 confirmedDTC 时，TripCounter 跃升为“2”，随后按照图 D.4 立即复位为“0”"
+          ],
+          "state": "t",
+          "hash": "569b42d8",
+          "file": "D.md"
+        },
+        {"page": 448},
+        {
+          "key": "D.2.4#14",
+          "en": "<p class=\"caption\" id=\"fig-D-9\">Figure D.9 — Example of a two operation cycle emissions-related OBD DTC</p>",
+          "captionsZh": {"fig-D-9": "两个操作周期的排放相关 OBD DTC 示例"}
+        }
+      ]
+    },
+    {
+      "id": "D.3",
+      "num": "D.3",
+      "title": "DTC severity and class definition",
+      "titleZh": "DTC 严重度与类别定义",
+      "page": 448,
+      "kind": "clause",
+      "parent": "D",
+      "level": 1,
+      "children": ["D.3.1", "D.3.2", "D.3.3"],
+      "blocks": [
+        {"key": "D.3#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "D.md"}
+      ]
+    },
+    {
+      "id": "D.3.1",
+      "num": "D.3.1",
+      "title": "DTC severity and class byte definition",
+      "titleZh": "DTC 严重度与类别字节定义",
+      "page": 448,
+      "kind": "clause",
+      "parent": "D.3",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 448},
+        {
+          "key": "D.3.1#1",
+          "en": "This subclause specifies the mapping of the DTCSeverityMask/DTCSeverity parameters used with the ReadDTCInformation service. Every server shall adhere to the convention for storing bit-packed DTC severity information as defined in <a class=\"xref\" data-ref=\"table:D.11\">Table D.11</a>.",
+          "zh": "本条规定与 ReadDTCInformation 服务一同使用的 DTCSeverityMask/DTCSeverity 参数的映射。每个服务器都应遵守<a class=\"xref\" data-ref=\"table:D.11\">表 D.11</a> 所定义的、按位打包存储 DTC 严重度信息的约定。",
+          "state": "t",
+          "hash": "b080166c",
+          "file": "D.md"
+        },
+        {
+          "key": "D.3.1#2",
+          "en": "The DTCSeverityMask/DTCSeverity byte contains DTC severity and DTC class information. The DTCSeverityMask/DTCSeverity byte is reported in a 1-Byte value as defined in <a class=\"xref\" data-ref=\"table:D.11\">Table D.11</a>. The optional upper 3 bits (bit 7 to 5) of the 1-Byte value are used to represent the DTC severity information. If not supported by the server those bits shall be set to \"0\". The mandatory lower 5 bits (bit 4 to 0) of the 1- Byte value are used to represent the DTC class information.",
+          "zh": "DTCSeverityMask/DTCSeverity 字节包含 DTC 严重度信息和 DTC 类别信息。DTCSeverityMask/DTCSeverity 字节按<a class=\"xref\" data-ref=\"table:D.11\">表 D.11</a> 的定义以 1 字节值报告。该 1 字节值中可选的高 3 位（位 7 至位 5）用于表示 DTC 严重度信息；如果服务器不支持，这些位应置为“0”。该 1 字节值中必备的低 5 位（位 4 至位 0）用于表示 DTC 类别信息。",
+          "state": "t",
+          "hash": "aa98dc78",
+          "file": "D.md"
+        },
+        {
+          "key": "D.3.1#3",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-11\">Table D.11 — DTCSeverityMask/DTCSeverity byte definition</p>",
+            "<table><tr><td rowspan=1 colspan=8>DTCSeverity byte</td></tr><tr><td rowspan=1 colspan=1>Bit 7</td><td rowspan=1 colspan=1>Bit 6</td><td rowspan=1 colspan=1>Bit 5</td><td rowspan=1 colspan=1>Bit 4</td><td rowspan=1 colspan=1>Bit 3</td><td rowspan=1 colspan=1>Bit 2</td><td rowspan=1 colspan=1>Bit 1</td><td rowspan=1 colspan=1>Bit 0</td></tr><tr><td rowspan=1 colspan=3>DTC severity information (optional)</td><td rowspan=1 colspan=5>DTC class information</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-11\">Table D.11 — DTCSeverityMask/DTCSeverity byte definition</p>",
+            "<table><tr><td rowspan=1 colspan=8>DTCSeverity 字节</td></tr><tr><td rowspan=1 colspan=1>位 7</td><td rowspan=1 colspan=1>位 6</td><td rowspan=1 colspan=1>位 5</td><td rowspan=1 colspan=1>位 4</td><td rowspan=1 colspan=1>位 3</td><td rowspan=1 colspan=1>位 2</td><td rowspan=1 colspan=1>位 1</td><td rowspan=1 colspan=1>位 0</td></tr><tr><td rowspan=1 colspan=3>DTC 严重度信息（可选）</td><td rowspan=1 colspan=5>DTC 类别信息</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "77b6ae9d",
+          "file": "D.md"
+        }
+      ]
+    },
+    {
+      "id": "D.3.2",
+      "num": "D.3.2",
+      "title": "DTC severity bit definition",
+      "titleZh": "DTC 严重度位定义",
+      "page": 448,
+      "kind": "clause",
+      "parent": "D.3",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 448},
+        {
+          "key": "D.3.2#1",
+          "en": "The DTC severity bit definition defines bit states to report the recommended action to be taken by the system (e.g. vehicle) operator. <a class=\"xref\" data-ref=\"table:D.12\">Table D.12</a> defines DTC severity status bits.",
+          "zh": "DTC 严重度位定义规定了各位状态，用于报告建议系统（例如车辆）操作者采取的措施。<a class=\"xref\" data-ref=\"table:D.12\">表 D.12</a> 定义了 DTC 严重度状态位。",
+          "state": "t",
+          "hash": "0af09e66",
+          "file": "D.md"
+        },
+        {"page": 449},
+        {
+          "key": "D.3.2#3",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-12\">Table D.12 — DTC severity bit definitions (bit 7 to 5)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Bit</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>maintenanceOnly0 = no maintenanceOnly severity1 = maintenanceOnly severity<br>This value indicates that the failure requests maintenance only.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>MO</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>checkAtNextHalt0 = do not checkAtNextHalt1 = checkAtNextHalt<br>This value indicates to the failure that a check of the vehicle is required at next halt.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>CHKANH</td></tr><tr><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1>checkImmediately0 = do not checkImmediately1 = checkImmediately<br>This value indicates to the failure that an immediate check of the vehicle is required.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>CHKI</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-12\">Table D.12 — DTC severity bit definitions (bit 7 to 5)</p>",
+            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1><b>maintenanceOnly</b><br>0 = 非 maintenanceOnly 严重度<br>1 = maintenanceOnly 严重度<br>该值表示该失效仅请求维护。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>MO</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1><b>checkAtNextHalt</b><br>0 = 不执行 checkAtNextHalt<br>1 = checkAtNextHalt<br>该值针对该失效表示需要在下次停车时检查车辆。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>CHKANH</td></tr><tr><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1><b>checkImmediately</b><br>0 = 不执行 checkImmediately<br>1 = checkImmediately<br>该值针对该失效表示需要立即检查车辆。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>CHKI</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "b0e714b4",
+          "file": "D.md"
+        }
+      ]
+    },
+    {
+      "id": "D.3.3",
+      "num": "D.3.3",
+      "title": "DTC class definition",
+      "titleZh": "DTC 类别定义",
+      "page": 449,
+      "kind": "clause",
+      "parent": "D.3",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 449},
+        {
+          "key": "D.3.3#1",
+          "en": "The DTC class definitions apply to OBD systems which comply with the VOBD GTR. Class A, B1, B2 or C are attributes of an emissions-related DTC. These attributes characterise the impact of a malfunction on emissions or on the OBD system's monitoring capability according to the requirements of the VOBD GTR.",
+          "zh": "DTC 类别定义适用于符合 VOBD GTR 的 OBD 系统。类别 A、B1、B2 或 C 是排放相关 DTC 的属性。这些属性按照 VOBD GTR 的要求，表征故障对排放或对 OBD 系统监控能力的影响。",
+          "state": "t",
+          "hash": "2b5312a4",
+          "file": "D.md"
+        },
+        {
+          "key": "D.3.3#2",
+          "en": "The DTC class information contained within a diagnostic request is allowed to have more than one bit set to 1 in order to request information for multiple DTC classes. The DTC class information contained within a diagnostic response shall only ever have a single bit set to 1. <a class=\"xref\" data-ref=\"table:D.13\">Table D.13</a> specifies the GTR DTC Class definition (bit 4 to 0).",
+          "zh": "诊断请求中包含的 DTC 类别信息允许有多个位置为 1，以请求多个 DTC 类别的信息。诊断响应中包含的 DTC 类别信息应始终只有一个位置为 1。<a class=\"xref\" data-ref=\"table:D.13\">表 D.13</a> 规定了 GTR DTC 类别定义（位 4 至位 0）。",
+          "state": "t",
+          "hash": "46d057e9",
+          "file": "D.md"
+        },
+        {
+          "key": "D.3.3#3",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-13\">Table D.13 — GTR DTC Class definition (bit 4 to 0)</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">Bit value</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">DTCClass_0DTCClass 0 is unclassified. This class shall be used if DTCSeverity is included in the response message but no DTC class information is reported, e.g. legacy DTCs as defined in SAE J2012-DA and this document.Bit = 0: DTCClass_0 is disabled for the reported DTC.Bit = 1: DTCClass_0 is enabled for the reported DTC.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_0</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">DTCClass_1DTCClass_1 matches the GTR module B Class A definition.A malfunction shall be identified as Class A when the relevant OBD threshold limits (OTLs) are assumed to be exceeded. It is accepted that the emissions may not be above the OTLs when this class of malfunction occurs.Bit = 0: DTCClass_1 is disabled for the reported DTC.Bit = 1: DTCClass_1 is enabled for the reported DTC.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_1</td></tr><tr><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">DTCClass_2</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_2</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">DTCClass_2 matches the GTR module B Class B1 definition.A malfunction shall be identified as Class B1 where circumstances exist that have the potential to lead to emissions being above the OTLs but for which the exact influence on emission cannot be estimated and thus the actual emissions according to circumstances may be above or below theOTLs. Class B1 malfunctions shall include malfunctions that restrict the ability of the OBD system to carry out monitoring of Class A or B1 malfunctions.Bit = 0: DTCClass_2 is disabled for the reported DTC.Bit = 1: DTCClass_2 is enabled for the reported DTC.</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">3</td><td colspan=\"1\" rowspan=\"1\">DTCClass_3DTCClass_3 matches the GTR module B Class B2 definition.A malfunction shall be identified as Class B2 when circumstances exist that are assumed to influence emissions but not to a level that exceeds the OTL.Malfunctions that restrict the ability of the OBD system to carry out monitoring of Class B2 malfunctions of shall be classified into Class B1 orB2.Bit = 0: DTCClass_3 is disabled for the reported DTCBit = 1: DTCClass_3 is enabled for the reported DTC.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_3</td></tr><tr><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">DTCClass_4DTCClass_4 matches the GTR module B Class C definition.A malfunction shall be identified as Class C when circumstances exist that,if monitored, are assumed to influence emissions but to a level that would not exceed the regulated emission limits. Malfunctions that restrict the ability of the OBD system to carry out monitoring of Class C malfunctions shall be classified into Class B1 or B2.Bit = 0: DTCClass_4 is disabled for the reported DTC.Bit = 1: DTCClass_4 is enabled for the reported DTC.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_4</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-13\">Table D.13 — GTR DTC Class definition (bit 4 to 0)</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">位值</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\"><b>DTCClass_0</b><br>DTCClass 0 表示未分类。如果响应消息中包含 DTCSeverity 但未报告 DTC 类别信息（例如 SAE J2012-DA 和本文件所定义的传统 DTC），应使用此类别。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_0。<br>位 = 1：对所报告的 DTC 启用 DTCClass_0。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_0</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\"><b>DTCClass_1</b><br>DTCClass_1 对应 GTR 模块 B 的 Class A 定义。<br>当假定相关 OBD 阈值限值（OTL）已被超过时，应将故障认定为 Class A。可以接受的是，发生此类故障时排放未必高于 OTL。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_1。<br>位 = 1：对所报告的 DTC 启用 DTCClass_1。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_1</td></tr><tr><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">DTCClass_2</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_2</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">DTCClass_2 对应 GTR 模块 B 的 Class B1 定义。<br>当存在可能导致排放高于 OTL 的情况、但无法估计其对排放的确切影响，因而实际排放视情况可能高于或低于 OTL 时，应将故障认定为 Class B1。Class B1 故障应包括限制 OBD 系统对 Class A 或 B1 故障实施监控能力的故障。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_2。<br>位 = 1：对所报告的 DTC 启用 DTCClass_2。</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">3</td><td colspan=\"1\" rowspan=\"1\"><b>DTCClass_3</b><br>DTCClass_3 对应 GTR 模块 B 的 Class B2 定义。<br>当存在假定会影响排放、但影响程度不会超过 OTL 的情况时，应将故障认定为 Class B2。<br>限制 OBD 系统对 Class B2 故障实施监控能力的故障，应归入 Class B1 或 B2。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_3。<br>位 = 1：对所报告的 DTC 启用 DTCClass_3。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_3</td></tr><tr><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\"><b>DTCClass_4</b><br>DTCClass_4 对应 GTR 模块 B 的 Class C 定义。<br>当存在若受到监控则假定会影响排放、但影响程度不会超过法规排放限值的情况时，应将故障认定为 Class C。限制 OBD 系统对 Class C 故障实施监控能力的故障，应归入 Class B1 或 B2。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_4。<br>位 = 1：对所报告的 DTC 启用 DTCClass_4。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">DTCCLASS_4</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "18ca75ed",
+          "file": "D.md"
+        }
+      ]
+    },
+    {
+      "id": "D.4",
+      "num": "D.4",
+      "title": "DTCFormatIdentifier definition",
+      "titleZh": "DTCFormatIdentifier 定义",
+      "page": 450,
+      "kind": "clause",
+      "parent": "D",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 450},
+        {
+          "key": "D.4#1",
+          "en": "This parameter value specifies the format of a DTC reported by the server. A given server shall support only one DTCFormatIdentifier. See <a class=\"xref\" data-ref=\"table:D.14\">Table D.14</a>.",
+          "zh": "该参数值规定服务器所报告 DTC 的格式。一个给定的服务器应只支持一种 DTCFormatIdentifier。见<a class=\"xref\" data-ref=\"table:D.14\">表 D.14</a>。",
+          "state": "t",
+          "hash": "6929401a",
+          "file": "D.md"
+        },
+        {
+          "key": "D.4#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-14\">Table D.14 — Definition of DTCFormatIdentifier (DTCFID\\_)</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">00₁₆</td><td colspan=\"1\" rowspan=\"1\">SAE_J2012-DA_DTCFormat_00This parameter value identifies the DTC format reported by the server as defined in SAE J2012-DA specification.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J2012-DADTCF00</td></tr><tr><td colspan=\"1\" rowspan=\"1\">01₁₆</td><td colspan=\"1\" rowspan=\"1\">ISO_14229-1_DTCFormatThis parameter value identifies the DTC format reported by the server as defined in this table by the parameter DTCAndStatusRecord.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">14229-1DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">02₁₆</td><td colspan=\"1\" rowspan=\"1\">SAE_J1939-73_DTCFormatThis parameter value identifies the DTC format reported by the server as defined in SAE J1939-73.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J1939-73DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">03₁₆</td><td colspan=\"1\" rowspan=\"1\">ISO_11992-4_DTCFormatThis parameter value identifies the DTC format reported by the server as defined in ISO 11992-4 specification.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">11992-4DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">04₁₆</td><td colspan=\"1\" rowspan=\"1\">SAE_J2012-DA_DTCFormat_04This parameter value identifies the DTC format reported by the server as defined in SAE J2012-DA specification</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J2012-DADTCF04</td></tr><tr><td colspan=\"1\" rowspan=\"1\">05₁₆ to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">ISO/SAE reservedThis value is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-14\">Table D.14 — Definition of DTCFormatIdentifier (DTCFID\\_)</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">00₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SAE_J2012-DA_DTCFormat_00</b><br>该参数值标识服务器所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J2012-DADTCF00</td></tr><tr><td colspan=\"1\" rowspan=\"1\">01₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO_14229-1_DTCFormat</b><br>该参数值标识服务器所报告的 DTC 格式为本表中由参数 DTCAndStatusRecord 所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">14229-1DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">02₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SAE_J1939-73_DTCFormat</b><br>该参数值标识服务器所报告的 DTC 格式为 SAE J1939-73 所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J1939-73DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">03₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO_11992-4_DTCFormat</b><br>该参数值标识服务器所报告的 DTC 格式为 ISO 11992-4 规范所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">11992-4DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">04₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SAE_J2012-DA_DTCFormat_04</b><br>该参数值标识服务器所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J2012-DADTCF04</td></tr><tr><td colspan=\"1\" rowspan=\"1\">05₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "1004a155",
+          "file": "D.md"
+        }
+      ]
+    },
+    {
+      "id": "D.5",
+      "num": "D.5",
+      "title": "FunctionalGroupIdentifier definition",
+      "titleZh": "FunctionalGroupIdentifier 定义",
+      "page": 451,
+      "kind": "clause",
+      "parent": "D",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 451},
+        {
+          "key": "D.5#1",
+          "en": "The FunctionalGroupIdentifier specifies different functional system groups. The identifier is used to distinguish commands sent by the test equipment between different functional system groups within an electrical architecture which consists of many different servers. If a server has implemented software of the emissions system as well as other systems which may be inspected during an I/M test, it is important that only the DTC information of the requested functional system group is reported. An emissions I/M test should not be failed because another functional system group (e.g. safety system group) has DTC information stored.",
+          "zh": "FunctionalGroupIdentifier 规定不同的功能系统组。在由许多不同服务器组成的电气架构中，该标识符用于区分测试设备发往不同功能系统组的命令。如果某服务器既实现了排放系统的软件，又实现了在 I/M 检测中可能被检查的其他系统的软件，那么只报告所请求功能系统组的 DTC 信息是很重要的。排放 I/M 检测不宜因另一个功能系统组（例如安全系统组）存储了 DTC 信息而判为不合格。",
+          "state": "t",
+          "hash": "73fe6932",
+          "file": "D.md"
+        },
+        {
+          "key": "D.5#2",
+          "en": "The FunctionalGroupIdentifier specifies a functional system group for the purpose of:",
+          "zh": "FunctionalGroupIdentifier 规定一个功能系统组，用于：",
+          "state": "t",
+          "hash": "a1ed4351",
+          "file": "D.md"
+        },
+        {
+          "key": "D.5#3",
+          "en": "— Requesting DTC status information from a vehicle, and",
+          "zh": "— 从车辆请求 DTC 状态信息，以及",
+          "state": "t",
+          "hash": "7d767e49",
+          "file": "D.md"
+        },
+        {
+          "key": "D.5#4",
+          "en": "— Clearing DTC information in the vehicle.",
+          "zh": "— 清除车辆中的 DTC 信息。",
+          "state": "t",
+          "hash": "78401fd8",
+          "file": "D.md"
+        },
+        {
+          "key": "D.5#5",
+          "en": "The main purpose is to be able to report/clear DTC information specific to a functional system group. An ECU may be part of several functional system groups, e.g. emissions system, brake system, etc. In case DTCs are reported for the brake system during an emissions inspection & maintenance (I/M) test the vehicle shall not fail the emissions I/M test because the ECU, which is part of the emissions functional system, also reports brake functional system DTCs.",
+          "zh": "其主要目的是能够报告/清除特定于某个功能系统组的 DTC 信息。一个 ECU 可以属于多个功能系统组，例如排放系统、制动系统等。如果在排放检查与维护（I/M）检测期间报告了制动系统的 DTC，车辆不应因属于排放功能系统的 ECU 同时报告了制动功能系统 DTC 而被判定排放 I/M 检测不合格。",
+          "state": "t",
+          "hash": "5bf19221",
+          "file": "D.md"
+        },
+        {
+          "key": "D.5#6",
+          "en": "<a class=\"xref\" data-ref=\"table:D.15\">Table D.15</a> specifies the FunctionalGroupIdentifiers.",
+          "zh": "<a class=\"xref\" data-ref=\"table:D.15\">表 D.15</a> 规定了 FunctionalGroupIdentifier。",
+          "state": "t",
+          "hash": "44602fa0",
+          "file": "D.md"
+        },
+        {
+          "key": "D.5#7",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-15\">Table D.15 — Definition of FunctionalGroupIdentifiers (FGID\\_)</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">00₁₆ to 32₁₆</td><td colspan=\"1\" rowspan=\"1\">ISO/SAE reservedThis range of values is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\">Emissions-system groupThis value identifies the Emissions system in a server.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">EMSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">34₁₆ to CF₁₆</td><td colspan=\"1\" rowspan=\"1\">ISO/SAE reservedThis range of values is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">D0₁₆</td><td colspan=\"1\" rowspan=\"1\">Safety-system groupThis value identifies the Safety system in a server.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">SAFESYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">D1₁₆ to DF₁₆</td><td colspan=\"1\" rowspan=\"1\">Legislative system groupThis range of values is reserved for legislative required group identifiers by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">LEGSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E0₁₆ to FD₁₆</td><td colspan=\"1\" rowspan=\"1\">ISO/SAE reservedThis range of values is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">FE₁₆</td><td colspan=\"1\" rowspan=\"1\">VOBD systemThis value identifies the VOBD system device. Depending on the VOBD strategy which is implemented, only a gateway, a dedicated VOBD ECU or any other ECU which has the VOBD function implemented (e.g.engine controller) may respond.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">VOBDSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">FF₁₆</td><td colspan=\"1\" rowspan=\"1\">ISO/SAE reservedThis range of values is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-15\">Table D.15 — Definition of FunctionalGroupIdentifiers (FGID\\_)</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 32₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Emissions-system group</b><br>该值标识服务器中的排放系统。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">EMSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">34₁₆ 至 CF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">D0₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Safety-system group</b><br>该值标识服务器中的安全系统。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">SAFESYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">D1₁₆ 至 DF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Legislative system group</b><br>本文件保留该取值范围，供将来定义法规要求的组标识符。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">LEGSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E0₁₆ 至 FD₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">FE₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>VOBD system</b><br>该值标识 VOBD 系统设备。根据所实现的 VOBD 策略，可以只由网关、专用 VOBD ECU 或实现了 VOBD 功能的任何其他 ECU（例如发动机控制器）作出响应。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">VOBDSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">FF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "98a31aec",
+          "file": "D.md"
+        }
+      ]
+    },
+    {
+      "id": "D.6",
+      "num": "D.6",
+      "title": "DTCFaultDetectionCounter operation implementation example",
+      "titleZh": "DTCFaultDetectionCounter 运行实现示例",
+      "page": 452,
+      "kind": "clause",
+      "parent": "D",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 452},
+        {
+          "key": "D.6#1",
+          "en": "The DTC fault detection counter operation for non-emissions related servers is shown in Figure D.10.",
+          "zh": "图 D.10 展示了非排放相关服务器的 DTC 故障检测计数器运作方式。",
+          "state": "t",
+          "hash": "9e6803bb",
+          "file": "D.md"
+        },
+        {"page": 453},
+        {
+          "key": "D.6#3",
+          "en": [
+            "![](./images/c14_61ecd45e942408180e7cac6660d13d5e2a2ac79c7409a2e655ed993bddd4829d.jpg)  ",
+            "1 test completes when fault detection counter reaches minimum (-128) or maximum (127) and consequently the testNotCompleteSinceLastClear and testNotCompleteThisOperationCycle bits change from 1 to 0  ",
+            "2 if one test sample of a test returns a failed result it always causes the fault detection counter to increment above 0 (ensures that the the fail detection time following a test complete with pass is not doubled)"
+          ]
+        },
+        {
+          "key": "D.6#4",
+          "en": "3 the fault detection counter reaches its maximum (127) indicating a fault condition has fully matured; the test has reported a failed result consequently the testFailed, testFailedThisOperationCycle and testFailedSinceLastClear bits change from 0 to 1",
+          "zh": "3 故障检测计数器达到其最大值（127），表示故障状况已完全成熟；测试已报告失败结果，因此 testFailed、testFailedThisOperationCycle 和 testFailedSinceLastClear 位从 0 变为 1",
+          "state": "t",
+          "hash": "e5c9b6be",
+          "file": "D.md"
+        },
+        {
+          "key": "D.6#5",
+          "en": "4 the ConfirmedDTC bit is set (change from 0 to 1) at the same time as the pendingDTC bit because this example is for a non emissions-related server/ECU with a confirmation threshold of 1",
+          "zh": "4 ConfirmedDTC 位与 pendingDTC 位同时被置位（从 0 变为 1），因为本例针对的是确认阈值为 1 的非排放相关服务器/ECU",
+          "state": "t",
+          "hash": "7f288224",
+          "file": "D.md"
+        },
+        {
+          "key": "D.6#6",
+          "en": "5 it is manufacturer specific if one test sample of a test returns a passed result, it always causes the fault detection counter to decrement starting at 0 (ensures that the the passed detection time following a test complete with failed is not doubled)",
+          "zh": "5 当测试的一个测试样本返回通过结果时，是否总是使故障检测计数器从 0 开始递减，由制造商规定（以确保在测试以失败完成之后，通过检测时间不会加倍）",
+          "state": "t",
+          "hash": "e00572da",
+          "file": "D.md"
+        },
+        {
+          "key": "D.6#7",
+          "en": "6 the monitor(s) related to the test are not run because the monitor level enable condtions are not fulfilled, and therefore test sample results are generated; it is manufacturer specific whether or not the fault detection counter is reset to 0 when the monitor enable condition is again satisfied",
+          "zh": "6 由于监控器级使能条件未满足，与该测试相关的监控器不运行，因此会生成测试样本结果；当监控器使能条件再次满足时，是否将故障检测计数器复位为 0，由制造商规定",
+          "state": "t",
+          "hash": "cb6a727b",
+          "file": "D.md"
+        },
+        {
+          "key": "D.6#8",
+          "en": "7 the counter reaches again its minimum (-128) in the current operation cycle and consequently the testFailed bit changes from 1 to 0",
+          "zh": "7 计数器在当前操作周期中再次达到其最小值（-128），因此 testFailed 位从 1 变为 0",
+          "state": "t",
+          "hash": "71da5369",
+          "file": "D.md"
+        },
+        {
+          "key": "D.6#9",
+          "en": "8 after a new operation cycle has started, the monitor(s) related to the test are not enabled yet, therefore the DTC status bits do not change except the bits which are linked to the start of the operation cycle; these bits are reset at the latest",
+          "zh": "8 新的操作周期开始后，与该测试相关的监控器尚未被使能，因此除与操作周期开始相关联的位以外，DTC 状态位均不变化；这些位最迟",
+          "state": "t",
+          "hash": "674b2fdb",
+          "file": "D.md"
+        },
+        {"page": 454},
+        {
+          "key": "D.6#11",
+          "en": "when the new operation cycle has started 9 the counter reaches its minimum (-128) after a new operation cycle has started and consequently the testNotCompleteThisOperationCycle bit changes from 1 to 0",
+          "zh": "在新的操作周期开始时被复位 9 新的操作周期开始后，计数器达到其最小值（-128），因此 testNotCompleteThisOperationCycle 位从 1 变为 0",
+          "state": "t",
+          "hash": "d9c29df6",
+          "file": "D.md"
+        },
+        {
+          "key": "D.6#12",
+          "en": "<p class=\"caption\" id=\"fig-D-10\">Figure D.10 — Example of DTCFaultDetectionCounter operation for non-emissions related server</p>",
+          "captionsZh": {"fig-D-10": "非排放相关服务器的 DTCFaultDetectionCounter 运行示例"}
+        }
+      ]
+    },
+    {
+      "id": "D.7",
+      "num": "D.7",
+      "title": "DTCAgingCounter example",
+      "titleZh": "DTCAgingCounter 示例",
+      "page": 454,
+      "kind": "clause",
+      "parent": "D",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 454},
+        {
+          "key": "D.7#1",
+          "en": "This example provides an overview on the operation of a DTCAgingCounter which counts number of driving cycles since the fault was latest failed.",
+          "zh": "本示例概述了 DTCAgingCounter 的运作方式，该计数器统计自故障最近一次失败以来的驾驶循环数。",
+          "state": "t",
+          "hash": "89f28133",
+          "file": "D.md"
+        },
+        {
+          "key": "D.7#2",
+          "en": "Figure D.11 specifies the DTCAgingCounter example.",
+          "zh": "图 D.11 规定了 DTCAgingCounter 示例。",
+          "state": "t",
+          "hash": "e0b5f8d9",
+          "file": "D.md"
+        },
+        {
+          "key": "D.7#3",
+          "en": "![](./images/c14_48851dfc045283007381898e395ded4a99c4cd4eb59d0597f319404b1f2dd7ba.jpg)"
+        },
+        {"key": "D.7#4", "en": "**Key**", "zh": "**说明**", "state": "t", "hash": "6908a0d9", "file": "D.md"},
+        {
+          "key": "D.7#5",
+          "en": "1 DTCAgingCounter is incremented after completing an operation cycle in which test did not fail",
+          "zh": "1 在完成一个测试未失败的操作周期后，DTCAgingCounter 递增",
+          "state": "t",
+          "hash": "6b6dfb37",
+          "file": "D.md"
+        },
+        {
+          "key": "D.7#6",
+          "en": "2 pendingDTC is set to zero after an operation cycle in which the test completed and did not fail. In case an ECU does not support a power down sequence (i.e. is immediately shut off when the ignition is turned off) it will be unable to detect the end of the operation cycle. Therefore it is also valid to set the pendingDTC bit to zero at the beginning of the next",
+          "zh": "2 在一个测试已完成且未失败的操作周期之后，pendingDTC 被置为零。如果 ECU 不支持下电序列（即点火开关关闭时立即断电），它将无法检测操作周期的结束。因此，在下一个",
+          "state": "t",
+          "hash": "b1c0af34",
+          "file": "D.md"
+        },
+        {
+          "key": "D.7#7",
+          "en": "operation cycle",
+          "zh": "操作周期开始时将 pendingDTC 位置为零也是有效的",
+          "state": "t",
+          "hash": "b8e06689",
+          "file": "D.md"
+        },
+        {"page": 455},
+        {
+          "key": "D.7#9",
+          "en": "3 DTCAgingCounter is incremented after completing an operation cycle in which test did not fail",
+          "zh": "3 在完成一个测试未失败的操作周期后，DTCAgingCounter 递增",
+          "state": "t",
+          "hash": "2bb02940",
+          "file": "D.md"
+        },
+        {
+          "key": "D.7#10",
+          "en": "4 DTCAgingCounter continues to increment because test is not failing during these operation cycles",
+          "zh": "4 由于在这些操作周期中测试未失败，DTCAgingCounter 继续递增",
+          "state": "t",
+          "hash": "990e0de5",
+          "file": "D.md"
+        },
+        {
+          "key": "D.7#11",
+          "en": "5 confirmedDTC is set to zero when aging criteria is fully satisfied (e.g. DTCAgingCounter reaches a specific value)",
+          "zh": "5 当老化判据完全满足时（例如 DTCAgingCounter 达到特定值），confirmedDTC 被置为零",
+          "state": "t",
+          "hash": "395aca65",
+          "file": "D.md"
+        },
+        {
+          "key": "D.7#12",
+          "en": "6 DTCAgingCounter reaches a maximum value (e.g. 40) at which time the confirmedDTC bit is cleared",
+          "zh": "6 DTCAgingCounter 达到最大值（例如 40），此时 confirmedDTC 位被清除",
+          "state": "t",
+          "hash": "bf04dccd",
+          "file": "D.md"
+        },
+        {
+          "key": "D.7#13",
+          "en": "7 it is the responsibility of the vehicle manufacturer to specify whether or not testFailedSinceLastClear bit is reset by aging-criteria or due to an overflow of the fault memory",
+          "zh": "7 testFailedSinceLastClear 位是否因老化判据或因故障存储器溢出而复位，由车辆制造商负责规定",
+          "state": "t",
+          "hash": "7563cb12",
+          "file": "D.md"
+        },
+        {
+          "key": "D.7#14",
+          "en": "<p class=\"caption\" id=\"fig-D-11\">Figure D.11 — DTCAgingCounter example</p>",
+          "captionsZh": {"fig-D-11": "DTCAgingCounter 示例"}
+        }
+      ]
+    },
+    {
+      "id": "D.8",
+      "num": "D.8",
+      "title": "DTCExtendedDataRecordNumber value definition",
+      "titleZh": "DTCExtendedDataRecordNumber 取值定义",
+      "page": 455,
+      "kind": "clause",
+      "parent": "D",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 455},
+        {
+          "key": "D.8#1",
+          "en": "**<a class=\"xref\" data-ref=\"table:D.16\">Table D.16</a> specifies the ranges and values of the DTCExtendedDataRecordNumber parameter.**",
+          "zh": "**<a class=\"xref\" data-ref=\"table:D.16\">表 D.16</a> 规定了 DTCExtendedDataRecordNumber 参数的取值范围和取值。**",
+          "state": "t",
+          "hash": "cfeb3611",
+          "file": "D.md"
+        },
+        {
+          "key": "D.8#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-D-16\">Table D.16 — DTCExtendedDataRecordNumber value definition</p>",
+            "<table><tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>ISOSAEReservedThis value is reserved by ISO/SAE.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆ to 8F₁₆</td><td rowspan=1 colspan=1>vehicleManufacturerSpecificThis range of values requests the server to report the vehicle manufacturer specific stored DTCExtendedDataRecords.</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ to 9F₁₆</td><td rowspan=1 colspan=1>RegulatedEmissionsOBDDTCExtDataRecordsThis range of values requests the server to report regulated emissionsOBD stored DTCExtendedDataRecords. The values are specified inSAE J1979-DA.</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>A0₁₆ to EF₁₆</td><td rowspan=1 colspan=1>RegulatedDTCExtDataRecordsThis range of values requests the server to report regulated storedDTCExtendedDataRecords.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>F0₁₆ to FD₁₆</td><td rowspan=1 colspan=1>ISOSAEReservedThis range of values are reserved by ISO/SAE.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>FE₁₆</td><td rowspan=1 colspan=1>AllRegulatedEmissionsOBDDTCExtDataRecordsThis value requests the server to report all regulated emissions OBD stored DTCExtendedDataRecords.</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>AREGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1>AllDTCExtDataRecordsThis value requests the server to report all storedDTCExtendedDataRecords.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ADTCEXTDREC</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-D-16\">Table D.16 — DTCExtendedDataRecordNumber value definition</p>",
+            "<table><tr><td rowspan=1 colspan=1>值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该值。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆ 至 8F₁₆</td><td rowspan=1 colspan=1><b>vehicleManufacturerSpecific</b><br>该取值范围请求服务器报告车辆制造商专用的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ 至 9F₁₆</td><td rowspan=1 colspan=1><b>RegulatedEmissionsOBDDTCExtDataRecords</b><br>该取值范围请求服务器报告受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。具体取值在 SAE J1979-DA 中规定。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>A0₁₆ 至 EF₁₆</td><td rowspan=1 colspan=1><b>RegulatedDTCExtDataRecords</b><br>该取值范围请求服务器报告受法规约束的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>F0₁₆ 至 FD₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该取值范围。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>FE₁₆</td><td rowspan=1 colspan=1><b>AllRegulatedEmissionsOBDDTCExtDataRecords</b><br>该值请求服务器报告所有受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>AREGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1><b>AllDTCExtDataRecords</b><br>该值请求服务器报告所有已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ADTCEXTDREC</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "e41b7102",
+          "file": "D.md"
+        }
+      ]
+    }
+  ]
+}

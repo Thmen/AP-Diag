@@ -2,7 +2,7 @@
 
 本地规范阅读器原型，当前加载 **ISO 14229-1:2020（UDS）**。独立的 Node / pnpm 工程，和 `canvas-preview/`、`scripts/` 互不依赖。
 
-> ISO 原文为授权副本：只在本机运行（`pnpm dev` / `pnpm preview`），不要部署到共享或公网环境。
+> ISO 原文为授权副本：只在本机或受控局域网内运行（`pnpm dev` / `pnpm serve`），**不要暴露到公网**。页面本身（正文、PDF）不设访问控制，能连上端口的人都能读；只有批注接口需要令牌。
 
 ## 启动
 
@@ -12,6 +12,8 @@ npx --yes pnpm@10 install   # 本机未全局安装 pnpm 时
 npx --yes pnpm@10 dev       # http://localhost:5180
 ```
 
+局域网共享（多人批注）见下文“批注”一节。
+
 插图来自 `autosar/dm/markdown/ISO_14229-1-2020/images/`，clone 后先解压：
 
 ```powershell
@@ -20,12 +22,31 @@ uv run --project scripts scripts/unpack_markdown_images.py --stem ISO_14229-1-20
 
 ## 数据
 
-| 文件 | 说明 |
+阅读器只读一套数据集 `public/data/ISO_14229-1-2020/`。它由脚本生成、进 Git，不要手改；缩进排版，可直接打开阅读或看 diff。英文和中文放在同一条记录里：章节有 `title` / `titleZh`，正文块有 `en` / `zh`，NRC 有 `name` / `nameZh`。
+
+| 文件（`public/data/ISO_14229-1-2020/`） | 内容 |
 |------|------|
-| `public/data/ISO_14229-1-2020.json` | 预处理生成、进 Git；含章节树、对齐后的正文、表/图索引、服务表、NRC 表、逐页 PDF 文本 |
+| `index.json` | 元数据与统计（英文、`zh.stats`）、章节文件清单、表/图标题、服务表、NRC 表、术语 |
+| `clauses/<章>.json` | 每个顶层章节 / 附录一份（`10.json`、`A.json`、`front-foreword.json`…）：章节树字段与正文块 |
+| `pages.json` | 逐页 PDF 文本，每页按行存放，供正文 ↔ PDF 定位 |
 | `/spec/**` | 开发服务器把 `autosar/dm/**` 映射到这里（支持 HTTP Range），PDF 与插图不复制 |
 
-重新生成（PDF 或 Markdown 变化后）：
+正文块按原文顺序排在 `blocks` 里，位置就是块序号 k，即译文条目键 `<章节>#k` 中的 k。页码标记写成 `{"page": N}`；内容块形如：
+
+```json
+{
+  "key": "10.4.1#1",
+  "en": "The purpose of this service is …",
+  "zh": "本服务的目的是 …",
+  "state": "t",
+  "hash": "ee2231c2",
+  "file": "10.4.md"
+}
+```
+
+`state` 取值：`t` 已译、`s` 沿用原文、`u` 未译、`x` 过期（原文已变）。含换行的文本存为按行拆开的数组。只在正文里出现、书签里没有的表图标题，中文写在所在块的 `captionsZh`。格式定义见 `scripts/iso_viewer_dataset.py`。
+
+重新生成（PDF 或 Markdown 变化后）。会先写英文字段，再自动合入中文译文：
 
 ```powershell
 uv run --project scripts scripts/build_iso_viewer_index.py
@@ -44,7 +65,7 @@ uv run --project scripts scripts/build_iso_viewer_index.py
 
 顶栏可切换 **EN / 中文 / 对照**。中文模式下未译段落保留英文并标“未译”；对照模式下每段英文后紧跟中文。PDF 定位、回跳始终按英文原文块匹配，与语言无关。
 
-译文是人工维护的翻译记忆库，构建成 `public/data/ISO_14229-1-2020.zh.json`（进 Git）：
+译文的人工维护源是翻译记忆库 `viewer/i18n/zh/`；`build` 把它写进上面数据集的中文字段：
 
 | 文件（`viewer/i18n/zh/`） | 内容 |
 |------|------|
@@ -60,25 +81,77 @@ uv run --project scripts scripts/build_iso_viewer_i18n.py export 10.4      # 导
 # 在 blocks/ 下新建或编辑译文（指纹可先不写）
 uv run --project scripts scripts/build_iso_viewer_i18n.py stamp            # 给新条目补原文指纹（仅单人操作；并行翻译时禁用）
 uv run --project scripts scripts/build_iso_viewer_i18n.py keys             # 索引新增标题句式时追加待译键
-uv run --project scripts scripts/build_iso_viewer_i18n.py build            # 生成 zh.json，并报告覆盖率与过期条目
+uv run --project scripts scripts/build_iso_viewer_i18n.py build            # 写入数据集中文字段，并报告覆盖率与过期条目
 ```
 
-主索引重新生成后必须重跑 `build`；原文块变化的译文会报为 stale（过期），不会显示。
+只改了译文时跑 `build` 即可；`build_iso_viewer_index.py` 会自动顺带执行它。原文块变化的译文会报为 stale（过期），不会显示。
 
 翻译约定、审阅标记（`reviewed=姓名@日期`）与修订流程见 [`i18n/zh/TRANSLATION_GUIDE.md`](i18n/zh/TRANSLATION_GUIDE.md)；原文疑点与转换问题登记在 [`i18n/zh/ISSUES.md`](i18n/zh/ISSUES.md)。阅读器中点段落左侧 `#` 可查看该块的条目键、所在文件和审阅状态。
 
-当前覆盖：章节标题 684/684、表图标题 627/627、术语与 NRC 名全部；正文已译引言、第 1–8 章（含 8.7 服务器响应规则）与 10.2 DiagnosticSessionControl，其余章节待续。
+当前覆盖：章节标题 684/684、表图标题 627/627、正文 2884/2884 块，术语与 NRC 名全部；人工审阅尚未开始。
 
+## 批注
+
+校对时可以直接在段落上写批注，多人共用同一个数据库。部署范围是**受控局域网**，不面向公网。
+
+**使用**：侧栏“批注”标签里第一次连接时要同时填写访问令牌（见下）和昵称，两项都必填。之后批注默认以这个昵称记录，侧栏和批注面板顶部会显示“批注身份”，需要换人时点“修改”。悬停段落、点左侧 `✎`，面板里能看到这一段的所有批注、标记“已处理 / 重新打开”、删除，并提交新批注（Ctrl+Enter）。令牌和昵称只保存在本浏览器的 localStorage；令牌失效（被换掉）会自动要求重新输入。批注内容按纯文本显示，不会执行其中的 HTML。
+
+**局域网共享**：在放服务的机器上运行（会先构建再监听 `0.0.0.0:5180`），别人用 `http://<这台机器的 IP>:5180` 访问。Windows 防火墙需放行该端口。用主机名访问时，把它加进 `VIEWER_ALLOWED_HOSTS`（逗号分隔；IP 访问不需要）。
+
+```powershell
+cd viewer
+$env:VIEWER_ALLOWED_HOSTS = "ap-dm-box"      # 可选
+npx --yes pnpm@10 serve
+```
+
+仅本机使用时继续 `pnpm dev` 即可（只监听 localhost，批注接口同样可用）。
+
+**访问令牌**：所有人共用一个。首次启动自动生成并写入 `viewer/data/annotation-token.txt`（同时在启动日志里打印一次）；也可用环境变量 `ANNOTATION_TOKEN`（至少 8 个字符）指定。要换令牌：改环境变量，或删掉该文件后重启。令牌文件、数据库都在 `viewer/data/`，已 gitignore，不要提交；Windows 下该目录的访问权限由 NTFS 决定。
+
+**数据**：`viewer/data/annotations.sqlite`（SQLite，WAL 模式；用 Node 内置的 `node:sqlite`，需要 Node ≥ 22.5），可用环境变量 `ANNOTATIONS_DB` 改位置。
+
+| 表 | 内容 |
+|------|------|
+| `annotations` | 一条批注一行：`dataset`、`key`（`节#块序号`，与译文条目键一致）、`node`、`root`、`block`、`source_hash`（提交时该段原文指纹）、`page`、`lang`（提交时的阅读语言）、`body`、`author`（自填昵称）、`status`（`open` / `resolved`）、`created_at` / `updated_at`（UTC ISO）、`source_ip`、`user_agent`、`deleted_at` |
+| `annotation_events` | 审计流水：每次 `create` / `resolve` / `reopen` / `delete` 一行，含操作者昵称、来源 IP、时间 |
+| `visits` | 页面访问：网址、标签页号、来源 IP、时间。公开接口只返回次数；IP 与具体网址要令牌 |
+
+删除是软删除（写 `deleted_at`，列表里不再出现，库里仍保留）。来源 IP 与 User-Agent 只存库，接口不返回。昵称是自填的，只用于区分，不是身份认证；要追溯到人看来源 IP + 审计流水。备份：停服务后复制 `annotations.sqlite*` 三个文件即可。
+
+## 访问统计
+
+页面每次打开（以及在阅读器里切换章节，地址变化时）向 `POST /api/visits` 报一次当前网址。这个接口不需要令牌，所以没连批注的人也会被计数。同一标签页、同一地址在 1 分钟内的重复上报会丢掉。记录在同一数据库的 `visits` 表：时间（UTC）、网址（路径 + hash）、标签页随机号、来源 IP、User-Agent，保留 180 天。
+
+页脚“访问 N”对所有人可见，只含次数：累计、今日、独立 IP、标签页数。点开后，若已连接批注令牌，才显示来源 IP、具体网址、近 14 天和最近 40 条。`GET /api/visits` 是公开计数；`GET /api/visits/detail` 需要令牌。按日统计用北京时间。
+
+**接口**（均要求 `Authorization: Bearer <令牌>`，JSON）：
+
+| 请求 | 说明 |
+|------|------|
+| `GET /api/annotations?dataset=&status=` | 列出未删除批注，`status` 取 `open` / `resolved` |
+| `POST /api/annotations` | 新增：`{dataset, key, body, author, sourceHash?, page?, lang?}`，成功返回 201 |
+| `PATCH /api/annotations/<id>` | `{status, actor}` 改状态，或 `{deleted: true, actor}` 软删除 |
+
+**防护**（按来源 IP，内存计数，重启清零）：令牌错误 10 分钟内累计 8 次则锁定该 IP 10 分钟（返回 429）；每 IP 每分钟最多 240 次请求、20 次写入（含被拒的非法写入）；请求体上限 8 KB，批注 ≤ 2000 字、昵称 ≤ 32 字，条目键、数据集名、指纹、页码等逐项校验；比较令牌用常量时间。服务放在反向代理后面时设 `ANNOTATION_TRUST_PROXY=1` 才会采信 `X-Forwarded-For`，否则一律用 TCP 对端地址（防伪造）。
+
+**注意**：
+- 局域网内是明文 HTTP，令牌会随请求在网络上传输；这是“受控局域网”前提下的取舍，不要用于不可信网络。
+- 令牌只保护批注接口，不保护规范正文和 PDF。
+- 批注锚定在条目键 `节#块序号` 上。重新生成数据集后块序号可能变；批注里存了提交时的原文指纹，若与当前指纹不同，界面会标“原文已变更”，需人工确认仍然适用。数据集里没有译文记录的块没有指纹，无法做这个检查。
 ## 结构
 
 ```
+server/
+  annotations.ts 批注 REST 服务（Vite 中间件）：SQLite 存储、令牌鉴权、限流、审计
 src/
-  data.ts        Spec 模型：节点索引、阅读单元、十六进制格式化
+  data.ts        数据集加载与 Spec 模型：节点索引、阅读单元、中英文切换、十六进制格式化
   search.ts      MiniSearch 全文索引 + 快捷跳转解析（SID / NRC / 章节号 / 表图号 / 页码）
   hast.ts        rehype 插件：十六进制显示、检索词高亮
   route.ts       hash 路由：#/n/<章节>?a=<锚点>&q=<检索词>、#/matrix
+  annotations.tsx  批注状态与接口客户端（令牌 / 昵称、列表、增删改）
   components/
-    SidePanel    目录树 / 服务 / NRC / 表与图 四个标签页
+    SidePanel    目录树 / 服务 / NRC / 表与图 / 批注 五个标签页
+    Annotations  批注面板、令牌连接表单、批注列表
     Reader       章节阅读（滚动联动、交叉引用与术语悬停、段落定位按钮）
     ServiceCard  服务卡片（SID 流转、会话支持、子功能、NRC、请求/响应字节布局）
     PdfPane      pdf.js 单页渲染 + 文本层高亮 / 段落定位 / 点击回跳正文
@@ -95,6 +168,8 @@ src/
 | 悬停正文段落左侧 `⇥` | 在 PDF 中定位并高亮该段 |
 | 单击 PDF 文字 | 正文跳到对应段落（必要时切换章节） |
 | 勾选 PDF 栏“跟随” | 滚动正文时 PDF 按段落所在页跟随 |
+| 悬停正文段落左侧 `✎` | 给该段添加批注 / 查看、处理已有批注；有批注的段落左侧带色条 |
+| 侧栏“批注”标签 | 本数据集全部批注（待处理/已处理/全部），点击跳到对应段落 |
 
 ## 已知限制
 

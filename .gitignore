@@ -38,10 +38,12 @@ canvas-preview/drop-in/**
 !canvas-preview/drop-in/.gitkeep
 canvas-preview/.scan-roots.json
 
-# Spec viewer (Node). viewer/public/data/*.json is generated but committed.
+# Spec viewer (Node). The dataset under viewer/public/data/ is generated but committed.
 viewer/node_modules/
 viewer/dist/
 viewer/i18n/zh/_src/
+# Annotation database and shared access token (runtime data, never commit)
+viewer/data/
 
 # OS / archives
 *.zip

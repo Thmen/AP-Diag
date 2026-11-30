@@ -2,9 +2,11 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type Mouse
 import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
+import { useAnnotations } from "../annotations";
 import { fmtHex, plainText, textKey, type Spec } from "../data";
 import { rehypeHex, rehypeHighlight, rehypeTerms } from "../hast";
 import type { BlockMeta, HexMode, Lang, SpecNode, TextAnchor } from "../types";
+import { AnnPanel, type NoteTarget } from "./Annotations";
 import { ServiceCard } from "./ServiceCard";
 
 interface Props {
@@ -21,6 +23,9 @@ interface Props {
   onPdfPage: (page: number) => void;
   onLocate: (a: TextAnchor) => void;
   onSeekResult: (found: boolean) => void;
+  /** Jump to the block of a note (from the side panel); cleared through onAnnFocused once handled. */
+  annFocus: { key: string; seq: number } | null;
+  onAnnFocused: () => void;
 }
 
 interface Pop {
@@ -53,12 +58,14 @@ function pageOf(el: Element): number {
 }
 
 export function Reader(props: Props) {
-  const { spec, targetId, anchor, terms, mode, lang, seek, onActive, onReadPage, onOpen, onPdfPage, onLocate, onSeekResult } = props;
+  const { spec, targetId, anchor, terms, mode, lang, seek, onActive, onReadPage, onOpen, onPdfPage, onLocate, onSeekResult, annFocus, onAnnFocused } = props;
+  const ann = useAnnotations();
   const unit = spec.unitOf(targetId)!;
   const scroller = useRef<HTMLDivElement>(null);
   const [pop, setPop] = useState<Pop | null>(null);
   const [gutter, setGutter] = useState<{ top: number; el: HTMLElement } | null>(null);
   const [keyInfo, setKeyInfo] = useState<{ top: number; meta: BlockMeta } | null>(null);
+  const [note, setNote] = useState<{ top: number; target: NoteTarget } | null>(null);
   const suppressSpy = useRef(false);
 
   const sections = useMemo(() => {
@@ -119,6 +126,64 @@ export function Reader(props: Props) {
     onSeekResult(!!hit);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seek?.seq, unit.id]);
+
+  /** Highlight rendered blocks that carry notes. The marks live on the DOM, so redo them after any re-render. */
+  useLayoutEffect(() => {
+    const root = scroller.current;
+    if (!root) return;
+    for (const e of root.querySelectorAll<HTMLElement>(".has-ann")) {
+      e.classList.remove("has-ann");
+      delete e.dataset.ann;
+    }
+    if (!ann.byKey.size) return;
+    for (const sec of root.querySelectorAll<HTMLElement>("section[data-node]"))
+      for (const bk of sec.querySelectorAll<HTMLElement>(".bk[data-k]")) {
+        const list = ann.byKey.get(`${sec.dataset.node}#${bk.dataset.k}`);
+        const el = bk.nextElementSibling as HTMLElement | null;
+        if (!list?.length || !el) continue;
+        el.classList.add("has-ann");
+        el.dataset.ann = String(list.length);
+        el.classList.toggle("ann-open", list.some((a) => a.status === "open"));
+      }
+  }, [ann.byKey, lang, sections, spec]);
+
+  const noteCount = (el: HTMLElement) => {
+    const src = sourceOf(el);
+    return src ? ann.byKey.get(`${src.node}#${src.k}`)?.length ?? 0 : 0;
+  };
+
+  /** Open the note panel on a rendered block. */
+  const openNote = (el: HTMLElement) => {
+    const src = sourceOf(el);
+    const host = scroller.current;
+    if (!src || !host) return;
+    const meta = spec.blockMeta(src.node, src.k);
+    setNote({
+      top: el.getBoundingClientRect().bottom - host.getBoundingClientRect().top + host.scrollTop + 6,
+      target: { key: meta.key, hash: meta.hash, page: pageOf(el), lang },
+    });
+  };
+
+  // A note was picked in the side panel: scroll to its block once that block is rendered (the route may still be changing).
+  useLayoutEffect(() => {
+    const root = scroller.current;
+    if (!annFocus || !root) return;
+    const at = annFocus.key.lastIndexOf("#");
+    const node = annFocus.key.slice(0, at);
+    const k = annFocus.key.slice(at + 1);
+    // Wait until the route has actually moved to the note's section, or the section-start scroll above would win.
+    if (node !== targetId) return;
+    const el = root.querySelector<HTMLElement>(`section[data-node="${CSS.escape(node)}"] .bk[data-k="${CSS.escape(k)}"]`)?.nextElementSibling as HTMLElement | null;
+    if (!el) return;
+    suppressSpy.current = true;
+    el.scrollIntoView({ block: "center" });
+    flash(el);
+    openNote(el);
+    onAnnFocused();
+    const t = setTimeout(() => (suppressSpy.current = false), 150);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [annFocus?.seq, unit.id, targetId]);
 
   useEffect(() => {
     const root = scroller.current;
@@ -298,8 +363,21 @@ export function Reader(props: Props) {
           >
             #
           </button>
+          <button
+            className="gutter gutter-ann"
+            style={{ top: gutter.top + 48 }}
+            title="给这一段添加批注 / 查看批注"
+            onClick={(e) => {
+              e.stopPropagation();
+              openNote(gutter.el);
+            }}
+          >
+            ✎
+            {noteCount(gutter.el) > 0 && <span className="ann-n">{noteCount(gutter.el)}</span>}
+          </button>
         </>
       )}
+      {note && <AnnPanel key={note.target.key} top={note.top} target={note.target} onClose={() => setNote(null)} />}
       {keyInfo && <KeyPanel top={keyInfo.top} meta={keyInfo.meta} onClose={() => setKeyInfo(null)} />}
       {pop && (
         <div className="pop" style={{ left: Math.max(8, pop.x), top: pop.y }} onMouseLeave={() => setPop(null)}>

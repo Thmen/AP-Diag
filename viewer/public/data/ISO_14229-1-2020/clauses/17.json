@@ -1,0 +1,1727 @@
+{
+  "root": "17",
+  "nodes": [
+    {
+      "id": "17",
+      "num": "17",
+      "title": "Non-volatile server memory programming process",
+      "titleZh": "服务器非易失性存储器编程过程",
+      "page": 378,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": ["17.1", "17.2", "17.3", "17.4"],
+      "blocks": [
+        {"key": "17#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "17.md"}
+      ]
+    },
+    {
+      "id": "17.1",
+      "num": "17.1",
+      "title": "General information",
+      "titleZh": "一般信息",
+      "page": 378,
+      "kind": "clause",
+      "parent": "17",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 378},
+        {
+          "key": "17.1#1",
+          "en": "This subclause defines a framework for the physically oriented download of one or multiple application software/data modules into non-volatile server memory. The defined non-volatile server memory programming sequence addresses:",
+          "zh": "本条款为将一个或多个应用软件/数据模块以面向物理寻址的方式下载到服务器非易失性存储器中定义了一个框架。所定义的服务器非易失性存储器编程时序涉及：",
+          "state": "t",
+          "hash": "dac63f91",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#2",
+          "en": "a) vehicle manufacturer specific needs in performing certain steps during the programming process, while being compliant with the general service execution requirements as specified in this document and ISO 14229-2 (such as the sequential order of services and the session management),",
+          "zh": "a) 车辆制造商在编程过程中执行某些步骤的特定需求，同时符合本文件和 ISO 14229-2 规定的通用服务执行要求（例如服务的先后顺序和会话管理）；",
+          "state": "t",
+          "hash": "a1af3355",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#3",
+          "en": "b) to support networks with multiple nodes connected, which interact with each other, using normal communication messages,",
+          "zh": "b) 支持连接了多个节点、且节点之间使用正常通信消息相互交互的网络；",
+          "state": "t",
+          "hash": "c1b4fc89",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#4",
+          "en": "c) use of either a physically oriented vehicle approach (point-to-point communication — servers do not support functional diagnostic communication) or a functionally oriented vehicle approach (point-to-point and point-to-multiple communication — servers support functional diagnostic communication). A single vehicle shall only support one of the above mentioned vehicle approaches.",
+          "zh": "c) 采用面向物理寻址的整车方案（点对点通信——服务器不支持功能寻址诊断通信），或面向功能寻址的整车方案（点对点和点对多点通信——服务器支持功能寻址诊断通信）。一辆车应只支持上述整车方案中的一种。",
+          "state": "t",
+          "hash": "aca0eb79",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#5",
+          "en": "The programming sequence is divided into two programming phases. All steps are categorized based on the following types:",
+          "zh": "编程时序分为两个编程阶段。所有步骤按以下类型分类：",
+          "state": "t",
+          "hash": "04cd5938",
+          "file": "17.md"
+        },
+        {"page": 379},
+        {
+          "key": "17.1#7",
+          "en": "— Standardized steps: this type of step is mandatory. The client and the server shall behave as specified.",
+          "zh": "— 标准化步骤：此类步骤是强制性的。客户端和服务器应按规定行事。",
+          "state": "t",
+          "hash": "1efabfa3",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#8",
+          "en": "Optional/recommended steps: this type of step is optional. These optional steps require the usage of a specific diagnostic service identifier (as described in the step) and contain recommendations on how an operation shall be performed. Where the specified functionality is used, then the client and the server shall behave as specified.",
+          "zh": "— 可选/推荐步骤：此类步骤是可选的。这些可选步骤要求使用特定的诊断服务标识符（如步骤中所述），并包含关于应如何执行某项操作的建议。如果使用了所规定的功能，则客户端和服务器应按规定行事。",
+          "state": "t",
+          "hash": "e90fcf3f",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#9",
+          "en": "Vehicle manufacturer specific steps: this type of step is optional. The usage and content (e.g. diagnostic service identifiers used) of these optional steps is left to the discretion of the vehicle manufacturer and shall be in accordance with this document and ISO 14229-2.",
+          "zh": "— 车辆制造商专用步骤：此类步骤是可选的。这些可选步骤的用法和内容（例如所使用的诊断服务标识符）由车辆制造商自行决定，并应符合本文件和 ISO 14229-2。",
+          "state": "t",
+          "hash": "83ad0c91",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#10",
+          "en": "The defined steps can either be:",
+          "zh": "所定义的步骤可以：",
+          "state": "t",
+          "hash": "1a36697d",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#11",
+          "en": "— functionally addressed to all nodes on the network (functionally oriented vehicle approach, servers support functional diagnostic communication), or",
+          "zh": "— 以功能寻址方式发送给网络上的所有节点（面向功能寻址的整车方案，服务器支持功能寻址诊断通信），或",
+          "state": "t",
+          "hash": "fe666430",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#12",
+          "en": "— physically addressed to each node on the network (physically oriented vehicle approach).",
+          "zh": "— 以物理寻址方式发送给网络上的每个节点（面向物理寻址的整车方案）。",
+          "state": "t",
+          "hash": "6eb291ca",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#13",
+          "en": "Each step of the two programming phases of the programming procedure will specify the allowed addressing method for that step. The vehicle manufacturer specific steps can either by functionally or physically addressed (depends on the OEM requirements).",
+          "zh": "编程过程两个编程阶段中的每个步骤都将规定该步骤允许使用的寻址方式。车辆制造商专用步骤可以采用功能寻址，也可以采用物理寻址（取决于 OEM 的要求）。",
+          "state": "t",
+          "hash": "e1eaf84f",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#14",
+          "en": "Figure 40 depicts the non-volatile server memory programming process overview.",
+          "zh": "图 40 描述了服务器非易失性存储器编程过程的概览。",
+          "state": "t",
+          "hash": "4cff7c71",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#15",
+          "en": [
+            "![](./images/c11_85b2771a5aaeed31df72212a5d71a9ab3622088a8b9b48af76341ccf71230fa8.jpg)  ",
+            "<p class=\"caption\" id=\"fig-40\">Figure 40 — Non-volatile server memory programming process overview</p>"
+          ],
+          "captionsZh": {"fig-40": "服务器非易失性存储器编程过程概览"}
+        },
+        {
+          "key": "17.1#16",
+          "en": "The programming process the client is required to follow consists of two distinct types of diagnostic service executions:",
+          "zh": "客户端需遵循的编程过程由两种不同类型的诊断服务执行组成：",
+          "state": "t",
+          "hash": "69179e1d",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#17",
+          "en": "**— Master execute**",
+          "zh": "**— 主控执行（master execute）**",
+          "state": "t",
+          "hash": "796d3361",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#18",
+          "en": "All steps that are required to be synchronized between multiple programming steps which run in parallel shall be coordinated as they are intended for vehicle wide functions (e.g. typically using functional addressing). This is achieved via the \"master execute\" of the client. The steps defined for the “Pre-Programming Step” and the \"Post-programming Step\" of the individual programming phases are executed by the \"master execute\" of the client. The programming process requires synchronisation between the individual \"Programming steps\" (e.g. the transition of the vehicle network into a mode of operation that allows for programming of individual ECUs, or at the point in time when the individual parallel \"Programming steps\" reach the point where a conclusion of a programming phase is required). The master execute shall maintain the vehicle in the mode of operation it has transitioned to.",
+          "zh": "所有需要在多个并行运行的编程步骤之间同步的步骤都应加以协调，因为这些步骤面向整车范围的功能（例如通常使用功能寻址）。这通过客户端的“主控执行”来实现。各编程阶段中为“编程前步骤”和“编程后步骤”定义的步骤由客户端的“主控执行”执行。编程过程要求各“编程步骤”之间保持同步（例如，车辆网络切换到允许对各 ECU 编程的运行模式时，或各并行“编程步骤”到达需要结束某一编程阶段的时间点时）。主控执行应使车辆保持在其已切换到的运行模式。",
+          "state": "t",
+          "hash": "1b4398b8",
+          "file": "17.md"
+        },
+        {"page": 380},
+        {
+          "key": "17.1#20",
+          "en": "**— Programming execute**",
+          "zh": "**— 编程执行（programming execute）**",
+          "state": "t",
+          "hash": "7b4806d7",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#21",
+          "en": "All steps that are not required to be synchronized between multiple \"Programming steps\" do not require any coordination by the client and can run in parallel, therefore no “master execute” is required in the client during the execution of these steps. The \"Programming steps\" of the individual ECUs can be executed individually in parallel by the client until they are concluded and require the execution of the \"Post-programming phase\". All steps controlled by the \"programming execute\" are ECU oriented steps (e.g. physically addressed to the ECU to be programmed).",
+          "zh": "所有不需要在多个“编程步骤”之间同步的步骤，都不需要客户端进行任何协调，可以并行运行；因此在执行这些步骤期间，客户端中不需要“主控执行”。客户端可以单独、并行地执行各 ECU 的“编程步骤”，直到这些步骤结束并需要执行“编程后阶段”为止。由“编程执行”控制的所有步骤都是面向 ECU 的步骤（例如以物理寻址方式发送给待编程的 ECU）。",
+          "state": "t",
+          "hash": "56bc7d6d",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#22",
+          "en": "d) Programming phase #1 — download of application software and/or application data",
+          "zh": "d) 编程阶段 #1——下载应用软件和/或应用数据",
+          "state": "t",
+          "hash": "8a4f963a",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#23",
+          "en": "1) Within programming phase #1, the application software/data is transferred to the server.",
+          "zh": "1) 在编程阶段 #1 中，应用软件/数据被传输到服务器。",
+          "state": "t",
+          "hash": "dd11d374",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#24",
+          "en": "**i) Optional Pre-Programming step — Setup of vehicle network for programming**",
+          "zh": "**i) 可选的编程前步骤——为编程配置车辆网络**",
+          "state": "t",
+          "hash": "225d881d",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#25",
+          "en": "The preprogramming step of phase #1 is optional and used to prepare the vehicle network for a programming event of one or multiple servers. This step provides certain hooks where a vehicle manufacturer can insert specific operations that are required for the OEM vehicle’s network (perform wake-up, determine communication parameters, read server identification data, etc.).",
+          "zh": "阶段 #1 的编程前步骤是可选的，用于为一个或多个服务器的编程事件准备车辆网络。此步骤提供了一些切入点，车辆制造商可在此插入 OEM 车辆网络所需的特定操作（执行唤醒、确定通信参数、读取服务器标识数据等）。",
+          "state": "t",
+          "hash": "3da2a3f1",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#26",
+          "en": "This step also contains provisions to increase the bit rate to improve download performance. The usage of this functionality is optional and can only be performed in case of a functionally oriented vehicle approach (functional diagnostic communication supported by the servers).",
+          "zh": "此步骤还包含提高比特率以改善下载性能的措施。该功能的使用是可选的，并且只能在采用面向功能寻址的整车方案（服务器支持功能寻址诊断通信）时执行。",
+          "state": "t",
+          "hash": "e81776d1",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#27",
+          "en": "The request messages of this step can either be physically or functionally addressed",
+          "zh": "此步骤的请求消息可以采用物理寻址，也可以采用功能寻址。",
+          "state": "t",
+          "hash": "93fa6aaf",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#28",
+          "en": "**2) Server Programming step — Download of application software and application data**",
+          "zh": "**2) 服务器编程步骤——下载应用软件和应用数据**",
+          "state": "t",
+          "hash": "af614e70",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#29",
+          "en": "The server programming step of phase #1 is used to program one or multiple servers (download of application software and/or application data and/or boot software).",
+          "zh": "阶段 #1 的服务器编程步骤用于对一个或多个服务器编程（下载应用软件和/或应用数据和/或引导软件）。",
+          "state": "t",
+          "hash": "3a7a21fd",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#30",
+          "en": "Within this step, only physical addressing is used by the client, which allows for parallel or sequential programming of multiple nodes. In the case where the preprogramming step is not used, then the DiagnosticSessionControl (10₁₆) withSubFunction programmingSession can also be performed using functional addressing.",
+          "zh": "在此步骤中，客户端只使用物理寻址，从而可以对多个节点并行或顺序编程。在不使用编程前步骤的情况下，带 SubFunction programmingSession 的 DiagnosticSessionControl（10₁₆）也可以使用功能寻址执行。",
+          "state": "t",
+          "hash": "99e2a49c",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#31",
+          "en": "At the end of this step, a physical reset of the reprogrammed server(s) is optional. The use of the reset leads to the requirement to implement programming phase #2 in order to finally conclude the programming event by physically clearing DTCs in the reprogrammed server(s), because after the physical reset during this step the reprogrammed server(s) enable(s) the default session and perform(s) their normal mode of operation while the remaining server(s) have still disabled normal communication. The reprogrammed server(s) will potentially set DTCs.",
+          "zh": "在此步骤结束时，以物理寻址方式复位已重编程的服务器是可选的。使用复位就要求实施编程阶段 #2，以便通过以物理寻址方式清除已重编程服务器中的 DTC 来最终结束编程事件；原因是在此步骤中物理寻址复位之后，已重编程的服务器会启用默认会话并执行其正常运行模式，而其余服务器仍处于禁止正常通信的状态。已重编程的服务器可能会因此设置 DTC。",
+          "state": "t",
+          "hash": "47fb98dc",
+          "file": "17.md"
+        },
+        {"page": 381},
+        {
+          "key": "17.1#33",
+          "en": "Furthermore, it shall be considered that the reprogrammed server could activate a new set of diagnostic address, which differs from the ones used when performing a programming event (see <a class=\"xref\" data-ref=\"node:17.3\">17.3</a>).",
+          "zh": "此外，应考虑到已重编程的服务器可能启用一组新的诊断地址，与执行编程事件时所用的地址不同（见<a class=\"xref\" data-ref=\"node:17.3\">17.3</a>）。",
+          "state": "t",
+          "hash": "13012c83",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#34",
+          "en": "If either the server that was reprogrammed does not change its communication parameters or the client knows the changed communication parameters, then following the reset certain configuration data can be written to the reprogrammed server.",
+          "zh": "如果已重编程的服务器不改变其通信参数，或者客户端知道已改变的通信参数，则在复位之后可以向已重编程的服务器写入某些配置数据。",
+          "state": "t",
+          "hash": "d9020ea1",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#35",
+          "en": "**3) Post-Programming step — Re-synchronisation of vehicle network after programming**",
+          "zh": "**3) 编程后步骤——编程后车辆网络重新同步**",
+          "state": "t",
+          "hash": "f5faf351",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#36",
+          "en": "The post-programming step of phase #1 concludes the programming phase #1. This step is performed when the programming step of each reprogrammed server is finished.",
+          "zh": "阶段 #1 的编程后步骤结束编程阶段 #1。此步骤在每个已重编程服务器的编程步骤都完成后执行。",
+          "state": "t",
+          "hash": "aab6f808",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#37",
+          "en": "The request messages of this step can either be physically or functionally addressed.",
+          "zh": "此步骤的请求消息可以采用物理寻址，也可以采用功能寻址。",
+          "state": "t",
+          "hash": "4c277132",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#38",
+          "en": "The vehicle network is transitioned to its normal mode of operation. This can either be done via a reset using the ECUReset (11₁₆) service or an explicit transition to the default session via the DiagnosticSessionControl (10₁₆) service.",
+          "zh": "车辆网络切换到其正常运行模式。这既可以通过使用 ECUReset（11₁₆）服务进行复位来完成，也可以通过 DiagnosticSessionControl（10₁₆）服务显式切换到默认会话来完成。",
+          "state": "t",
+          "hash": "32ffb19c",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#39",
+          "en": "**e) Programming phase #2 — Server configuration (optional)**",
+          "zh": "**e) 编程阶段 #2——服务器配置（可选）**",
+          "state": "t",
+          "hash": "2a98273b",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#40",
+          "en": "1) Programming phase #2 is an optional phase in which the client can perform further actions that are needed to finally conclude a programming event (write the VIN, trigger Immobilizer learn-routine, etc.). For example, if the server(s) that has (have) been reprogrammed is (are) physically reset during the server programming step of programming phase #1, then DTCs shall be cleared in this server(s).",
+          "zh": "1) 编程阶段 #2 是一个可选阶段，客户端可在此阶段执行最终结束编程事件所需的其他操作（写入 VIN、触发防盗器学习例程等）。例如，如果已重编程的服务器在编程阶段 #1 的服务器编程步骤中以物理寻址方式复位，则应清除该（这些）服务器中的 DTC。",
+          "state": "t",
+          "hash": "1e6d07fb",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#41",
+          "en": "2) When executing this phase, the downloaded application software/application data is running/activated in the server and the server provides its full diagnostic functionality.",
+          "zh": "2) 执行此阶段时，已下载的应用软件/应用数据在服务器中运行/已激活，服务器提供其完整的诊断功能。",
+          "state": "t",
+          "hash": "2f85d178",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#42",
+          "en": " Pre-Programming step — Setup of vehicle network for server configuration",
+          "zh": "— 编程前步骤——为服务器配置准备车辆网络",
+          "state": "t",
+          "hash": "19203888",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#43",
+          "en": "The preprogramming step of phase #2 is used to prepare the vehicle network for the programming step of phase #2. This step is an optional step and provides certain hooks where a vehicle manufacturer can insert specific operations that are required for OEM vehicle’s network (e.g. wake-up, determine communication parameters).",
+          "zh": "阶段 #2 的编程前步骤用于为阶段 #2 的编程步骤准备车辆网络。此步骤是可选步骤，提供了一些切入点，车辆制造商可在此插入 OEM 车辆网络所需的特定操作（例如唤醒、确定通信参数）。",
+          "state": "t",
+          "hash": "d788d16b",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#44",
+          "en": "The request messages of these steps can either be physically or functionally addressed.",
+          "zh": "这些步骤的请求消息可以采用物理寻址，也可以采用功能寻址。",
+          "state": "t",
+          "hash": "f9cd2e6e",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#45",
+          "en": " Programming step — Final server configuration",
+          "zh": "— 编程步骤——服务器最终配置",
+          "state": "t",
+          "hash": "c28133f7",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#46",
+          "en": "The programming step is used to, for example, write data (e.g. VIN), after the server reset.",
+          "zh": "编程步骤用于在服务器复位后执行诸如写入数据（例如 VIN）之类的操作。",
+          "state": "t",
+          "hash": "a5ba03d2",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#47",
+          "en": "The content of this step is vehicle manufacturer specific.",
+          "zh": "此步骤的内容由车辆制造商规定。",
+          "state": "t",
+          "hash": "36a40296",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#48",
+          "en": "If the server(s) that has (have) been reprogrammed is physically reset at the end of the server programming step of programming phase #1, then DTCs shall be cleared in this server(s) during the programming step of phase #2.",
+          "zh": "如果已重编程的服务器在编程阶段 #1 的服务器编程步骤结束时以物理寻址方式复位，则应在阶段 #2 的编程步骤中清除该（这些）服务器中的 DTC。",
+          "state": "t",
+          "hash": "b6997b1c",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#49",
+          "en": "The request messages of these steps are physically addressed.",
+          "zh": "这些步骤的请求消息采用物理寻址。",
+          "state": "t",
+          "hash": "53771038",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#50",
+          "en": " Post-Programming step — Re-synchronisation of vehicle network after final server configuration",
+          "zh": "— 编程后步骤——服务器最终配置后车辆网络重新同步",
+          "state": "t",
+          "hash": "c0389fc5",
+          "file": "17.md"
+        },
+        {"page": 382},
+        {
+          "key": "17.1#52",
+          "en": "The post-programming step concludes programming phase #2. This step is performed when the programming step of each reprogrammed server is finished. The vehicle network is transitioned to its normal mode of operation.",
+          "zh": "编程后步骤结束编程阶段 #2。此步骤在每个已重编程服务器的编程步骤都完成后执行。车辆网络切换到其正常运行模式。",
+          "state": "t",
+          "hash": "72b6d771",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#53",
+          "en": "This step can either be functionally oriented (servers support functional diagnostic communication) or physically oriented.",
+          "zh": "此步骤既可以面向功能寻址（服务器支持功能寻址诊断通信），也可以面向物理寻址。",
+          "state": "t",
+          "hash": "57e5479b",
+          "file": "17.md"
+        },
+        {
+          "key": "17.1#54",
+          "en": "The request messages of these steps can either be physically or functionally addressed.",
+          "zh": "这些步骤的请求消息可以采用物理寻址，也可以采用功能寻址。",
+          "state": "t",
+          "hash": "f9cd2e6e",
+          "file": "17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.2",
+      "num": "17.2",
+      "title": "Detailed programming sequence",
+      "titleZh": "编程时序详述",
+      "page": 382,
+      "kind": "clause",
+      "parent": "17",
+      "level": 1,
+      "children": ["17.2.1"],
+      "blocks": [
+        {"key": "17.2#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "17.md"}
+      ]
+    },
+    {
+      "id": "17.2.1",
+      "num": "17.2.1",
+      "title": "Programming phase #1 — Download of application software and/or application data",
+      "titleZh": "编程阶段 #1——下载应用软件和/或应用数据",
+      "page": 382,
+      "kind": "clause",
+      "parent": "17.2",
+      "level": 2,
+      "children": ["17.2.1.1", "17.2.1.2", "17.2.1.3", "17.2.1.4", "17.2.1.5", "17.2.1.6"],
+      "blocks": [
+        {"key": "17.2.1#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "17.md"}
+      ]
+    },
+    {
+      "id": "17.2.1.1",
+      "num": "17.2.1.1",
+      "title": "Pre-Programming step of phase #1 — Setup of vehicle network for programming",
+      "titleZh": "阶段 #1 的编程前步骤——为编程配置车辆网络",
+      "page": 382,
+      "kind": "clause",
+      "parent": "17.2.1",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 382},
+        {
+          "key": "17.2.1.1#1",
+          "en": "Figure 41 graphically depicts the functionality embedded in the preprogramming step.",
+          "zh": "图 41 以图形方式描述了编程前步骤所包含的功能。",
+          "state": "t",
+          "hash": "b785f7f0",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.1#2",
+          "en": "![](./images/c11_9f77da01dcd1f36fa3f0263d11520908ca4911cc33461c1a3a065646b1b49f4b.jpg)"
+        },
+        {"page": 383},
+        {
+          "key": "17.2.1.1#4",
+          "en": "1 prior to any communication on the data link the network shall be initialized (e.g. perform an initial wake-up on the network). The wake-up method and strategy is vehicle manufacturer specific and optional to be used. Furthermore, this step allows for a determination of the server communication parameters such as the network configuration parameter and server diagnostic address used by the server(s)",
+          "zh": "1 在数据链路上进行任何通信之前，应对网络进行初始化（例如在网络上执行初始唤醒）。唤醒方法和策略由车辆制造商规定，并可选择使用。此外，此步骤还可以确定服务器通信参数，例如服务器所用的网络配置参数和服务器诊断地址",
+          "state": "t",
+          "hash": "4720888f",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.1#5",
+          "en": "2 in order to be able to disable the normal communication between the servers and the setting of DTCs, it is required to start a non-defaultSession in each server where normal communication and DTCs shall be disabled. This is achieved via a DiagnosticSessionControl (10₁₆) service with sessionType equal to extendedDiagnosticSession. The request is either transmitted functionally addressed to all servers with a single request message, or physically",
+          "zh": "2 为了能够禁止服务器之间的正常通信以及 DTC 的设置，需要在每个应禁止正常通信和 DTC 的服务器中启动一个非默认会话。这通过 sessionType 等于 extendedDiagnosticSession 的 DiagnosticSessionControl（10₁₆）服务实现。该请求或者以单条请求消息、功能寻址方式发送给所有服务器，或者",
+          "state": "t",
+          "hash": "670df2e3",
+          "file": "17.md"
+        },
+        {"page": 384},
+        {
+          "key": "17.2.1.1#7",
+          "en": [
+            "|  | addressed to each server in a separate request message [requires a physically addressed TesterPresent (3E₁₆) request message to be transmitted to each server that is transitioned into a non-defaultSession]. It is vehicle |",
+            "| --- | --- |",
+            "| 3 | manufacturer specific whether response messages are required or not following the transition into the extendedDiagnosticSession, further vehicle manufacturer specific data link |",
+            "|  | initialization steps can optionally be performed EXAMPLE A vehicle manufacturer specific additional initialization step can be to issue a request that causes gateway devices to perform a wake-up on all data links which are not accessible by the client directly through the |",
+            "| 4 | diagnostic connector. The gateway will keep the data link(s) awake as long as the non-defaultSession is kept active in the gateway. this optional routineIdentifier (number chosen by the vehicle manufacturer) allows a client to check whether all pre- |",
+            "| 5 | conditions to transition to the programmingSession are fulfilled prior to attempting the transition the client disables the setting of DTCs in each server using the ControlDTCSetting (85₁₆) service with DTCSettingType equal to “off\". The request is either transmitted functionally addressed to all servers with a single request message, or transmitted physically addressed to each server in a separate request message. It is vehicle manufacturer |",
+            "| 6 | specific whether response messages are required or not This optional routineIdentifier (number chosen by the vehicle manufacturer) allows a client to enable or disable the failsafe reaction of an ECU if needed for safety reasons. |",
+            "| 7 | the client disables the transmission and reception of non-diagnostic messages using the CommunicationControl (28₁₆) service. The controlType parameter and communicationType parameter values are vehicle manufacturer specific (one OEM might disable the transmission only while another OEM might disable the transmission and the reception based on vehicle manufacturer specific needs). The request is either transmitted functionally addressed to all servers with a single request message, or transmitted physically addressed to each server in a separate |",
+            "| 8 | request message. It is vehicle manufacturer specific whether response messages are required or not after disabling normal communication an optional vehicle manufacturer specific step follows, which allows the following: |",
+            "|  | Reading the status of the server(s) to be programmed (e.g. application software/data programmed). |",
+            "|  | Reading server identification data from the server(s) to be programmed: |",
+            "|  | —identification (see dataIdentifier definitions): applicationSoftwareIdentification, applicationDataIdentification, |",
+            "|  | —fingerprint (see dataIdentifier definitions): applicationSoftwareFingerprint, applicationDataFingerprint. |",
+            "|  | Communication configuration such as dynamic assignment of address identifiers for a “Service ECU\". |",
+            "|  | Preparation of non-programmable servers for the upcoming programming event in order to allow them to optimize their data link hardware acceptance filtering in a way that they can handle a 100 % bus utilization without dropping data link frames (only accept the function request address identifier and its own physical request address identifier) |",
+            "| 9 | it is optional to increase the bandwidth for the programming event in order to decrease the overall programming time and to gain additional bandwidth to be able to program multiple servers in parallel. A LinkControl (87₁₆) service with linkControl equal to either verifyBaudrateTransitionWithFixedMode or verifyBaudrateTransitionWithSpecificMode is transmitted functionally or physically addressed to all servers with a single request message with responseRequired equal to “yes\". This service is used to verify if a mode transition at the associated data link can be performed. At this point the transition is not performed. A second LinkControl (87₁₆) service withSubFunction transitionMode is transmitted functionally addressed to all servers with a single request message with responseRequired equal to “no\". |",
+            "|  | Once the request message is successfully transmitted, the client and all servers transition to the previously verified mode for the programming event. The servers shall transition the individual data link specific mode within a vehicle manufacturer specific timing window. For this duration plus a safety margin, the client is not allowed to transmit any request message onto the vehicle network (including the TesterPresent request message). When the transition is successfully performed, then the requested mode shall stay active for the duration the server switches |",
+            "|  | between non-defaultSessions. Once the server transitions to the defaultSession, it shall re-enable the normal mode of the vehicle link it is connected to. The usage of mode switches requires the support of functional diagnostic communication in each server on a single data link that shall be transitioned to the associated data link dependent mode |"
+          ],
+          "zh": [
+            "以单独的请求消息、物理寻址方式发送给每个服务器［这要求向每个已切换到非默认会话的服务器发送物理寻址的 TesterPresent（3E₁₆）请求消息］。是否需要响应消息由车辆制造商规定",
+            "",
+            "3 切换到 extendedDiagnosticSession 之后，可选择执行车辆制造商专用的其他数据链路初始化步骤",
+            "",
+            "示例：车辆制造商专用的其他初始化步骤可以是发出一个请求，使网关设备唤醒客户端无法通过诊断连接器直接访问的所有数据链路。只要网关中的非默认会话保持激活，网关就会使该（这些）数据链路保持唤醒。",
+            "",
+            "4 这个可选的 routineIdentifier（编号由车辆制造商选定）使客户端能够在尝试切换到 programmingSession 之前，检查切换所需的全部前提条件是否都已满足",
+            "",
+            "5 客户端使用 DTCSettingType 等于“off”的 ControlDTCSetting（85₁₆）服务，禁止每个服务器设置 DTC。该请求或者以单条请求消息、功能寻址方式发送给所有服务器，或者以单独的请求消息、物理寻址方式发送给每个服务器。是否需要响应消息由车辆制造商规定",
+            "",
+            "6 这个可选的 routineIdentifier（编号由车辆制造商选定）使客户端能够在出于安全原因需要时，启用或禁用 ECU 的失效安全反应。",
+            "",
+            "7 客户端使用 CommunicationControl（28₁₆）服务禁止非诊断消息的发送和接收。controlType 参数和 communicationType 参数的取值由车辆制造商规定（根据车辆制造商的特定需求，一家 OEM 可能只禁止发送，而另一家 OEM 可能同时禁止发送和接收）。该请求或者以单条请求消息、功能寻址方式发送给所有服务器，或者以单独的请求消息、物理寻址方式发送给每个服务器。是否需要响应消息由车辆制造商规定",
+            "",
+            "8 禁止正常通信之后，接着是一个可选的车辆制造商专用步骤，可用于：",
+            "",
+            "— 读取待编程服务器的状态（例如应用软件/数据是否已编程）。",
+            "",
+            "— 从待编程服务器读取服务器标识数据：",
+            "",
+            "　　— 标识（见 dataIdentifier 定义）：applicationSoftwareIdentification、applicationDataIdentification；",
+            "",
+            "　　— 指纹（见 dataIdentifier 定义）：applicationSoftwareFingerprint、applicationDataFingerprint。",
+            "",
+            "— 通信配置，例如为“维修 ECU”（Service ECU）动态分配地址标识符。",
+            "",
+            "— 让不可编程的服务器为即将到来的编程事件做好准备，使其能够优化数据链路硬件的验收滤波，从而在 100 % 总线负载率下也不丢失数据链路帧（只接受功能请求地址标识符及其自身的物理请求地址标识符）",
+            "",
+            "9 为缩短整体编程时间，并获得额外带宽以便并行编程多个服务器，可选择为编程事件提高带宽。以单条请求消息、功能寻址或物理寻址方式向所有服务器发送 linkControl 等于 verifyBaudrateTransitionWithFixedMode 或 verifyBaudrateTransitionWithSpecificMode 的 LinkControl（87₁₆）服务，responseRequired 等于“yes”。该服务用于验证能否在相关数据链路上执行模式切换。此时并不执行切换。随后以单条请求消息、功能寻址方式向所有服务器发送第二个 LinkControl（87₁₆）服务，其 SubFunction 为 transitionMode，responseRequired 等于“no”。",
+            "",
+            "该请求消息成功发送后，客户端和所有服务器切换到先前为编程事件验证过的模式。服务器应在车辆制造商规定的时间窗口内切换各自的数据链路专用模式。在这段时间再加上一个安全裕量内，客户端不允许向车辆网络发送任何请求消息（包括 TesterPresent 请求消息）。切换成功执行后，在服务器于各非默认会话之间切换期间，所请求的模式应一直保持有效。一旦服务器切换到 defaultSession，就应重新启用其所连接车辆链路的正常模式。",
+            "",
+            "使用模式切换要求：在应切换到相关数据链路专用模式的单个数据链路上，每个服务器都支持功能寻址诊断通信"
+          ],
+          "state": "t",
+          "hash": "f45242ca",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.1#8",
+          "en": "<p class=\"caption\" id=\"fig-41\">Figure 41 — Preprogramming step of phase 1 (STP1)</p>",
+          "captionsZh": {"fig-41": "阶段 1 的编程前步骤（STP1）"}
+        }
+      ]
+    },
+    {
+      "id": "17.2.1.2",
+      "num": "17.2.1.2",
+      "title": "Programming step of phase #1 — Download of application software and data",
+      "titleZh": "阶段 #1 的编程步骤——下载应用软件和数据",
+      "page": 385,
+      "kind": "clause",
+      "parent": "17.2.1",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 385},
+        {
+          "key": "17.2.1.2#1",
+          "en": "Following the preprogramming step, the programming of one or multiple servers is performed. The programming sequence applies for a programming event of a single server and is therefore physically oriented. When multiple servers are programmed, then multiple programming events either run in parallel or will be performed sequentially.",
+          "zh": "编程前步骤之后，执行一个或多个服务器的编程。编程时序适用于单个服务器的编程事件，因此是面向物理寻址的。对多个服务器编程时，多个编程事件或者并行运行，或者顺序执行。",
+          "state": "t",
+          "hash": "040c1e44",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#2",
+          "en": "Figure 42 graphically depicts the functionality embedded in the programming step of phase #1.",
+          "zh": "图 42 以图形方式描述了阶段 #1 编程步骤所包含的功能。",
+          "state": "t",
+          "hash": "36fa8d8f",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#3",
+          "en": "![](./images/c12_447afbc3a97b5e65695b78826bd1000949d1fb8c1fa4452274325fd6259e612f.jpg)"
+        },
+        {"page": 386},
+        {
+          "key": "17.2.1.2#5",
+          "en": "the programming event is started in the server(s) via a physically/functionally addressed request of the DiagnosticSessionControl (10₁₆) service with sessionType equal to programmingSession. When the server(s) receive(s) the request, it/they shall allocate all necessary resources required for programming. It is implementation specific whether the server(s) start(s) executing out of boot software",
+          "zh": "1 通过物理/功能寻址的 DiagnosticSessionControl（10₁₆）服务请求（sessionType 等于 programmingSession）在服务器中启动编程事件。服务器收到该请求时，应分配编程所需的全部资源。服务器是否开始从引导软件中执行，取决于具体实现",
+          "state": "t",
+          "hash": "77a4df6e",
+          "file": "17.md"
+        },
+        {"page": 387},
+        {
+          "key": "17.2.1.2#7",
+          "en": "a programming event should be secured. The SecurityAccess (27₁₆) service shall be mandatory for emissions-related and safety systems. Other systems are not required to implement this service. The method on how a security access is performed is specified in this document",
+          "zh": "2 编程事件宜受到安保保护。对于排放相关系统和安全系统，SecurityAccess（27₁₆）服务应是强制性的。其他系统不要求实现此服务。安全访问的执行方法在本文件中规定",
+          "state": "t",
+          "hash": "7b73a67d",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#8",
+          "en": "it is vehicle manufacturer specific to write a \"fingerprint\" into the server memory prior to the download of any data (e.g. application software) into the ECU. The \"fingerprint\" identifies the one who modifies the server memory. When using this option then the dataIdentifiers bootSoftwareFingerprint, applicationSoftwareFingerprint and applicationDataFingerprint shall be used to write the fingerprint information (see dataIdentifier definitions)",
+          "zh": "3 在向 ECU 下载任何数据（例如应用软件）之前，是否向服务器存储器写入“指纹”由车辆制造商规定。“指纹”标识修改服务器存储器的一方。使用此选项时，应使用 dataIdentifier bootSoftwareFingerprint、applicationSoftwareFingerprint 和 applicationDataFingerprint 写入指纹信息（见 dataIdentifier 定义）",
+          "state": "t",
+          "hash": "8de31f70",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#9",
+          "en": "where the server does not have the memory erase routine stored in permanent memory, then a download of the memory erase routine shall be performed. The download shall follow the specified sequence with RequestDownload (…), TransferData, and RequestTransferExit",
+          "zh": "4 如果服务器的永久存储器中没有存放存储器擦除例程，则应下载存储器擦除例程。下载应遵循规定的时序：RequestDownload（…）、TransferData 和 RequestTransferExit",
+          "state": "t",
+          "hash": "cc3f3caf",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#10",
+          "en": "it is vehicle manufacturer specific if a RoutineControl (31₁₆) is used to check whether the download of the memory erase routine was successful. Alternative methods are to provide the result in the RequestTransferExit positive response message or via a negative response message including the appropriate negative response code to the RequestTransferExit request message",
+          "zh": "5 是否使用 RoutineControl（31₁₆）检查存储器擦除例程是否下载成功，由车辆制造商规定。替代方法是在 RequestTransferExit 肯定响应消息中提供结果，或者通过对 RequestTransferExit 请求消息给出带相应否定响应码的否定响应消息来提供结果",
+          "state": "t",
+          "hash": "dbe147c9",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#11",
+          "en": "the memory of the server shall be erased when required by the memory technology (e.g. flash memory) in order to allow an application software/data download. This is achieved via a routineIdentifier, using the RoutineControl (31₁₆) service to execute the erase routine",
+          "zh": "6 当存储器技术（例如闪存）有此要求时，应擦除服务器的存储器，以便下载应用软件/数据。这通过一个 routineIdentifier、使用 RoutineControl（31₁₆）服务执行擦除例程来实现",
+          "state": "t",
+          "hash": "5af8c6f1",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#12",
+          "en": "where the server does not have the memory programming routine stored in permanent memory, then a download of the memory programming routine shall be performed. The download shall follow the specified sequence with RequestDownload (34₁₆), TransferData (36₁₆), and RequestTransferExit (37₁₆). Note that the memory programming algorithm may be downloaded along with the memory erase algorithm",
+          "zh": "7 如果服务器的永久存储器中没有存放存储器编程例程，则应下载存储器编程例程。下载应遵循规定的时序：RequestDownload（34₁₆）、TransferData（36₁₆）和 RequestTransferExit（37₁₆）。注意，存储器编程算法可以与存储器擦除算法一起下载",
+          "state": "t",
+          "hash": "31e6f0a0",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#13",
+          "en": "it is vehicle manufacturer specific if a RoutineControl (31₁₆) is used to check whether the download of the memory program routine was successful. Alternative methods are to provide the result in the RequestTransferExit positive response message or via a negative response message including the appropriate negative response code to the RequestTransferExit request message",
+          "zh": "8 是否使用 RoutineControl（31₁₆）检查存储器编程例程是否下载成功，由车辆制造商规定。替代方法是在 RequestTransferExit 肯定响应消息中提供结果，或者通过对 RequestTransferExit 请求消息给出带相应否定响应码的否定响应消息来提供结果",
+          "state": "t",
+          "hash": "aa06a90c",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#14",
+          "en": "each download of a contiguous block of application software/data to a non-volatile server memory location (either a complete application software/data module or part of a software/data module) shall always follow the general data transfer method using the following service sequence:",
+          "zh": "9 每次将一个连续的应用软件/数据块下载到服务器非易失性存储器位置（可以是一个完整的应用软件/数据模块，也可以是软件/数据模块的一部分）时，都应始终遵循通用数据传输方法，使用以下服务时序：",
+          "state": "t",
+          "hash": "f27075ba",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#15",
+          "en": "— RequestDownload (34₁₆);",
+          "zh": "— RequestDownload（34₁₆）；",
+          "state": "t",
+          "hash": "32606ac0",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#16",
+          "en": "— TransferData (36₁₆);",
+          "zh": "— TransferData（36₁₆）；",
+          "state": "t",
+          "hash": "8e62d502",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#17",
+          "en": "— RequestTransferExit (37₁₆)",
+          "zh": "— RequestTransferExit（37₁₆）",
+          "state": "t",
+          "hash": "22574f72",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#18",
+          "en": "A single application software/data block might require multiple TransferData (36₁₆) request messages to be completely transmitted (this is the case if the length of the block exceeds the maximum network layer buffer size)",
+          "zh": "单个应用软件/数据块可能需要多条 TransferData（36₁₆）请求消息才能完整传输（当块长度超过最大网络层缓冲区大小时即属此情况）",
+          "state": "t",
+          "hash": "35fe36c3",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#19",
+          "en": "it is vehicle manufacturer specific if a RoutineControl (31₁₆) is used to check whether the download of the memory was successful. Alternative methods are to provide the result in the RequestTransferExit positive response message or via a negative response message including the appropriate negative response code to the RequestTransferExit request message",
+          "zh": "10 是否使用 RoutineControl（31₁₆）检查存储器下载是否成功，由车辆制造商规定。替代方法是在 RequestTransferExit 肯定响应消息中提供结果，或者通过对 RequestTransferExit 请求消息给出带相应否定响应码的否定响应消息来提供结果",
+          "state": "t",
+          "hash": "6b9831d9",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#20",
+          "en": "this optional routineIdentifier (number chosen by the vehicle manufacturer) allows a client to verify if the download has been performed successfully once all application software/data blocks/modules are completely downloaded. This routine typically triggers the server to check any and all reprogramming dependencies and to perform al necessary action to prove that the download and programming into non-volatile memory was successful and valid (e.g. checksum, signature, DTCs, hardware/software compatibility, etc.). The details are left to the discretion of the vehicle manufacturer.",
+          "zh": "11 这个可选的 routineIdentifier（编号由车辆制造商选定）使客户端能够在全部应用软件/数据块/模块下载完成后，验证下载是否已成功执行。该例程通常触发服务器检查任何及全部重编程依赖关系，并执行一切必要操作，以证明下载以及向非易失性存储器的编程是成功且有效的（例如校验和、签名、DTC、硬件/软件兼容性等）。细节由车辆制造商自行决定。",
+          "state": "t",
+          "hash": "bb18eb59",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#21",
+          "en": "Following the download of the application software/data, it is optional to reset the reprogrammed server in order to enable the downloaded application software/data. It shall be considered that the reprogrammed server could activate a new set of diagnostic identifiers, which differs to the ones used when performing the programming event. If either the server that was reprogrammed does not change its communication parameters or the programming environment know the changed communication parameters, then following the reset certain configuration data can be written to the re- programmed server",
+          "zh": "应用软件/数据下载之后，可选择复位已重编程的服务器，以启用已下载的应用软件/数据。应考虑到已重编程的服务器可能启用一组新的诊断标识符，与执行编程事件时所用的不同。如果已重编程的服务器不改变其通信参数，或者编程环境知道已改变的通信参数，则在复位之后可以向已重编程的服务器写入某些配置数据",
+          "state": "t",
+          "hash": "72a54a33",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#22",
+          "en": "following the download of the application software/data, it is vehicle manufacturer specific to perform further operations such as writing configuration data (e.g. VIN, etc.) back to the server. This also depends on the functionally that is supported by the reprogrammed server when running out of boot software",
+          "zh": "12 应用软件/数据下载之后，是否执行其他操作（例如将配置数据（如 VIN 等）写回服务器）由车辆制造商规定。这还取决于已重编程服务器在从引导软件中运行时所支持的功能",
+          "state": "t",
+          "hash": "e31fb56f",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.2#23",
+          "en": "<p class=\"caption\" id=\"fig-42\">Figure 42 — Programming step of phase 1 (STP2)</p>",
+          "captionsZh": {"fig-42": "阶段 1 的编程步骤（STP2）"}
+        }
+      ]
+    },
+    {
+      "id": "17.2.1.3",
+      "num": "17.2.1.3",
+      "title": "Post-Programming step of phase #1 — Re-synchronisation of vehicle network",
+      "titleZh": "阶段 #1 的编程后步骤——车辆网络重新同步",
+      "page": 388,
+      "kind": "clause",
+      "parent": "17.2.1",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 388},
+        {
+          "key": "17.2.1.3#1",
+          "en": "<a class=\"xref\" data-ref=\"figure:43\">Figure 43</a> graphically depicts the functionality embedded in the post-programming step of phase #1.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:43\">图 43</a> 以图形方式描述了阶段 #1 编程后步骤所包含的功能。",
+          "state": "t",
+          "hash": "8b9aaa2d",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.3#2",
+          "en": [
+            "![](./images/c12_ae3bde7ccea31cb3a0e537e92e678c88647dddef2d08b64a89ae728b75956ad1.jpg)  ",
+            "1 the client transmits either an ECUReset (11₁₆) service request message onto the vehicle network with resetType equal to hardReset or DiagnosticSessionControl (10₁₆) with sessionType equal to defaultSession. This can either be done functionally addressed or physically addressed (depends on the supported vehicle approach). Further it is vehicle manufacturer specific whether a response message is required or not.  ",
+            "When a bit ratebit rate switch has been performed, then this step shall be performed functionally, not requiring a response message, because the servers perform a bit ratebit rate transition to their normal speed of operation.  ",
+            "The reception of the ECUReset (11₁₆) request message causes the server(s) to perform a reset and to start the defaultSession"
+          ]
+        },
+        {
+          "key": "17.2.1.3#3",
+          "en": "<p class=\"caption\" id=\"fig-43\">Figure 43 — Post-programming step of phase 1 (STP3)</p>"
+        }
+      ]
+    },
+    {
+      "id": "17.2.1.4",
+      "num": "17.2.1.4",
+      "title": "Preprogramming step of phase #2 — Server configuration",
+      "titleZh": "阶段 #2 的编程前步骤——服务器配置",
+      "page": 388,
+      "kind": "clause",
+      "parent": "17.2.1",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 388},
+        {
+          "key": "17.2.1.4#1",
+          "en": "The preprogramming step of phase #2 is optional and should be used when there is the need to perform certain action after the software reset of the reprogrammed server. This will be the case when the server does not provide the required functionality to finally conclude the programming event when running out of boot software during the programming step of phase #1.",
+          "zh": "阶段 #2 的编程前步骤是可选的，宜在已重编程服务器软件复位后需要执行某些操作时使用。当服务器在阶段 #1 的编程步骤中从引导软件运行、且不提供最终结束编程事件所需的功能时，即属此情况。",
+          "state": "t",
+          "hash": "a6b60cc1",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.4#2",
+          "en": "<a class=\"xref\" data-ref=\"figure:44\">Figure 44</a> graphically depicts the functionality embedded in the preprogramming step of phase #2.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:44\">图 44</a> 以图形方式描述了阶段 #2 编程前步骤所包含的功能。",
+          "state": "t",
+          "hash": "73dd241d",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.4#3",
+          "en": "![](./images/c12_c04cb6ed7c6455c1dfb120b458db3df151ed04c2841c091b860816d69a2fafbf.jpg)"
+        },
+        {"page": 389},
+        {
+          "key": "17.2.1.4#5",
+          "en": "1 prior to any communication on the data link the network shall be initialized, which means that an initial wake-up of the vehicle network shall be performed. The wake-up method and strategy is vehicle manufacturer specific and optional to be used",
+          "zh": "1 在数据链路上进行任何通信之前，应对网络进行初始化，即应执行车辆网络的初始唤醒。唤醒方法和策略由车辆制造商规定，并可选择使用",
+          "state": "t",
+          "hash": "6d951f60",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.4#6",
+          "en": "furthermore, this step allows for a determination of the server communication parameters such as the network configuration parameter server diagnostic address and the data link identifiers used by the server(s)",
+          "zh": "此外，此步骤还可以确定服务器通信参数，例如服务器所用的网络配置参数、服务器诊断地址和数据链路标识符",
+          "state": "t",
+          "hash": "8bbdc64c",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.4#7",
+          "en": "2 in order to be able to perform certain services in the programming step of phase #2, a non-defaultSession shall be started in each server on the data link that is involved in the conclusion of the programming event. This is performed via a DiagnosticSessionControl ≤ft( 10₁₆ ) service with sessionType equal to extendedDiagnosticSession",
+          "zh": "2 为了能够在阶段 #2 的编程步骤中执行某些服务，应在数据链路上参与结束编程事件的每个服务器中启动一个非默认会话。这通过 sessionType 等于 extendedDiagnosticSession 的 DiagnosticSessionControl（10₁₆）服务执行",
+          "state": "t",
+          "hash": "6c52c84a",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.4#8",
+          "en": "3 following the transition into the extendedDiagnosticSession, further vehicle manufacturer specific data link initialization steps can optionally be performed",
+          "zh": "3 切换到 extendedDiagnosticSession 之后，可选择执行车辆制造商专用的其他数据链路初始化步骤",
+          "state": "t",
+          "hash": "f93b4239",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.4#9",
+          "en": "<p class=\"caption\" id=\"fig-44\">Figure 44 — Preprogramming step of phase 2 (STP4)</p>"
+        },
+        {
+          "key": "17.2.1.4#10",
+          "en": "EXAMPLE A vehicle manufacturer-specific additional initialization step can be to issue a request that causes gateway devices to perform a wake-up on all data links which are not accessible by the client directly through the diagnostic connector. The gateway will keep the data link(s) awake as long as the non-defaultSession is kept active in the gateway.",
+          "zh": "示例：车辆制造商专用的其他初始化步骤可以是发出一个请求，使网关设备唤醒客户端无法通过诊断连接器直接访问的所有数据链路。只要网关中的非默认会话保持激活，网关就会使该（这些）数据链路保持唤醒。",
+          "state": "t",
+          "hash": "95651d7f",
+          "file": "17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.2.1.5",
+      "num": "17.2.1.5",
+      "title": "Programming step of phase #2 — Final server configuration",
+      "titleZh": "阶段 #2 的编程步骤——服务器最终配置",
+      "page": 389,
+      "kind": "clause",
+      "parent": "17.2.1",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 389},
+        {
+          "key": "17.2.1.5#1",
+          "en": "The programming step of phase #2 is optional and contains any action that needs to take place with the reprogrammed server after the reset (when the application software is running) such as writing specific identification information. This step might be required in case the server does not provide the required functionality to perform an action when running out of boot software during the programming step of phase #1. When multiple servers require performing additional functions, then multiple programming steps can run in parallel or will be performed sequentially.",
+          "zh": "阶段 #2 的编程步骤是可选的，包含复位后（应用软件运行时）需要对已重编程服务器执行的任何操作，例如写入特定的标识信息。如果服务器在阶段 #1 的编程步骤中从引导软件运行时，不提供执行某项操作所需的功能，则可能需要此步骤。当多个服务器需要执行附加功能时，多个编程步骤可以并行运行，或者顺序执行。",
+          "state": "t",
+          "hash": "c279b9fd",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.5#2",
+          "en": "<a class=\"xref\" data-ref=\"figure:45\">Figure 45</a> depicts the programming step of phase 2 (STP5).",
+          "zh": "<a class=\"xref\" data-ref=\"figure:45\">图 45</a> 描述了阶段 2 的编程步骤（STP5）。",
+          "state": "t",
+          "hash": "f8c0414e",
+          "file": "17.md"
+        },
+        {"page": 390},
+        {
+          "key": "17.2.1.5#4",
+          "en": [
+            "![](./images/c12_38237fa3c20a96daf6f3537f7ead3182d38a7b81a2af4b201f7b79c68dae939b.jpg)  ",
+            "1 in case the reprogrammed server(s) has (have) been reset during the programming step of programming phase #1, then any diagnostic information that might have been stored in the reprogrammed server(s) may be cleared via a physically addressed ClearDiagnosticInformation (14₁₆) service  ",
+            "2 the client performs any operation that is required in order to conclude the programming event with the server, such as writing configuration data (e.g. VIN)"
+          ]
+        },
+        {
+          "key": "17.2.1.5#5",
+          "en": "<p class=\"caption\" id=\"fig-45\">Figure 45 — Programming step of phase 2 (STP5)</p>"
+        }
+      ]
+    },
+    {
+      "id": "17.2.1.6",
+      "num": "17.2.1.6",
+      "title": "Post-programming step of phase #2 — Re-synchronisation of vehicle network",
+      "titleZh": "阶段 #2 的编程后步骤——车辆网络重新同步",
+      "page": 390,
+      "kind": "clause",
+      "parent": "17.2.1",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 390},
+        {
+          "key": "17.2.1.6#1",
+          "en": "Figure 46 depicts the Post-programming step of phase 2 (STP6).",
+          "zh": "图 46 描述了阶段 2 的编程后步骤（STP6）。",
+          "state": "t",
+          "hash": "2df03514",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.6#2",
+          "en": [
+            "![](./images/c12_9f987fa031a0464942476acf26342d9f203700e3f492ca75901525c8f61db1ce.jpg)  ",
+            "1 the client transmits either an ECUReset (11₁₆) service request message onto the vehicle network with resetType equal to hardReset or DiagnosticSessionControl (10₁₆) with sessionType equal to defaultSession. This can either be done functionally addressed or physically addressed (depends on the supported vehicle approach). Further it is vehicle manufacturer-specific whether a response message is required or not."
+          ]
+        },
+        {"page": 391},
+        {
+          "key": "17.2.1.6#4",
+          "en": "When a bit ratebit rate switch has been performed, then this step shall be performed functionally, not requiring a response message, because the servers perform a bit rate transition to their normal speed of operation. The reception of the ECUReset (11₁₆) request message causes the server(s) to perform a reset and to start the defaultSession",
+          "zh": [
+            "如果执行过比特率切换，则此步骤应以功能寻址方式执行，且不要求响应消息，因为各服务器要将比特率切换回其正常运行速率。",
+            "",
+            "收到 ECUReset（11₁₆）请求消息后，服务器执行复位并启动 defaultSession"
+          ],
+          "state": "t",
+          "hash": "bcd88271",
+          "file": "17.md"
+        },
+        {
+          "key": "17.2.1.6#5",
+          "en": "<p class=\"caption\" id=\"fig-46\">Figure 46 — Post-programming step of phase 2 (STP6)</p>",
+          "captionsZh": {"fig-46": "阶段 2 的编程后步骤（STP6）"}
+        }
+      ]
+    },
+    {
+      "id": "17.3",
+      "num": "17.3",
+      "title": "Server reprogramming requirements",
+      "titleZh": "服务器重编程要求",
+      "page": 391,
+      "kind": "clause",
+      "parent": "17",
+      "level": 1,
+      "children": ["17.3.1", "17.3.2", "17.3.3"],
+      "blocks": [
+        {"key": "17.3#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "17.md"}
+      ]
+    },
+    {
+      "id": "17.3.1",
+      "num": "17.3.1",
+      "title": "Requirements for servers to support programming",
+      "titleZh": "服务器支持编程的要求",
+      "page": 391,
+      "kind": "clause",
+      "parent": "17.3",
+      "level": 2,
+      "children": ["17.3.1.1", "17.3.1.2"],
+      "blocks": [
+        {"page": 391},
+        {
+          "key": "17.3.1#1",
+          "en": "During a programming session, servers shall default their physical I/O pins (wherever possible and without risk of damage to the server/vehicle and without risk of safety hazards) to a predefined state which minimizes current draw.",
+          "zh": "在编程会话期间，服务器应将其物理 I/O 引脚默认置于一种使电流消耗最小的预定义状态（只要可行，且不存在损坏服务器/车辆的风险，也不存在安全危害风险）。",
+          "state": "t",
+          "hash": "bf344a11",
+          "file": "17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.3.1.1",
+      "num": "17.3.1.1",
+      "title": "Boot software description and requirements",
+      "titleZh": "引导软件描述与要求",
+      "page": 391,
+      "kind": "clause",
+      "parent": "17.3.1",
+      "level": 3,
+      "children": ["17.3.1.1.1", "17.3.1.1.2"],
+      "blocks": [
+        {"key": "17.3.1.1#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "17.md"}
+      ]
+    },
+    {
+      "id": "17.3.1.1.1",
+      "num": "17.3.1.1.1",
+      "title": "Boot software general requirements",
+      "titleZh": "引导软件一般要求",
+      "page": 391,
+      "kind": "clause",
+      "parent": "17.3.1.1",
+      "level": 4,
+      "children": [],
+      "blocks": [
+        {"page": 391},
+        {
+          "key": "17.3.1.1.1#1",
+          "en": "All programmable servers that support programming of the application software shall contain boot software in a boot memory partition. Servers that support boot software typically continue to execute out of the boot software until a complete set of application software and application data is programmed (e.g. it is possible for some servers to begin executing application software despite not having 100 % of application data programmed).",
+          "zh": "所有支持应用软件编程的可编程服务器，都应在引导存储分区中包含引导软件。支持引导软件的服务器通常会一直从引导软件中执行，直到一整套应用软件和应用数据编程完毕（例如，某些服务器可以在应用数据尚未 100 % 编程完成时就开始执行应用软件）。",
+          "state": "t",
+          "hash": "494263e6",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.1.1.1#2",
+          "en": "The boot memory partition shall be protected against inadvertent erasure such that a failed attempt to modify application data or application software does not prohibit the server's ability to recover and be programmed after the failed attempt. The server shall be able to recover and be reprogrammed if any of the following error conditions occur during the programming process:",
+          "zh": "引导存储分区应受到保护，防止被意外擦除，使得修改应用数据或应用软件的尝试失败后，不会妨碍服务器在该次失败尝试之后恢复并被编程的能力。如果编程过程中出现以下任一错误情况，服务器应能够恢复并被重新编程：",
+          "state": "t",
+          "hash": "42ef5078",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.1.1.1#3",
+          "en": "a) loss of supplied power connection;",
+          "zh": "a) 供电连接中断；",
+          "state": "t",
+          "hash": "89c84600",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.1.1.1#4",
+          "en": "b) loss of the ground connection;",
+          "zh": "b) 接地连接中断；",
+          "state": "t",
+          "hash": "f006af92",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.1.1.1#5",
+          "en": "c) disruption of data link communication;",
+          "zh": "c) 数据链路通信中断；",
+          "state": "t",
+          "hash": "af0a3efb",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.1.1.1#6",
+          "en": "d) over- or under-voltage conditions.",
+          "zh": "d) 过压或欠压情况。",
+          "state": "t",
+          "hash": "bb872433",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.1.1.1#7",
+          "en": "The boot software can be protected via hardware (e.g. via settings in a control register which prevents certain sectors of the memory from being erased or written to) or software (e.g. address range restrictions in the programming routines). It is recommended that the boot software not be capable of being modified by the same programming erase/write routines that are used to modify the application software and application data. Programming the boot software as part of the programming process may be allowed, provided that a mechanism is in place to ensure that there is no possibility that the server could fail at a point of the programming process where it cannot recover and be programmed with a subsequent programming event.",
+          "zh": "引导软件可以通过硬件（例如通过控制寄存器中的设置，防止存储器的某些扇区被擦除或写入）或软件（例如编程例程中的地址范围限制）加以保护。建议引导软件不能被用于修改应用软件和应用数据的同一套编程擦除/写入例程所修改。可以允许在编程过程中对引导软件进行编程，前提是有相应机制确保：服务器不可能在编程过程中的某一点失败，而在该点既无法恢复、也无法通过后续编程事件被编程。",
+          "state": "t",
+          "hash": "94188263",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.1.1.1#8",
+          "en": "Boot software resides in the boot memory partition and is the software that a server begins executing upon power-up. Transfer of program control to the boot software also occurs once the server is informed that it is about to be programmed (e.g. reference the DiagnosticSessionControl service and the programming process defined in <a class=\"xref\" data-ref=\"node:17.2.1.2\">17.2.1.2</a>). A typical implementation showing the interactions and transitions between the boot software and the application software is shown in Figure 47.",
+          "zh": "引导软件驻留在引导存储分区中，是服务器上电后开始执行的软件。一旦服务器得知即将被编程（例如参见 DiagnosticSessionControl 服务以及<a class=\"xref\" data-ref=\"node:17.2.1.2\">17.2.1.2</a> 中定义的编程过程），程序控制也会转移到引导软件。图 47 给出了一种典型实现，展示引导软件与应用软件之间的交互和切换。",
+          "state": "t",
+          "hash": "3afe0f99",
+          "file": "17.md"
+        },
+        {"page": 392},
+        {
+          "key": "17.3.1.1.1#10",
+          "en": [
+            "![](./images/c12_758d4a999e0e6a926f87878a4d5e2fd8398c21de4b8c26249aa27a0f9651e7e2.jpg)  ",
+            "1 some implementations may have the capability to transition to the reprogramming software programmingSession without going through a full power on reset  ",
+            "2 this check can serve two purposes. One is to check whether the application requested a transition into the reprogramming software's programmingSession. The other is an alternative entry into the reprogramming software by other conditions (e.g. by scanning for a SessionControl programmingSession request over a small-time window)"
+          ]
+        },
+        {
+          "key": "17.3.1.1.1#11",
+          "en": "<p class=\"caption\" id=\"fig-47\">Figure 47 — Example of typical interaction and transitions between application and boot software</p>",
+          "captionsZh": {"fig-47": "应用软件与引导软件之间典型交互与切换的示例"}
+        }
+      ]
+    },
+    {
+      "id": "17.3.1.1.2",
+      "num": "17.3.1.1.2",
+      "title": "Boot software diagnostic service requirements",
+      "titleZh": "引导软件诊断服务要求",
+      "page": 392,
+      "kind": "clause",
+      "parent": "17.3.1.1",
+      "level": 4,
+      "children": [],
+      "blocks": [
+        {"page": 392},
+        {
+          "key": "17.3.1.1.2#1",
+          "en": "Table 501 to <a class=\"xref\" data-ref=\"table:503\">Table 503</a> define the minimum diagnostic service requirements for the boot software of a programmable server. The listed services shall be supported in order to fulfil the requirements for performing non-volatile server memory programming during programming phase #1. The tables make use of the steps defined for programming phase #1 (see <a class=\"xref\" data-ref=\"node:17.2.1\">17.2.1</a>). The service(s) to be supported for steps (1), (3) and (8) shall be defined by the vehicle manufacturer.",
+          "zh": "表 501 至<a class=\"xref\" data-ref=\"table:503\">表 503</a> 定义了可编程服务器引导软件的最低诊断服务要求。为满足在编程阶段 #1 期间执行服务器非易失性存储器编程的要求，应支持所列服务。这些表使用为编程阶段 #1 定义的步骤（见<a class=\"xref\" data-ref=\"node:17.2.1\">17.2.1</a>）。步骤 (1)、(3) 和 (8) 需要支持的服务应由车辆制造商定义。",
+          "state": "t",
+          "hash": "3f13b02d",
+          "file": "17.md"
+        },
+        {"page": 393},
+        {
+          "key": "17.3.1.1.2#3",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-501\">Table 501 — Boot software diagnostic service support during preprogramming step of phase #1</p>",
+            "<table><tr><td rowspan=1 colspan=1>Service</td><td rowspan=1 colspan=1>SubFunction/Data parameter</td><td rowspan=1 colspan=1>Sequence step No.</td><td rowspan=1 colspan=1>Remark</td></tr><tr><td rowspan=1 colspan=1>DiagnosticSessionControl(10₁₆)</td><td rowspan=1 colspan=1>sessionType =extendedDiagnosticSession(03₁₆)</td><td rowspan=1 colspan=1>(2)</td><td rowspan=1 colspan=1>Mandatory:Required for session management(S3server timeout, especially when performing a baudrate transition andSecurityAccess service)</td></tr><tr><td rowspan=1 colspan=1>CommunicationControl(28₁₆)</td><td rowspan=1 colspan=1>controlType =vehicle manufacturer specific(disable non-diagnostic communication messages)</td><td rowspan=1 colspan=1>(7)</td><td rowspan=1 colspan=1>Mandatory:The server does not need to perform any special action (non-diagnostic messages are disabled when running out of boot), except the transmission of a positive response message.</td></tr><tr><td rowspan=1 colspan=1>RoutineControl(31₁₆)</td><td rowspan=1 colspan=1>routineIdentifier = vehicle manufacturer specific</td><td rowspan=1 colspan=1>(4), (6)</td><td rowspan=1 colspan=1>Optional:Required if check programming pre-conditions or disable failsafe reaction are supported.</td></tr><tr><td rowspan=1 colspan=1>ControlDTCSetting(85₁₆)</td><td rowspan=1 colspan=1>DTCSettingType =off (02₁₆)</td><td rowspan=1 colspan=1>(5)</td><td rowspan=1 colspan=1>Mandatory:The server does not need to perform any special action (DTCs are disabled when running out of boot), except the transmission of a positive response message.</td></tr><tr><td rowspan=1 colspan=1>ReadDataByIdentifier(22₁₆)</td><td rowspan=1 colspan=1>dataIdentifier =vehicle manufacturer specific</td><td rowspan=1 colspan=1>(8)</td><td rowspan=1 colspan=1>Optional:Required to be supported when reading software/data identification data.</td></tr><tr><td rowspan=1 colspan=1>LinkControl(87₁₆)</td><td rowspan=1 colspan=1>linkControlType =verifyWithFixedBaudrate(01₁₆),verifyWithSpecifcBaudrate(02₁₆),transitionBaudrate(03₁₆)</td><td rowspan=1 colspan=1>(9)</td><td rowspan=1 colspan=1>Optional:Required to be supported when performing a baudrate switch.</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-501\">Table 501 — Boot software diagnostic service support during preprogramming step of phase #1</p>",
+            "<table><tr><td rowspan=1 colspan=1>服务</td><td rowspan=1 colspan=1>SubFunction/数据参数</td><td rowspan=1 colspan=1>时序步骤编号</td><td rowspan=1 colspan=1>备注</td></tr><tr><td rowspan=1 colspan=1>DiagnosticSessionControl（10₁₆）</td><td rowspan=1 colspan=1>sessionType = extendedDiagnosticSession（03₁₆）</td><td rowspan=1 colspan=1>(2)</td><td rowspan=1 colspan=1>必选：<br>会话管理所需（S3<sub>Server</sub> 超时，尤其是在执行波特率切换和 SecurityAccess 服务时）。</td></tr><tr><td rowspan=1 colspan=1>CommunicationControl（28₁₆）</td><td rowspan=1 colspan=1>controlType = 车辆制造商专用（禁止非诊断通信消息）</td><td rowspan=1 colspan=1>(7)</td><td rowspan=1 colspan=1>必选：<br>服务器除发送肯定响应消息外，无需执行任何特殊操作（从引导软件运行时，非诊断消息本就处于禁止状态）。</td></tr><tr><td rowspan=1 colspan=1>RoutineControl（31₁₆）</td><td rowspan=1 colspan=1>routineIdentifier = 车辆制造商专用</td><td rowspan=1 colspan=1>(4)、(6)</td><td rowspan=1 colspan=1>可选：<br>如果支持检查编程前提条件或禁用失效安全反应，则需要。</td></tr><tr><td rowspan=1 colspan=1>ControlDTCSetting（85₁₆）</td><td rowspan=1 colspan=1>DTCSettingType = off（02₁₆）</td><td rowspan=1 colspan=1>(5)</td><td rowspan=1 colspan=1>必选：<br>服务器除发送肯定响应消息外，无需执行任何特殊操作（从引导软件运行时，DTC 本就处于禁止状态）。</td></tr><tr><td rowspan=1 colspan=1>ReadDataByIdentifier（22₁₆）</td><td rowspan=1 colspan=1>dataIdentifier = 车辆制造商专用</td><td rowspan=1 colspan=1>(8)</td><td rowspan=1 colspan=1>可选：<br>读取软件/数据标识数据时需要支持。</td></tr><tr><td rowspan=1 colspan=1>LinkControl（87₁₆）</td><td rowspan=1 colspan=1>linkControlType = verifyWithFixedBaudrate（01₁₆）、verifyWithSpecifcBaudrate（02₁₆）、transitionBaudrate（03₁₆）</td><td rowspan=1 colspan=1>(9)</td><td rowspan=1 colspan=1>可选：<br>执行波特率切换时需要支持。</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "a2c81bba",
+          "file": "17.md",
+          "captionsZh": {"tbl-501": "阶段 #1 编程前步骤中引导软件对诊断服务的支持"}
+        },
+        {
+          "key": "17.3.1.1.2#4",
+          "en": "NOTE Table 501 only applies if the vehicle manufacturer supports the preprogramming step of phase #1.",
+          "zh": "注：表 501 仅在车辆制造商支持阶段 #1 的编程前步骤时适用。",
+          "state": "t",
+          "hash": "45f3ca44",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.1.1.2#5",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-502\">Table 502 — Boot software diagnostic service support during programming step of phase #1</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">Service</td><td colspan=\"1\" rowspan=\"1\">SubFunction/Data parameter</td><td colspan=\"1\" rowspan=\"1\">Sequence step No.</td><td colspan=\"1\" rowspan=\"1\">Remark</td></tr><tr><td colspan=\"1\" rowspan=\"1\">DiagnosticSessionControl(10₁₆)</td><td colspan=\"1\" rowspan=\"1\">sessionType =programmingSession(02₁₆)</td><td colspan=\"1\" rowspan=\"1\">(1)</td><td colspan=\"1\" rowspan=\"1\">Mandatory:Required for compatibility with application software in order to allow for the identical handling in the programming application of the client.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">SecurityAccess(27₁₆)</td><td colspan=\"1\" rowspan=\"1\">securityAccessType =requestSeed (01₁₆),sendKey (02₁₆)</td><td colspan=\"1\" rowspan=\"1\">(2)</td><td colspan=\"1\" rowspan=\"1\">Optional:Required to be supported by theft-,emission- and safety-related systems.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">WriteDataByIdentifier(2E₁₆)</td><td colspan=\"1\" rowspan=\"1\">bootSoftwareFingerprint,appSoftwareFingerprint,appDataFingerprint,vehicle manufacturer</td><td colspan=\"1\" rowspan=\"1\">(3)</td><td colspan=\"1\" rowspan=\"1\">Optional:Required for writing the fingerprint and other identification data.</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">specific</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestDownload(34₁₆)</td><td colspan=\"1\" rowspan=\"1\">vehicle manufacturer specific</td><td colspan=\"1\" rowspan=\"1\">(4), (7),(9)</td><td colspan=\"1\" rowspan=\"3\">Mandatory:In general required for the transfer of data from the client to the server when running out of boot.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">TransferData(36₁₆)</td><td colspan=\"1\" rowspan=\"1\">routine data, application software, or application data</td><td colspan=\"1\" rowspan=\"2\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestTransferExit(37₁₆)</td><td colspan=\"1\" rowspan=\"1\">vehicle manufacturer specific</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RoutineControl(31₁₆)</td><td colspan=\"1\" rowspan=\"1\">routineControlType =startRoutine (01₁₆)routineIdentifier =refer to sequence step details for required numbers</td><td colspan=\"1\" rowspan=\"1\">(5), (6),(8),(10), (11)</td><td colspan=\"1\" rowspan=\"1\">Optional:Required if any of the sequence steps are supported by the vehicle manufacturer.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ECUReset(11₁₆)</td><td colspan=\"1\" rowspan=\"1\">resetType =hardReset (01₁₆)</td><td colspan=\"1\" rowspan=\"1\">(12)</td><td colspan=\"1\" rowspan=\"1\">Mandatory:Required for a reset of the reprogrammed server at the end of the programming step. The server(s) that have been reprogrammed are forced to perform a reset in order to start the application software.</td></tr><tr><td colspan=\"4\" rowspan=\"1\">The service(s) to be supported for step (m) shall be defined by the vehicle manufacturer.</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-502\">Table 502 — Boot software diagnostic service support during programming step of phase #1</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">服务</td><td colspan=\"1\" rowspan=\"1\">SubFunction/数据参数</td><td colspan=\"1\" rowspan=\"1\">时序步骤编号</td><td colspan=\"1\" rowspan=\"1\">备注</td></tr><tr><td colspan=\"1\" rowspan=\"1\">DiagnosticSessionControl（10₁₆）</td><td colspan=\"1\" rowspan=\"1\">sessionType = programmingSession（02₁₆）</td><td colspan=\"1\" rowspan=\"1\">(1)</td><td colspan=\"1\" rowspan=\"1\">必选：<br>为与应用软件保持兼容所需，以便客户端的编程应用程序能够进行相同的处理。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">SecurityAccess（27₁₆）</td><td colspan=\"1\" rowspan=\"1\">securityAccessType = requestSeed（01₁₆）、sendKey（02₁₆）</td><td colspan=\"1\" rowspan=\"1\">(2)</td><td colspan=\"1\" rowspan=\"1\">可选：<br>防盗、排放和安全相关系统需要支持。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">WriteDataByIdentifier（2E₁₆）</td><td colspan=\"1\" rowspan=\"1\">bootSoftwareFingerprint、appSoftwareFingerprint、appDataFingerprint、车辆制造商专用</td><td colspan=\"1\" rowspan=\"1\">(3)</td><td colspan=\"1\" rowspan=\"1\">可选：<br>写入指纹及其他标识数据时需要。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestDownload（34₁₆）</td><td colspan=\"1\" rowspan=\"1\">车辆制造商专用</td><td colspan=\"1\" rowspan=\"3\">(4)、(7)、(9)</td><td colspan=\"1\" rowspan=\"3\">必选：<br>从引导软件运行时，一般需要用于从客户端向服务器传输数据。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">TransferData（36₁₆）</td><td colspan=\"1\" rowspan=\"1\">例程数据、应用软件或应用数据</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestTransferExit（37₁₆）</td><td colspan=\"1\" rowspan=\"1\">车辆制造商专用</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RoutineControl（31₁₆）</td><td colspan=\"1\" rowspan=\"1\">routineControlType = startRoutine（01₁₆）<br>routineIdentifier = 所需编号参见各时序步骤的细节</td><td colspan=\"1\" rowspan=\"1\">(5)、(6)、(8)、(10)、(11)</td><td colspan=\"1\" rowspan=\"1\">可选：<br>如果车辆制造商支持其中任一时序步骤，则需要。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ECUReset（11₁₆）</td><td colspan=\"1\" rowspan=\"1\">resetType = hardReset（01₁₆）</td><td colspan=\"1\" rowspan=\"1\">(12)</td><td colspan=\"1\" rowspan=\"1\">必选：<br>在编程步骤结束时复位已重编程的服务器所需。已重编程的服务器被强制执行复位，以启动应用软件。</td></tr><tr><td colspan=\"4\" rowspan=\"1\">步骤 (m) 需要支持的服务应由车辆制造商定义。</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "b65c874b",
+          "file": "17.md",
+          "captionsZh": {"tbl-502": "阶段 #1 编程步骤中引导软件对诊断服务的支持"}
+        },
+        {"page": 394},
+        {
+          "key": "17.3.1.1.2#7",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-503\">Table 503 — Boot software diagnostic service support during post-programming step of phase #1</p>",
+            "<table><tr><td rowspan=1 colspan=1>Service</td><td rowspan=1 colspan=1>SubFunction/Data parameter</td><td rowspan=1 colspan=1>Sequence step</td><td rowspan=1 colspan=1>Remark</td></tr><tr><td rowspan=1 colspan=1>ECUReset(11₁₆)</td><td rowspan=1 colspan=1>resetType =hardReset (01₁6)</td><td rowspan=1 colspan=1>(1)</td><td rowspan=1 colspan=1>Mandatory:The server(s) that have been reprogrammed are forced to perform a reset in order to start the application software.</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-503\">Table 503 — Boot software diagnostic service support during post-programming step of phase #1</p>",
+            "<table><tr><td rowspan=1 colspan=1>服务</td><td rowspan=1 colspan=1>SubFunction/数据参数</td><td rowspan=1 colspan=1>时序步骤</td><td rowspan=1 colspan=1>备注</td></tr><tr><td rowspan=1 colspan=1>ECUReset（11₁₆）</td><td rowspan=1 colspan=1>resetType = hardReset（01₁₆）</td><td rowspan=1 colspan=1>(1)</td><td rowspan=1 colspan=1>必选：<br>已重编程的服务器被强制执行复位，以启动应用软件。</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "b807eaa9",
+          "file": "17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.3.1.2",
+      "num": "17.3.1.2",
+      "title": "Security requirements",
+      "titleZh": "安保要求",
+      "page": 394,
+      "kind": "clause",
+      "parent": "17.3.1",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 394},
+        {
+          "key": "17.3.1.2#1",
+          "en": "All programmable servers that have emission, safety or theft related features shall employ a seed and key security feature, accessible via the SecurityAccess (27₁₆) service, to protect the programmed server from inadvertent erasure and unauthorized programming. All such field service replacement servers shall be shipped to the field with the security feature activated (i.e. a programming tool cannot gain access to the server without first gaining access through the SecurityAccess service).",
+          "zh": "所有具有排放、安全或防盗相关功能的可编程服务器，都应采用可通过 SecurityAccess（27₁₆）服务访问的种子与密钥（seed and key）安保功能，以保护已编程的服务器免遭意外擦除和未经授权的编程。所有此类售后维修用替换服务器在交付现场时都应已激活该安保功能（即编程工具若不先通过 SecurityAccess 服务获得访问权限，就无法访问该服务器）。",
+          "state": "t",
+          "hash": "b57cfa8e",
+          "file": "17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.3.2",
+      "num": "17.3.2",
+      "title": "Software, data identification and fingerprints",
+      "titleZh": "软件、数据标识与指纹",
+      "page": 394,
+      "kind": "clause",
+      "parent": "17.3",
+      "level": 2,
+      "children": ["17.3.2.1", "17.3.2.2"],
+      "blocks": [
+        {"key": "17.3.2#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "17.md"}
+      ]
+    },
+    {
+      "id": "17.3.2.1",
+      "num": "17.3.2.1",
+      "title": "Software and data identification",
+      "titleZh": "软件与数据标识",
+      "page": 394,
+      "kind": "clause",
+      "parent": "17.3.2",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 394},
+        {
+          "key": "17.3.2.1#1",
+          "en": "The boot software, application software and application data may be identified via the dataIdentifiers according to <a class=\"xref\" data-ref=\"node:C.1\">C.1</a>. The structure of the dataRecord for bootSoftwareIdentification, applicationSoftwareIdentification and applicationDataIdentification is vehicle manufacturer specific.",
+          "zh": "引导软件、应用软件和应用数据可以通过按<a class=\"xref\" data-ref=\"node:C.1\">C.1</a> 定义的 dataIdentifier 进行标识。bootSoftwareIdentification、applicationSoftwareIdentification 和 applicationDataIdentification 的 dataRecord 结构由车辆制造商规定。",
+          "state": "t",
+          "hash": "62588cb4",
+          "file": "17.md"
+        },
+        {"page": 395},
+        {
+          "key": "17.3.2.1#3",
+          "en": "The bootSoftwareIdentification, applicationSoftwareIdentification and applicationDataIdentification shall be part of each module that is downloaded into the server; therefore any write operation to the defined dataIdentifiers shall be rejected by the server.",
+          "zh": "bootSoftwareIdentification、applicationSoftwareIdentification 和 applicationDataIdentification 应是下载到服务器中的每个模块的一部分；因此，服务器应拒绝对所定义的这些 dataIdentifier 的任何写操作。",
+          "state": "t",
+          "hash": "103d4bdb",
+          "file": "17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.3.2.2",
+      "num": "17.3.2.2",
+      "title": "Software and data fingerprints",
+      "titleZh": "软件与数据指纹",
+      "page": 395,
+      "kind": "clause",
+      "parent": "17.3.2",
+      "level": 3,
+      "children": [],
+      "blocks": [
+        {"page": 395},
+        {
+          "key": "17.3.2.2#1",
+          "en": "A fingerprint uniquely identifies the programming tool that erased and/or reprogrammed the server software/data. If the server software/data is separated in several modules, the fingerprint could also identify which software/data module is manipulated (e.g. boot software, application software, and application data). If supported a fingerprint shall be written into non-volatile memory of the server before any software/data manipulation occurs (e.g. before erasing the flash memory).",
+          "zh": "指纹唯一地标识擦除和/或重编程服务器软件/数据的编程工具。如果服务器软件/数据分为若干模块，指纹还可以标识哪个软件/数据模块被改动（例如引导软件、应用软件和应用数据）。如果支持指纹，则应在发生任何软件/数据改动之前（例如擦除闪存之前）将指纹写入服务器的非易失性存储器。",
+          "state": "t",
+          "hash": "27d83991",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.2.2#2",
+          "en": "The boot software, application software and application data fingerprints may be identified via the dataIdentifiers according to <a class=\"xref\" data-ref=\"node:C.1\">C.1</a>.",
+          "zh": "引导软件、应用软件和应用数据的指纹可以通过按<a class=\"xref\" data-ref=\"node:C.1\">C.1</a> 定义的 dataIdentifier 进行标识。",
+          "state": "t",
+          "hash": "f25ebf0a",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.2.2#3",
+          "en": "The structure of the dataRecord for bootSoftwareFingerprint, applicationSoftwareFingerprint, and applicationDataFingerprint is vehicle manufacturer specific.",
+          "zh": "bootSoftwareFingerprint、applicationSoftwareFingerprint 和 applicationDataFingerprint 的 dataRecord 结构由车辆制造商规定。",
+          "state": "t",
+          "hash": "e21883d3",
+          "file": "17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.3.3",
+      "num": "17.3.3",
+      "title": "Server routine access",
+      "titleZh": "服务器例程访问",
+      "page": 395,
+      "kind": "clause",
+      "parent": "17.3",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 395},
+        {
+          "key": "17.3.3#1",
+          "en": "Routines are used to perform non-volatile memory access such as erasing non-volatile memory and checking the successful download of a module.",
+          "zh": "例程用于执行非易失性存储器访问，例如擦除非易失性存储器以及检查模块是否下载成功。",
+          "state": "t",
+          "hash": "dca99580",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.3#2",
+          "en": "<a class=\"xref\" data-ref=\"table:504\">Table 504</a> specifies the standardized routineIdentifiers for non-volatile memory access. Other routineIdentifier numbers used in the programming sequence are specified by the vehicle manufacturer.",
+          "zh": "<a class=\"xref\" data-ref=\"table:504\">表 504</a> 规定了用于非易失性存储器访问的标准化 routineIdentifier。编程时序中使用的其他 routineIdentifier 编号由车辆制造商规定。",
+          "state": "t",
+          "hash": "76293ec7",
+          "file": "17.md"
+        },
+        {
+          "key": "17.3.3#3",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-504\">Table 504 — routineIdentifiers for non-volatile memory access</p>",
+            "<table><tr><td>Byte value</td><td>Description</td><td>Mnemonic</td></tr><tr><td rowspan=\"2\">FF00₁₆</td><td>eraseMemory This value shall be used to start the servers&#x27; memory erase routine. The Control</td><td>EM</td></tr><tr><td>option and status record format shall be ECU-specific and defined by the vehicle manufacturer.</td><td></td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-504\">Table 504 — routineIdentifiers for non-volatile memory access</p>",
+            "<table><tr><td>字节值</td><td>描述</td><td>助记符</td></tr><tr><td>FF00₁₆</td><td><b>eraseMemory</b><br>该值应用于启动服务器的存储器擦除例程。控制选项和状态记录的格式应为 ECU 专用，并由车辆制造商定义。</td><td>EM</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "673fcc7a",
+          "file": "17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.4",
+      "num": "17.4",
+      "title": "Non-volatile server memory programming message flow examples",
+      "titleZh": "服务器非易失性存储器编程消息流示例",
+      "page": 395,
+      "kind": "clause",
+      "parent": "17",
+      "level": 1,
+      "children": ["17.4.1", "17.4.2", "17.4.3", "17.4.4"],
+      "blocks": [
+        {
+          "key": "17.4#0",
+          "en": "",
+          "state": "s",
+          "hash": "da39a3ee",
+          "file": "remaining_10.9_12.3_15_17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.4.1",
+      "num": "17.4.1",
+      "title": "General information",
+      "titleZh": "一般信息",
+      "page": 395,
+      "kind": "clause",
+      "parent": "17.4",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 395},
+        {
+          "key": "17.4.1#1",
+          "en": "The following example presents CAN message traffic for a non-volatile server memory-programming event of a single server. The given message flows are based on a single server and the transfer of two modules, where each module has a length of 511 bytes. The network layer buffer size of the server that is reprogrammed is 255 bytes (reported in the RequestDownload positive response message). The programming example uses the 11 bit OBD CAN Identifiers as specified in ISO 15765-4. Therefore, all frames shall be padded with filler bytes (DLC = 8). All CAN frames of a request message are padded with a filler byte of 55₁₆. All CAN frames of a response message are padded with a filler byte of AA₁₆ .",
+          "zh": "下面的示例给出了单个服务器进行非易失性服务器存储器编程时的 CAN 消息通信。所给出的消息流基于单个服务器以及两个模块的传输，每个模块的长度为 511 字节。被重新编程的服务器的网络层缓冲区大小为 255 字节（在 RequestDownload 肯定响应消息中报告）。本编程示例使用 ISO 15765-4 中规定的 11 位 OBD CAN 标识符。因此，所有帧均应以填充字节补齐（DLC = 8）。请求消息的所有 CAN 帧均以填充字节 55₁₆ 补齐。响应消息的所有 CAN 帧均以填充字节 AA₁₆ 补齐。",
+          "state": "t",
+          "hash": "eca8a5e7",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.1#2",
+          "en": "NOTE Filler bytes can have any value.",
+          "zh": "注：填充字节可以为任意值。",
+          "state": "t",
+          "hash": "1db6f661",
+          "file": "remaining_10.9_12.3_15_17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.4.2",
+      "num": "17.4.2",
+      "title": "Programming phase #1 — Pre-Programming step",
+      "titleZh": "编程阶段 #1——编程前步骤",
+      "page": 395,
+      "kind": "clause",
+      "parent": "17.4",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 395},
+        {
+          "key": "17.4.2#1",
+          "en": "See <a class=\"xref\" data-ref=\"table:505\">Table 505</a> through <a class=\"xref\" data-ref=\"table:507\">Table 507</a>.",
+          "zh": "见<a class=\"xref\" data-ref=\"table:505\">表 505</a> 至<a class=\"xref\" data-ref=\"table:507\">表 507</a>。",
+          "state": "t",
+          "hash": "11ad0f32",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {"page": 396},
+        {
+          "key": "17.4.2#3",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-505\">Table 505 — StartDiagnosticSessionControl(extendedSession)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>27,2174</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 100355 55 55 55 55</td><td rowspan=1 colspan=1>DSC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>06 50030096 17 70 AA</td><td rowspan=1 colspan=1>DSC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E9</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>06 50 03 0096 17 70 AA</td><td rowspan=1 colspan=1>DSC message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-505\">Table 505 — StartDiagnosticSessionControl(extendedSession)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>27,2174</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 10 03 55 55 55 55 55</td><td>DSC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>06 50 03 00 96 17 70 AA</td><td>DSC 消息-SF</td></tr><tr><td>0,0002</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>06 50 03 00 96 17 70 AA</td><td>DSC 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "b36edbcc",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.2#4",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-506\">Table 506 — ControlDTCSetting(off)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,0505</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 85 02 55 55 55 55 55</td><td rowspan=1 colspan=1>CDTCS message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 C5 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>CDTCS message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E9</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 C5 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>CDTCS message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-506\">Table 506 — ControlDTCSetting(off)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,0505</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 85 02 55 55 55 55 55</td><td>CDTCS 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 C5 02 AA AA AA AA AA</td><td>CDTCS 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>02 C5 02 AA AA AA AA AA</td><td>CDTCS 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "c6b03d6b",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.2#5",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-507\">Table 507 — CommunicationControl(disableRxAndTx in the application)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,0007</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 28030155 55 55 55</td><td rowspan=1 colspan=1>CC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 6803AAAAAA AA AA</td><td rowspan=1 colspan=1>CC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E9</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 68 03 AA AA AA AA AA</td><td rowspan=1 colspan=1>CC message-SF</td></tr><tr><td rowspan=1 colspan=7>NOTE After the successful execution of the CommunicationControl with the SubFunction disableRxAndTx in the application, a functional addressed TesterPresent message with suppressPosRspMsgIndicationBit (bit 7 ofSubFunction) =TRUE (1) (no response) is sent approx. every 2 s to keep all servers in this state in order to not send normal communication messages.</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-507\">Table 507 — CommunicationControl(disableRxAndTx in the application)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0007</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>03 28 03 01 55 55 55 55</td><td>CC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 68 03 AA AA AA AA AA</td><td>CC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>02 68 03 AA AA AA AA AA</td><td>CC 消息-SF</td></tr><tr><td colspan=7>注：以 SubFunction disableRxAndTx in the application 成功执行 CommunicationControl 之后，大约每 2 s 发送一条功能寻址的 TesterPresent 消息，其 suppressPosRspMsgIndicationBit（SubFunction 的位 7）= TRUE (1)（无响应），以使所有服务器保持在该状态，从而不发送正常通信消息。</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "ea20fba5",
+          "file": "remaining_10.9_12.3_15_17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.4.3",
+      "num": "17.4.3",
+      "title": "Programming phase #1 — Programming step",
+      "titleZh": "编程阶段 #1——编程步骤",
+      "page": 396,
+      "kind": "clause",
+      "parent": "17.4",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 396},
+        {
+          "key": "17.4.3#1",
+          "en": "See <a class=\"xref\" data-ref=\"table:508\">Table 508</a> through <a class=\"xref\" data-ref=\"table:523\">Table 523</a>.",
+          "zh": "见<a class=\"xref\" data-ref=\"table:508\">表 508</a> 至<a class=\"xref\" data-ref=\"table:523\">表 523</a>。",
+          "state": "t",
+          "hash": "d7001e4d",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-508\">Table 508 — DiagnosticSessionControl(programmingSession)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,6964</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 10 02 55 55 55 55 55</td><td rowspan=1 colspan=1>DSC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>06 50 0200FA0B B8 AA</td><td rowspan=1 colspan=1>DSC message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9987</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80555555 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-508\">Table 508 — DiagnosticSessionControl(programmingSession)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,6964</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>02 10 02 55 55 55 55 55</td><td>DSC 消息-SF</td></tr><tr><td>0,0012</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>06 50 02 00 FA 0B B8 AA</td><td>DSC 消息-SF</td></tr><tr><td>1,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "999aeada",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {"page": 397},
+        {
+          "key": "17.4.3#4",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-509\">Table 509 — SecurityAccess(requestSeed)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,0000</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 27 01 55 55 55 55 55</td><td rowspan=1 colspan=1>SA message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0008</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 67 01 21 74 AA AA AA</td><td rowspan=1 colspan=1>SA message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9989</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-509\">Table 509 — SecurityAccess(requestSeed)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0000</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>02 27 01 55 55 55 55 55</td><td>SA 消息-SF</td></tr><tr><td>0,0008</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 67 01 21 74 AA AA AA</td><td>SA 消息-SF</td></tr><tr><td>0,9989</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "35fff004",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#5",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-510\">Table 510 — SecurityAccess(sendKey)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9998</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 27 02 47 11 55 55 55</td><td rowspan=1 colspan=1>SA message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 5555 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0008</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 67 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>SA message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9992</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-510\">Table 510 — SecurityAccess(sendKey)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9998</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>04 27 02 47 11 55 55 55</td><td>SA 消息-SF</td></tr><tr><td>0,0002</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0008</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 67 02 AA AA AA AA AA</td><td>SA 消息-SF</td></tr><tr><td>1,9992</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "840f86ab",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#6",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-511\">Table 511 — RoutineControl(eraseMemory)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,9995</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 31 01 FF 00 55 55 55</td><td rowspan=1 colspan=1>RC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 7F 31 78 AA AA AA AA</td><td rowspan=1 colspan=1>NR w/ NRC78-SF</td></tr><tr><td rowspan=1 colspan=1>1,0004</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9995</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 7F 31 78 AA AA AA AA</td><td rowspan=1 colspan=1>NR w/ NRC78-SF</td></tr><tr><td rowspan=1 colspan=1>0,0005</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>1,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 71 01 FF 00 AA AA AA</td><td rowspan=1 colspan=1>RC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9998</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-511\">Table 511 — RoutineControl(eraseMemory)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9995</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>04 31 01 FF 00 55 55 55</td><td>RC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>1,0004</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>1,9995</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>0,0005</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>1,0002</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 71 01 FF 00 AA AA AA</td><td>RC 消息-SF</td></tr><tr><td>0,9998</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "bae0af7e",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#7",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-512\">Table 512 — RequestDownload — Module #1</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9989</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 09 34 00 33 00 19 68</td><td rowspan=1 colspan=1>RD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 00 01 FF 55 55 55 55</td><td rowspan=1 colspan=1>RD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 74 20 00 FF AA AA AA</td><td rowspan=1 colspan=1>RD message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9987</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-512\">Table 512 — RequestDownload — Module #1</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9989</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 09 34 00 33 00 19 68</td><td>RD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0010</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 00 01 FF 55 55 55 55</td><td>RD 消息-CF</td></tr><tr><td>0,0012</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 74 20 00 FF AA AA AA</td><td>RD 消息-SF</td></tr><tr><td>1,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "2035c497",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {"page": 398},
+        {
+          "key": "17.4.3#9",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-513\">Table 513 — TransferData — Module #1 (block #1)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,9996</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 FF 36 01 02 03 04 05</td><td rowspan=1 colspan=1>TD message-FF)</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 06 07 08 09 0A 0B 0C</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 0D 0E 0F 10 11 12 13</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 14 15 16 17 18 19 1A</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 F4 F5 F6 F7 F8 F9 FA</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>24 FB FC FD FE 55 55 55</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 01 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9630</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-513\">Table 513 — TransferData — Module #1 (block #1)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9996</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 01 02 03 04 05</td><td>TD 消息-FF)</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息-CF</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息-CF</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 01 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>0,9630</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "2dff669e",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#10",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-514\">Table 514 — TransferData — Module #1 (block #2)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9994</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 FF 36 02 02 03 04 05</td><td rowspan=1 colspan=1>TD message (FF)</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 06 07 08 09 0A 0B 0C</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 0D 0E 0F 10 11 12 13</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 14 15 16 17 18 19 1A</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>.</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 F4 F5 F6 F7 F8 F9 FA</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>24 FB FC FD FE 55 55 55</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message</td></tr><tr><td rowspan=1 colspan=1>1,9633</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-514\">Table 514 — TransferData — Module #1 (block #2)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9994</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 02 02 03 04 05</td><td>TD 消息（FF）</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息（CF）</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息（CF）</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息（CF）</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息（CF）</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息（CF）</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 02 AA AA AA AA AA</td><td>TD 消息</td></tr><tr><td>1,9633</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "c940d7b7",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#11",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-515\">Table 515 — TransferData — Module #1 (block #3)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,9991</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>07 36 03 02 03 04 05 06</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 03 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9998</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-515\">Table 515 — TransferData — Module #1 (block #3)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9991</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>07 36 03 02 03 04 05 06</td><td>TD 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 03 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>0,9998</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "b86028c3",
+          "file": "remaining_10.9_12.3_15_17.md",
+          "captionsZh": {"tbl-515": "TransferData——模块 #1（数据块 #3）"}
+        },
+        {"page": 399},
+        {
+          "key": "17.4.3#13",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-516\">Table 516 — RequestTransferExit — Module #1</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9999</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>01 37 55 55 55 55 55 55</td><td rowspan=1 colspan=1>RTE message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>01 77 AA AA AA AA AA AA</td><td rowspan=1 colspan=1>RTE message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9992</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-516\">Table 516 — RequestTransferExit — Module #1</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9999</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>01 37 55 55 55 55 55 55</td><td>RTE 消息-SF</td></tr><tr><td>0,0002</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0009</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>01 77 AA AA AA AA AA AA</td><td>RTE 消息-SF</td></tr><tr><td>1,9992</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "ba05ed59",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#14",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-517\">Table 517 — RequestDownload — Module #2</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9995</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 09 34 00 33 00 1B 67</td><td rowspan=1 colspan=1>RD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0004</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0007</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 00 01 FF 55 55 55 55</td><td rowspan=1 colspan=1>RD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 74 20 00 FF AA AA AA</td><td rowspan=1 colspan=1>RD message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9982</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-517\">Table 517 — RequestDownload — Module #2</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9995</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 09 34 00 33 00 1B 67</td><td>RD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0004</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0007</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 00 01 FF 55 55 55 55</td><td>RD 消息-CF</td></tr><tr><td>0,0012</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 74 20 00 FF AA AA AA</td><td>RD 消息-SF</td></tr><tr><td>1,9982</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "1550fc45",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#15",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-518\">Table 518 — TransferData — Module #2 (block #1)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 FF 36 01 02 03 04 05</td><td rowspan=1 colspan=1>TD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 06 07 08 09 0A 0B 0C</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 0D 0E 0F 10 11 12 13</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 14 15 16 17 18 19 1A</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>•</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 F4 F5 F6 F7 F8 F9 FA</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>24 FB FC FD FE 55 55 55</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 01 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9626</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-518\">Table 518 — TransferData — Module #2 (block #1)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0002</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 01 02 03 04 05</td><td>TD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息-CF</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息-CF</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 01 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>1,9626</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "438daf50",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {"page": 400},
+        {
+          "key": "17.4.3#17",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-519\">Table 519 — TransferData — Module #2 (block #2)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9994</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 FF 36 02 02 03 04 05</td><td rowspan=1 colspan=1>TD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 06 07 08 09 0A 0B 0C</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 0D 0E 0F 10 11 12 13</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 14 15 16 17 18 19 1A</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>•</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 F4 F5 F6 F7 F8 F9 FA</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>24 FB FC FD FE 55 55 55</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9633</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-519\">Table 519 — TransferData — Module #2 (block #2)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9994</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 02 02 03 04 05</td><td>TD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息-CF</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息-CF</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 02 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>1,9633</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "58349baa",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#18",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-520\">Table 520 — TransferData — Module #2 (block #3)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,9996</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>07 36 03 02 03 04 05 06</td><td rowspan=1 colspan=1>TD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 03 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9993</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-520\">Table 520 — TransferData — Module #2 (block #3)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9996</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>07 36 03 02 03 04 05 06</td><td>TD 消息-FF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 03 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>0,9993</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "e5d6628b",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#19",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-521\">Table 521 — RequestTransferExit — Module #2</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>01 37 55 55 55 55 55 55</td><td rowspan=1 colspan=1>RTE message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>01 77 AA AA AA AA AA AA</td><td rowspan=1 colspan=1>RTE message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9987</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-521\">Table 521 — RequestTransferExit — Module #2</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,0002</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>01 37 55 55 55 55 55 55</td><td>RTE 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>01 77 AA AA AA AA AA AA</td><td>RTE 消息-SF</td></tr><tr><td>1,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "680b877d",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {"page": 401},
+        {
+          "key": "17.4.3#21",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-522\">Table 522 — RoutineControl(validate application)</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 31 01 FF 01 55 55 55</td><td rowspan=1 colspan=1>RC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 7F 31 78 AA AA AA AA</td><td rowspan=1 colspan=1>NR w/ NRC78-SF</td></tr><tr><td rowspan=1 colspan=1>0,9987</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 7F 31 78 AA AA AA AA</td><td rowspan=1 colspan=1>NR w/ NRC78-SF</td></tr><tr><td rowspan=1 colspan=1>1,9990</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>1,0019</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 71 01 FF 01 AA AA AA</td><td rowspan=1 colspan=1>RC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9982</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-522\">Table 522 — RoutineControl(validate application)</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>04 31 01 FF 01 55 55 55</td><td>RC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>0,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>1,9990</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>1,0019</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 71 01 FF 01 AA AA AA</td><td>RC 消息-SF</td></tr><tr><td>0,9982</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "79f4ea1d",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.3#22",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-523\">Table 523 — WriteDataByIdentifier — dataIdentifier = VIN</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,0004</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 14 2E F1 90 57 41 4C</td><td rowspan=1 colspan=1>WDBI message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 54 4F 4E 53 2D 57 45</td><td rowspan=1 colspan=1>WDBI message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 42 2E 43 4F 4D 20 20</td><td rowspan=1 colspan=1>WDBI message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 6E F1 90 AA AA AA AA</td><td rowspan=1 colspan=1>WDBI message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9961</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-523\">Table 523 — WriteDataByIdentifier — dataIdentifier = VIN</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,0004</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 14 2E F1 90 57 41 4C</td><td>WDBI 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 54 4F 4E 53 2D 57 45</td><td>WDBI 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 42 2E 43 4F 4D 20 20</td><td>WDBI 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 6E F1 90 AA AA AA AA</td><td>WDBI 消息-SF</td></tr><tr><td>1,9961</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "892c15cf",
+          "file": "remaining_10.9_12.3_15_17.md"
+        }
+      ]
+    },
+    {
+      "id": "17.4.4",
+      "num": "17.4.4",
+      "title": "Programming phase #1 — Post-Programming step",
+      "titleZh": "编程阶段 #1——编程后步骤",
+      "page": 401,
+      "kind": "clause",
+      "parent": "17.4",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 401},
+        {
+          "key": "17.4.4#1",
+          "en": "For the Post-Programming step, see Table 524.",
+          "zh": "编程后步骤见表 524。",
+          "state": "t",
+          "hash": "fd406329",
+          "file": "remaining_10.9_12.3_15_17.md"
+        },
+        {
+          "key": "17.4.4#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-524\">Table 524 — ECUReset — hardReset</p>",
+            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,3946</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 11 01 55 55 55 55 55</td><td rowspan=1 colspan=1>ER message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 51 01 AA AA AA AA AA</td><td rowspan=1 colspan=1>ER message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E9</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 51 01 AA AA AA AA AA</td><td rowspan=1 colspan=1>ER message-SF</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-524\">Table 524 — ECUReset — hardReset</p>",
+            "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务器响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,3946</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 11 01 55 55 55 55 55</td><td>ER 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 51 01 AA AA AA AA AA</td><td>ER 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>02 51 01 AA AA AA AA AA</td><td>ER 消息-SF</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "22b47f78",
+          "file": "remaining_10.9_12.3_15_17.md",
+          "captionsZh": {"tbl-524": "ECUReset——hardReset"}
+        }
+      ]
+    }
+  ]
+}

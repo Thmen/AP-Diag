@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useAnnotations, type Annotation } from "../annotations";
 import { fmtHex, type Spec } from "../data";
+import { AnnTab } from "./Annotations";
 import type { HexMode, Lang } from "../types";
 
-type Tab = "toc" | "services" | "nrc" | "captions";
+type Tab = "toc" | "services" | "nrc" | "captions" | "notes";
 
 interface Props {
   spec: Spec;
@@ -10,11 +12,13 @@ interface Props {
   lang?: Lang;
   activeId: string | null;
   onOpen: (id: string, anchor?: string) => void;
+  onAnnotation?: (a: Annotation) => void;
 }
 
 const hex = (code: string, mode: HexMode) => (mode === "0x" ? `0x${code}` : `${code}\u2081\u2086`);
 
-export function SidePanel({ spec, mode, activeId, onOpen }: Props) {
+export function SidePanel({ spec, mode, activeId, onOpen, onAnnotation }: Props) {
+  const ann = useAnnotations();
   const [tab, setTab] = useState<Tab>("toc");
   const [filter, setFilter] = useState("");
   return (
@@ -26,16 +30,18 @@ export function SidePanel({ spec, mode, activeId, onOpen }: Props) {
             ["services", "服务"],
             ["nrc", "NRC"],
             ["captions", "表 / 图"],
+            ["notes", "批注"],
           ] as [Tab, string][]
         ).map(([k, label]) => (
           <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
             {label}
+            {k === "notes" && ann.openCount > 0 && <span className="tab-n">{ann.openCount}</span>}
           </button>
         ))}
       </nav>
       <input
         className="side-filter"
-        placeholder={tab === "toc" ? "过滤章节标题…" : tab === "captions" ? "过滤表/图标题…" : "过滤名称 / 编码…"}
+        placeholder={tab === "toc" ? "过滤章节标题…" : tab === "captions" ? "过滤表/图标题…" : tab === "notes" ? "过滤批注（条目键 / 昵称 / 内容）…" : "过滤名称 / 编码…"}
         value={filter}
         onChange={(e) => setFilter(e.target.value)}
       />
@@ -44,6 +50,7 @@ export function SidePanel({ spec, mode, activeId, onOpen }: Props) {
         {tab === "services" && <Services spec={spec} mode={mode} activeId={activeId} filter={filter} onOpen={onOpen} />}
         {tab === "nrc" && <Nrcs spec={spec} mode={mode} filter={filter} onOpen={onOpen} />}
         {tab === "captions" && <Captions spec={spec} mode={mode} filter={filter} onOpen={onOpen} />}
+        {tab === "notes" && <AnnTab spec={spec} mode={mode} filter={filter} onOpen={(a) => onAnnotation?.(a)} />}
       </div>
     </aside>
   );

@@ -1,4 +1,6 @@
-"""Build the ISO 14229-1 viewer index (viewer/public/data/<stem>.json).
+"""Build the ISO 14229-1 viewer dataset (viewer/public/data/<stem>/, layout in iso_viewer_dataset.py).
+
+Writes the English fields, then merges the Chinese translation memory (build_iso_viewer_i18n.build).
 
 Sources:
   - PDF outline + per-page text layer (authoritative structure / page numbers)
@@ -17,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import html
-import json
 import re
 import sys
 from dataclasses import dataclass, field
@@ -27,10 +28,11 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-REPO = Path(__file__).resolve().parent.parent
+import build_iso_viewer_i18n
+from iso_viewer_dataset import DEFAULT_DIR, FORMAT, REPO, Dataset, encode_blocks
+
 DEFAULT_PDF = REPO / "autosar/dm/iso/ISO 14229-1-2020.pdf"
 DEFAULT_MD = REPO / "autosar/dm/markdown/ISO_14229-1-2020/ISO_14229-1-2020.md"
-DEFAULT_OUT = REPO / "viewer/public/data/ISO_14229-1-2020.json"
 
 SUB16 = "\u2081\u2086"  # ₁₆
 
@@ -707,7 +709,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pdf", type=Path, default=DEFAULT_PDF)
     ap.add_argument("--md", type=Path, default=DEFAULT_MD)
-    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--out", type=Path, default=DEFAULT_DIR, help="dataset directory")
+    ap.add_argument("--no-zh", action="store_true", help="skip merging viewer/i18n/zh into the dataset")
     args = ap.parse_args(argv)
 
     reader = PdfReader(str(args.pdf))
@@ -749,7 +752,8 @@ def main(argv=None) -> int:
         cap["inMarkdown"] = owner is not None and f'id="{anchor}"' in nodes[owner].md
 
     rel = lambda p: p.resolve().relative_to(REPO).as_posix()
-    data = {
+    index = {
+        "format": FORMAT,
         "meta": {
             "id": "ISO_14229-1-2020",
             "title": "ISO 14229-1:2020 Road vehicles — Unified diagnostic services (UDS) — Part 1: Application layer",
@@ -774,30 +778,43 @@ def main(argv=None) -> int:
                 "blocksLocated": blocks_located,
             },
         },
-        "nodes": [
-            {
-                "id": n.id, "num": n.num, "title": n.title, "page": n.page, "kind": n.kind,
-                "parent": n.parent, "level": n.level, "children": n.children, "md": n.md,
-            }
-            for n in (nodes[i] for i in order)
-        ],
+        "chapters": [],
         "captions": list(captions.values()),
         "services": services,
         "nrcs": nrcs,
         "terms": terms,
-        "pages": pages,
     }
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    chapters: list[dict] = []
+    for nid in order:
+        n = nodes[nid]
+        if n.parent is None:
+            chapters.append({"root": nid, "nodes": []})
+        elif not chapters or root_of(nodes, nid) != chapters[-1]["root"]:
+            raise SystemExit(f"node {nid} is not contiguous with its top-level clause")
+        chapters[-1]["nodes"].append({
+            "id": n.id, "num": n.num, "title": n.title, "page": n.page, "kind": n.kind,
+            "parent": n.parent, "level": n.level, "children": n.children,
+            "blocks": encode_blocks(n.id, n.md),
+        })
+    Dataset(index, chapters, pages).write(args.out)
 
-    st = data["meta"]["stats"]
-    print(f"wrote {rel(args.out)} ({args.out.stat().st_size / 1e6:.2f} MB)")
+    st = index["meta"]["stats"]
+    print(f"wrote {rel(args.out)}/ ({len(chapters)} clause files)")
     for k, v in st.items():
         print(f"  {k}: {v}")
     missing = [nid for nid in order if nodes[nid].md_line < 0]
     if missing:
         print(f"  unaligned ({len(missing)}): {', '.join(missing[:40])}{' …' if len(missing) > 40 else ''}")
+    if not args.no_zh:
+        print("merging Chinese translation memory:")
+        return build_iso_viewer_i18n.build(args.out)
     return 0
+
+
+def root_of(nodes: dict[str, Node], nid: str) -> str:
+    while nodes[nid].parent is not None:
+        nid = nodes[nid].parent
+    return nid
 
 
 if __name__ == "__main__":

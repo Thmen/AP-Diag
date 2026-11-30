@@ -1,0 +1,132 @@
+{
+  "root": "front:introduction",
+  "nodes": [
+    {
+      "id": "front:introduction",
+      "num": "",
+      "title": "Introduction",
+      "titleZh": "引言",
+      "page": 10,
+      "kind": "front",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 10},
+        {
+          "key": "front:introduction#1",
+          "en": "ISO 14229 has been established in order to define common requirements for diagnostic systems, whatever the serial data link is.",
+          "zh": "制定 ISO 14229 的目的，是为诊断系统定义与所用串行数据链路无关的通用要求。",
+          "state": "t",
+          "hash": "0c3232ce",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#2",
+          "en": "To achieve this, ISO 14229 is based on the Open Systems Interconnection (OSI) Basic Reference Model in accordance with ISO/IEC 7498-1 and ISO/IEC 10731, which structures communication systems into seven layers. When mapped on this model, the services used by a diagnostic tester (client) and an Electronic Control Unit (ECU, server) are broken into the following layers in accordance with Table 1:",
+          "zh": "为此，ISO 14229 以符合 ISO/IEC 7498-1 和 ISO/IEC 10731 的开放系统互连（OSI）基本参考模型为基础，该模型将通信系统划分为七层。映射到该模型后，诊断测试设备（客户端）与电子控制单元（ECU，服务器）所使用的服务按表 1 划分为以下各层：",
+          "state": "t",
+          "hash": "9be473d3",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#3",
+          "en": "Application layer (layer 7), unified diagnostic services specified in this document, ISO 14229-3 UDSonCAN, ISO 14229-4 UDSonFR, ISO 14229-5 UDSonIP, ISO 14229-6 UDSonK-Line, ISO 14229-7 UDSonLIN, ISO 14229-81 UDSonCXPI, further standards and ISO 27145-3 VOBD.",
+          "zh": "应用层（第 7 层）：本文件规定的统一诊断服务，ISO 14229-3 UDSonCAN、ISO 14229-4 UDSonFR、ISO 14229-5 UDSonIP、ISO 14229-6 UDSonK-Line、ISO 14229-7 UDSonLIN、ISO 14229-8 UDSonCXPI，其他标准，以及 ISO 27145-3 VOBD。",
+          "state": "t",
+          "hash": "785eb7c9",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#4",
+          "en": "— Presentation layer (layer 6), vehicle manufacturer specific, ISO°27145-2 VOBD.",
+          "zh": "— 表示层（第 6 层）：由车辆制造商规定，ISO 27145-2 VOBD。",
+          "state": "t",
+          "hash": "718fbff1",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#5",
+          "en": "— Session layer services (layer 5) specified in ISO 14229-2.",
+          "zh": "— 会话层服务（第 5 层）：由 ISO 14229-2 规定。",
+          "state": "t",
+          "hash": "62fde27c",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#6",
+          "en": "— Transport layer services (layer 4), specified in ISO 15765-2 DoCAN, ISO 10681-2 Communication on FlexRay, ISO 13400-2 DoIP, ISO 17987-2 LIN, ISO 20794-32 CXPI, ISO 27145-4 VOBD.",
+          "zh": "— 传输层服务（第 4 层）：由 ISO 15765-2 DoCAN、ISO 10681-2 FlexRay 通信、ISO 13400-2 DoIP、ISO 17987-2 LIN、ISO 20794-3 CXPI、ISO 27145-4 VOBD 规定。",
+          "state": "t",
+          "hash": "aabc0ef3",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#7",
+          "en": "— Network layer services (layer 3), specified in ISO 15765-2 DoCAN, ISO 10681-2 Communication on FlexRay, ISO 13400-2 DoIP, ISO 17987-2 LIN, ISO 20794-3 CXPI, ISO 27145-4 VOBD.",
+          "zh": "— 网络层服务（第 3 层）：由 ISO 15765-2 DoCAN、ISO 10681-2 FlexRay 通信、ISO 13400-2 DoIP、ISO 17987-2 LIN、ISO 20794-3 CXPI、ISO 27145-4 VOBD 规定。",
+          "state": "t",
+          "hash": "845f674c",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#8",
+          "en": "— Data link layer (layer 2), specified in ISO 11898-1, ISO 11898-2, ISO 17458-2, ISO 13400-3, IEEE 802.3, ISO 14230-2, ISO 17987-3 LIN, ISO 20794-43 CXPI, and further standards, ISO 27145-4 VOBD.",
+          "zh": "— 数据链路层（第 2 层）：由 ISO 11898-1、ISO 11898-2、ISO 17458-2、ISO 13400-3、IEEE 802.3、ISO 14230-2、ISO 17987-3 LIN、ISO 20794-4 CXPI 及其他标准、ISO 27145-4 VOBD 规定。",
+          "state": "t",
+          "hash": "81d5e0fd",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#9",
+          "en": "Physical layer (layer 1), specified in ISO 11898-1, ISO 11898-2, ISO 17458-4, ISO 13400-3, IEEE 802.3, ISO 14230-1, ISO 17987-4 LIN, ISO 20794-4 CXPI, and further standards, ISO 27145-4 VOBD.",
+          "zh": "物理层（第 1 层）：由 ISO 11898-1、ISO 11898-2、ISO 17458-4、ISO 13400-3、IEEE 802.3、ISO 14230-1、ISO 17987-4 LIN、ISO 20794-4 CXPI 及其他标准、ISO 27145-4 VOBD 规定。",
+          "state": "t",
+          "hash": "e372bec3",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#10",
+          "en": "NOTE The diagnostic services in this document are implemented in various applications, e.g. road vehicles – tachograph systems, road vehicles – interchange of digital information on electrical connections between towing and towed vehicles, road vehicles – diagnostic systems, etc. Future modifications to this document will provide long-term backward compatibility with the implementation standards as described above.",
+          "zh": "注：本文件中的诊断服务已在多种应用中实现，例如道路车辆——行车记录仪系统、道路车辆——牵引车与被牵引车之间电气连接上的数字信息交换、道路车辆——诊断系统等。本文件今后的修订将对上述实施标准保持长期向后兼容。",
+          "state": "t",
+          "hash": "f574185e",
+          "file": "00-front-1-6.md"
+        },
+        {"page": 11},
+        {
+          "key": "front:introduction#12",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-1\">Table 1 — Example of diagnostic/programming specifications applicable to the OSI layers</p>",
+            "<table><tr><td rowspan=1 colspan=1>OSI seven layera</td><td rowspan=1 colspan=7>Enhanced diagnostics services</td><td rowspan=1 colspan=1>VOBD</td></tr><tr><td rowspan=1 colspan=1>Application(layer 7)</td><td rowspan=1 colspan=7>ISO 14229-1, ISO 14229-3 UDSonCAN, ISO 14229-4 UDSonFR, ISO 14229-5UDSonIP, ISO 14229-6 UDSonK-Line, ISO 14229-7 UDSonLIN, ISO 14229-8UDSonCXPI, further standards</td><td rowspan=1 colspan=1>ISO27145-3</td></tr><tr><td rowspan=1 colspan=1>Presentation(layer 6)</td><td rowspan=1 colspan=7>vehicle manufacturer specific</td><td rowspan=1 colspan=1>ISO27145-2</td></tr><tr><td rowspan=1 colspan=1>Session(layer 5)</td><td rowspan=1 colspan=8>ISO 14229-2</td></tr><tr><td rowspan=1 colspan=1>Transport(layer 4)</td><td rowspan=2 colspan=1>ISO15765-2</td><td rowspan=2 colspan=1>ISO10681-2</td><td rowspan=2 colspan=1>ISO13400-2</td><td rowspan=2 colspan=1>Not applicable</td><td rowspan=2 colspan=1>ISO17987-2</td><td rowspan=2 colspan=1>ISO20794-3</td><td rowspan=1 colspan=1>further standards</td><td rowspan=4 colspan=1>ISO27145-4</td></tr><tr><td rowspan=1 colspan=1>Network(layer 3)</td><td rowspan=1 colspan=1>further standards</td></tr><tr><td rowspan=1 colspan=1>Data link(layer 2)</td><td rowspan=1 colspan=1>ISO11898-1,</td><td rowspan=1 colspan=1>ISO17458-2</td><td rowspan=1 colspan=1>ISO13400-3,</td><td rowspan=1 colspan=1>ISO14230-2</td><td rowspan=1 colspan=1>ISO17987-3</td><td rowspan=2 colspan=1>ISO20794-4</td><td rowspan=1 colspan=1>further standards</td></tr><tr><td rowspan=1 colspan=1>Physical(layer 1)</td><td rowspan=1 colspan=1>ISO11898-2</td><td rowspan=1 colspan=1>ISO17458-4</td><td rowspan=1 colspan=1>IEEE802.3</td><td rowspan=1 colspan=1>ISO14230-1</td><td rowspan=1 colspan=1>ISO17987-4</td><td rowspan=1 colspan=1>further standards</td></tr><tr><td rowspan=1 colspan=9>aSeven layers according to ISO/IEC 7498-1 and ISO/IEC 10731.</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-1\">Table 1 — Example of diagnostic/programming specifications applicable to the OSI layers</p>",
+            "<table><tr><td rowspan=1 colspan=1>OSI 七层<sup>a</sup></td><td rowspan=1 colspan=7>增强诊断服务</td><td rowspan=1 colspan=1>VOBD</td></tr><tr><td rowspan=1 colspan=1>应用层（第 7 层）</td><td rowspan=1 colspan=7>ISO 14229-1、ISO 14229-3 UDSonCAN、ISO 14229-4 UDSonFR、ISO 14229-5 UDSonIP、ISO 14229-6 UDSonK-Line、ISO 14229-7 UDSonLIN、ISO 14229-8 UDSonCXPI、其他标准</td><td rowspan=1 colspan=1>ISO 27145-3</td></tr><tr><td rowspan=1 colspan=1>表示层（第 6 层）</td><td rowspan=1 colspan=7>由车辆制造商规定</td><td rowspan=1 colspan=1>ISO 27145-2</td></tr><tr><td rowspan=1 colspan=1>会话层（第 5 层）</td><td rowspan=1 colspan=8>ISO 14229-2</td></tr><tr><td rowspan=1 colspan=1>传输层（第 4 层）</td><td rowspan=2 colspan=1>ISO 15765-2</td><td rowspan=2 colspan=1>ISO 10681-2</td><td rowspan=2 colspan=1>ISO 13400-2</td><td rowspan=2 colspan=1>不适用</td><td rowspan=2 colspan=1>ISO 17987-2</td><td rowspan=2 colspan=1>ISO 20794-3</td><td rowspan=1 colspan=1>其他标准</td><td rowspan=4 colspan=1>ISO 27145-4</td></tr><tr><td rowspan=1 colspan=1>网络层（第 3 层）</td><td rowspan=1 colspan=1>其他标准</td></tr><tr><td rowspan=1 colspan=1>数据链路层（第 2 层）</td><td rowspan=1 colspan=1>ISO 11898-1</td><td rowspan=1 colspan=1>ISO 17458-2</td><td rowspan=1 colspan=1>ISO 13400-3</td><td rowspan=1 colspan=1>ISO 14230-2</td><td rowspan=1 colspan=1>ISO 17987-3</td><td rowspan=2 colspan=1>ISO 20794-4</td><td rowspan=1 colspan=1>其他标准</td></tr><tr><td rowspan=1 colspan=1>物理层（第 1 层）</td><td rowspan=1 colspan=1>ISO 11898-2</td><td rowspan=1 colspan=1>ISO 17458-4</td><td rowspan=1 colspan=1>IEEE 802.3</td><td rowspan=1 colspan=1>ISO 14230-1</td><td rowspan=1 colspan=1>ISO 17987-4</td><td rowspan=1 colspan=1>其他标准</td></tr><tr><td rowspan=1 colspan=9><sup>a</sup> 七层依据 ISO/IEC 7498-1 和 ISO/IEC 10731。</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "7614c8aa",
+          "file": "00-front-1-6.md",
+          "captionsZh": {"tbl-1": "适用于 OSI 各层的诊断/编程规范示例"}
+        },
+        {"page": 13},
+        {
+          "key": "front:introduction#14",
+          "en": "**Road vehicles — Unified diagnostic services (UDS) —**",
+          "zh": "**道路车辆——统一诊断服务（UDS）——**",
+          "state": "t",
+          "hash": "b6145379",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "front:introduction#15",
+          "en": "Part 1: Application layer",
+          "zh": "第 1 部分：应用层",
+          "state": "t",
+          "hash": "31396b23",
+          "file": "00-front-1-6.md"
+        }
+      ]
+    }
+  ]
+}

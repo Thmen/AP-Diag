@@ -1,0 +1,409 @@
+{
+  "root": "J",
+  "nodes": [
+    {
+      "id": "J",
+      "num": "Annex J",
+      "title": "(informative) Recommended implementation for multiple client environments",
+      "titleZh": "（资料性）多客户端环境的推荐实现",
+      "page": 470,
+      "kind": "annex",
+      "parent": null,
+      "level": 0,
+      "children": ["J.1", "J.2", "J.3", "J.4", "J.5"],
+      "blocks": [
+        {"page": 470},
+        {
+          "key": "J#1",
+          "en": "**Recommended implementation for multiple client environments**",
+          "zh": "**多客户端环境的推荐实现**",
+          "state": "t",
+          "hash": "3261afff",
+          "file": "annex-D-J_front_back.md"
+        }
+      ]
+    },
+    {
+      "id": "J.1",
+      "num": "J.1",
+      "title": "Introduction",
+      "titleZh": "引言",
+      "page": 470,
+      "kind": "clause",
+      "parent": "J",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 470},
+        {
+          "key": "J.1#1",
+          "en": "This annex is intended to address the increasing number of use cases where the diagnostic vehicle topology is extended by adding one or more onboard diagnostic clients to the basic diagnostic topology with a single diagnostic client (external test equipment) and multiple servers (ECUs in vehicle).",
+          "zh": "本附录旨在应对日益增多的一类用例：在由单个诊断客户端（外部测试设备）和多个服务器（车内 ECU）组成的基本诊断拓扑之上，增加一个或多个车载诊断客户端，从而扩展车辆诊断拓扑。",
+          "state": "t",
+          "hash": "9e912efd",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.1#2",
+          "en": "This document and the normative references herein do not limit the number of diagnostic communication channels that a server can support. The design of such a server-implementation for multi-client handling, should take into account that there are specifications and restrictions which force certain diagnostic clients to be served with a higher priority than others, e.g. to fulfil existing legislative OBD requirements. In this case the vehicle system design should ensure that parallel client requests can be handled by the respective server(s).",
+          "zh": "本文件及其中的规范性引用文件并不限制服务器可支持的诊断通信通道数量。设计此类支持多客户端处理的服务器实现时，宜考虑到存在某些规范和限制，要求某些诊断客户端以高于其他客户端的优先级得到服务，例如为满足现行的 OBD 法规要求。在这种情况下，车辆系统设计宜确保相应的服务器能够处理并行的客户端请求。",
+          "state": "t",
+          "hash": "51814042",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.1#3",
+          "en": "An example for such a scenario would be an internal data logger which is connected to a server in parallel to an OBD scan tool externally connected to the diagnostic connector.",
+          "zh": "此类场景的一个示例是：内部数据记录器连接到某个服务器，与此同时，一台 OBD 扫描工具从外部连接到诊断连接器。",
+          "state": "t",
+          "hash": "b932cb8c",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.1#4",
+          "en": "Either the overall vehicle design accounts for this parallel handling of client requests (e.g. gateway arbiter mechanism) or the individual servers should implement new strategies to assign the available resources to different clients. In the server either the protocol implementation or the available resources are unique and can only be accessed by one client at a time.",
+          "zh": "要么由整车设计来考虑客户端请求的这种并行处理（例如网关仲裁机制），要么由各服务器实施新的策略，将可用资源分配给不同的客户端。在服务器中，协议实现或可用资源是唯一的，每次只能由一个客户端访问。",
+          "state": "t",
+          "hash": "e317d1c7",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.1#5",
+          "en": "This annex describes the implementation on server level only. It is the vehicle manufacturer's responsibility to select a mechanism which fits its individual needs best.",
+          "zh": "本附录仅描述服务器层面的实现。选择最符合自身需求的机制，是车辆制造商的责任。",
+          "state": "t",
+          "hash": "caff365c",
+          "file": "annex-D-J_front_back.md"
+        }
+      ]
+    },
+    {
+      "id": "J.2",
+      "num": "J.2",
+      "title": "Implementation specific limitations",
+      "titleZh": "实现相关的限制",
+      "page": 470,
+      "kind": "clause",
+      "parent": "J",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 470},
+        {
+          "key": "J.2#1",
+          "en": "A unique Address Information should be assigned to each communication participant to allow the detection of different clients, which then can be used to limit the functionality or to assign priorities.",
+          "zh": "宜为每个通信参与方分配唯一的地址信息（Address Information），以便识别不同的客户端，进而据此限制功能或分配优先级。",
+          "state": "t",
+          "hash": "14d78e2e",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.2#2",
+          "en": "If the vehicle manufacturer's design does not use unique address information for certain peer protocol entities, the implementation described in this annex does not apply. In this case, the vehicle design should ensure that the chosen approach for handling of multiple clients fulfils the legislative requirements.",
+          "zh": "如果车辆制造商的设计未对某些对等协议实体使用唯一的地址信息，则本附录描述的实现不适用。在这种情况下，车辆设计宜确保所选用的多客户端处理方法满足法规要求。",
+          "state": "t",
+          "hash": "c5f3a15c",
+          "file": "annex-D-J_front_back.md"
+        }
+      ]
+    },
+    {
+      "id": "J.3",
+      "num": "J.3",
+      "title": "Use cases relevant for system design",
+      "titleZh": "与系统设计相关的用例",
+      "page": 470,
+      "kind": "clause",
+      "parent": "J",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 470},
+        {
+          "key": "J.3#1",
+          "en": "<a class=\"xref\" data-ref=\"figure:J.1\">Figure J.1</a> shows an example of a vehicle topology where multiple clients exist.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:J.1\">图 J.1</a> 给出了存在多个客户端的车辆拓扑示例。",
+          "state": "t",
+          "hash": "438023a0",
+          "file": "annex-D-J_front_back.md"
+        },
+        {"page": 471},
+        {
+          "key": "J.3#3",
+          "en": [
+            "![](./images/c14_f681593f5f1df912f6dc0f47969191269b4dcdb6445693d3365a32c5658bbc59.jpg)  ",
+            "<p class=\"caption\" id=\"fig-J-1\">Figure J.1 — Example vehicle topology with onboard clients</p>"
+          ]
+        },
+        {
+          "key": "J.3#4",
+          "en": "The implementation described in this document is intended to fulfil the use cases summarized in <a class=\"xref\" data-ref=\"figure:J.1\">Figure J.1</a>. All use case scenarios marked with an 'N/A' in the table below are not described as part of this document. It is highly recommended to avoid such scenarios. The implementation and design rules specified in this annex are not intended to support OBD communication requirements beyond the scenarios defined in <a class=\"xref\" data-ref=\"table:J.1\">Table J.1</a>.",
+          "zh": "本文件描述的实现旨在满足<a class=\"xref\" data-ref=\"figure:J.1\">图 J.1</a> 所概括的用例。下表中标为“N/A”的所有用例场景均不在本文件的描述范围内，强烈建议避免此类场景。本附录规定的实现与设计规则无意支持超出<a class=\"xref\" data-ref=\"table:J.1\">表 J.1</a> 所定义场景的 OBD 通信要求。",
+          "state": "t",
+          "hash": "3bde4cd8",
+          "file": "annex-D-J_front_back.md"
+        },
+        {"page": 472},
+        {
+          "key": "J.3#6",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-J-1\">Table J.1 — Use case (UC) matrix of multiple client scenarios to be addressed</p>",
+            "<table><tr><td rowspan=1 colspan=1></td><td rowspan=2 colspan=5>Test equipment in useOff-board clients                            On-board clients(vehicle external test equipment)       (vehicle internal test equipment)OBD scan (tool)    OEM service test   On-board   On-board    On-boardtest equipment       equipment       client 1     client 2      client n</td></tr><tr><td rowspan=1 colspan=1>Additional test equipment</td></tr><tr><td rowspan=1 colspan=1>OBD scan (tool) test equipment</td><td rowspan=1 colspan=1>Not existent</td><td rowspan=1 colspan=1>N/A</td><td rowspan=1 colspan=1>A (UC 1)</td><td rowspan=1 colspan=1>A (UC 1)</td><td rowspan=1 colspan=1>A (UC 1)</td></tr><tr><td rowspan=1 colspan=1>OEM service test equipment</td><td rowspan=1 colspan=1>N/A</td><td rowspan=1 colspan=1>Not existent</td><td rowspan=1 colspan=1>X (UC 2)</td><td rowspan=1 colspan=1>X (UC 2)</td><td rowspan=1 colspan=1>X (UC 2)</td></tr><tr><td rowspan=1 colspan=1>On-board client 1</td><td rowspan=1 colspan=1>T (UC 3)</td><td rowspan=1 colspan=1>X (UC 4)</td><td rowspan=1 colspan=1>Not existent</td><td rowspan=1 colspan=1>X (UC 5)</td><td rowspan=1 colspan=1>X (UC 5)</td></tr><tr><td rowspan=1 colspan=1>On-board client 2</td><td rowspan=1 colspan=1>T (UC 3)</td><td rowspan=1 colspan=1>X (UC 4)</td><td rowspan=1 colspan=1>X (UC5)</td><td rowspan=1 colspan=1>Not existent</td><td rowspan=1 colspan=1>X (UC 5)</td></tr><tr><td rowspan=1 colspan=1>..</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>·</td><td rowspan=1 colspan=1>…·</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>….</td></tr><tr><td rowspan=1 colspan=1>On-board client n</td><td rowspan=1 colspan=1>T (UC3)</td><td rowspan=1 colspan=1>X (UC 4)</td><td rowspan=1 colspan=1>X (UC5)</td><td rowspan=1 colspan=1>X (UC5)</td><td rowspan=1 colspan=1>Not existent</td></tr><tr><td rowspan=1 colspan=6>T: Test equipment in use has higher pirority than additional test tool.A: Additional test equipment has higher priority than test tool in use.X: vehicle manufacturer specific (equal or different priority).</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-J-1\">Table J.1 — Use case (UC) matrix of multiple client scenarios to be addressed</p>",
+            "<table><tr><td rowspan=3 colspan=1>附加测试设备</td><td rowspan=1 colspan=5>使用中的测试设备</td></tr><tr><td rowspan=1 colspan=2>非车载客户端（车辆外部测试设备）</td><td rowspan=1 colspan=3>车载客户端（车辆内部测试设备）</td></tr><tr><td rowspan=1 colspan=1>OBD 扫描（工具）测试设备</td><td rowspan=1 colspan=1>OEM 维修测试设备</td><td rowspan=1 colspan=1>车载客户端 1</td><td rowspan=1 colspan=1>车载客户端 2</td><td rowspan=1 colspan=1>车载客户端 n</td></tr><tr><td rowspan=1 colspan=1>OBD 扫描（工具）测试设备</td><td rowspan=1 colspan=1>不存在</td><td rowspan=1 colspan=1>N/A</td><td rowspan=1 colspan=1>A (UC 1)</td><td rowspan=1 colspan=1>A (UC 1)</td><td rowspan=1 colspan=1>A (UC 1)</td></tr><tr><td rowspan=1 colspan=1>OEM 维修测试设备</td><td rowspan=1 colspan=1>N/A</td><td rowspan=1 colspan=1>不存在</td><td rowspan=1 colspan=1>X (UC 2)</td><td rowspan=1 colspan=1>X (UC 2)</td><td rowspan=1 colspan=1>X (UC 2)</td></tr><tr><td rowspan=1 colspan=1>车载客户端 1</td><td rowspan=1 colspan=1>T (UC 3)</td><td rowspan=1 colspan=1>X (UC 4)</td><td rowspan=1 colspan=1>不存在</td><td rowspan=1 colspan=1>X (UC 5)</td><td rowspan=1 colspan=1>X (UC 5)</td></tr><tr><td rowspan=1 colspan=1>车载客户端 2</td><td rowspan=1 colspan=1>T (UC 3)</td><td rowspan=1 colspan=1>X (UC 4)</td><td rowspan=1 colspan=1>X (UC 5)</td><td rowspan=1 colspan=1>不存在</td><td rowspan=1 colspan=1>X (UC 5)</td></tr><tr><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>…</td></tr><tr><td rowspan=1 colspan=1>车载客户端 n</td><td rowspan=1 colspan=1>T (UC 3)</td><td rowspan=1 colspan=1>X (UC 4)</td><td rowspan=1 colspan=1>X (UC 5)</td><td rowspan=1 colspan=1>X (UC 5)</td><td rowspan=1 colspan=1>不存在</td></tr><tr><td rowspan=1 colspan=6>T：使用中的测试设备的优先级高于附加测试工具。<br>A：附加测试设备的优先级高于使用中的测试工具。<br>X：由车辆制造商规定（优先级相同或不同）。</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "04a96c1c",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#7",
+          "en": "When referring to the term 'test equipment in use' it should be differentiated between the server perspective and the client perspective as follows:",
+          "zh": "提及“使用中的测试设备”这一术语时，宜区分服务器视角和客户端视角，如下所示：",
+          "state": "t",
+          "hash": "308b975c",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#8",
+          "en": "— from a server perspective a test tool is considered in use if a request is currently processed or a non-default session is active;",
+          "zh": "— 从服务器视角看，如果当前正在处理某个请求，或某个非默认会话处于活动状态，则认为该测试工具处于使用中；",
+          "state": "t",
+          "hash": "859b0dd3",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#9",
+          "en": "— from a client perspective a test tool is considered in use if an expected response has not yet been received, P3 client is not expired yet or a non-default session is active.",
+          "zh": "— 从客户端视角看，如果尚未收到预期的响应、P3 client 尚未到期，或某个非默认会话处于活动状态，则认为该测试工具处于使用中。",
+          "state": "t",
+          "hash": "19f04a38",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#10",
+          "en": "When referring to the term 'additional test equipment' the following definition applies:",
+          "zh": "提及“附加测试设备”这一术语时，适用以下定义：",
+          "state": "t",
+          "hash": "37db719f",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#11",
+          "en": "— a test equipment in this context is considered 'additional' if another tool is in use (refer to definition of test tool in use).",
+          "zh": "— 在此上下文中，如果另一工具正处于使用中（参见“使用中的测试工具”的定义），则该测试设备被视为“附加”测试设备。",
+          "state": "t",
+          "hash": "cfebfe15",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#12",
+          "en": "When referring to the term 'OBD scan (tool) test equipment' the following definition applies:",
+          "zh": "提及“OBD 扫描（工具）测试设备”这一术语时，适用以下定义：",
+          "state": "t",
+          "hash": "b4e3bd93",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#13",
+          "en": "On-Board Diagnostic (OBD) regulations require passenger cars and light, medium and heavy duty trucks to support communication of a minimum set of diagnostic information with off-board test equipment according to SAE J1978/ISO 15031-4. A vehicle is considered non-compliant if the communication with the test equipment (e.g. handheld scan tools, PC based diagnostic computers, etc.) cannot be conducted as defined by the appropriate standards.",
+          "zh": "车载诊断（OBD）法规要求乘用车以及轻型、中型和重型卡车支持依据 SAE J1978/ISO 15031-4，与非车载测试设备进行最低限度诊断信息集的通信。如果与测试设备（例如手持式扫描工具、基于 PC 的诊断计算机等）的通信无法按相应标准的规定进行，则该车辆被视为不合规。",
+          "state": "t",
+          "hash": "c7099dbd",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#14",
+          "en": "When referring to the term 'OEM service test equipment' the following definition applies:",
+          "zh": "提及“OEM 维修测试设备”这一术语时，适用以下定义：",
+          "state": "t",
+          "hash": "a820af1e",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#15",
+          "en": "An OEM specified test equipment which fulfils the OEM requirements and utilizes proprietary address information. The OEM Service test equipment may utilize standardized parts, i.e. SAE J2534 to communicate between the application and the Service tool hardware, but the communication to the vehicle utilizes OEM proprietary information.",
+          "zh": "由 OEM 指定、满足 OEM 要求并使用专有地址信息的测试设备。OEM 维修测试设备可以使用标准化部件，即在应用程序与维修工具硬件之间使用 SAE J2534 进行通信，但与车辆之间的通信使用 OEM 专有信息。",
+          "state": "t",
+          "hash": "a1e8b99b",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#16",
+          "en": "When referring to the term 'on-board client' the following definition applies:",
+          "zh": "提及“车载客户端”这一术语时，适用以下定义：",
+          "state": "t",
+          "hash": "e2ed3f1e",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.3#17",
+          "en": "— An ECU which may include at least a diagnostic client part but also may include a diagnostic server part. The client part has functionality to sent diagnostic service requests to other servers in the vehicle. An example may be a telematics gateway which can be integrated into an ECU which also includes other functionality. The telematics gateway will act as a server if an OEM Service tool is connected to the diagnostic connector and requests data from the telematic gateway, but the telematic gateway itself also acts as a client requesting data from the other servers in the vehicle.",
+          "zh": "— 一种 ECU，它可以至少包含诊断客户端部分，也可以包含诊断服务器部分。客户端部分具有向车内其他服务器发送诊断服务请求的功能。一个示例是远程信息处理网关，它可以集成在同时具有其他功能的 ECU 中。如果 OEM 维修工具连接到诊断连接器并向远程信息处理网关请求数据，则该网关充当服务器；但远程信息处理网关本身也充当客户端，向车内其他服务器请求数据。",
+          "state": "t",
+          "hash": "0999b463",
+          "file": "annex-D-J_front_back.md"
+        }
+      ]
+    },
+    {
+      "id": "J.4",
+      "num": "J.4",
+      "title": "Use case evaluation",
+      "titleZh": "用例评估",
+      "page": 473,
+      "kind": "clause",
+      "parent": "J",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 473},
+        {
+          "key": "J.4#1",
+          "en": "<a class=\"xref\" data-ref=\"table:J.2\">Table J.2</a> is intended to guide the decision what kind of concept the system designer should select.",
+          "zh": "<a class=\"xref\" data-ref=\"table:J.2\">表 J.2</a> 旨在指导系统设计人员决定选择何种概念。",
+          "state": "t",
+          "hash": "f3735374",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.4#2",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-J-2\">Table J.2 — Evaluation of multiple client use cases</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">Use Case #</td><td colspan=\"1\" rowspan=\"1\">Pseudo parallel concept</td><td colspan=\"1\" rowspan=\"1\">Priority concept</td></tr><tr><td colspan=\"1\" rowspan=\"2\">UC 1, UC3</td><td colspan=\"1\" rowspan=\"1\">Pro:both type of test equipment can be handled without stopping a protocolall clients will be informed by the server (worst case NRC 21₁₆, usually positive response)if OBD scan (tool) test equipment client is permanently connected (3rd party tools), OBD and non-OBD requests can be handled in parallel</td><td colspan=\"1\" rowspan=\"1\">Pro:processing based on dedicated priority assumption: OBD has higher priority than onboard clientno resource management neededdedicated timing behaviour for OBD responses, due to the fact the ongoing non-OBD response will be stoppedjust one single buffer required</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Con:resource management needednon-OBD request might be rejected or not even responded toOBD II: if the physical OBD CAN IDs are used for UDS concept is not working</td><td colspan=\"1\" rowspan=\"1\">Con:client (on-board test equipment) request can only processed when OBD request is not currently processedenable application to 'kill' ongoing requests from other clientsif permanently connected it depends on the request frequency whether the onboard client is still able to collect data on-board or not</td></tr><tr><td colspan=\"1\" rowspan=\"1\">UC2, UC4,UC5</td><td colspan=\"1\" rowspan=\"1\">Pro:client requests are handled based on arrival time without stopping a protocol if default session is active and protocol parameters are identicalclient is informed by NRC 21₁₆ when server is busy processing a different request or being in non-default session requested by a different client</td><td colspan=\"1\" rowspan=\"1\">Pro:processing based on dedicated priorityallows to prioritize between different clients</td></tr><tr><td>Con:</td><td>parallel hadling just possible if clients do not request a non-default session</td><td>Con: low priority client not informed about the fact that it won't be served</td></tr><tr><td></td><td>client shall always request default</td><td>detection just via timeout (P2max timeout)</td></tr><tr><td></td><td>session when done with data retrieval</td><td>enable application to 'kill' ongoing requests</td></tr><tr><td></td><td></td><td>from other clients</td></tr></table>"
+          ],
+          "zh": [
+            "<p class=\"caption\" id=\"tbl-J-2\">Table J.2 — Evaluation of multiple client use cases</p>",
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">用例编号</td><td colspan=\"1\" rowspan=\"1\">伪并行概念</td><td colspan=\"1\" rowspan=\"1\">优先级概念</td></tr><tr><td colspan=\"1\" rowspan=\"2\">UC 1、UC 3</td><td colspan=\"1\" rowspan=\"1\">优点：<br>— 两类测试设备均可得到处理，而无需中止某个协议<br>— 所有客户端都会得到服务器的告知（最坏情况为 NRC 21₁₆，通常为肯定响应）<br>— 如果 OBD 扫描（工具）测试设备客户端为永久连接（第三方工具），则 OBD 请求和非 OBD 请求可以并行处理</td><td colspan=\"1\" rowspan=\"1\">优点：<br>— 基于专门设定的优先级假设进行处理：OBD 的优先级高于车载客户端<br>— 无需资源管理<br>— OBD 响应具有确定的时序行为，因为正在进行的非 OBD 响应将被中止<br>— 只需一个缓冲区</td></tr><tr><td colspan=\"1\" rowspan=\"1\">缺点：<br>— 需要资源管理<br>— 非 OBD 请求可能被拒绝，甚至得不到响应<br>— OBD II：如果将物理 OBD CAN ID 用于 UDS，则该概念不可行</td><td colspan=\"1\" rowspan=\"1\">缺点：<br>— 只有在当前未处理 OBD 请求时，才能处理客户端（车载测试设备）的请求<br>— 需要使应用程序能够“终止”其他客户端正在进行的请求<br>— 如果为永久连接，车载客户端能否仍在车上采集数据，取决于请求频率</td></tr><tr><td colspan=\"1\" rowspan=\"2\">UC 2、UC 4、UC 5</td><td colspan=\"1\" rowspan=\"1\">优点：<br>— 如果默认会话处于活动状态且协议参数相同，则客户端请求按到达时间处理，无需中止某个协议<br>— 当服务器正忙于处理另一请求，或处于由另一客户端请求的非默认会话中时，通过 NRC 21₁₆ 告知客户端</td><td colspan=\"1\" rowspan=\"1\">优点：<br>— 基于专门设定的优先级进行处理<br>— 允许在不同客户端之间区分优先级</td></tr><tr><td colspan=\"1\" rowspan=\"1\">缺点：<br>— 仅当客户端不请求非默认会话时才可能并行处理<br>— 客户端完成数据检索后应始终请求默认会话</td><td colspan=\"1\" rowspan=\"1\">缺点：<br>— 低优先级客户端不会被告知其将得不到服务<br>— 只能通过超时（P2max 超时）检测<br>— 需要使应用程序能够“终止”其他客户端正在进行的请求</td></tr></table>"
+          ],
+          "state": "t",
+          "hash": "3e9a8a93",
+          "file": "annex-D-J_front_back.md"
+        }
+      ]
+    },
+    {
+      "id": "J.5",
+      "num": "J.5",
+      "title": "Multiple client server level implementation",
+      "titleZh": "服务器侧多客户端实现",
+      "page": 474,
+      "kind": "clause",
+      "parent": "J",
+      "level": 1,
+      "children": ["J.5.1", "J.5.2", "J.5.3"],
+      "blocks": [
+        {"key": "J.5#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "annex-D-J_front_back.md"}
+      ]
+    },
+    {
+      "id": "J.5.1",
+      "num": "J.5.1",
+      "title": "Definition of diagnostic protocol",
+      "titleZh": "诊断协议的定义",
+      "page": 474,
+      "kind": "clause",
+      "parent": "J.5",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 474},
+        {
+          "key": "J.5.1#1",
+          "en": "In this context a diagnostic communication protocol is a compilation of specific parameter values depending on the Address Information (e.g. protocol buffer size, session timings, supported services, security levels).",
+          "zh": "在此上下文中，诊断通信协议是一组取决于地址信息（Address Information）的特定参数值的集合（例如协议缓冲区大小、会话定时、所支持的服务、安全等级）。",
+          "state": "t",
+          "hash": "46ec9443",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.5.1#2",
+          "en": "A protocol is identified by a communication path established between peer protocol entities. Each peer protocol entity has exactly one unique physical address, and 0 to n functional addresses (for the server(s)) identified by the respective N\\_AI.",
+          "zh": "协议由在对等协议实体之间建立的通信路径来标识。每个对等协议实体恰好具有一个唯一的物理地址，以及 0 至 n 个功能地址（针对服务器），这些地址由相应的 N\\_AI 标识。",
+          "state": "t",
+          "hash": "90037b59",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.5.1#3",
+          "en": "NOTE 1 That means one single address cannot be used for different protocols.",
+          "zh": "注 1：这意味着同一个地址不能用于不同的协议。",
+          "state": "t",
+          "hash": "a7271a17",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.5.1#4",
+          "en": "NOTE 2 As defined in this document, there is only one diagnostic session state and one security level state active at a time in one specific ECU and shared over all active protocols.",
+          "zh": "注 2：按本文件的定义，在某一特定 ECU 中，任一时刻只有一个诊断会话状态和一个安全等级状态处于活动状态，并由所有活动协议共享。",
+          "state": "t",
+          "hash": "c285ebda",
+          "file": "annex-D-J_front_back.md"
+        }
+      ]
+    },
+    {
+      "id": "J.5.2",
+      "num": "J.5.2",
+      "title": "Assumptions",
+      "titleZh": "假设条件",
+      "page": 474,
+      "kind": "clause",
+      "parent": "J.5",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 474},
+        {
+          "key": "J.5.2#1",
+          "en": "A protocol can either have exclusive protocol resources or multiple protocols can share one protocol resource.",
+          "zh": "一个协议可以拥有专属的协议资源，也可以由多个协议共享同一个协议资源。",
+          "state": "t",
+          "hash": "1c0dc526",
+          "file": "annex-D-J_front_back.md"
+        },
+        {
+          "key": "J.5.2#2",
+          "en": "The OBD scan (tool) test equipment client address has either the highest priority or an exclusive protocol resource is assigned to this address ensuring that the legislative requirements can be fulfilled.",
+          "zh": "OBD 扫描（工具）测试设备客户端地址要么具有最高优先级，要么被分配专属的协议资源，以确保能够满足法规要求。",
+          "state": "t",
+          "hash": "00185f16",
+          "file": "annex-D-J_front_back.md"
+        }
+      ]
+    },
+    {
+      "id": "J.5.3",
+      "num": "J.5.3",
+      "title": "Multiple client handling flow",
+      "titleZh": "多客户端处理流程",
+      "page": 474,
+      "kind": "clause",
+      "parent": "J.5",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 474},
+        {
+          "key": "J.5.3#1",
+          "en": "If a server implements multiple client handling on server level the implementation should adhere to the flow chart depicted in Figure J.2.",
+          "zh": "如果服务器在服务器层面实现多客户端处理，则该实现宜遵循图 J.2 所示的流程图。",
+          "state": "t",
+          "hash": "2d36b9bc",
+          "file": "annex-D-J_front_back.md"
+        },
+        {"page": 475},
+        {
+          "key": "J.5.3#3",
+          "en": [
+            "![](./images/c14_ac5c4593b5d5327a4ec2a2d93116aa206a4a20c05db0da3843fa479393d7c724.jpg)  ",
+            "<p class=\"caption\" id=\"fig-J-2\">Figure J.2 — Multiple client handling flow</p>"
+          ],
+          "captionsZh": {"fig-J-2": "多客户端处理流程"}
+        }
+      ]
+    }
+  ]
+}

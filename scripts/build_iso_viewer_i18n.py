@@ -1,4 +1,6 @@
-"""Build the Chinese overlay for the ISO 14229-1 viewer (viewer/public/data/<stem>.zh.json).
+"""Merge the Chinese translation into the ISO 14229-1 viewer dataset (viewer/public/data/<stem>/).
+
+The Chinese fields are written next to the English ones in the same records (layout in iso_viewer_dataset.py).
 
 Translation memory (hand-written, committed) lives in viewer/i18n/zh/:
   titles.tsv     generalized clause title => 中文模板
@@ -12,26 +14,24 @@ Translation memory (hand-written, committed) lives in viewer/i18n/zh/:
 Generalized titles replace service names with <SVC>, "(10₁₆)" with (XX) and "#3" with #N;
 templates use the same tokens and get the original values back in order.
 
-Block keys/hashes come from the built English index, so a re-generated index marks changed blocks stale.
+Block keys/hashes come from the English fields of the dataset, so a re-generated index marks changed blocks stale.
 
 Usage:
   uv run --project scripts scripts/build_iso_viewer_i18n.py keys              # write missing title/caption keys
   uv run --project scripts scripts/build_iso_viewer_i18n.py export 8 10.2     # source blocks → viewer/i18n/zh/_src/
-  uv run --project scripts scripts/build_iso_viewer_i18n.py build             # → viewer/public/data/<stem>.zh.json
+  uv run --project scripts scripts/build_iso_viewer_i18n.py build             # → Chinese fields in viewer/public/data/<stem>/
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
-INDEX = REPO / "viewer/public/data/ISO_14229-1-2020.json"
-OUT = REPO / "viewer/public/data/ISO_14229-1-2020.zh.json"
+from iso_viewer_dataset import DEFAULT_DIR, REPO, Dataset, decode_block, to_lines
+
 TM = REPO / "viewer/i18n/zh"
 
 SUB16 = "\u2081\u2086"
@@ -39,10 +39,6 @@ XREF_A_RE = re.compile(r'<a class="xref" data-ref="[^"]*">(.*?)</a>')
 
 
 # --------------------------------------------------------------------------- blocks
-
-
-def split_blocks(md: str) -> list[str]:
-    return re.split(r"\n\s*\n", md)
 
 
 def is_marker(block: str) -> bool:
@@ -182,8 +178,14 @@ def read_block_tm(duplicates: list[str] | None = None) -> dict[str, tuple[str, s
 # --------------------------------------------------------------------------- commands
 
 
-def load_index() -> dict:
-    return json.loads(INDEX.read_text(encoding="utf-8"))
+def load_index(directory: Path = DEFAULT_DIR) -> dict:
+    """English view of the dataset: nodes carry their source blocks ("src") and joined Markdown ("md")."""
+    ds = Dataset.read(directory)
+    nodes = []
+    for n in ds.nodes:
+        src = [decode_block(b) for b in n["blocks"]]
+        nodes.append({**n, "src": src, "md": "\n\n".join(src)})
+    return {**ds.index, "nodes": nodes, "dataset": ds}
 
 
 CAPTION_P_RE = re.compile(r'<p class="caption" id="([^"]+)">(?:Table|Figure)\s+[\w.]+\s+[—–-]\s*(.*?)</p>', re.S)
@@ -230,7 +232,7 @@ def cmd_export(args) -> int:
         for nid in subtree(nodes, root):
             n = nodes[nid]
             lines.append(f"### {nid} {n['title']}")
-            for i, b in enumerate(split_blocks(n["md"])):
+            for i, b in enumerate(n["src"]):
                 if is_marker(b) or block_kind(b) in ("image", "caption"):
                     continue
                 key = f"{nid}#{i}"
@@ -243,8 +245,26 @@ def cmd_export(args) -> int:
     return 0
 
 
+def insert_after(obj: dict, anchor: str, key: str, value) -> None:
+    """Set obj[key] right after obj[anchor], so English and Chinese fields read side by side."""
+    items = [(k, v) for k, v in obj.items() if k != key]
+    obj.clear()
+    for k, v in items:
+        obj[k] = v
+        if k == anchor:
+            obj[key] = value
+    obj.setdefault(key, value)
+
+
 def cmd_build(_args) -> int:
-    d = load_index()
+    return build()
+
+
+def build(directory: Path = DEFAULT_DIR) -> int:
+    d = load_index(directory)
+    ds: Dataset = d["dataset"]
+    ds.strip_zh()
+    records = {n["id"]: n for n in ds.nodes}
     nodes = {n["id"]: n for n in d["nodes"]}
     captions = {c["id"]: c for c in d["captions"]}
     services = [s["name"] for s in d["services"]]
@@ -272,74 +292,92 @@ def cmd_build(_args) -> int:
 
     duplicates: list[str] = []
     tm = read_block_tm(duplicates)
-    files = sorted({v[2] for v in tm.values()})
-    file_idx = {f: k for k, f in enumerate(files)}
-    blocks: dict[str, dict[str, str]] = {}
-    # Per content block: [source hash, TM file index (-1 = none), reviewed tag, state]
+    # Per content block: zh (translated only), state, hash, file, reviewed.
     # state: t = translated, s = same as source, u = untranslated, x = stale
-    info: dict[str, dict[str, list]] = {}
     stale, unknown, translated, total, reviewed = [], [], 0, 0, 0
+    with_zh: set[str] = set()
+    body_caption: dict[str, dict] = {}
     for nid, n in nodes.items():
-        for i, b in enumerate(split_blocks(n["md"])):
+        for i, b in enumerate(n["src"]):
+            rec = records[nid]["blocks"][i]
+            for anchor, _ in CAPTION_P_RE.findall(b):
+                body_caption.setdefault(anchor, rec)
             if is_marker(b) or block_kind(b) in ("image", "caption"):
                 continue
             total += 1
             key = f"{nid}#{i}"
             bh = block_hash(b)
             entry = tm.get(key)
-            meta = [bh, file_idx[entry[2]] if entry else -1, entry[3] if entry else "", "u"]
-            info.setdefault(nid, {})[str(i)] = meta
+            state, zh = "u", None
             if entry and entry[3]:
                 reviewed += 1
             if not entry:
                 if not needs_translation(b):
-                    translated += 1
-                    blocks.setdefault(nid, {})[str(i)] = b
-                    meta[3] = "s"
-                continue
-            h, zh, _, _ = entry
-            if h and h != bh:
+                    state = "s"
+            elif entry[0] and entry[0] != bh:
                 stale.append(key)
-                meta[3] = "x"
-                continue
-            if zh.strip() == "=":
-                blocks.setdefault(nid, {})[str(i)] = b
+                state = "x"
+            elif entry[1].strip() == "=":
+                state = "s"
+            else:
+                state, zh = "t", entry[1]
+                cap = re.match(r'(<p class="caption"[^>]*>.*?</p>)', source_text(b), flags=re.S)
+                if cap and 'class="caption"' not in zh:
+                    zh = cap.group(1) + "\n" + zh
+                zh = link_zh(zh, nodes, captions)
+            if state in ("t", "s"):
                 translated += 1
-                meta[3] = "s"
-                continue
-            meta[3] = "t"
-            src = source_text(b)
-            cap = re.match(r'(<p class="caption"[^>]*>.*?</p>)', src, flags=re.S)
-            if cap and 'class="caption"' not in zh:
-                zh = cap.group(1) + "\n" + zh
-            blocks.setdefault(nid, {})[str(i)] = link_zh(zh, nodes, captions)
-            translated += 1
+                with_zh.add(nid)
+            if zh is not None:
+                rec["zh"] = to_lines(zh)
+            rec["state"] = state
+            rec["hash"] = bh
+            if entry:
+                rec["file"] = entry[2]
+                if entry[3]:
+                    rec["reviewed"] = entry[3]
     for key in tm:
         nid = key.split("#")[0]
         if nid not in nodes:
             unknown.append(key)
 
-    data = {
-        "source": d["meta"]["generated"],
-        "titles": titles,
-        "captions": captions_zh,
-        "terms": terms,
-        "nrcs": nrcs,
-        "blocks": blocks,
-        "files": files,
-        "blockInfo": info,
-        "stats": {
-            "titles": len(titles), "titlesMissing": missing_t,
-            "captions": len(captions_zh), "captionsMissing": missing_c,
-            "blocks": translated, "blocksTotal": total, "stale": len(stale),
-            "reviewed": reviewed, "duplicates": len(duplicates),
-            "nodesWithBlocks": len(blocks),
-        },
+    for nid, zh in titles.items():
+        insert_after(records[nid], "title", "titleZh", zh)
+    outline = set()
+    for c in ds.index["captions"]:
+        outline.add(c["anchor"])
+        if c["anchor"] in captions_zh:
+            insert_after(c, "title", "titleZh", captions_zh[c["anchor"]])
+    for anchor, zh in captions_zh.items():
+        if anchor not in outline and anchor in body_caption:
+            body_caption[anchor].setdefault("captionsZh", {})[anchor] = zh
+    unmatched = []
+    have_terms = {t["term"] for t in ds.index["terms"]}
+    for t in ds.index["terms"]:
+        if t["term"] in terms:
+            insert_after(t, "def", "nameZh", terms[t["term"]]["name"])
+            insert_after(t, "nameZh", "defZh", terms[t["term"]]["def"])
+    unmatched += [f"term {k}" for k in terms if k not in have_terms]
+    have_nrcs = {n["code"] for n in ds.index["nrcs"]}
+    for n in ds.index["nrcs"]:
+        if n["code"] in nrcs:
+            insert_after(n, "name", "nameZh", nrcs[n["code"]])
+    unmatched += [f"nrc {k}" for k in nrcs if k not in have_nrcs]
+
+    stats = {
+        "titles": len(titles), "titlesMissing": missing_t,
+        "captions": len(captions_zh), "captionsMissing": missing_c,
+        "blocks": translated, "blocksTotal": total, "stale": len(stale),
+        "reviewed": reviewed, "duplicates": len(duplicates),
+        "nodesWithBlocks": len(with_zh),
     }
-    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"wrote {OUT.relative_to(REPO).as_posix()} ({OUT.stat().st_size / 1e3:.0f} KB)")
-    for k, v in data["stats"].items():
+    insert_after(ds.index, "meta", "zh", {"memory": TM.relative_to(REPO).as_posix(), "stats": stats})
+    ds.write(directory)
+    print(f"wrote Chinese fields into {directory.resolve().relative_to(REPO).as_posix()}/")
+    for k, v in stats.items():
         print(f"  {k}: {v}")
+    if unmatched:
+        print(f"  translation-memory entries with no record: {', '.join(unmatched[:30])}")
     if stale:
         print(f"  stale blocks (source changed): {', '.join(stale[:30])}")
     if unknown:
@@ -360,7 +398,7 @@ def cmd_stamp(_args) -> int:
             m = re.fullmatch(r"@@ (\S+)#(\d+)((?:\s+reviewed=\S+)?)\s*", ln)
             if not m or m.group(1) not in nodes:
                 continue
-            blocks = split_blocks(nodes[m.group(1)]["md"])
+            blocks = nodes[m.group(1)]["src"]
             idx = int(m.group(2))
             if idx < len(blocks):
                 lines[k] = f"@@ {m.group(1)}#{idx} {block_hash(blocks[idx])}{m.group(3)}"

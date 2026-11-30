@@ -1,5 +1,5 @@
 import { glossaryRegex } from "./hast";
-import type { BlockMeta, Caption, HexMode, Lang, Nrc, Service, SpecData, SpecNode, ZhData } from "./types";
+import type { BlockMeta, Caption, HexMode, Lang, Nrc, Service, SpecData, SpecNode, StoredIndex, StoredNode, StoredText, ZhData } from "./types";
 
 export const SUB16 = "\u2081\u2086";
 const HEX_RE = /([0-9A-F]{2,8})\u2081\u2086/g;
@@ -31,7 +31,6 @@ export interface GlossaryEntry {
 }
 
 const PG_RE = /^<div class="pg"/;
-const BLOCK_SPLIT = /\n\s*\n/;
 const CAPTION_RE = /<p class="caption" id="([^"]+)">(Table|Figure)\s+([\w.]+)\s+[—–-]\s*[\s\S]*?<\/p>/g;
 
 const GENERIC_TERMS = new Set(["record", "security", "server", "client", "tester"]);
@@ -62,7 +61,6 @@ export class Spec {
   /** Current reading language; set by the app shell before rendering. */
   lang: Lang = "en";
   private textCache = new Map<string, string>();
-  private blockCache = new Map<string, string[]>();
 
   constructor(data: SpecData, zh: ZhData | null = null) {
     this.zh = zh;
@@ -139,22 +137,16 @@ export class Spec {
     return this.zh?.nrcs[code];
   }
 
-  /** Source blocks of a node, split exactly like the build scripts do. */
+  /** Source blocks of a node, in the order the translation keys count them. */
   blocks(id: string): string[] {
-    let b = this.blockCache.get(id);
-    if (!b) {
-      b = (this.byId.get(id)?.md ?? "").split(BLOCK_SPLIT);
-      this.blockCache.set(id, b);
-    }
-    return b;
+    return this.byId.get(id)?.blocks ?? [];
   }
 
   /** Where a block's translation lives and its review state, for reviewers. */
   blockMeta(id: string, k: number): BlockMeta {
-    const m = this.zh?.blockInfo?.[id]?.[String(k)];
+    const m = this.zh?.blockInfo[id]?.[String(k)];
     if (!m) return { key: `${id}#${k}`, hash: null, file: null, reviewed: "", state: "?" };
-    const file = m[1] >= 0 && this.zh!.files ? `viewer/i18n/zh/blocks/${this.zh!.files[m[1]]}` : null;
-    return { key: `${id}#${k}`, hash: m[0], file, reviewed: m[2], state: m[3] as BlockMeta["state"] };
+    return { key: `${id}#${k}`, hash: m[0], file: m[1] ? `viewer/i18n/zh/blocks/${m[1]}` : null, reviewed: m[2], state: m[3] };
   }
 
   enBlockText(id: string, k: number): string {
@@ -277,12 +269,53 @@ export class Spec {
   }
 }
 
-export async function loadSpec(url: string, zhUrl: string): Promise<Spec> {
+const storedText = (v: StoredText): string => (Array.isArray(v) ? v.join("\n") : v);
+
+async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`加载 ${url} 失败：HTTP ${res.status}`);
-  const data = (await res.json()) as SpecData;
-  const zhRes = await fetch(zhUrl).catch(() => null);
-  const zh = zhRes?.ok ? ((await zhRes.json()) as ZhData) : null;
-  if (zh && zh.source !== data.meta.generated) console.warn("中文译文基于旧版索引生成，请重新运行 i18n build");
-  return new Spec(data, zh);
+  return (await res.json()) as T;
+}
+
+/** Loads a dataset directory (index.json, pages.json, clauses/*.json; see scripts/iso_viewer_dataset.py). */
+export async function loadSpec(base: string): Promise<Spec> {
+  const index = await getJson<StoredIndex>(`${base}/index.json`);
+  const [pages, chapters] = await Promise.all([
+    getJson<{ pages: { page: number; lines: string[] }[] }>(`${base}/pages.json`),
+    Promise.all(index.chapters.map((c) => getJson<{ root: string; nodes: StoredNode[] }>(`${base}/${c.file}`))),
+  ]);
+  const hasZh = !!index.zh;
+  const zh: ZhData = { titles: {}, captions: {}, terms: {}, nrcs: {}, blocks: {}, blockInfo: {}, stats: index.zh?.stats ?? {} };
+  const nodes: SpecNode[] = [];
+  for (const { titleZh, blocks: stored, ...n } of chapters.flatMap((c) => c.nodes)) {
+    if (titleZh) zh.titles[n.id] = titleZh;
+    const blocks = stored.map((b, k) => {
+      if ("page" in b) return `<div class="pg" data-page="${b.page}"></div>`;
+      const en = storedText(b.en);
+      for (const [anchor, t] of Object.entries(b.captionsZh ?? {})) zh.captions[anchor] = t;
+      if (b.state) {
+        (zh.blockInfo[n.id] ??= {})[String(k)] = [b.hash ?? "", b.file ?? null, b.reviewed ?? "", b.state];
+        if (b.state === "t" && b.zh !== undefined) (zh.blocks[n.id] ??= {})[String(k)] = storedText(b.zh);
+        else if (b.state === "s") (zh.blocks[n.id] ??= {})[String(k)] = en;
+      }
+      return en;
+    });
+    nodes.push({ ...n, blocks, md: blocks.join("\n\n") });
+  }
+  for (const c of index.captions) if (c.titleZh) zh.captions[c.anchor] = c.titleZh;
+  for (const t of index.terms) if (t.nameZh) zh.terms[t.term] = { name: t.nameZh, def: t.defZh ?? "" };
+  for (const n of index.nrcs) if (n.nameZh) zh.nrcs[n.code] = n.nameZh;
+
+  const strip = <T extends object>(xs: T[], keys: string[]) =>
+    xs.map((x) => Object.fromEntries(Object.entries(x).filter(([k]) => !keys.includes(k))) as T);
+  const data: SpecData = {
+    meta: index.meta,
+    nodes,
+    captions: strip(index.captions, ["titleZh"]),
+    services: index.services,
+    nrcs: strip(index.nrcs, ["nameZh"]),
+    terms: strip(index.terms, ["nameZh", "defZh"]),
+    pages: pages.pages.map((p) => p.lines.join("\n")),
+  };
+  return new Spec(data, hasZh ? zh : null);
 }

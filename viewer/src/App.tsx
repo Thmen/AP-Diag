@@ -8,9 +8,12 @@ import { Reader } from "./components/Reader";
 import { PdfPane } from "./components/PdfPane";
 import { Palette } from "./components/Palette";
 import { Matrix } from "./components/Matrix";
+import { AnnProvider, type Annotation } from "./annotations";
+import { VisitStats } from "./components/VisitStats";
+import { reportVisit } from "./visits";
 
-const DATA_URL = "/data/ISO_14229-1-2020.json";
-const ZH_URL = "/data/ISO_14229-1-2020.zh.json";
+const DATA_URL = "/data/ISO_14229-1-2020";
+const DATASET = DATA_URL.split("/").pop()!;
 const FALLBACK: Route = { view: "node", id: "1" };
 
 function usePersisted<T>(key: string, init: T): [T, (v: T) => void] {
@@ -31,11 +34,15 @@ export default function App() {
   const [spec, setSpec] = useState<Spec | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
-    loadSpec(DATA_URL, ZH_URL).then(setSpec, (e) => setErr(String(e)));
+    loadSpec(DATA_URL).then(setSpec, (e) => setErr(String(e)));
   }, []);
   if (err) return <div className="error pad">{err}（请先运行 pnpm index 生成数据）</div>;
   if (!spec) return <div className="muted pad">正在加载规范索引…</div>;
-  return <Viewer spec={spec} />;
+  return (
+    <AnnProvider dataset={DATASET}>
+      <Viewer spec={spec} />
+    </AnnProvider>
+  );
 }
 
 function Viewer({ spec }: { spec: Spec }) {
@@ -55,6 +62,8 @@ function Viewer({ spec }: { spec: Spec }) {
   const [locate, setLocate] = useState<TextAnchor | null>(null);
   const [seek, setSeek] = useState<(TextAnchor & { retry?: boolean }) | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [annFocus, setAnnFocus] = useState<{ key: string; seq: number } | null>(null);
+  const onAnnFocused = useCallback(() => setAnnFocus(null), []);
 
   useEffect(() => {
     if (!notice) return;
@@ -115,6 +124,10 @@ function Viewer({ spec }: { spec: Spec }) {
   );
 
   const st = spec.data.meta.stats;
+  const visitUrl = `${location.pathname}${location.search}${location.hash}` || "/";
+  useEffect(() => {
+    reportVisit(visitUrl);
+  }, [visitUrl]);
   return (
     <div className="app" style={{ gridTemplateColumns: `${sideW}px 4px 1fr ${showPdf ? `4px ${pdfW}px` : ""}` }}>
       <header className="top">
@@ -128,10 +141,10 @@ function Viewer({ spec }: { spec: Spec }) {
         </button>
         <div className="seg" title="十六进制显示方式">
           <button className={mode === "0x" ? "on" : ""} onClick={() => setMode("0x")}>
-            0x27
+            0x00
           </button>
           <button className={mode === "iso" ? "on" : ""} onClick={() => setMode("iso")}>
-            27<sub>16</sub>
+            00<sub>16</sub>
           </button>
         </div>
         {spec.zh && (
@@ -157,7 +170,17 @@ function Viewer({ spec }: { spec: Spec }) {
         </button>
       </header>
 
-      <SidePanel spec={spec} mode={mode} lang={lang} activeId={route.view === "node" ? activeId : null} onOpen={open} />
+      <SidePanel
+        spec={spec}
+        mode={mode}
+        lang={lang}
+        activeId={route.view === "node" ? activeId : null}
+        onOpen={open}
+        onAnnotation={(a: Annotation) => {
+          setAnnFocus({ key: a.key, seq: Date.now() });
+          go({ view: "node", id: a.node });
+        }}
+      />
       <Splitter value={sideW} sign={1} min={220} max={560} onChange={setSideW} />
       <main className="main">
         {route.view === "matrix" ? (
@@ -186,6 +209,8 @@ function Viewer({ spec }: { spec: Spec }) {
               setLocate({ ...a, page });
             }}
             onSeekResult={onSeekResult}
+            annFocus={annFocus}
+            onAnnFocused={onAnnFocused}
           />
         )}
       </main>
@@ -210,11 +235,14 @@ function Viewer({ spec }: { spec: Spec }) {
       )}
 
       <footer className="foot muted">
+        <VisitStats />
+        <span className="foot-text">
         来源：{spec.data.meta.pdf}（书签 {st.outlineEntries} 条 → 章节 {st.nodes}）· {spec.data.meta.markdown}（对齐 {st.alignedNodes}/
         {st.nodes}）· 表 {st.tables} / 图 {st.figures} · 生成于 {spec.data.meta.generated.slice(0, 10)}
         {spec.zh &&
           ` · 中文译文：标题 ${spec.zh.stats.titles}/${st.nodes}，正文 ${spec.zh.stats.blocks}/${spec.zh.stats.blocksTotal} 块，已审 ${spec.zh.stats.reviewed ?? 0} 块`}
-        {" "}· 正文为机器转换、译文仅供参考，以 PDF 为准 · ISO 授权副本，仅限本地使用
+        {" "}· 正文为机器转换、译文仅供参考，以 PDF 为准 · ISO 授权副本，仅限本机与受控局域网使用，勿暴露公网
+        </span>
       </footer>
 
       {notice && <div className="notice">{notice}</div>}

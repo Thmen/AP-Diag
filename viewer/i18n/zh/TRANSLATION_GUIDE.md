@@ -1,6 +1,6 @@
 # ISO 14229-1:2020 中文译文维护规范（viewer）
 
-本目录是 `viewer` 阅读器的中文翻译记忆库，构建后生成 `viewer/public/data/ISO_14229-1-2020.zh.json`。
+本目录是 `viewer` 阅读器的中文翻译记忆库，`build` 把译文写进数据集 `viewer/public/data/ISO_14229-1-2020/` 的中文字段（与英文同记录）。
 **禁止机翻**：逐段人工翻译，准确表述英文原文信息；不增删技术内容。
 
 ## 工作流
@@ -84,7 +84,7 @@ uv run --project scripts scripts/build_iso_viewer_i18n.py build
 | 术语悬浮释义 | `terms.tsv` | `术语 => 中文名 => 中文定义` |
 | NRC 中文名 | `nrcs.tsv` | NRC 名本身保留英文 |
 
-`viewer/public/data/*.json` 是构建产物，**不要手改**。
+`viewer/public/data/` 下的数据集是构建产物，**不要手改**；改了下次构建会被覆盖。它可以直接打开，对照 `en` / `zh` 字段查看构建结果。
 
 ### 流程
 
@@ -111,7 +111,7 @@ uv run --project scripts scripts/build_iso_viewer_i18n.py build
 
 ### 原文更新后的修订
 
-主索引重建（PDF / Markdown 有变化）后，原文变了的块会在 `build` 输出里列为 stale，阅读器里显示“原文已变更，译文过期”，并回退为英文。处理步骤：
+数据集重建（PDF / Markdown 有变化）后，原文变了的块会在 `build` 输出里列为 stale，阅读器里显示“原文已变更，译文过期”，并回退为英文。处理步骤：
 
 1. `export <章节>` 查看新原文，修改译文；
 2. 删除该条目 `@@` 行里的旧指纹（保留键），单人操作时运行 `stamp` 写入新指纹；

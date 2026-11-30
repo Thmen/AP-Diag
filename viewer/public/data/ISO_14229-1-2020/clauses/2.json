@@ -1,0 +1,91 @@
+{
+  "root": "2",
+  "nodes": [
+    {
+      "id": "2",
+      "num": "2",
+      "title": "Normative references",
+      "titleZh": "规范性引用文件",
+      "page": 13,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 13},
+        {
+          "key": "2#1",
+          "en": "The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.",
+          "zh": "下列文件中的内容通过文中的规范性引用而构成本文件必不可少的条款。凡是注日期的引用文件，仅该日期对应的版本适用于本文件；凡是不注日期的引用文件，其最新版本（包括所有的修改单）适用于本文件。",
+          "state": "t",
+          "hash": "92ae9c3b",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "2#2",
+          "en": "ISO 14229-2, Road vehicles — Unified diagnostic services (UDS) — Part 2: Session layer services",
+          "zh": "ISO 14229-2，道路车辆——统一诊断服务（UDS）——第 2 部分：会话层服务",
+          "state": "t",
+          "hash": "df0a0152",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "2#3",
+          "en": "ISO 7816-8, Identification cards — Integrated circuit cards — Part 8: Commands and mechanisms for security operations",
+          "zh": "ISO 7816-8，识别卡——集成电路卡——第 8 部分：安全操作命令与机制",
+          "state": "t",
+          "hash": "5c304c74",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "2#4",
+          "en": "ISO/IEC 9594-8, Information technology — Open Systems Interconnection — The Directory — Part 8: Public-key and attribute certificate frameworks",
+          "zh": "ISO/IEC 9594-8，信息技术——开放系统互连——目录——第 8 部分：公钥与属性证书框架",
+          "state": "t",
+          "hash": "130b30ab",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "2#5",
+          "en": "IEEE 754-2008, IEEE Standard for Floating-Point Arithmetic",
+          "zh": "IEEE 754-2008，IEEE 浮点运算标准",
+          "state": "t",
+          "hash": "ec4b9691",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "2#6",
+          "en": "IEEE 1609.2, Standard for Wireless Access in Vehicular Environments — Security Services for Applications and Management Messages",
+          "zh": "IEEE 1609.2，车载环境无线接入标准——应用与管理消息的安全服务",
+          "state": "t",
+          "hash": "a0eed8a8",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "2#7",
+          "en": "X.509, Information technology — Open Systems Interconnection — The Directory: Public-key and attribute certificate frameworks",
+          "zh": "X.509，信息技术——开放系统互连——目录：公钥与属性证书框架",
+          "state": "t",
+          "hash": "a18e4efc",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "2#8",
+          "en": "RFC 5280, Internet Engineering Task Force — Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+          "zh": "RFC 5280，互联网工程任务组——互联网 X.509 公钥基础设施证书与证书吊销列表（CRL）规范",
+          "state": "t",
+          "hash": "afc82acf",
+          "file": "00-front-1-6.md"
+        },
+        {
+          "key": "2#9",
+          "en": "RFC 5755, Internet Engineering Task Force — An Internet Attribute Certificate Profile for Authorization",
+          "zh": "RFC 5755，互联网工程任务组——用于授权的互联网属性证书规范",
+          "state": "t",
+          "hash": "373ded72",
+          "file": "00-front-1-6.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "root": "4",
+  "nodes": [
+    {
+      "id": "4",
+      "num": "4",
+      "title": "Symbols and abbreviated terms",
+      "titleZh": "符号和缩略语",
+      "page": 17,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 17},
+        {
+          "key": "4#1",
+          "en": [
+            ".con service primitive .confirmation   ",
+            ".ind service primitive .indication   ",
+            ".req service primitive .request   ",
+            "A\\_PCI application layer protocol control information   ",
+            "ACR Authentication with Challenge-Response   ",
+            "APCE Authentication with PKI Certificate Exchange   ",
+            "BER Basic Encoding Rules according to ITU-T X.690   ",
+            "CMAC Cipher-based Message Authentication Code   ",
+            "CVC Card Verifiable Certificate   ",
+            "ECU electronic control unit   ",
+            "EDR event data recorder   ",
+            "GMAC Galois Message Authentication Code   ",
+            "HMAC Hash-based Message Authentication Code   ",
+            "N/A not applicable   ",
+            "NR\\_SI negative response service identifier   ",
+            "NRC negative response code   ",
+            "OID Object Identifier according to ISO/IEC 9834-1   ",
+            "OSI open systems interconnection   ",
+            "PKCS Public-Key Cryptography Standards   ",
+            "PKI Public-Key Infrastructure   ",
+            "POWN Proof of Ownership   ",
+            "RA remote address   ",
+            "SA source address   ",
+            "SI service identifier   ",
+            "TA target address   ",
+            "TA\\_type target address type   ",
+            "X.509 PKI standard according to ISO/IEC 9594-8"
+          ],
+          "zh": [
+            ".con 服务原语 .confirmation（确认）  ",
+            ".ind 服务原语 .indication（指示）  ",
+            ".req 服务原语 .request（请求）  ",
+            "A\\_PCI 应用层协议控制信息（application layer protocol control information）  ",
+            "ACR 基于挑战–响应的认证（Authentication with Challenge-Response）  ",
+            "APCE 基于 PKI 证书交换的认证（Authentication with PKI Certificate Exchange）  ",
+            "BER 基本编码规则，依据 ITU-T X.690（Basic Encoding Rules）  ",
+            "CMAC 基于分组密码的消息认证码（Cipher-based Message Authentication Code）  ",
+            "CVC 卡可验证证书（Card Verifiable Certificate）  ",
+            "ECU 电子控制单元（electronic control unit）  ",
+            "EDR 事件数据记录器（event data recorder）  ",
+            "GMAC Galois 消息认证码（Galois Message Authentication Code）  ",
+            "HMAC 基于哈希的消息认证码（Hash-based Message Authentication Code）  ",
+            "N/A 不适用（not applicable）  ",
+            "NR\\_SI 否定响应服务标识符（negative response service identifier）  ",
+            "NRC 否定响应码（negative response code）  ",
+            "OID 对象标识符，依据 ISO/IEC 9834-1（Object Identifier）  ",
+            "OSI 开放系统互连（open systems interconnection）  ",
+            "PKCS 公钥密码学标准（Public-Key Cryptography Standards）  ",
+            "PKI 公钥基础设施（Public-Key Infrastructure）  ",
+            "POWN 所有权证明（Proof of Ownership）  ",
+            "RA 远程地址（remote address）  ",
+            "SA 源地址（source address）  ",
+            "SI 服务标识符（service identifier）  ",
+            "TA 目标地址（target address）  ",
+            "TA\\_type 目标地址类型（target address type）  ",
+            "X.509 PKI 标准，依据 ISO/IEC 9594-8"
+          ],
+          "state": "t",
+          "hash": "92726741",
+          "file": "00-front-1-6.md"
+        }
+      ]
+    }
+  ]
+}
