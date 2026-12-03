@@ -212,33 +212,14 @@
           "key": "9.2.2#4",
           "en": [
             "<p class=\"caption\" id=\"tbl-11\">Table 11 — SubFunction parameter structure</p>",
-            "| Bit position 7 | Description |",
-            "| --- | --- |",
-            "|  | suppressPosRspMsgIndicationBit This bit indicates if a positive response message shall be suppressed by the server. |",
-            "|  | '0' = FALSE, do not suppress a positive response message (a positive response message is required). |",
-            "|  | '1' = TRUE, suppress response message (a positive response message shall not be sent; the server |",
-            "|  | being addressed shall not send a positive response message). Independent of the suppressPosRspMsgIndicationBit, negative response messages are sent by the |",
-            "|  | server(s) according to the restrictions specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>. Even if a positive response is not required (i.e. SPRMIB = true), the execution of the service shall |",
-            "|  | be completely passed to keep the implementation consistent regardless of SPRMIB value. |",
-            "| Bit position | Description |",
-            "| 6-0 | SubFunction parameter value |",
-            "|  | The bits 0-6 of the SubFunction parameter contain the SubFunction parameter value of the service (00₁₆ to 7F₁₆ |"
+            "<table><tr><td>Bit position</td><td>Description</td></tr><tr><td>7</td><td>suppressPosRspMsgIndicationBit<br>This bit indicates if a positive response message shall be suppressed by the server.<br>'0' = FALSE, do not suppress a positive response message (a positive response message is required).<br>'1' = TRUE, suppress response message (a positive response message shall not be sent; the server being addressed shall not send a positive response message).<br>Independent of the suppressPosRspMsgIndicationBit, negative response messages are sent by the server(s) according to the restrictions specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.<br>Even if a positive response is not required (i.e. SPRMIB = true), the execution of the service shall be completely passed to keep the implementation consistent regardless of SPRMIB value.<br>suppressPosRspMsgIndicationBit values of both '0' and '1' shall be supported for all SubFunction parameter values (i.e. bits 6-0 of the SubFunction structure) supported by the server for any given service.</td></tr><tr><td>6-0</td><td>SubFunction parameter value<br>The bits 0-6 of the SubFunction parameter contain the SubFunction parameter value of the service (00₁₆ to 7F₁₆).</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-11\">Table 11 — SubFunction parameter structure</p>",
-            "| 位 7 | 描述 |",
-            "| --- | --- |",
-            "|  | suppressPosRspMsgIndicationBit：该位指示服务器是否应抑制肯定响应消息。 |",
-            "|  | '0' = FALSE，不抑制肯定响应消息（需要肯定响应消息）。 |",
-            "|  | '1' = TRUE，抑制响应消息（不应发送肯定响应消息；被寻址的服务器不应发送肯定响应消息）。 |",
-            "|  | 无论 suppressPosRspMsgIndicationBit 取何值，服务器都按照<a class=\"xref\" data-ref=\"node:8.7\">8.7</a> 中规定的限制发送否定响应消息。 |",
-            "|  | 即使不需要肯定响应（即 SPRMIB = true），服务也应完整执行，以确保无论 SPRMIB 取何值，实现都保持一致。 |",
-            "| 位 | 描述 |",
-            "| 6-0 | SubFunction 参数值 |",
-            "|  | SubFunction 参数的位 0–6 包含该服务的 SubFunction 参数值（00₁₆ 至 7F₁₆）。 |"
+            "<table><tr><td>位</td><td>描述</td></tr><tr><td>7</td><td>suppressPosRspMsgIndicationBit<br>该位指示服务器是否应抑制肯定响应消息。<br>'0' = FALSE，不抑制肯定响应消息（需要肯定响应消息）。<br>'1' = TRUE，抑制响应消息（不应发送肯定响应消息；被寻址的服务器不应发送肯定响应消息）。<br>无论 suppressPosRspMsgIndicationBit 取何值，服务器都按照<a class=\"xref\" data-ref=\"node:8.7\">8.7</a> 中规定的限制发送否定响应消息。<br>即使不需要肯定响应（即 SPRMIB = true），服务也应完整执行，以确保无论 SPRMIB 取何值，实现都保持一致。<br>对于服务器针对任一给定服务所支持的全部 SubFunction 参数值（即 SubFunction 结构的位 6–0），suppressPosRspMsgIndicationBit 的取值 '0' 和 '1' 均应得到支持。</td></tr><tr><td>6-0</td><td>SubFunction 参数值<br>SubFunction 参数的位 0–6 包含该服务的 SubFunction 参数值（00₁₆ 至 7F₁₆）。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "223ea128",
+          "hash": "d6e2e3e9",
           "file": "09.md"
         },
         {"page": 44},

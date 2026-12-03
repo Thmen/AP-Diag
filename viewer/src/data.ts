@@ -1,3 +1,4 @@
+import { rebuildCode } from "./code";
 import { glossaryRegex } from "./hast";
 import type { BlockMeta, Caption, HexMode, Lang, Nrc, Service, SpecData, SpecNode, StoredIndex, StoredNode, StoredText, ZhData } from "./types";
 
@@ -269,7 +270,50 @@ export class Spec {
   }
 }
 
-const storedText = (v: StoredText): string => (Array.isArray(v) ? v.join("\n") : v);
+/** `<Service Name>`-style placeholders in the source text would be parsed as HTML elements by rehype-raw and vanish. */
+const STRAY_TAG = /<(?!\/?(?:a|b|br|div|img|p|span|sub|sup|table|tbody|td|th|thead|tr)\b)(?=\/?[A-Za-z])/g;
+/** A caption paragraph glued to a pipe table would turn the whole table into one raw HTML block. */
+const GLUED_CAPTION = /^(<p class="caption"[^\n]*<\/p>)\n(?![<\n])/gm;
+const storedText = (v: StoredText): string =>
+  (Array.isArray(v) ? v.join("\n") : v).replace(STRAY_TAG, "&lt;").replace(GLUED_CAPTION, "$1\n\n");
+
+/**
+ * The caption index comes from PDF bookmarks, which miss many tables and figures.
+ * Fill the gaps from the caption paragraphs in the body, keeping document order.
+ */
+function completeCaptions(indexed: Caption[], nodes: SpecNode[]): Caption[] {
+  const byAnchor = new Map(indexed.map((c) => [c.anchor, c]));
+  const out: Caption[] = [];
+  const seen = new Set<string>();
+  for (const n of nodes) {
+    let page = n.page;
+    for (const b of n.blocks) {
+      const pg = /^<div class="pg" data-page="(\d+)"/.exec(b);
+      if (pg) {
+        page = Number(pg[1]);
+        continue;
+      }
+      for (const m of b.matchAll(CAPTION_RE)) {
+        const [all, anchor, kind, num] = m;
+        if (seen.has(anchor)) continue;
+        seen.add(anchor);
+        const k = kind.toLowerCase() as Caption["kind"];
+        const title = all
+          .replace(/^<p[^>]*>(?:Table|Figure)\s+[\w.]+\s+[—–-]\s*/, "")
+          .replace(/<[^>]+>/g, "")
+          .replace(/\\([\\`*_{}[\]()#+\-.!$|])/g, "$1")
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&amp;/g, "&")
+          .replace(/\s+/g, " ")
+          .trim();
+        out.push(byAnchor.get(anchor) ?? { id: `${k}:${num}`, kind: k, num, title, page, node: n.id, anchor, inMarkdown: true });
+      }
+    }
+  }
+  for (const c of indexed) if (!seen.has(c.anchor)) out.push(c);
+  return out;
+}
 
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
@@ -287,9 +331,11 @@ export async function loadSpec(base: string): Promise<Spec> {
   const hasZh = !!index.zh;
   const zh: ZhData = { titles: {}, captions: {}, terms: {}, nrcs: {}, blocks: {}, blockInfo: {}, stats: index.zh?.stats ?? {} };
   const nodes: SpecNode[] = [];
+  const linesOfPage = new Map(pages.pages.map((p) => [p.page, p.lines]));
+  const pageLines = (p: number) => linesOfPage.get(p);
   for (const { titleZh, blocks: stored, ...n } of chapters.flatMap((c) => c.nodes)) {
     if (titleZh) zh.titles[n.id] = titleZh;
-    const blocks = stored.map((b, k) => {
+    const raw = stored.map((b, k) => {
       if ("page" in b) return `<div class="pg" data-page="${b.page}"></div>`;
       const en = storedText(b.en);
       for (const [anchor, t] of Object.entries(b.captionsZh ?? {})) zh.captions[anchor] = t;
@@ -300,6 +346,16 @@ export async function loadSpec(base: string): Promise<Spec> {
       }
       return en;
     });
+    const blocks = rebuildCode(raw, n.page, pageLines);
+    const zhOfNode = zh.blocks[n.id];
+    if (zhOfNode) {
+      const zhBuilt = rebuildCode(
+        raw.map((b, k) => zhOfNode[String(k)] ?? b),
+        n.page,
+        pageLines,
+      );
+      for (const k of Object.keys(zhOfNode)) zhOfNode[k] = zhBuilt[Number(k)];
+    }
     nodes.push({ ...n, blocks, md: blocks.join("\n\n") });
   }
   for (const c of index.captions) if (c.titleZh) zh.captions[c.anchor] = c.titleZh;
@@ -311,7 +367,7 @@ export async function loadSpec(base: string): Promise<Spec> {
   const data: SpecData = {
     meta: index.meta,
     nodes,
-    captions: strip(index.captions, ["titleZh"]),
+    captions: completeCaptions(strip(index.captions, ["titleZh"]), nodes),
     services: index.services,
     nrcs: strip(index.nrcs, ["nameZh"]),
     terms: strip(index.terms, ["nameZh", "defZh"]),

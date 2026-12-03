@@ -4,7 +4,7 @@ import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import { useAnnotations } from "../annotations";
 import { fmtHex, plainText, textKey, type Spec } from "../data";
-import { rehypeHex, rehypeHighlight, rehypeTerms } from "../hast";
+import { rehypeFigurePdf, rehypeHex, rehypeLongCells, rehypeHighlight, rehypeTerms } from "../hast";
 import type { BlockMeta, HexMode, Lang, SpecNode, TextAnchor } from "../types";
 import { AnnPanel, type NoteTarget } from "./Annotations";
 import { ServiceCard } from "./ServiceCard";
@@ -12,6 +12,8 @@ import { ServiceCard } from "./ServiceCard";
 interface Props {
   spec: Spec;
   targetId: string;
+  /** Changes on every navigation, including a repeated click on the current link, so the target is scrolled to again. */
+  nav: object;
   anchor?: string;
   terms: string[];
   mode: HexMode;
@@ -58,7 +60,7 @@ function pageOf(el: Element): number {
 }
 
 export function Reader(props: Props) {
-  const { spec, targetId, anchor, terms, mode, lang, seek, onActive, onReadPage, onOpen, onPdfPage, onLocate, onSeekResult, annFocus, onAnnFocused } = props;
+  const { spec, targetId, nav, anchor, terms, mode, lang, seek, onActive, onReadPage, onOpen, onPdfPage, onLocate, onSeekResult, annFocus, onAnnFocused } = props;
   const ann = useAnnotations();
   const unit = spec.unitOf(targetId)!;
   const scroller = useRef<HTMLDivElement>(null);
@@ -105,7 +107,7 @@ export function Reader(props: Props) {
     const t = setTimeout(() => (suppressSpy.current = false), 150);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [unit.id, targetId, anchor, terms.join("|")]);
+  }, [nav, unit.id, targetId, anchor, terms.join("|")]);
 
   useLayoutEffect(() => {
     const root = scroller.current;
@@ -475,7 +477,9 @@ const Section = memo(function Section({
           p.{node.page}
         </button>
       </H>
-      {md && <Body md={md} mode={mode} terms={terms} mdBase={spec.mdBase} glossaryRe={spec.glossaryRe} />}
+      {md && (
+        <Body md={md} mode={mode} terms={terms} mdBase={spec.mdBase} glossaryRe={spec.glossaryRe} page={node.page} onPdfPage={onPdfPage} />
+      )}
     </section>
   );
 });
@@ -486,23 +490,42 @@ const Body = memo(function Body({
   terms,
   mdBase,
   glossaryRe,
+  page,
+  onPdfPage,
 }: {
   md: string;
   mode: HexMode;
   terms: string[];
   mdBase: string;
   glossaryRe: RegExp | null;
+  page: number;
+  onPdfPage: (page: number) => void;
 }) {
   return (
-    <div className="md-body">
+    <div
+      className="md-body"
+      onClick={(e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLElement>(".fig-pdf");
+        if (!btn) return;
+        e.stopPropagation();
+        onPdfPage(Number(btn.dataset.page));
+      }}
+    >
       <Markdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, [rehypeHighlight, { terms }], [rehypeTerms, { re: glossaryRe }], [rehypeHex, { mode }]]}
+        rehypePlugins={[
+          rehypeRaw,
+          [rehypeFigurePdf, { page }],
+          rehypeLongCells,
+          [rehypeHighlight, { terms }],
+          [rehypeTerms, { re: glossaryRe }],
+          [rehypeHex, { mode }],
+        ]}
         components={{
           img: ({ src, alt }) => (
             <img src={typeof src === "string" ? src.replace(/^\.?\/?images\//, mdBase + "images/") : undefined} alt={alt ?? ""} loading="lazy" />
           ),
-          table: (props) => (
+          table: ({ node: _node, ...props }) => (
             <div className="table-wrap">
               <table {...props} />
             </div>
@@ -513,4 +536,6 @@ const Body = memo(function Body({
       </Markdown>
     </div>
   );
-});
+}, (a, b) =>
+  a.md === b.md && a.mode === b.mode && a.terms === b.terms && a.mdBase === b.mdBase && a.glossaryRe === b.glossaryRe && a.page === b.page,
+);

@@ -27,14 +27,19 @@ export function routeHash(r: Route): string {
 export function useRoute(fallback: Route): [Route, (r: Route) => void] {
   const [route, setRoute] = useState<Route>(() => parseHash(location.hash) ?? fallback);
   useEffect(() => {
-    const on = () => setRoute(parseHash(location.hash) ?? fallback);
+    const on = () =>
+      setRoute((prev) => {
+        const next = parseHash(location.hash) ?? fallback;
+        return routeHash(next) === routeHash(prev) ? prev : next;
+      });
     addEventListener("hashchange", on);
     return () => removeEventListener("hashchange", on);
   }, [fallback]);
+  // Update the route in the same render as the caller's other state (hashchange arrives a task later).
   const go = (r: Route) => {
     const h = routeHash(r);
-    if (h === location.hash) setRoute({ ...r });
-    else location.hash = h;
+    setRoute({ ...r });
+    if (h !== location.hash) location.hash = h;
   };
   return [route, go];
 }

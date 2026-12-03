@@ -24,7 +24,7 @@ export function VisitStats() {
   return (
     <>
       <button className="visit-open" onClick={() => setOpen(true)} title="查看访问次数。来源 IP 需要已连接的批注令牌">
-        访问 {summary ? summary.views : "…"}
+        访问量：{summary ? summary.views : "…"}
       </button>
       {open && <VisitDialog tokenReady={ann.conn === "ok"} onClose={() => setOpen(false)} />}
     </>

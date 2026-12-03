@@ -7,7 +7,7 @@
     "pdf": "autosar/dm/iso/ISO 14229-1-2020.pdf",
     "markdown": "autosar/dm/markdown/ISO_14229-1-2020/ISO_14229-1-2020.md",
     "pageCount": 480,
-    "generated": "2026-11-30T11:50:33+00:00",
+    "generated": "2026-12-03T02:26:08+00:00",
     "stats": {
       "outlineEntries": 1300,
       "pagesCorrected": 186,
@@ -20,8 +20,8 @@
       "nrcs": 74,
       "terms": 43,
       "glueFixes": 2831,
-      "blocks": 2810,
-      "blocksLocated": 2728
+      "blocks": 2808,
+      "blocksLocated": 2726
     }
   },
   "zh": {
@@ -31,8 +31,8 @@
       "titlesMissing": 0,
       "captions": 627,
       "captionsMissing": 0,
-      "blocks": 2884,
-      "blocksTotal": 2884,
+      "blocks": 2883,
+      "blocksTotal": 2883,
       "stale": 0,
       "reviewed": 0,
       "duplicates": 0,

@@ -46,7 +46,7 @@ export function rehypeHex(options: { mode: HexMode }) {
         if (last < s.length) out.push(text(s.slice(last)));
         return out;
       },
-      new Set(["code", "pre"]),
+      new Set(),
     );
 }
 
@@ -84,6 +84,54 @@ export function glossaryRegex(surfaces: Iterable<string>): RegExp | null {
   if (!list.length) return null;
   const esc = list.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   return new RegExp(`(?<![A-Za-z0-9_])(?:${esc.join("|")})(?![A-Za-z0-9_])`, "g");
+}
+
+const hasClass = (e: Element, c: string) => {
+  const cn = e.properties?.className;
+  return Array.isArray(cn) ? cn.includes(c) : cn === c;
+};
+const hasImg = (e: Element): boolean => e.tagName === "img" || e.children.some((c) => c.type === "element" && hasImg(c));
+const plain = (e: Element | ElementContent): string =>
+  e.type === "text" ? e.value : e.type !== "element" ? "" : e.tagName === "br" ? "\n" : e.children.map(plain).join("");
+
+/** A figure caption with no image nearby (lost or misparsed by MinerU, or far away behind a long key) links to the PDF page. */
+export function rehypeFigurePdf(options: { page: number }) {
+  return (tree: Root) => {
+    const els = tree.children.filter((c): c is Element => c.type === "element" && !hasClass(c, "bk"));
+    let page = options.page;
+    els.forEach((e, i) => {
+      if (hasClass(e, "pg")) {
+        page = Number(e.properties?.dataPage) || page;
+        return;
+      }
+      if (!hasClass(e, "caption") || !/^\s*(?:Figure|图)\s/.test(plain(e))) return;
+      const near = (j: number) => els[j] && !hasClass(els[j], "pg") && hasImg(els[j]);
+      for (let j = i - 1; j >= Math.max(0, i - 12) && !hasClass(els[j], "caption"); j--) if (near(j)) return;
+      if (near(i + 1) || near(i + 2)) return;
+      e.children.push({
+        type: "element",
+        tagName: "button",
+        properties: { className: ["fig-pdf"], dataPage: page, title: "图注附近没有识别出图片，点击在右侧 PDF 中查看原图" },
+        children: [text(`图见 PDF p.${page}`)],
+      });
+    });
+  };
+}
+
+/** Lets cells holding long unbroken identifiers wrap anywhere, so narrow columns of short words keep their words intact. */
+export function rehypeLongCells() {
+  const visit = (e: Root | Element) => {
+    for (const c of e.children) {
+      if (c.type !== "element") continue;
+      if ((c.tagName === "td" || c.tagName === "th") && !hasClass(c, "code-cell")) {
+        if (plain(c).split(/\s+/).some((w) => w.length >= 24)) {
+          const cn = c.properties.className;
+          c.properties.className = [...(Array.isArray(cn) ? cn : cn ? [String(cn)] : []), "long-token"];
+        }
+      } else visit(c);
+    }
+  };
+  return (tree: Root) => visit(tree);
 }
 
 /** Wraps search terms in <mark>. */

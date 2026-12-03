@@ -214,7 +214,7 @@ function Captions({ spec, mode, filter, onOpen }: Omit<Props, "activeId"> & { fi
   const list = spec.data.captions.filter((c) => !f || `${c.kind} ${c.num} ${c.title}`.toLowerCase().includes(f) || zhOf(c.anchor).includes(f));
   return (
     <div>
-      {list.slice(0, 500).map((c) => (
+      {list.map((c) => (
         <div key={c.id} className="cap-row" onClick={() => c.node && onOpen(c.node, c.anchor)} title={`${spec.translated ? c.title + " · " : ""}p.${c.page}`}>
           <span className={`cap-kind ${c.kind}`}>{c.kind === "table" ? "表" : "图"}</span>
           <span className="toc-num">{c.num}</span>

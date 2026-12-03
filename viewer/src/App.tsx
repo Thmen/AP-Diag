@@ -15,6 +15,9 @@ import { reportVisit } from "./visits";
 const DATA_URL = "/data/ISO_14229-1-2020";
 const DATASET = DATA_URL.split("/").pop()!;
 const FALLBACK: Route = { view: "node", id: "1" };
+const MIN_MAIN = 520;
+const SIDE_MIN = 220;
+const PDF_MIN = 320;
 
 function usePersisted<T>(key: string, init: T): [T, (v: T) => void] {
   const [v, setV] = useState<T>(() => {
@@ -74,9 +77,29 @@ function Viewer({ spec }: { spec: Spec }) {
   const q = route.view === "node" ? route.q ?? "" : "";
   const terms = useMemo(() => search.highlightTerms(q), [q, search]);
   const nodeId = route.view === "node" && spec.node(route.id) ? route.id : "1";
+  const lastNodeId = useRef(nodeId);
+  if (route.view === "node") lastNodeId.current = nodeId;
+  /** Set before a route change that must leave the PDF on its current page (PDF text → reader jumps). */
+  const keepPdfPage = useRef(false);
+
+  const [vw, setVw] = useState(() => innerWidth);
+  useEffect(() => {
+    const on = () => setVw(innerWidth);
+    addEventListener("resize", on);
+    return () => removeEventListener("resize", on);
+  }, []);
+  const room = vw - (showPdf ? 8 : 4) - MIN_MAIN;
+  let sideCol = sideW;
+  let pdfCol = showPdf ? pdfW : 0;
+  if (showPdf && sideCol + pdfCol > room) pdfCol = Math.max(PDF_MIN, room - sideCol);
+  if (sideCol + pdfCol > room) sideCol = Math.max(SIDE_MIN, room - pdfCol);
 
   useEffect(() => {
     if (route.view !== "node") return;
+    if (keepPdfPage.current) {
+      keepPdfPage.current = false;
+      return;
+    }
     const cap = route.anchor ? spec.data.captions.find((c) => c.anchor === route.anchor) : undefined;
     setPdfPage(cap?.page ?? spec.node(nodeId)?.page ?? 1);
   }, [route, nodeId, spec]);
@@ -117,6 +140,7 @@ function Viewer({ spec }: { spec: Spec }) {
         [...covering].reverse().find((n) => textKey(spec.text(n.id)).includes(key)) ??
         [...covering].sort((a, b) => b.level - a.level || b.page - a.page)[0];
       if (!best) return setSeek(null);
+      keepPdfPage.current = true;
       go({ view: "node", id: best.id });
       setSeek({ ...seek, retry: true, seq: seek.seq + 1 });
     },
@@ -129,14 +153,17 @@ function Viewer({ spec }: { spec: Spec }) {
     reportVisit(visitUrl);
   }, [visitUrl]);
   return (
-    <div className="app" style={{ gridTemplateColumns: `${sideW}px 4px 1fr ${showPdf ? `4px ${pdfW}px` : ""}` }}>
+    <div className="app" style={{ gridTemplateColumns: `${sideCol}px 4px minmax(0, 1fr) ${showPdf ? `4px ${pdfCol}px` : ""}` }}>
       <header className="top">
         <div className="brand">
           <b>{spec.data.meta.short}</b>
-          <span className="muted"> UDS — Application layer</span>
+          <span className="muted"> UDS: Application layer</span>
         </div>
-        <button className="search-btn" onClick={() => setPalette(q)}>
-          <span>搜索或跳转…</span>
+        <button className="search-btn" title="搜索或跳转" aria-label="搜索或跳转" onClick={() => setPalette(q)}>
+          <svg className="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M10.2 10.2 L13.2 13.2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
           <kbd>Ctrl K</kbd>
         </button>
         <div className="seg" title="十六进制显示方式">
@@ -162,7 +189,7 @@ function Viewer({ spec }: { spec: Spec }) {
             ))}
           </div>
         )}
-        <button className={`tool${route.view === "matrix" ? " on" : ""}`} onClick={() => go(route.view === "matrix" ? FALLBACK : { view: "matrix" })}>
+        <button className={`tool${route.view === "matrix" ? " on" : ""}`} onClick={() => go(route.view === "matrix" ? { view: "node", id: lastNodeId.current } : { view: "matrix" })}>
           服务×NRC 矩阵
         </button>
         <button className={`tool${showPdf ? " on" : ""}`} onClick={() => setShowPdf(!showPdf)}>
@@ -181,7 +208,7 @@ function Viewer({ spec }: { spec: Spec }) {
           go({ view: "node", id: a.node });
         }}
       />
-      <Splitter value={sideW} sign={1} min={220} max={560} onChange={setSideW} />
+      <Splitter value={sideCol} sign={1} min={SIDE_MIN} max={560} onChange={setSideW} />
       <main className="main">
         {route.view === "matrix" ? (
           <Matrix spec={spec} mode={mode} onOpen={open} />
@@ -189,6 +216,7 @@ function Viewer({ spec }: { spec: Spec }) {
           <Reader
             spec={spec}
             targetId={nodeId}
+            nav={route}
             anchor={route.anchor}
             terms={terms}
             mode={mode}
@@ -216,7 +244,7 @@ function Viewer({ spec }: { spec: Spec }) {
       </main>
       {showPdf && (
         <>
-          <Splitter value={pdfW} sign={-1} min={320} max={1100} onChange={setPdfW} />
+          <Splitter value={pdfCol} sign={-1} min={PDF_MIN} max={1100} onChange={setPdfW} />
           <PdfPane
             url={spec.pdfUrl}
             page={pdfPage}
@@ -227,7 +255,10 @@ function Viewer({ spec }: { spec: Spec }) {
             onFollow={setFollow}
             onPage={setPdfPage}
             onTextClick={(a) => {
-              if (route.view !== "node") go({ view: "node", id: nodeId });
+              if (route.view !== "node") {
+                keepPdfPage.current = true;
+                go({ view: "node", id: nodeId });
+              }
               setSeek(a);
             }}
           />

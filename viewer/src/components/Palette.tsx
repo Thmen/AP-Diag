@@ -46,6 +46,7 @@ export function Palette({ search, mode, lang, initial, onClose, onJump, onHit }:
   }, [sel]);
 
   const pick = (i: number) => {
+    if (i < 0) return;
     if (i < jumps.length) onJump(jumps[i], q);
     else if (hits[i - jumps.length]) onHit(hits[i - jumps.length], q);
   };
@@ -62,7 +63,7 @@ export function Palette({ search, mode, lang, initial, onClose, onJump, onHit }:
             if (e.key === "Escape") onClose();
             else if (e.key === "ArrowDown") {
               e.preventDefault();
-              setSel((s) => Math.min(total - 1, s + 1));
+              setSel((s) => Math.max(0, Math.min(total - 1, s + 1)));
             } else if (e.key === "ArrowUp") {
               e.preventDefault();
               setSel((s) => Math.max(0, s - 1));

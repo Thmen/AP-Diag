@@ -152,7 +152,11 @@ export function PdfPane({ url, page, pageCount, terms, follow, locate, onFollow,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locate]);
 
-  const go = (p: number) => onPage(Math.min(Math.max(1, p), pageCount));
+  const go = (p: number) => {
+    const next = Math.min(Math.max(1, p), pageCount);
+    onPage(next);
+    setPageInput(String(next));
+  };
 
   return (
     <div className="pdf">
