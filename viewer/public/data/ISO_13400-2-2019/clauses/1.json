@@ -1,0 +1,123 @@
+{
+  "root": "1",
+  "nodes": [
+    {
+      "id": "1",
+      "num": "1",
+      "title": "Scope",
+      "titleZh": "范围",
+      "page": 11,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 11},
+        {
+          "key": "1#1",
+          "en": "This document specifies the requirements for secured and unsecured diagnostic communication between client DoIP entity and server(s) installed in the vehicle using Internet protocol (IP) as well as the transmission control protocol (TCP) and user datagram protocol (UDP). This includes the definition of vehicle gateway requirements (e.g. for integration into an existing computer network) and test equipment (client DoIP entity) requirements (e.g. to detect and establish communication with a vehicle).",
+          "zh": "本文件规定了客户端 DoIP 实体与车辆内所装服务器之间，使用互联网协议（IP）以及传输控制协议（TCP）和用户数据报协议（UDP）进行安全与非安全诊断通信的要求。其中包括车辆网关要求（例如集成到现有计算机网络）和测试设备（客户端 DoIP 实体）要求（例如检测车辆并与之建立通信）的定义。",
+          "state": "t",
+          "hash": "f3ce4f83",
+          "file": "01.md"
+        },
+        {
+          "key": "1#2",
+          "en": "This document specifies features that are used to detect a vehicle in a network and enable communication with the vehicle gateway as well as with its sub-components during the various vehicle states. These features are separated into two types: mandatory and optional.",
+          "zh": "本文件规定了用于在网络中检测车辆、并在各种车辆状态下实现与车辆网关及其子组件通信的功能。这些功能分为两类：强制功能和可选功能。",
+          "state": "t",
+          "hash": "370e2e5d",
+          "file": "01.md"
+        },
+        {
+          "key": "1#3",
+          "en": "This document specifies the following mandatory features:",
+          "zh": "本文件规定以下强制功能：",
+          "state": "t",
+          "hash": "cc30c768",
+          "file": "01.md"
+        },
+        {
+          "key": "1#4",
+          "en": "— vehicle network integration (IP address assignment);",
+          "zh": "— 车辆网络集成（IP 地址分配）；",
+          "state": "t",
+          "hash": "35c0eb50",
+          "file": "01.md"
+        },
+        {
+          "key": "1#5",
+          "en": "— vehicle announcement and vehicle discovery;",
+          "zh": "— 车辆公告与车辆发现；",
+          "state": "t",
+          "hash": "9136828b",
+          "file": "01.md"
+        },
+        {
+          "key": "1#6",
+          "en": "— vehicle basic status information retrieval (e.g. diagnostic power mode);",
+          "zh": "— 车辆基本状态信息获取（例如诊断电源模式）；",
+          "state": "t",
+          "hash": "7e2419c9",
+          "file": "01.md"
+        },
+        {
+          "key": "1#7",
+          "en": "connection establishment (e.g. concurrent communication attempts), connection maintenance and vehicle gateway control;",
+          "zh": "连接建立（例如并发通信尝试）、连接维护与车辆网关控制；",
+          "state": "t",
+          "hash": "6a7d16b1",
+          "file": "01.md"
+        },
+        {
+          "key": "1#8",
+          "en": "— data routing to and from the vehicle's sub-components;",
+          "zh": "— 与车辆子组件之间的数据路由；",
+          "state": "t",
+          "hash": "7d3f87bb",
+          "file": "01.md"
+        },
+        {
+          "key": "1#9",
+          "en": "— error handling (e.g. physical network disconnect).",
+          "zh": "— 错误处理（例如物理网络断开）。",
+          "state": "t",
+          "hash": "1d28804a",
+          "file": "01.md"
+        },
+        {
+          "key": "1#10",
+          "en": "This document specifies the following optional features:",
+          "zh": "本文件规定以下可选功能：",
+          "state": "t",
+          "hash": "d29247a8",
+          "file": "01.md"
+        },
+        {
+          "key": "1#11",
+          "en": "— DoIP entity status monitoring;",
+          "zh": "— DoIP 实体状态监视；",
+          "state": "t",
+          "hash": "3b80fc10",
+          "file": "01.md"
+        },
+        {
+          "key": "1#12",
+          "en": "— transport layer security (TLS);",
+          "zh": "— 传输层安全（TLS）；",
+          "state": "t",
+          "hash": "bb6ab402",
+          "file": "01.md"
+        },
+        {
+          "key": "1#13",
+          "en": "— DoIP entity firewall capabilities.",
+          "zh": "— DoIP 实体防火墙能力。",
+          "state": "t",
+          "hash": "35fe5ffe",
+          "file": "01.md"
+        }
+      ]
+    }
+  ]
+}

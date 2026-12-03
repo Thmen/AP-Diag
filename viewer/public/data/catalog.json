@@ -1,0 +1,16 @@
+{
+  "specs": [
+    {
+      "id": "ISO_14229-1-2020",
+      "short": "ISO 14229-1:2020",
+      "subtitle": "UDS · 应用层",
+      "title": "ISO 14229-1:2020 Road vehicles — Unified diagnostic services (UDS) — Part 1: Application layer"
+    },
+    {
+      "id": "ISO_13400-2-2019",
+      "short": "ISO 13400-2:2019",
+      "subtitle": "DoIP · 传输协议与网络层",
+      "title": "ISO 13400-2:2019 Road vehicles — Diagnostic communication over Internet Protocol (DoIP) — Part 2: Transport protocol and network layer services"
+    }
+  ]
+}

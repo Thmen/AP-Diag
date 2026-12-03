@@ -1,0 +1,27 @@
+{
+  "root": "5",
+  "nodes": [
+    {
+      "id": "5",
+      "num": "5",
+      "title": "Conformance",
+      "titleZh": "一致性",
+      "page": 16,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 16},
+        {
+          "key": "5#1",
+          "en": "This document is based on the conventions discussed in the OSI Service Conventions as specified in ISO/IEC 10731[1] as they apply to diagnostic services.",
+          "zh": "本文件基于 ISO/IEC 10731[1] 中规定的 OSI 服务约定所讨论的约定，这些约定适用于诊断服务。",
+          "state": "t",
+          "hash": "45faa6c2",
+          "file": "05.md"
+        }
+      ]
+    }
+  ]
+}

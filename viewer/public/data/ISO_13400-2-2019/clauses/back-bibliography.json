@@ -1,0 +1,171 @@
+{
+  "root": "back:bibliography",
+  "nodes": [
+    {
+      "id": "back:bibliography",
+      "num": "",
+      "title": "Bibliography",
+      "titleZh": "参考文献",
+      "page": 88,
+      "kind": "back",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 88},
+        {
+          "key": "back:bibliography#1",
+          "en": "[1] ISO/IEC 10731:1994, Information technology — Open Systems Interconnection — Basic Reference Model — Conventions for the definition of OSI services",
+          "zh": "[1] ISO/IEC 10731:1994，信息技术——开放系统互连——基本参考模型——OSI 服务定义的约定",
+          "state": "t",
+          "hash": "6e5df328",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#2",
+          "en": "[2] ISO 13400-4, Road vehicles — Diagnostic communication over Internet Protocol (DoIP) — Part 4: Ethernet-based high-speed data link connector",
+          "zh": "[2] ISO 13400-4，道路车辆——基于互联网协议的诊断通信（DoIP）——第 4 部分：基于以太网的高速数据链路连接器",
+          "state": "t",
+          "hash": "e699a2ac",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#3",
+          "en": "[3] ISO 14229-1, Road vehicles — Unified diagnostic services (UDS) — Part 1: Application layer",
+          "zh": "[3] ISO 14229-1，道路车辆——统一诊断服务（UDS）——第 1 部分：应用层",
+          "state": "t",
+          "hash": "e2a25857",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#4",
+          "en": "[4] ISO 14229-2, Road vehicles — Unified diagnostic services (UDS) — Part 2: Session layer services",
+          "zh": "[4] ISO 14229-2，道路车辆——统一诊断服务（UDS）——第 2 部分：会话层服务",
+          "state": "t",
+          "hash": "002a3192",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#5",
+          "en": "[5] ISO 14229-5, Road vehicles  — Unified diagnostic services (UDS)  — Part  5: Unified diagnostic services on Internet Protocol implementation (UDSonIP)",
+          "zh": "[5] ISO 14229-5，道路车辆——统一诊断服务（UDS）——第 5 部分：基于互联网协议实现的统一诊断服务（UDSonIP）",
+          "state": "t",
+          "hash": "bdb14754",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#6",
+          "en": "[6] ISO 20730-1, Road vehicles — Vehicles roadworthiness interface for electronic Periodical Technical Inspection (ePTI) — Part 1: Communication requirements",
+          "zh": "[6] ISO 20730-1，道路车辆——用于电子定期技术检查（ePTI）的车辆适检性接口——第 1 部分：通信要求",
+          "state": "t",
+          "hash": "109e61a5",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#7",
+          "en": "[7] ISO 22901-1, Road vehicles — Open diagnostic data exchange (ODX) — Part 1: Data model specification",
+          "zh": "[7] ISO 22901-1，道路车辆——开放诊断数据交换（ODX）——第 1 部分：数据模型规范",
+          "state": "t",
+          "hash": "5e9b4d21",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#8",
+          "en": "[8] ISO 27145-1, Road vehicles — Implementation of World-Wide Harmonized On-Board Diagnostics (WWH-OBD) communication requirements — Part 1: General information and use case definition",
+          "zh": "[8] ISO 27145-1，道路车辆——全球统一车载诊断（WWH-OBD）通信要求的实现——第 1 部分：一般信息与用例定义",
+          "state": "t",
+          "hash": "b2490024",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#9",
+          "en": "[9] ISO 27145-3, Road vehicles — Implementation of World-Wide Harmonized On-Board Diagnostics (WWH-OBD) communication requirements — Part 3: Common message dictionary",
+          "zh": "[9] ISO 27145-3，道路车辆——全球统一车载诊断（WWH-OBD）通信要求的实现——第 3 部分：通用消息字典",
+          "state": "t",
+          "hash": "02cb031d",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#10",
+          "en": "[10] IANA Ports Port Numbers, IANA. Available at: http://www.iana.org/assignments/port-numbers (last updated 29 November 2011)",
+          "zh": "[10] IANA 端口号，IANA。见：http://www.iana.org/assignments/port-numbers（最后更新于 2011 年 11 月 29 日）",
+          "state": "t",
+          "hash": "720c97e4",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#11",
+          "en": "[11] IANA Protocols Protocol Numbers, IANA. Available at: http://www.iana.org/assignments/ protocol-numbers (last updated 1 November 2011)",
+          "zh": "[11] IANA 协议号，IANA。见：http://www.iana.org/assignments/protocol-numbers（最后更新于 2011 年 11 月 1 日）",
+          "state": "t",
+          "hash": "54057c49",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#12",
+          "en": "[12] IEEE EUI-48, Guidelines, Guidelines for use of a 48-bit Extended Unique Identifier (EUI-48TM). Available at:http://standards.ieee.org/develop/regauth/tut/eui48.pdf",
+          "zh": "[12] IEEE EUI-48，指南，48 位扩展唯一标识符（EUI-48TM）使用指南。见：http://standards.ieee.org/develop/regauth/tut/eui48.pdf",
+          "state": "t",
+          "hash": "43116ffe",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#13",
+          "en": "[13] IETF RFC 147, The Definition of a Socket",
+          "zh": "[13] IETF RFC 147，套接字的定义",
+          "state": "t",
+          "hash": "aa4731df",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#14",
+          "en": "[14] IETF RFC 3942, Reclassifying Dynamic Host Configuration Protocol version 4 (DHCPv4) Options",
+          "zh": "[14] IETF RFC 3942，重新分类动态主机配置协议第 4 版（DHCPv4）选项",
+          "state": "t",
+          "hash": "992ebd11",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#15",
+          "en": "[15] IETF RFC 4213, Basic Transition Mechanisms for IPv6 Hosts and Routers",
+          "zh": "[15] IETF RFC 4213，IPv6 主机与路由器的基本过渡机制",
+          "state": "t",
+          "hash": "89e9424c",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#16",
+          "en": "[16] IETF RFC 5220, Problem Statement for Default Address Selection in Multi-Prefix Environments: Operational Issues of RFC 3484 Default Rules",
+          "zh": "[16] IETF RFC 5220，多前缀环境中默认地址选择的问题陈述：RFC 3484 默认规则的运行问题",
+          "state": "t",
+          "hash": "bc6f0893",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#17",
+          "en": "[17] IETF RFC 5735, Special Use IPv4 Addresses",
+          "zh": "[17] IETF RFC 5735，特殊用途 IPv4 地址",
+          "state": "t",
+          "hash": "8c7c99b6",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#18",
+          "en": "[18] IETF RFC 6298, Computing TCP’s Retransmission Timer",
+          "zh": "[18] IETF RFC 6298，TCP 重传定时器的计算",
+          "state": "t",
+          "hash": "f36ac351",
+          "file": "99-bibliography.md"
+        },
+        {
+          "key": "back:bibliography#19",
+          "en": "[19] ISO 3779, Road vehicles — Vehicle identification number (VIN) — Content and structure",
+          "zh": "[19] ISO 3779，道路车辆——车辆识别号（VIN）——内容与结构",
+          "state": "t",
+          "hash": "3ccac28f",
+          "file": "99-bibliography.md"
+        }
+      ]
+    }
+  ]
+}

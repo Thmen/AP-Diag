@@ -59,13 +59,16 @@ export class Spec {
   readonly mdBase: string;
   readonly glossary = new Map<string, GlossaryEntry>();
   readonly zh: ZhData | null;
+  /** Translation memory directory of this document (relative to the repository), for reviewer info. */
+  readonly memory: string = "viewer/i18n";
   /** Current reading language; set by the app shell before rendering. */
   lang: Lang = "en";
   private textCache = new Map<string, string>();
 
-  constructor(data: SpecData, zh: ZhData | null = null) {
+  constructor(data: SpecData, zh: ZhData | null = null, memory = "viewer/i18n") {
     this.zh = zh;
     this.data = data;
+    this.memory = memory;
     this.order = data.nodes.map((n) => n.id);
     for (const n of data.nodes) this.byId.set(n.id, n);
     this.roots = data.nodes.filter((n) => !n.parent).map((n) => n.id);
@@ -147,7 +150,7 @@ export class Spec {
   blockMeta(id: string, k: number): BlockMeta {
     const m = this.zh?.blockInfo[id]?.[String(k)];
     if (!m) return { key: `${id}#${k}`, hash: null, file: null, reviewed: "", state: "?" };
-    return { key: `${id}#${k}`, hash: m[0], file: m[1] ? `viewer/i18n/zh/blocks/${m[1]}` : null, reviewed: m[2], state: m[3] };
+    return { key: `${id}#${k}`, hash: m[0], file: m[1] ? `${this.memory}/blocks/${m[1]}` : null, reviewed: m[2], state: m[3] };
   }
 
   enBlockText(id: string, k: number): string {
@@ -373,5 +376,5 @@ export async function loadSpec(base: string): Promise<Spec> {
     terms: strip(index.terms, ["nameZh", "defZh"]),
     pages: pages.pages.map((p) => p.lines.join("\n")),
   };
-  return new Spec(data, hasZh ? zh : null);
+  return new Spec(data, hasZh ? zh : null, index.zh?.memory ?? `viewer/i18n/${index.meta.id}`);
 }

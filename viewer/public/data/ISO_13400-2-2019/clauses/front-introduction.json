@@ -1,0 +1,270 @@
+{
+  "root": "front:introduction",
+  "nodes": [
+    {
+      "id": "front:introduction",
+      "num": "",
+      "title": "Introduction",
+      "titleZh": "引言",
+      "page": 6,
+      "kind": "front",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 6},
+        {
+          "key": "front:introduction#1",
+          "en": "Vehicle diagnostic communication has been developed starting with the introduction of the first legislated emissions-related diagnostics and has evolved over the years, now covering various use cases ranging from emission-related diagnostics to vehicle-manufacturer-specific applications like calibration or electronic component software updates.",
+          "zh": "车辆诊断通信自首批法规规定的排放相关诊断引入起步，历经多年演进，如今已覆盖从排放相关诊断到车辆制造商专用应用（如标定或电子部件软件更新）的各类用例。",
+          "state": "t",
+          "hash": "de3615d4",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#2",
+          "en": "With the introduction of new in-vehicle network communication technologies, the interface between the vehicle's servers and the client DoIP entity has been adapted several times to address the specific characteristics of each new network communication technology requiring optimized data link layer definitions and transport protocol developments in order to make the new in-vehicle networks usable for diagnostic communication.",
+          "zh": "随着新的车内网络通信技术引入，车辆服务器与客户端 DoIP 实体之间的接口已多次调整，以适应每种新网络通信技术的具体特性；这些技术需要优化的数据链路层定义和传输协议开发，才能使新的车内网络可用于诊断通信。",
+          "state": "t",
+          "hash": "f26e2ba8",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#3",
+          "en": "With increasing memory size of servers, the demand to update this increasing amount of software and an increasing number of functions provided by these control units, technology of the connecting network and buses has been driven to a level of complexity and speed similar to computer networks. Various applications (x-by-wire, infotainment) require high band-width and real-time networks (like FlexRay, MOST), which cannot be adapted to provide the direct interface to a vehicle. This requires gateways to route and convert messages between the in-vehicle networks and the vehicle interface to client DoIP entity.",
+          "zh": "随着服务器存储容量不断增大、对更新日益增多的软件和这些控制单元所提供的更多功能的需求上升，连接网络与总线的技术在复杂度和速度上已被推向与计算机网络相当的水平。各类应用（线控、信息娱乐）要求高带宽和实时网络（如 FlexRay、MOST），而这些网络无法改造成直接提供车辆接口。因此需要通过网关在车内网络与面向客户端 DoIP 实体的车辆接口之间路由并转换消息。",
+          "state": "t",
+          "hash": "28106587",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#4",
+          "en": "All parts of ISO 13400 are applicable to vehicle diagnostic systems implemented on an IP communication network.",
+          "zh": "ISO 13400 的所有部分均适用于在 IP 通信网络上实现的车辆诊断系统。",
+          "state": "t",
+          "hash": "b2b2f0cb",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#5",
+          "en": "The ISO 13400 series has been established in order to define common requirements for vehicle diagnostic systems implemented on an IP communication link.",
+          "zh": "制定 ISO 13400 系列是为了规定在 IP 通信链路上实现的车辆诊断系统的通用要求。",
+          "state": "t",
+          "hash": "7bc4e09f",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#6",
+          "en": "Although primarily intended for diagnostic systems, ISO 13400 has been developed to also meet requirements from other IP-based systems needing a transport protocol and network layer services.",
+          "zh": "尽管主要面向诊断系统，ISO 13400 在制定时也旨在满足其他需要传输协议和网络层服务的基于 IP 的系统所提出的要求。",
+          "state": "t",
+          "hash": "23dc35f8",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#7",
+          "en": "The intent of the ISO 13400 series is to describe a standardized vehicle interface which",
+          "zh": "ISO 13400 系列旨在描述一种标准化的车辆接口，该接口：",
+          "state": "t",
+          "hash": "c5a5e0eb",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#8",
+          "en": "— separates in-vehicle network technology from the client DoIP entity vehicle interface requirements to allow for a long-term stable external vehicle communication interface,",
+          "zh": "— 将车内网络技术与客户端 DoIP 实体的车辆接口要求分离，从而提供长期稳定的车外通信接口；",
+          "state": "t",
+          "hash": "83bc7f3b",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#9",
+          "en": "utilizes existing industry standards to define a long-term stable state-of-the-art communication standard usable for legislated diagnostic communication as well as for manufacturer-specific use cases,",
+          "zh": "利用现有行业标准，定义一种长期稳定、先进且既可用于法规规定诊断通信、也可用于制造商专用用例的通信标准；",
+          "state": "t",
+          "hash": "ebd1ced5",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#10",
+          "en": "— can easily be adapted to new physical and data link layers, including wired and wireless connections, by using existing adaptation layers, and",
+          "zh": "— 通过使用现有的适配层，能够方便地适配新的物理层与数据链路层，包括有线和无线连接；以及",
+          "state": "t",
+          "hash": "141e753e",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#11",
+          "en": "— allows connections of vehicle-internal and vehicle-external DoIP entities.",
+          "zh": "— 允许车内和车外的 DoIP 实体进行连接。",
+          "state": "t",
+          "hash": "7e6fe0e9",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#12",
+          "en": "To achieve this, it is based on the Open Systems Interconnection (OSI) Basic Reference Model specified in ISO/IEC 7498-1 and ISO/IEC 10731[1], which structures communication systems into seven layers.",
+          "zh": "为实现上述目标，本文件基于 ISO/IEC 7498-1 和 ISO/IEC 10731[1] 规定的开放系统互连（OSI）基本参考模型，该模型将通信系统划分为七层。",
+          "state": "t",
+          "hash": "360c6400",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#13",
+          "en": "Figure 1 illustrates an overview of communication frameworks beyond the scope of this document including related standards:",
+          "zh": "<a class=\"xref\" data-ref=\"figure:1\">图 1</a> 给出了超出本文件范围的通信框架概览，其中包括相关标准：",
+          "state": "t",
+          "hash": "e28d0336",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#14",
+          "en": "— Vehicle diagnostic communication framework, which is composed of ISO 14229-1[3], ISO 14229-2[4], and ISO 14229-5[5].",
+          "zh": "— 车辆诊断通信框架，由 ISO 14229-1[3]、ISO 14229-2[4] 和 ISO 14229-5[5] 组成。",
+          "state": "t",
+          "hash": "2947fdd3",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#15",
+          "en": "— Presentation layer standards, for example vehicle manufacturer- (VM-) specific or ISO 22901 ODX[6].",
+          "zh": "— 表示层标准，例如车辆制造商（VM）专用的标准或 ISO 22901 ODX[6]。",
+          "state": "t",
+          "hash": "9706b70d",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#16",
+          "en": "— OSI lower layers framework, which is composed of ISO 13400-3 and ISO 13400-4[2].",
+          "zh": "— OSI 底层框架，由 ISO 13400-3 和 ISO 13400-4[2] 组成。",
+          "state": "t",
+          "hash": "714ac4c5",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#17",
+          "en": "The ISO 13400 series and ISO 14229-5[5] are based on the conventions specified in the OSI Service Conventions (ISO/IEC 10731)[1] as they apply for all layers and the diagnostic services.",
+          "zh": "ISO 13400 系列和 ISO 14229-5[5] 基于 OSI 服务约定（ISO/IEC 10731）[1] 中规定的、适用于所有层和诊断服务的约定。",
+          "state": "t",
+          "hash": "c0f9bc51",
+          "file": "00-front-introduction.md"
+        },
+        {"page": 7},
+        {
+          "key": "front:introduction#19",
+          "en": [
+            "![](./images/c00_a70b23a06f82780b442d09704ce3564dd5c523584e3b842043a92be05c55dcfb.jpg)  ",
+            "<p class=\"caption\" id=\"fig-1\">Figure 1 — DoIP document reference according to OSI model</p>",
+            "Figure 2 illustrates vehicle network architecture schematics from a functional viewpoint."
+          ]
+        },
+        {"page": 8},
+        {
+          "key": "front:introduction#21",
+          "en": [
+            "![](./images/c00_b51062de5193b4643860e98f87f56e8e056468c6ccc4d55380cce6c25d76d8bf.jpg)  ",
+            "<p class=\"caption\" id=\"fig-2\">Figure 2 — Vehicle network architecture schematics (functional view)</p>"
+          ]
+        },
+        {
+          "key": "front:introduction#22",
+          "en": "This protocol standard is implemented by one or more DoIP entities, depending on the vehicle’s network architecture. Figure 2 illustrates a client 1 (external client), which is connected to the DoIP edge node and a client 2 (internal client) in the vehicle's internal network. If not stated otherwise, the DoIP client entities are assumed to behave the same regardless to which network they are connected.",
+          "zh": "本协议标准由一个或多个 DoIP 实体实现，具体取决于车辆的网络架构。<a class=\"xref\" data-ref=\"figure:2\">图 2</a> 给出了连接到 DoIP 边缘节点的客户端 1（外部客户端）以及车辆内部网络中的客户端 2（内部客户端）。除另有说明外，假定 DoIP 客户端实体无论连接到哪个网络，其行为都相同。",
+          "state": "t",
+          "hash": "79900d13",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#23",
+          "en": "If necessary, this document distinguishes between an “internal client” and “external client” to apply a requirement or statement.",
+          "zh": "必要时，本文件区分“内部客户端”和“外部客户端”，以便对某项要求或陈述作出限定。",
+          "state": "t",
+          "hash": "73c019af",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#24",
+          "en": "In this document, the requirements are assigned a unique number of the form \"X.DoIP-yyy\", allowing for easier requirement tracking and reference.",
+          "zh": "在本文件中，各项要求均被赋予形如 \"X.DoIP-yyy\" 的唯一编号，便于需求跟踪与引用。",
+          "state": "t",
+          "hash": "9d7e8c2a",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#25",
+          "en": "— X = OSI layer number; and",
+          "zh": "— X = OSI 层号；以及",
+          "state": "t",
+          "hash": "311a83a0",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#26",
+          "en": "— DoIP-yyy = requirement number; and",
+          "zh": "— DoIP-yyy = 需求编号；以及",
+          "state": "t",
+          "hash": "2379bbc8",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#27",
+          "en": "— xL = x = OSI layer abbrevation[8 = APP, 7 = AL, 6 = PL, 5 = SL, 4 = TL, 3 = NL, 2 = DLL, 1 = PHY, 0 = SPP].",
+          "zh": "— xL = x 为 OSI 层缩写[8 = APP，7 = AL，6 = PL，5 = SL，4 = TL，3 = NL，2 = DLL，1 = PHY，0 = SPP]。",
+          "state": "t",
+          "hash": "ee552f93",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#28",
+          "en": "NOTE Requirements in this document are not numbered sequentially because the order of individual requirements changed during document development.",
+          "zh": "注：本文件中的要求并非顺序编号，因为文件制定过程中各条要求的顺序发生过变化。",
+          "state": "t",
+          "hash": "944c7efc",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#29",
+          "en": "Requirements formulated as “The vehicle shall implement …” imply that this is a requirement for all DoIP entities to implement the required functionality if not explicitly stated otherwise. If multiple DoIP entities are present on a vehicle network, implementation details may differ slightly for each DoIP entity (e.g. for identification purposes), so that the client DoIP entity is able to identify the individual DoIP gateways that support this protocol standard.",
+          "zh": "以“车辆应实现……”形式表述的要求，意味着除非另有明确说明，所有 DoIP 实体都应实现所要求的功能。若车辆网络上存在多个 DoIP 实体，各 DoIP 实体的实现细节可能略有差异（例如用于识别目的），从而使客户端 DoIP 实体能够识别出支持本协议标准的各个 DoIP 网关。",
+          "state": "t",
+          "hash": "e157cc13",
+          "file": "00-front-introduction.md"
+        },
+        {"page": 9},
+        {
+          "key": "front:introduction#31",
+          "en": "Where reference is made to RFC documents, note that the forms “shall/shall not” are used to express requirements in these documents.",
+          "zh": "凡引用 RFC 文件之处，请注意这些文件使用 “shall/shall not” 形式表述要求。",
+          "state": "t",
+          "hash": "f5dd9ee4",
+          "file": "00-front-introduction.md"
+        },
+        {"page": 11},
+        {
+          "key": "front:introduction#33",
+          "en": "**Road vehicles — Diagnostic communication over Internet Protocol (DoIP) —**",
+          "zh": "**道路车辆——基于互联网协议的诊断通信（DoIP）——**",
+          "state": "t",
+          "hash": "24866a6b",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#34",
+          "en": "Part 2:",
+          "zh": "第 2 部分：",
+          "state": "t",
+          "hash": "82a2c351",
+          "file": "00-front-introduction.md"
+        },
+        {
+          "key": "front:introduction#35",
+          "en": "**Transport protocol and network layer services**",
+          "zh": "**传输协议与网络层服务**",
+          "state": "t",
+          "hash": "16d1e23e",
+          "file": "00-front-introduction.md"
+        }
+      ]
+    }
+  ]
+}

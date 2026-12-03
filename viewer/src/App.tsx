@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { loadSpec, textKey, type Spec } from "./data";
-import { useRoute } from "./route";
+import { specFromHash, useRoute } from "./route";
 import { SpecSearch } from "./search";
-import type { HexMode, Lang, Route, TextAnchor } from "./types";
+import type { CatalogEntry, HexMode, Lang, Route, TextAnchor } from "./types";
 import { SidePanel } from "./components/SidePanel";
 import { Reader } from "./components/Reader";
 import { PdfPane } from "./components/PdfPane";
@@ -12,8 +12,7 @@ import { AnnProvider, type Annotation } from "./annotations";
 import { VisitStats } from "./components/VisitStats";
 import { reportVisit } from "./visits";
 
-const DATA_URL = "/data/ISO_14229-1-2020";
-const DATASET = DATA_URL.split("/").pop()!;
+const DEFAULT_SPEC = "ISO_14229-1-2020";
 const FALLBACK: Route = { view: "node", id: "1" };
 const MIN_MAIN = 520;
 const SIDE_MIN = 220;
@@ -34,23 +33,49 @@ function usePersisted<T>(key: string, init: T): [T, (v: T) => void] {
 }
 
 export default function App() {
+  const [catalog, setCatalog] = useState<CatalogEntry[] | null>(null);
+  const [specId, setSpecId] = useState(() => specFromHash(location.hash, DEFAULT_SPEC));
   const [spec, setSpec] = useState<Spec | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
-    loadSpec(DATA_URL).then(setSpec, (e) => setErr(String(e)));
+    fetch("/data/catalog.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d: { specs: CatalogEntry[] }) => setCatalog(d.specs), () => setCatalog([]));
   }, []);
+  useEffect(() => {
+    const on = () => setSpecId(specFromHash(location.hash, DEFAULT_SPEC));
+    addEventListener("hashchange", on);
+    return () => removeEventListener("hashchange", on);
+  }, []);
+  useEffect(() => {
+    let cancel = false;
+    setErr(null);
+    loadSpec(`/data/${specId}`).then(
+      (s) => {
+        if (!cancel) setSpec(s);
+      },
+      (e) => {
+        if (!cancel) setErr(String(e));
+      },
+    );
+    return () => {
+      cancel = true;
+    };
+  }, [specId]);
   if (err) return <div className="error pad">{err}（请先运行 pnpm index 生成数据）</div>;
-  if (!spec) return <div className="muted pad">正在加载规范索引…</div>;
+  if (!spec || spec.data.meta.id !== specId) return <div className="muted pad">正在加载规范索引…</div>;
   return (
-    <AnnProvider dataset={DATASET}>
-      <Viewer spec={spec} />
+    <AnnProvider dataset={specId}>
+      <Viewer spec={spec} specId={specId} catalog={catalog ?? []} />
     </AnnProvider>
   );
 }
 
-function Viewer({ spec }: { spec: Spec }) {
+function Viewer({ spec, specId, catalog }: { spec: Spec; specId: string; catalog: CatalogEntry[] }) {
   const search = useMemo(() => new SpecSearch(spec), [spec]);
-  const [route, go] = useRoute(FALLBACK);
+  const [route, go] = useRoute(specId, FALLBACK);
+  const entry = catalog.find((c) => c.id === specId);
+  const uds = spec.data.services.length > 0;
   const [mode, setMode] = usePersisted<HexMode>("viewer.hex", "0x");
   const [langPref, setLang] = usePersisted<Lang>("viewer.lang", "en");
   const lang: Lang = spec.zh ? langPref : "en";
@@ -148,6 +173,9 @@ function Viewer({ spec }: { spec: Spec }) {
   );
 
   const st = spec.data.meta.stats;
+  useEffect(() => {
+    document.title = spec.data.meta.short;
+  }, [spec]);
   const visitUrl = `${location.pathname}${location.search}${location.hash}` || "/";
   useEffect(() => {
     reportVisit(visitUrl);
@@ -156,8 +184,28 @@ function Viewer({ spec }: { spec: Spec }) {
     <div className="app" style={{ gridTemplateColumns: `${sideCol}px 4px minmax(0, 1fr) ${showPdf ? `4px ${pdfCol}px` : ""}` }}>
       <header className="top">
         <div className="brand">
-          <b>{spec.data.meta.short}</b>
-          <span className="muted"> UDS: Application layer</span>
+          {catalog.length > 1 ? (
+            <select
+              className="spec-pick"
+              value={specId}
+              title={entry?.title ?? spec.data.meta.title}
+              aria-label="选择规范"
+              onChange={(e) => {
+                const id = e.target.value;
+                const h = `#/s/${encodeURIComponent(id)}/n/1`;
+                if (location.hash !== h) location.hash = h;
+              }}
+            >
+              {catalog.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.short}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <b>{spec.data.meta.short}</b>
+          )}
+          <span className="muted"> {entry?.subtitle ?? spec.data.meta.subtitle ?? ""}</span>
         </div>
         <button className="search-btn" title="搜索或跳转" aria-label="搜索或跳转" onClick={() => setPalette(q)}>
           <svg className="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -189,9 +237,11 @@ function Viewer({ spec }: { spec: Spec }) {
             ))}
           </div>
         )}
-        <button className={`tool${route.view === "matrix" ? " on" : ""}`} onClick={() => go(route.view === "matrix" ? { view: "node", id: lastNodeId.current } : { view: "matrix" })}>
-          服务×NRC 矩阵
-        </button>
+        {uds && (
+          <button className={`tool${route.view === "matrix" ? " on" : ""}`} onClick={() => go(route.view === "matrix" ? { view: "node", id: lastNodeId.current } : { view: "matrix" })}>
+            服务×NRC 矩阵
+          </button>
+        )}
         <button className={`tool${showPdf ? " on" : ""}`} onClick={() => setShowPdf(!showPdf)}>
           PDF 原文
         </button>
@@ -210,14 +260,14 @@ function Viewer({ spec }: { spec: Spec }) {
       />
       <Splitter value={sideCol} sign={1} min={SIDE_MIN} max={560} onChange={setSideW} />
       <main className="main">
-        {route.view === "matrix" ? (
+        {uds && route.view === "matrix" ? (
           <Matrix spec={spec} mode={mode} onOpen={open} />
         ) : (
           <Reader
             spec={spec}
             targetId={nodeId}
             nav={route}
-            anchor={route.anchor}
+            anchor={route.view === "node" ? route.anchor : undefined}
             terms={terms}
             mode={mode}
             lang={lang}

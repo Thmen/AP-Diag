@@ -83,7 +83,21 @@ button {
   border-bottom: 1px solid var(--line);
 }
 .brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   white-space: nowrap;
+  min-width: 0;
+}
+.spec-pick {
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 8px;
+  max-width: 220px;
 }
 .search-btn {
   flex: 1;

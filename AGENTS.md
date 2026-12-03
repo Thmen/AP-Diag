@@ -40,6 +40,7 @@ AP-DM/
 │   │   │   └── images/                # 本地解压；gitignore
 │   │   ├── AUTOSAR_CP_SWS_DiagnosticCommunicationManager_R25-11/
 │   │   ├── ISO_14229-1-2020/          # 文件名含空格的 PDF 转换时用无空格 stem
+│   │   ├── ISO_13400-2-2019/          # DoIP；同上，stem 与数据集 id 一致
 │   │   └── _audit/                    # Markdown 审计快照（可选证据）
 │   └── analysis/                      # 人工/半自动分析报告（主要交付物）
 │       ├── AUTOSAR_AP_DM_*.md         # 演进 / 五大方向 / SOVD
@@ -47,8 +48,9 @@ AP-DM/
 │       ├── evolution_summary.md|.json # 脚本自动生成，可覆盖
 │       └── canvases/                  # Cursor Canvas 可视化（若有）
 ├── canvas-preview/                    # 浏览器预览 .canvas.tsx（Vite；cursor-canvas-web shim）
-├── viewer/                            # 本地规范阅读器（Vite + React + pdf.js；当前为 ISO 14229-1）
+├── viewer/                            # 本地规范阅读器（Vite + React + pdf.js；ISO 14229-1 与 ISO 13400-2）
 │   ├── public/data/<stem>/            # 中英同源阅读数据集（index / pages / clauses/*.json；脚本生成，进 Git）
+│   ├── i18n/<stem>/                   # 中文翻译记忆库（每份规范一份：titles/captions/terms/nrcs + blocks/；进 Git）
 │   ├── server/annotations.ts          # 批注 REST 服务（Vite 中间件；node:sqlite；令牌鉴权 + 限流）
 │   └── data/                          # 批注库 annotations.sqlite* 与 annotation-token.txt（运行时生成；gitignore，勿提交）
 ├── scripts/                           # 唯一 Python 项目根（勿在仓库顶层再建 .venv）
@@ -63,7 +65,7 @@ AP-DM/
 │   ├── markdown_image_bundles.py      # 图片打包/解压共享逻辑
 │   ├── analyze_dm_evolution.py        # 跨版本需求/关键词统计（仅 AP SWS Diagnostics）
 │   ├── iso_viewer_dataset.py          # viewer 数据集格式与读写（两个 build 脚本共用）
-│   ├── build_iso_viewer_index.py      # PDF 书签 + Markdown → 数据集英文字段（随后自动合入中文）
+│   ├── build_iso_viewer_index.py      # PDF 书签 + Markdown → 数据集；参数为文档 id（默认 14229，可传 ISO_13400-2-2019）
 │   └── build_iso_viewer_i18n.py       # 中文翻译记忆库 → 数据集中文字段
 ```
 
@@ -201,17 +203,19 @@ pnpm dev
 ### F. 规范阅读器（viewer/）
 
 ```powershell
-# PDF 或 Markdown 变化后重建数据集（自动合入中文译文）
+# PDF 或 Markdown 变化后重建数据集（两份规范各自动合入 viewer/i18n/<id>/ 的中文译文）
 uv run --project scripts scripts/build_iso_viewer_index.py
+uv run --project scripts scripts/build_iso_viewer_index.py ISO_13400-2-2019
 cd viewer
 npx --yes pnpm@10 install   # 本机无全局 pnpm 时
 npx --yes pnpm@10 dev       # http://localhost:5180
 ```
 
-- 目录以 PDF 书签为准，正文来自 MinerU Markdown；开发服务器把 `autosar/dm/**` 映射为 `/spec/**`，不复制 PDF。
+- 顶栏切换规范。数据集在 `viewer/public/data/<stem>/`，清单是 `catalog.json`。链接形如 `#/s/ISO_13400-2-2019/n/6.2`；没有 `/s/` 的旧链接仍打开 14229。
+- 目录以 PDF 书签为准，正文来自 MinerU Markdown；开发服务器把 `autosar/dm/**` 映射为 `/spec/**`，不复制 PDF。服务卡片和 NRC 矩阵只在抽到 UDS 服务的文档上出现。
 - ISO 为授权副本：阅读器只在本机或受控局域网运行（`pnpm dev` / `pnpm serve`），**不得暴露公网**。页面本身不做访问控制，仅批注接口要求令牌。
 - 批注：悬停段落点 `✎`；数据在 `viewer/data/annotations.sqlite`（含来源 IP 与审计流水），令牌在 `viewer/data/annotation-token.txt` 或环境变量 `ANNOTATION_TOKEN`。同一库的 `visits` 表记页面访问：页脚显示次数，来源 IP 与具体网址要令牌。这些都是运行时数据，禁止提交、禁止写进分析文档。批注锚定条目键 `节#块序号`，重生成数据集后需留意其漂移。详见 `viewer/README.md`“批注”。
-- 中文译文：人工维护 `viewer/i18n/zh/`（标题/表图句式、术语、NRC、正文块），`uv run --project scripts scripts/build_iso_viewer_i18n.py build` 把译文写进数据集的中文字段（与英文同记录）。禁止机翻；术语与已有 `analysis/UDS_0x29/` 摘译保持一致。
+- 中文译文：人工维护 `viewer/i18n/<规范 id>/`（每份规范一个翻译记忆库：标题/表图句式、术语、正文块），`uv run --project scripts scripts/build_iso_viewer_i18n.py --spec <规范 id> build` 把译文写进 `viewer/public/data/<规范 id>/` 的中文字段（与英文同记录）。两份规范（`ISO_14229-1-2020`、`ISO_13400-2-2019`）均已覆盖。禁止机翻；术语与已有 `analysis/UDS_0x29/` 摘译保持一致。
 - 细节与已知限制见 `viewer/README.md`。
 
 ## 领域术语（写作时保持一致）

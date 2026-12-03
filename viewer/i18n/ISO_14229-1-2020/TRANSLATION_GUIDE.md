@@ -1,14 +1,16 @@
 # ISO 14229-1:2020 中文译文维护规范（viewer）
 
-本目录是 `viewer` 阅读器的中文翻译记忆库，`build` 把译文写进数据集 `viewer/public/data/ISO_14229-1-2020/` 的中文字段（与英文同记录）。
+本目录是 `viewer` 阅读器为 ISO 14229-1:2020 维护的中文翻译记忆库，`build` 把译文写进数据集 `viewer/public/data/ISO_14229-1-2020/` 的中文字段（与英文同记录）。
 **禁止机翻**：逐段人工翻译，准确表述英文原文信息；不增删技术内容。
+
+> 每份规范一个记忆库：`viewer/i18n/<规范 id>/`（另一位是 `ISO_13400-2-2019` DoIP）。块键（如 `10.2#3`）在不同规范间会重复且含义不同，不要跨目录复用条目。本文件的约定对两份规范都适用，命令行加 `--spec <规范 id>` 指向目标规范。
 
 ## 工作流
 
 ```powershell
 # 1. 导出待译原文（只读参考，gitignore）
-uv run --project scripts scripts/build_iso_viewer_i18n.py export 10.4        # → viewer/i18n/zh/_src/10.4.md
-# 2. 在 viewer/i18n/zh/blocks/<章节>.md 写译文
+uv run --project scripts scripts/build_iso_viewer_i18n.py export 10.4        # → viewer/i18n/ISO_14229-1-2020/_src/10.4.md
+# 2. 在 viewer/i18n/ISO_14229-1-2020/blocks/<章节>.md 写译文
 # 3. 校验
 uv run --project scripts scripts/build_iso_viewer_i18n.py build
 ```

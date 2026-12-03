@@ -21,18 +21,20 @@ export function SidePanel({ spec, mode, activeId, onOpen, onAnnotation }: Props)
   const ann = useAnnotations();
   const [tab, setTab] = useState<Tab>("toc");
   const [filter, setFilter] = useState("");
+  const tabs = useMemo(() => {
+    const t: [Tab, string][] = [["toc", "目录"]];
+    if (spec.data.services.length) t.push(["services", "服务"]);
+    if (spec.data.nrcs.length) t.push(["nrc", "NRC"]);
+    t.push(["captions", "表 / 图"], ["notes", "批注"]);
+    return t;
+  }, [spec]);
+  useEffect(() => {
+    if (!tabs.some(([k]) => k === tab)) setTab("toc");
+  }, [tabs, tab]);
   return (
     <aside className="side">
       <nav className="tabs">
-        {(
-          [
-            ["toc", "目录"],
-            ["services", "服务"],
-            ["nrc", "NRC"],
-            ["captions", "表 / 图"],
-            ["notes", "批注"],
-          ] as [Tab, string][]
-        ).map(([k, label]) => (
+        {tabs.map(([k, label]) => (
           <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
             {label}
             {k === "notes" && ann.openCount > 0 && <span className="tab-n">{ann.openCount}</span>}

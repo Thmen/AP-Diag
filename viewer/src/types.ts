@@ -84,6 +84,8 @@ export interface SpecData {
     id: string;
     title: string;
     short: string;
+    /** Short label under the document name, e.g. "DoIP · 传输协议与网络层". */
+    subtitle?: string;
     pdf: string;
     markdown: string;
     pageCount: number;
@@ -116,7 +118,7 @@ export interface ZhData {
   terms: Record<string, { name: string; def: string }>;
   nrcs: Record<string, string>;
   blocks: Record<string, Record<string, string>>; // node → block index → Chinese Markdown
-  /** node → block index → [source hash, translation-memory file under viewer/i18n/zh/blocks/, reviewed tag, state t|s|u|x] */
+  /** node → block index → [source hash, translation-memory file under viewer/i18n/<spec>/blocks/, reviewed tag, state t|s|u|x] */
   blockInfo: Record<string, Record<string, [string, string | null, string, BlockMeta["state"]]>>;
   stats: Record<string, number>;
 }
@@ -161,6 +163,14 @@ export interface BlockMeta {
   file: string | null;
   reviewed: string;
   state: "t" | "s" | "u" | "x" | "?";
+}
+
+/** One entry of viewer/public/data/catalog.json. */
+export interface CatalogEntry {
+  id: string;
+  short: string;
+  subtitle: string;
+  title: string;
 }
 
 export type Route =

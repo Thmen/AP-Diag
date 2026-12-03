@@ -1,8 +1,9 @@
-"""Merge the Chinese translation into the ISO 14229-1 viewer dataset (viewer/public/data/<stem>/).
+"""Merge the Chinese translation into a viewer dataset (viewer/public/data/<stem>/).
 
 The Chinese fields are written next to the English ones in the same records (layout in iso_viewer_dataset.py).
+Every document has its own translation memory in viewer/i18n/<stem>/, so the same key ("10.2#3") can mean
+different text in different specs:
 
-Translation memory (hand-written, committed) lives in viewer/i18n/zh/:
   titles.tsv     generalized clause title => 中文模板
   captions.tsv   generalized table/figure title => 中文模板
   terms.tsv      term => 中文名 => 中文定义
@@ -18,8 +19,10 @@ Block keys/hashes come from the English fields of the dataset, so a re-generated
 
 Usage:
   uv run --project scripts scripts/build_iso_viewer_i18n.py keys              # write missing title/caption keys
-  uv run --project scripts scripts/build_iso_viewer_i18n.py export 8 10.2     # source blocks → viewer/i18n/zh/_src/
+  uv run --project scripts scripts/build_iso_viewer_i18n.py export 8 10.2     # source blocks → viewer/i18n/<stem>/_src/
   uv run --project scripts scripts/build_iso_viewer_i18n.py build             # → Chinese fields in viewer/public/data/<stem>/
+
+All subcommands take --spec <id> (default ISO_14229-1-2020) to pick the document and its translation memory.
 """
 
 from __future__ import annotations
@@ -32,7 +35,20 @@ from pathlib import Path
 
 from iso_viewer_dataset import DEFAULT_DIR, REPO, Dataset, decode_block, to_lines
 
-TM = REPO / "viewer/i18n/zh"
+I18N_ROOT = REPO / "viewer/i18n"
+DEFAULT_SPEC = DEFAULT_DIR.name  # ISO_14229-1-2020
+
+# Set by set_spec(): the translation memory of the document being built and its dataset directory.
+TM = I18N_ROOT / DEFAULT_SPEC
+DATASET = DEFAULT_DIR
+
+
+def set_spec(spec: str) -> None:
+    """Point the module at one document: viewer/i18n/<spec>/ ↔ viewer/public/data/<spec>/."""
+    global TM, DATASET
+    TM = I18N_ROOT / spec
+    DATASET = REPO / "viewer/public/data" / spec
+
 
 SUB16 = "\u2081\u2086"
 XREF_A_RE = re.compile(r'<a class="xref" data-ref="[^"]*">(.*?)</a>')
@@ -75,15 +91,19 @@ def subtree(nodes: dict, nid: str) -> list[str]:
 
 
 def generalize(title: str, services: list[str]) -> tuple[str, list[tuple[str, str]]]:
-    """Return (key, values) where values are (token, original) in order of appearance."""
-    pattern = re.compile(
-        r"(?P<XX>\([0-9A-F]{2,8}" + SUB16 + r"\))|(?P<N>#\s?\d+)|\b(?P<SVC>"
-        + "|".join(sorted(services, key=len, reverse=True)) + r")\b"
-    )
+    """Return (key, values) where values are (token, original) in order of appearance.
+
+    A document without services (e.g. DoIP) gets no <SVC> token at all, so the alternative is
+    dropped from the pattern instead of matching an empty string everywhere.
+    """
+    alts = [r"(?P<XX>\([0-9A-F]{2,8}" + SUB16 + r"\))", r"(?P<N>#\s?\d+)"]
+    if services:
+        alts.append(r"\b(?P<SVC>" + "|".join(sorted(services, key=len, reverse=True)) + r")\b")
+    pattern = re.compile("|".join(alts))
     values: list[tuple[str, str]] = []
 
     def rep(m: re.Match) -> str:
-        tok = "XX" if m.group("XX") else "N" if m.group("N") else "SVC"
+        tok = m.lastgroup or "SVC"
         values.append((tok, m.group(0)))
         return {"XX": "(XX)", "N": "#N", "SVC": "<SVC>"}[tok]
 
@@ -178,9 +198,9 @@ def read_block_tm(duplicates: list[str] | None = None) -> dict[str, tuple[str, s
 # --------------------------------------------------------------------------- commands
 
 
-def load_index(directory: Path = DEFAULT_DIR) -> dict:
+def load_index(directory: Path | None = None) -> dict:
     """English view of the dataset: nodes carry their source blocks ("src") and joined Markdown ("md")."""
-    ds = Dataset.read(directory)
+    ds = Dataset.read(directory or DATASET)
     nodes = []
     for n in ds.nodes:
         src = [decode_block(b) for b in n["blocks"]]
@@ -260,7 +280,8 @@ def cmd_build(_args) -> int:
     return build()
 
 
-def build(directory: Path = DEFAULT_DIR) -> int:
+def build(directory: Path | None = None) -> int:
+    directory = directory or DATASET
     d = load_index(directory)
     ds: Dataset = d["dataset"]
     ds.strip_zh()
@@ -410,6 +431,7 @@ def cmd_stamp(_args) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--spec", default=DEFAULT_SPEC, help="document id (dataset and translation memory); default ISO_14229-1-2020")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("keys").set_defaults(fn=cmd_keys)
     p = sub.add_parser("export")
@@ -418,6 +440,7 @@ def main(argv=None) -> int:
     sub.add_parser("build").set_defaults(fn=cmd_build)
     sub.add_parser("stamp").set_defaults(fn=cmd_stamp)
     args = ap.parse_args(argv)
+    set_spec(args.spec)
     return args.fn(args)
 
 

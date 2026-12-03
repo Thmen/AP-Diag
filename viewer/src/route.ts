@@ -1,8 +1,23 @@
 import { useEffect, useState } from "react";
 import type { Route } from "./types";
 
+/** `#/s/<dataset>/n/…` carries the document; a bare `#/n/…` is the original ISO 14229-1 links. */
+const SPEC_RE = /^#\/s\/([^/]+)(.*)$/;
+
+export function specFromHash(hash: string, fallback: string): string {
+  const m = SPEC_RE.exec(hash);
+  return m ? decodeURIComponent(m[1]) : fallback;
+}
+
+function routeBody(hash: string): string {
+  const m = SPEC_RE.exec(hash);
+  if (!m) return hash;
+  const rest = m[2].replace(/^\//, "");
+  return rest ? `#/${rest}` : "#";
+}
+
 export function parseHash(hash: string): Route | null {
-  const h = hash.replace(/^#\/?/, "");
+  const h = routeBody(hash).replace(/^#\/?/, "");
   if (h === "matrix") return { view: "matrix" };
   const m = /^n\/([^?]+)(?:\?(.*))?$/.exec(h);
   if (!m) return null;
@@ -15,29 +30,33 @@ export function parseHash(hash: string): Route | null {
   };
 }
 
-export function routeHash(r: Route): string {
-  if (r.view === "matrix") return "#/matrix";
+export function routeHash(r: Route, specId: string): string {
+  const prefix = `#/s/${encodeURIComponent(specId)}`;
+  if (r.view === "matrix") return `${prefix}/matrix`;
   const p = new URLSearchParams();
   if (r.anchor) p.set("a", r.anchor);
   if (r.q) p.set("q", r.q);
   const qs = p.toString();
-  return `#/n/${encodeURIComponent(r.id)}${qs ? "?" + qs : ""}`;
+  return `${prefix}/n/${encodeURIComponent(r.id)}${qs ? "?" + qs : ""}`;
 }
 
-export function useRoute(fallback: Route): [Route, (r: Route) => void] {
+export function useRoute(specId: string, fallback: Route): [Route, (r: Route) => void] {
   const [route, setRoute] = useState<Route>(() => parseHash(location.hash) ?? fallback);
+  useEffect(() => {
+    setRoute(parseHash(location.hash) ?? fallback);
+  }, [specId, fallback]);
   useEffect(() => {
     const on = () =>
       setRoute((prev) => {
         const next = parseHash(location.hash) ?? fallback;
-        return routeHash(next) === routeHash(prev) ? prev : next;
+        return routeHash(next, specId) === routeHash(prev, specId) ? prev : next;
       });
     addEventListener("hashchange", on);
     return () => removeEventListener("hashchange", on);
-  }, [fallback]);
+  }, [fallback, specId]);
   // Update the route in the same render as the caller's other state (hashchange arrives a task later).
   const go = (r: Route) => {
-    const h = routeHash(r);
+    const h = routeHash(r, specId);
     setRoute({ ...r });
     if (h !== location.hash) location.hash = h;
   };

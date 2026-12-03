@@ -380,7 +380,9 @@ export function Reader(props: Props) {
         </>
       )}
       {note && <AnnPanel key={note.target.key} top={note.top} target={note.target} onClose={() => setNote(null)} />}
-      {keyInfo && <KeyPanel top={keyInfo.top} meta={keyInfo.meta} onClose={() => setKeyInfo(null)} />}
+      {keyInfo && (
+        <KeyPanel top={keyInfo.top} meta={keyInfo.meta} memory={spec.memory} onClose={() => setKeyInfo(null)} />
+      )}
       {pop && (
         <div className="pop" style={{ left: Math.max(8, pop.x), top: pop.y }} onMouseLeave={() => setPop(null)}>
           <div className="pop-kind">{pop.kind}</div>
@@ -401,10 +403,10 @@ const STATE_LABEL: Record<BlockMeta["state"], string> = {
   "?": "无译文数据",
 };
 
-function KeyPanel({ top, meta, onClose }: { top: number; meta: BlockMeta; onClose: () => void }) {
+function KeyPanel({ top, meta, memory, onClose }: { top: number; meta: BlockMeta; memory: string; onClose: () => void }) {
   const [copied, setCopied] = useState("");
   const header = `@@ ${meta.key}${meta.hash ? ` ${meta.hash}` : ""}`;
-  const locate = `rg -n "^@@ ${meta.key} " viewer/i18n/zh/blocks`;
+  const locate = `rg -n "^@@ ${meta.key} " ${memory}/blocks`;
   const copy = (label: string, text: string) =>
     navigator.clipboard.writeText(text).then(
       () => setCopied(label),

@@ -1,0 +1,115 @@
+{
+  "root": "front:foreword",
+  "nodes": [
+    {
+      "id": "front:foreword",
+      "num": "",
+      "title": "Foreword",
+      "titleZh": "前言",
+      "page": 5,
+      "kind": "front",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 5},
+        {
+          "key": "front:foreword#1",
+          "en": "ISO (the International Organization for Standardization) is a worldwide federation of national standards bodies (ISO member bodies). The work of preparing International Standards is normally carried out through ISO technical committees. Each member body interested in a subject for which a technical committee has been established has the right to be represented on that committee. International organizations, governmental and non-governmental, in liaison with ISO, also take part in the work. ISO collaborates closely with the International Electrotechnical Commission (IEC) on all matters of electrotechnical standardization.",
+          "zh": "ISO（国际标准化组织）是由各国家标准机构（ISO 成员机构）组成的世界性联合会。国际标准的制定工作通常由 ISO 技术委员会进行。对已设立技术委员会的某一主题感兴趣的每个成员机构，均有权派代表参加该委员会。与 ISO 有联络关系的政府和非政府国际组织也参与这项工作。ISO 在电工技术标准化的所有事务上与国际电工委员会（IEC）密切合作。",
+          "state": "t",
+          "hash": "aba834a5",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#2",
+          "en": "The procedures used to develop this document and those intended for its further maintenance are described in the ISO/IEC Directives, Part 1. In particular, the different approval criteria needed for the different types of ISO documents should be noted. This document was drafted in accordance with the editorial rules of the ISO/IEC Directives, Part 2 (see www.iso.org/directives).",
+          "zh": "制定本文件所采用的程序以及今后维护本文件所拟采用的程序，见 ISO/IEC 导则第 1 部分。尤其应注意不同类型的 ISO 文件所需的不同批准准则。本文件按照 ISO/IEC 导则第 2 部分的编写规则起草（见 www.iso.org/directives）。",
+          "state": "t",
+          "hash": "a29dfc37",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#3",
+          "en": "Attention is drawn to the possibility that some of the elements of this document may be the subject of patent rights. ISO shall not be held responsible for identifying any or all such patent rights. Details of any patent rights identified during the development of the document will be in the Introduction and/or on the ISO list of patent declarations received (see www.iso.org/patents).",
+          "zh": "请注意本文件的某些内容可能涉及专利权。ISO 不承担识别任何或所有此类专利权的责任。在本文件制定过程中识别出的任何专利权的详细信息，将在引言和/或 ISO 收到的专利声明列表中给出（见 www.iso.org/patents）。",
+          "state": "t",
+          "hash": "285ec102",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#4",
+          "en": "Any trade name used in this document is information given for the convenience of users and does not constitute an endorsement.",
+          "zh": "本文件中使用的任何商品名称均为方便用户而提供的信息，并不构成认可。",
+          "state": "t",
+          "hash": "a6776b03",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#5",
+          "en": "For an explanation of the voluntary nature of standards, the meaning of ISO specific terms and expressions related to conformity assessment, as well as information about ISO's adherence to the World Trade Organization (WTO) principles in the Technical Barriers to Trade (TBT) see www.iso.org/ iso/foreword.html.",
+          "zh": "关于标准的自愿性质、与合格评定有关的 ISO 特定术语和表述的含义，以及 ISO 在技术性贸易壁垒（TBT）方面遵循世界贸易组织（WTO）原则的信息，见 www.iso.org/iso/foreword.html。",
+          "state": "t",
+          "hash": "f7a1a0ed",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#6",
+          "en": "This document was prepared by Technical Committee ISO/TC 22, Road vehicles, Subcommittee SC 31, Data communication.",
+          "zh": "本文件由 ISO/TC 22 道路车辆技术委员会 SC 31 数据通信分委员会编制。",
+          "state": "t",
+          "hash": "b963586c",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#7",
+          "en": "This second edition cancels and replaces the first edition (ISO 13400-2:2012), which has been technically revised.",
+          "zh": "本第二版取消并替代第一版（ISO 13400-2:2012），后者已经过技术修订。",
+          "state": "t",
+          "hash": "7e568a4a",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#8",
+          "en": "The main changes compared to the previous edition are as follows:",
+          "zh": "与前一版相比，主要变化如下：",
+          "state": "t",
+          "hash": "65b88b0e",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#9",
+          "en": "— addition of TLS (Transport Layer Security);",
+          "zh": "— 新增 TLS（传输层安全）；",
+          "state": "t",
+          "hash": "3575950a",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#10",
+          "en": "— major restructuring of document content.",
+          "zh": "— 对文件内容作了大幅重构。",
+          "state": "t",
+          "hash": "11522ac8",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#11",
+          "en": "A list of all parts in the ISO 13400 series can be found on the ISO website.",
+          "zh": "ISO 13400 系列所有部分的列表可在 ISO 网站上查到。",
+          "state": "t",
+          "hash": "5093d23a",
+          "file": "00-foreword.md"
+        },
+        {
+          "key": "front:foreword#12",
+          "en": "Any feedback or questions on this document should be directed to the user’s national standards body. A complete listing of these bodies can be found at www.iso.org/members.html.",
+          "zh": "对本文件的任何反馈或疑问，应提交给用户所在国家的国家标准机构。这些机构的完整名录可在 www.iso.org/members.html 查到。",
+          "state": "t",
+          "hash": "b8474843",
+          "file": "00-foreword.md"
+        }
+      ]
+    }
+  ]
+}

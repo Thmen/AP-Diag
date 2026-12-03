@@ -1,0 +1,220 @@
+{
+  "root": "2",
+  "nodes": [
+    {
+      "id": "2",
+      "num": "2",
+      "title": "Normative references",
+      "titleZh": "规范性引用文件",
+      "page": 11,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": [],
+      "blocks": [
+        {"page": 11},
+        {
+          "key": "2#1",
+          "en": "The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.",
+          "zh": "下列文件中的内容通过文中的规范性引用而构成本文件必不可少的条款。凡是注日期的引用文件，仅该日期对应的版本适用于本文件；凡是不注日期的引用文件，其最新版本（包括所有的修改单）适用于本文件。",
+          "state": "t",
+          "hash": "92ae9c3b",
+          "file": "02.md"
+        },
+        {
+          "key": "2#2",
+          "en": "ISO/IEC 7498-1:1994, Information processing systems — Open systems interconnection — Basic reference model",
+          "zh": "ISO/IEC 7498-1:1994，信息处理系统——开放系统互连——基本参考模型",
+          "state": "t",
+          "hash": "dff3b5b9",
+          "file": "02.md"
+        },
+        {
+          "key": "2#3",
+          "en": "ISO 13400-3, Road vehicles — Diagnostic communication over Internet Protocol (DoIP) — Part 3: Wired vehicle interface based on IEEE 802.3",
+          "zh": "ISO 13400-3，道路车辆——基于互联网协议的诊断通信（DoIP）——第 3 部分：基于 IEEE 802.3 的有线车辆接口",
+          "state": "t",
+          "hash": "bddf51fa",
+          "file": "02.md"
+        },
+        {
+          "key": "2#4",
+          "en": "ISO/IEC/IEEE 8802-3, Information technology — Telecommunications and information exchange between systems — Local and metropolitan area networks — Specific requirements — Part 3: Standard for Ethernet",
+          "zh": "ISO/IEC/IEEE 8802-3，信息技术——系统间远程通信与信息交换——局域网与城域网——特定要求——第 3 部分：以太网标准",
+          "state": "t",
+          "hash": "dc226a67",
+          "file": "02.md"
+        },
+        {"page": 12},
+        {
+          "key": "2#6",
+          "en": "IETF RFC 768, User Datagram Protocol",
+          "zh": "IETF RFC 768，用户数据报协议",
+          "state": "t",
+          "hash": "11a52499",
+          "file": "02.md"
+        },
+        {
+          "key": "2#7",
+          "en": "IETF RFC 791:1981, Internet Protocol — DARPA Internet Program — Protocol Specification",
+          "zh": "IETF RFC 791:1981，互联网协议——DARPA 互联网计划——协议规范",
+          "state": "t",
+          "hash": "a8f9ac55",
+          "file": "02.md"
+        },
+        {
+          "key": "2#8",
+          "en": "IETF RFC 792, Internet Control Message Protocol — DARPA Internet Program — Protocol Specification",
+          "zh": "IETF RFC 792，互联网控制消息协议——DARPA 互联网计划——协议规范",
+          "state": "t",
+          "hash": "56589a9e",
+          "file": "02.md"
+        },
+        {
+          "key": "2#9",
+          "en": "IETF RFC 793, Transmission Control Protocol — DARPA Internet Program — Protocol Specification",
+          "zh": "IETF RFC 793，传输控制协议——DARPA 互联网计划——协议规范",
+          "state": "t",
+          "hash": "8bf00e8e",
+          "file": "02.md"
+        },
+        {
+          "key": "2#10",
+          "en": "IETF RFC 826, An Ethernet Address Resolution Protocol",
+          "zh": "IETF RFC 826，一种以太网地址解析协议",
+          "state": "t",
+          "hash": "376192bc",
+          "file": "02.md"
+        },
+        {
+          "key": "2#11",
+          "en": "IETF RFC 1122, Requirementsfor Internet Hosts — Communication Layers",
+          "zh": "IETF RFC 1122，互联网主机要求——通信层",
+          "state": "t",
+          "hash": "9c557f70",
+          "file": "02.md"
+        },
+        {
+          "key": "2#12",
+          "en": "IETF RFC 2131, Dynamic Host Configuration Protocol",
+          "zh": "IETF RFC 2131，动态主机配置协议",
+          "state": "t",
+          "hash": "4c969f74",
+          "file": "02.md"
+        },
+        {
+          "key": "2#13",
+          "en": "IETF RFC 2132, DHCP Options and BOOTP Vendor Extensions",
+          "zh": "IETF RFC 2132，DHCP 选项与 BOOTP 厂商扩展",
+          "state": "t",
+          "hash": "45a4e07c",
+          "file": "02.md"
+        },
+        {
+          "key": "2#14",
+          "en": "IETF RFC 2460, Internet Protocol, Version 6 (IPv6) — Specification",
+          "zh": "IETF RFC 2460，互联网协议第 6 版（IPv6）——规范",
+          "state": "t",
+          "hash": "53e2caad",
+          "file": "02.md"
+        },
+        {
+          "key": "2#15",
+          "en": "IETF RFC 2375, IPv6 Multicast Address Assignments,,\\`\\`",
+          "zh": "IETF RFC 2375，IPv6 组播地址分配",
+          "state": "t",
+          "hash": "3da672e8",
+          "file": "02.md"
+        },
+        {
+          "key": "2#16",
+          "en": "IETF RFC 3315, Dynamic Host Configuration Protocol for IPv6 (DHCPv6),,\\`,",
+          "zh": "IETF RFC 3315，IPv6 的动态主机配置协议（DHCPv6）",
+          "state": "t",
+          "hash": "65d927d5",
+          "file": "02.md"
+        },
+        {
+          "key": "2#17",
+          "en": "IETF RFC 3484, Default Address Selection for Internet Protocol version 6 (IPv6),,\\`,\\`",
+          "zh": "IETF RFC 3484，互联网协议第 6 版（IPv6）的默认地址选择",
+          "state": "t",
+          "hash": "269b1aea",
+          "file": "02.md"
+        },
+        {
+          "key": "2#18",
+          "en": "IETF RFC 3927, Dynamic Configuration of IPv4 Link-Local Addresses,,\\`,\\`",
+          "zh": "IETF RFC 3927，IPv4 链路本地地址的动态配置",
+          "state": "t",
+          "hash": "bd6fac01",
+          "file": "02.md"
+        },
+        {
+          "key": "2#19",
+          "en": "IETF RFC 4291, IP Version 6 Addressing Architecture",
+          "zh": "IETF RFC 4291，IP 第 6 版寻址架构",
+          "state": "t",
+          "hash": "ed021dd2",
+          "file": "02.md"
+        },
+        {
+          "key": "2#20",
+          "en": "IETF RFC 4443, Internet Control Message Protocol (ICMP v6) for the Internet Protocol Version 6 (IPv6) Specification",
+          "zh": "IETF RFC 4443，用于互联网协议第 6 版（IPv6）规范的互联网控制消息协议（ICMPv6）",
+          "state": "t",
+          "hash": "e7256c6b",
+          "file": "02.md"
+        },
+        {
+          "key": "2#21",
+          "en": "IETF RFC 4492, Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS)",
+          "zh": "IETF RFC 4492，用于传输层安全（TLS）的椭圆曲线密码（ECC）密码套件",
+          "state": "t",
+          "hash": "89137dc8",
+          "file": "02.md"
+        },
+        {
+          "key": "2#22",
+          "en": "IETF RFC 4702, The Dynamic Host Configuration Protocol (DHCP) Client Fully Qualified Domain Name (FQDN) Option",
+          "zh": "IETF RFC 4702，动态主机配置协议（DHCP）客户端完全限定域名（FQDN）选项",
+          "state": "t",
+          "hash": "f9c23408",
+          "file": "02.md"
+        },
+        {
+          "key": "2#23",
+          "en": "IETF RFC 4861, Neighbor Discoveryfor IP version 6 (IPv6)",
+          "zh": "IETF RFC 4861，IP 第 6 版（IPv6）的邻居发现",
+          "state": "t",
+          "hash": "731a490f",
+          "file": "02.md"
+        },
+        {
+          "key": "2#24",
+          "en": "IETF RFC 4862, IPv6 Stateless Address Autoconfiguration",
+          "zh": "IETF RFC 4862，IPv6 无状态地址自动配置",
+          "state": "t",
+          "hash": "da0cc877",
+          "file": "02.md"
+        },
+        {
+          "key": "2#25",
+          "en": "IETF RFC 5246, The Transport Layer Security (TLS) Protocol Version 1.2",
+          "zh": "IETF RFC 5246，传输层安全（TLS）协议第 1.2 版",
+          "state": "t",
+          "hash": "3f5415d2",
+          "file": "02.md"
+        },
+        {
+          "key": "2#26",
+          "en": "IETF RFC 8446:2018, The Transport Layer Security (TLS) Protocol Version 1.3",
+          "zh": "IETF RFC 8446:2018，传输层安全（TLS）协议第 1.3 版",
+          "state": "t",
+          "hash": "45796416",
+          "file": "02.md"
+        }
+      ]
+    }
+  ]
+}

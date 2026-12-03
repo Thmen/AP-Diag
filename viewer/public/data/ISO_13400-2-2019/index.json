@@ -1,0 +1,1427 @@
+{
+  "format": 1,
+  "meta": {
+    "id": "ISO_13400-2-2019",
+    "title": "ISO 13400-2:2019 Road vehicles — Diagnostic communication over Internet Protocol (DoIP) — Part 2: Transport protocol and network layer services",
+    "short": "ISO 13400-2:2019",
+    "subtitle": "DoIP · 传输协议与网络层",
+    "pdf": "autosar/dm/iso/ISO 13400-2-2019.pdf",
+    "markdown": "autosar/dm/markdown/ISO_13400-2-2019/ISO_13400-2-2019.md",
+    "pageCount": 90,
+    "generated": "2026-12-03T07:07:45+00:00",
+    "stats": {
+      "outlineEntries": 81,
+      "pagesCorrected": 0,
+      "nodes": 81,
+      "alignedNodes": 81,
+      "tables": 49,
+      "figures": 28,
+      "captionsInMarkdown": 77,
+      "services": 0,
+      "nrcs": 0,
+      "terms": 57,
+      "glueFixes": 748,
+      "blocks": 667,
+      "blocksLocated": 630
+    }
+  },
+  "zh": {
+    "memory": "viewer/i18n/ISO_13400-2-2019",
+    "stats": {
+      "titles": 81,
+      "titlesMissing": 0,
+      "captions": 77,
+      "captionsMissing": 0,
+      "blocks": 657,
+      "blocksTotal": 657,
+      "stale": 0,
+      "reviewed": 0,
+      "duplicates": 0,
+      "nodesWithBlocks": 81
+    }
+  },
+  "chapters": [
+    {"root": "front:foreword", "file": "clauses/front-foreword.json", "nodes": 1},
+    {"root": "front:introduction", "file": "clauses/front-introduction.json", "nodes": 1},
+    {"root": "1", "file": "clauses/1.json", "nodes": 1},
+    {"root": "2", "file": "clauses/2.json", "nodes": 1},
+    {"root": "3", "file": "clauses/3.json", "nodes": 1},
+    {"root": "4", "file": "clauses/4.json", "nodes": 3},
+    {"root": "5", "file": "clauses/5.json", "nodes": 1},
+    {"root": "6", "file": "clauses/6.json", "nodes": 13},
+    {"root": "7", "file": "clauses/7.json", "nodes": 11},
+    {"root": "8", "file": "clauses/8.json", "nodes": 12},
+    {"root": "9", "file": "clauses/9.json", "nodes": 10},
+    {"root": "10", "file": "clauses/10.json", "nodes": 7},
+    {"root": "11", "file": "clauses/11.json", "nodes": 4},
+    {"root": "12", "file": "clauses/12.json", "nodes": 11},
+    {"root": "13", "file": "clauses/13.json", "nodes": 3},
+    {"root": "back:bibliography", "file": "clauses/back-bibliography.json", "nodes": 1}
+  ],
+  "captions": [
+    {
+      "id": "figure:1",
+      "kind": "figure",
+      "num": "1",
+      "title": "DoIP document reference according to OSI model",
+      "titleZh": "按 OSI 模型的 DoIP 文件引用关系",
+      "page": 7,
+      "node": "front:introduction",
+      "anchor": "fig-1",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:2",
+      "kind": "figure",
+      "num": "2",
+      "title": "Vehicle network architecture schematics (functional view)",
+      "titleZh": "车辆网络架构示意（功能视图）",
+      "page": 8,
+      "node": "front:introduction",
+      "anchor": "fig-2",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:3",
+      "kind": "figure",
+      "num": "3",
+      "title": "Connection and vehicle discovery in a direct connection scenario",
+      "titleZh": "直接连接场景下的连接与车辆发现",
+      "page": 17,
+      "node": "6.2.1",
+      "anchor": "fig-3",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:4",
+      "kind": "figure",
+      "num": "4",
+      "title": "Connection and vehicle discovery in a networked scenario",
+      "titleZh": "网络连接场景下的连接与车辆发现",
+      "page": 18,
+      "node": "6.2.2",
+      "anchor": "fig-4",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:5",
+      "kind": "figure",
+      "num": "5",
+      "title": "Unsecured DoIP session example",
+      "titleZh": "非安全 DoIP 会话示例",
+      "page": 20,
+      "node": "6.2.4",
+      "anchor": "fig-5",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:6",
+      "kind": "figure",
+      "num": "6",
+      "title": "Secured DoIP session with TLS example",
+      "titleZh": "使用 TLS 的安全 DoIP 会话示例",
+      "page": 21,
+      "node": "6.2.5",
+      "anchor": "fig-6",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:7",
+      "kind": "figure",
+      "num": "7",
+      "title": "Example of a simplified identification sequence of client",
+      "titleZh": "客户端简化识别序列示例",
+      "page": 23,
+      "node": "6.3.2",
+      "anchor": "fig-7",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:8",
+      "kind": "figure",
+      "num": "8",
+      "title": "Example of vehicle identification with VIN/GID synchronization",
+      "titleZh": "带 VIN/GID 同步的车辆识别示例",
+      "page": 25,
+      "node": "7.3",
+      "anchor": "fig-8",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:1",
+      "kind": "table",
+      "num": "1",
+      "title": "Vehicle identification parameter values (value not set)",
+      "titleZh": "车辆识别参数取值（未设置值）",
+      "page": 25,
+      "node": "7.3",
+      "anchor": "tbl-1",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:9",
+      "kind": "figure",
+      "num": "9",
+      "title": "Detailed vehicle identification without VIN, GID synchronisation",
+      "titleZh": "不带 VIN、GID 同步的详细车辆识别",
+      "page": 26,
+      "node": "7.3",
+      "anchor": "fig-9",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:10",
+      "kind": "figure",
+      "num": "10",
+      "title": "Detailed vehicle identification with VIN/GID synchronisation",
+      "titleZh": "带 VIN/GID 同步的详细车辆识别",
+      "page": 27,
+      "node": "7.3",
+      "anchor": "fig-10",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:11",
+      "kind": "figure",
+      "num": "11",
+      "title": "Vehicle announcement and identification sequence",
+      "titleZh": "车辆公告与识别序列",
+      "page": 29,
+      "node": "7.4",
+      "anchor": "fig-11",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:12",
+      "kind": "figure",
+      "num": "12",
+      "title": "Socket handler with two concurrent sockets and a third connection attempt",
+      "titleZh": "带两个并发套接字与第三次连接尝试的套接字处理器",
+      "page": 30,
+      "node": "7.4",
+      "anchor": "fig-12",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:2",
+      "kind": "table",
+      "num": "2",
+      "title": "Payload type vehicle identification request message — No message parameters",
+      "titleZh": "载荷类型车辆识别请求消息——无消息参数",
+      "page": 30,
+      "node": "7.4",
+      "anchor": "tbl-2",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:3",
+      "kind": "table",
+      "num": "3",
+      "title": "Payload type vehicle identification request message with EID",
+      "titleZh": "带 EID 的载荷类型车辆识别请求消息",
+      "page": 30,
+      "node": "7.4",
+      "anchor": "tbl-3",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:4",
+      "kind": "table",
+      "num": "4",
+      "title": "Payload type vehicle identification request message with VIN",
+      "titleZh": "带 VIN 的载荷类型车辆识别请求消息",
+      "page": 31,
+      "node": "7.4",
+      "anchor": "tbl-4",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:5",
+      "kind": "table",
+      "num": "5",
+      "title": "Payload type vehicle announcement/identification response message",
+      "titleZh": "载荷类型车辆公告/识别响应消息",
+      "page": 31,
+      "node": "7.4",
+      "anchor": "tbl-5",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:6",
+      "kind": "table",
+      "num": "6",
+      "title": "Definition of further action code values",
+      "titleZh": "进一步动作代码取值定义",
+      "page": 32,
+      "node": "7.4",
+      "anchor": "tbl-6",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:7",
+      "kind": "table",
+      "num": "7",
+      "title": "Definition of VIN/GID synchronization status code values",
+      "titleZh": "VIN/GID 同步状态代码取值定义",
+      "page": 32,
+      "node": "7.4",
+      "anchor": "tbl-7",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:13",
+      "kind": "figure",
+      "num": "13",
+      "title": "Vehicle identification request handler",
+      "titleZh": "车辆识别请求处理器",
+      "page": 33,
+      "node": "7.4",
+      "anchor": "fig-13",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:8",
+      "kind": "table",
+      "num": "8",
+      "title": "Diagnostic power mode information request",
+      "titleZh": "诊断电源模式信息请求",
+      "page": 34,
+      "node": "7.5",
+      "anchor": "tbl-8",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:9",
+      "kind": "table",
+      "num": "9",
+      "title": "Diagnostic power mode information response",
+      "titleZh": "诊断电源模式信息响应",
+      "page": 34,
+      "node": "7.5",
+      "anchor": "tbl-9",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:10",
+      "kind": "table",
+      "num": "10",
+      "title": "DoIP entity status request",
+      "titleZh": "DoIP 实体状态请求",
+      "page": 35,
+      "node": "7.6",
+      "anchor": "tbl-10",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:11",
+      "kind": "table",
+      "num": "11",
+      "title": "DoIP entity status response",
+      "titleZh": "DoIP 实体状态响应",
+      "page": 35,
+      "node": "7.6",
+      "anchor": "tbl-11",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:12",
+      "kind": "table",
+      "num": "12",
+      "title": "DoIP timing and communication parameters",
+      "titleZh": "DoIP 定时与通信参数",
+      "page": 36,
+      "node": "7.7",
+      "anchor": "tbl-12",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:13",
+      "kind": "table",
+      "num": "13",
+      "title": "Logical address overview",
+      "titleZh": "逻辑地址概览",
+      "page": 37,
+      "node": "7.8",
+      "anchor": "tbl-13",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:14",
+      "kind": "figure",
+      "num": "14",
+      "title": "DoIP layer service interface",
+      "titleZh": "DoIP 层服务接口",
+      "page": 39,
+      "node": "8.1",
+      "anchor": "fig-14",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:14",
+      "kind": "table",
+      "num": "14",
+      "title": "DHCP on OSI layers",
+      "titleZh": "OSI 各层上的 DHCP",
+      "page": 43,
+      "node": "9.1.1",
+      "anchor": "tbl-14",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:15",
+      "kind": "table",
+      "num": "15",
+      "title": "IETF RFC 3927 adapted timings",
+      "titleZh": "适配的 IETF RFC 3927 定时",
+      "page": 44,
+      "node": "9.1.2",
+      "anchor": "tbl-15",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:15",
+      "kind": "figure",
+      "num": "15",
+      "title": "Concurrent IPv4 AutoIP-based and DHCP-based IP address configuration",
+      "titleZh": "并发的基于 IPv4 AutoIP 与基于 DHCP 的 IP 地址配置",
+      "page": 46,
+      "node": "9.1.2",
+      "anchor": "fig-15",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:16",
+      "kind": "table",
+      "num": "16",
+      "title": "Generic DoIP header structure",
+      "titleZh": "通用 DoIP 头部结构",
+      "page": 48,
+      "node": "9.2",
+      "anchor": "tbl-16",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:17",
+      "kind": "table",
+      "num": "17",
+      "title": "Overview of DoIP payload types",
+      "titleZh": "DoIP 载荷类型概览",
+      "page": 49,
+      "node": "9.2",
+      "anchor": "tbl-17",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:16",
+      "kind": "figure",
+      "num": "16",
+      "title": "DoIP generic header handler",
+      "titleZh": "DoIP 通用头部处理器",
+      "page": 51,
+      "node": "9.2",
+      "anchor": "fig-16",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:18",
+      "kind": "table",
+      "num": "18",
+      "title": "Generic DoIP header negative acknowledge structure",
+      "titleZh": "通用 DoIP 头部否定确认结构",
+      "page": 52,
+      "node": "9.2",
+      "anchor": "tbl-18",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:19",
+      "kind": "table",
+      "num": "19",
+      "title": "Generic DoIP header NACK codes",
+      "titleZh": "通用 DoIP 头部 NACK 代码",
+      "page": 52,
+      "node": "9.2",
+      "anchor": "tbl-19",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:20",
+      "kind": "table",
+      "num": "20",
+      "title": "UDP and TCP port usage",
+      "titleZh": "UDP 与 TCP 端口使用",
+      "page": 53,
+      "node": "9.4",
+      "anchor": "tbl-20",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:21",
+      "kind": "table",
+      "num": "21",
+      "title": "Payload type diagnostic message structure",
+      "titleZh": "载荷类型诊断消息结构",
+      "page": 54,
+      "node": "9.5",
+      "anchor": "tbl-21",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:22",
+      "kind": "table",
+      "num": "22",
+      "title": "Example of ISO 27145-3 request message transported by a DoIP message frame",
+      "titleZh": "由 DoIP 消息帧传输 ISO 27145-3 请求消息的示例",
+      "page": 55,
+      "node": "9.5",
+      "anchor": "tbl-22",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:17",
+      "kind": "figure",
+      "num": "17",
+      "title": "DoIP diagnostic message handler",
+      "titleZh": "DoIP 诊断消息处理器",
+      "page": 56,
+      "node": "9.5",
+      "anchor": "fig-17",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:23",
+      "kind": "table",
+      "num": "23",
+      "title": "Payload type diagnostic message positive acknowledgment structure",
+      "titleZh": "载荷类型诊断消息肯定确认结构",
+      "page": 56,
+      "node": "9.5",
+      "anchor": "tbl-23",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:24",
+      "kind": "table",
+      "num": "24",
+      "title": "Diagnostic message positive acknowledge codes",
+      "titleZh": "诊断消息肯定确认代码",
+      "page": 57,
+      "node": "9.5",
+      "anchor": "tbl-24",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:25",
+      "kind": "table",
+      "num": "25",
+      "title": "Payload type diagnostic message negative acknowledgment structure",
+      "titleZh": "载荷类型诊断消息否定确认结构",
+      "page": 57,
+      "node": "9.5",
+      "anchor": "tbl-25",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:26",
+      "kind": "table",
+      "num": "26",
+      "title": "Diagnostic message negative acknowledge codes",
+      "titleZh": "诊断消息否定确认代码",
+      "page": 58,
+      "node": "9.5",
+      "anchor": "tbl-26",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:27",
+      "kind": "table",
+      "num": "27",
+      "title": "Payload type alive check request structure",
+      "titleZh": "载荷类型存活检查请求结构",
+      "page": 59,
+      "node": "9.6",
+      "anchor": "tbl-27",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:28",
+      "kind": "table",
+      "num": "28",
+      "title": "Payload type alive check response structure",
+      "titleZh": "载荷类型存活检查响应结构",
+      "page": 59,
+      "node": "9.6",
+      "anchor": "tbl-28",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:18",
+      "kind": "figure",
+      "num": "18",
+      "title": "TLS handshake (simplified)",
+      "titleZh": "TLS 握手（简化）",
+      "page": 60,
+      "node": "10.1",
+      "anchor": "fig-18",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:29",
+      "kind": "table",
+      "num": "29",
+      "title": "TLS authentication type",
+      "titleZh": "TLS 认证类型",
+      "page": 61,
+      "node": "10.1",
+      "anchor": "tbl-29",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:30",
+      "kind": "table",
+      "num": "30",
+      "title": "TLS 1.2 version cipher suites",
+      "titleZh": "TLS 1.2 版本密码套件",
+      "page": 63,
+      "node": "10.2.3",
+      "anchor": "tbl-30",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:31",
+      "kind": "table",
+      "num": "31",
+      "title": "TLS 1.3 version cipher suites",
+      "titleZh": "TLS 1.3 版本密码套件",
+      "page": 63,
+      "node": "10.2.3",
+      "anchor": "tbl-31",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:32",
+      "kind": "table",
+      "num": "32",
+      "title": "TLS 1.2 version supported TLS extensions",
+      "titleZh": "TLS 1.2 版本支持的 TLS 扩展",
+      "page": 63,
+      "node": "10.2.4",
+      "anchor": "tbl-32",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:33",
+      "kind": "table",
+      "num": "33",
+      "title": "TLS 1.2 version optional TLS extensions",
+      "titleZh": "TLS 1.2 版本可选的 TLS 扩展",
+      "page": 63,
+      "node": "10.2.4",
+      "anchor": "tbl-33",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:34",
+      "kind": "table",
+      "num": "34",
+      "title": "TLS 1.2 version not supported TLS extensions",
+      "titleZh": "TLS 1.2 版本不支持的 TLS 扩展",
+      "page": 64,
+      "node": "10.2.4",
+      "anchor": "tbl-34",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:35",
+      "kind": "table",
+      "num": "35",
+      "title": "TLS 1.3 version supported TLS extensions",
+      "titleZh": "TLS 1.3 版本支持的 TLS 扩展",
+      "page": 64,
+      "node": "10.2.4",
+      "anchor": "tbl-35",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:36",
+      "kind": "table",
+      "num": "36",
+      "title": "TLS 1.3 version optional TLS extensions",
+      "titleZh": "TLS 1.3 版本可选的 TLS 扩展",
+      "page": 64,
+      "node": "10.2.4",
+      "anchor": "tbl-36",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:37",
+      "kind": "table",
+      "num": "37",
+      "title": "TLS 1.3 version not supported TLS extensions",
+      "titleZh": "TLS 1.3 版本不支持的 TLS 扩展",
+      "page": 64,
+      "node": "10.2.4",
+      "anchor": "tbl-37",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:38",
+      "kind": "table",
+      "num": "38",
+      "title": "TCP on OSI layers",
+      "titleZh": "OSI 各层上的 TCP",
+      "page": 65,
+      "node": "11.1",
+      "anchor": "tbl-38",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:39",
+      "kind": "table",
+      "num": "39",
+      "title": "Supported TCP ports",
+      "titleZh": "支持的 TCP 端口",
+      "page": 65,
+      "node": "11.1",
+      "anchor": "tbl-39",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:19",
+      "kind": "figure",
+      "num": "19",
+      "title": "TCP socket states",
+      "titleZh": "TCP 套接字状态",
+      "page": 67,
+      "node": "11.1",
+      "anchor": "fig-19",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:40",
+      "kind": "table",
+      "num": "40",
+      "title": "UDP on OSI layers",
+      "titleZh": "OSI 各层上的 UDP",
+      "page": 67,
+      "node": "11.2",
+      "anchor": "tbl-40",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:41",
+      "kind": "table",
+      "num": "41",
+      "title": "UDP ports",
+      "titleZh": "UDP 端口",
+      "page": 68,
+      "node": "11.2",
+      "anchor": "tbl-41",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:20",
+      "kind": "figure",
+      "num": "20",
+      "title": "UDP port usage for unsolicited DoIP messages",
+      "titleZh": "主动发送的 DoIP 消息的 UDP 端口使用",
+      "page": 70,
+      "node": "11.2",
+      "anchor": "fig-20",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:21",
+      "kind": "figure",
+      "num": "21",
+      "title": "UDP port usage for DoIP request and response messages",
+      "titleZh": "DoIP 请求与响应消息的 UDP 端口使用",
+      "page": 70,
+      "node": "11.2",
+      "anchor": "fig-21",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:42",
+      "kind": "table",
+      "num": "42",
+      "title": "IPv4/IPv6 on OSI layers",
+      "titleZh": "OSI 各层上的 IPv4/IPv6",
+      "page": 71,
+      "node": "12.1",
+      "anchor": "tbl-42",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:43",
+      "kind": "table",
+      "num": "43",
+      "title": "ARP on OSI layers",
+      "titleZh": "OSI 各层上的 ARP",
+      "page": 71,
+      "node": "12.2",
+      "anchor": "tbl-43",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:44",
+      "kind": "table",
+      "num": "44",
+      "title": "NDP on OSI layers",
+      "titleZh": "OSI 各层上的 NDP",
+      "page": 72,
+      "node": "12.3",
+      "anchor": "tbl-44",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:45",
+      "kind": "table",
+      "num": "45",
+      "title": "ICMP on OSI layers",
+      "titleZh": "OSI 各层上的 ICMP",
+      "page": 72,
+      "node": "12.4",
+      "anchor": "tbl-45",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:46",
+      "kind": "table",
+      "num": "46",
+      "title": "Payload type routing activation request",
+      "titleZh": "载荷类型路由激活请求",
+      "page": 73,
+      "node": "12.5",
+      "anchor": "tbl-46",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:47",
+      "kind": "table",
+      "num": "47",
+      "title": "Routing activation request activation types",
+      "titleZh": "路由激活请求的激活类型",
+      "page": 73,
+      "node": "12.5",
+      "anchor": "tbl-47",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:22",
+      "kind": "figure",
+      "num": "22",
+      "title": "DoIP routing activation handler",
+      "titleZh": "DoIP 路由激活处理器",
+      "page": 74,
+      "node": "12.5",
+      "anchor": "fig-22",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:48",
+      "kind": "table",
+      "num": "48",
+      "title": "Payload type routing activation response",
+      "titleZh": "载荷类型路由激活响应",
+      "page": 74,
+      "node": "12.5",
+      "anchor": "tbl-48",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:49",
+      "kind": "table",
+      "num": "49",
+      "title": "Routing activation response code values",
+      "titleZh": "路由激活响应代码取值",
+      "page": 75,
+      "node": "12.5",
+      "anchor": "tbl-49",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:23",
+      "kind": "figure",
+      "num": "23",
+      "title": "Indicating a required secure TLS connection",
+      "titleZh": "指示需要安全 TLS 连接",
+      "page": 77,
+      "node": "12.5",
+      "anchor": "fig-23",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:24",
+      "kind": "figure",
+      "num": "24",
+      "title": "DoIP connection table",
+      "titleZh": "DoIP 连接表",
+      "page": 79,
+      "node": "12.6.1",
+      "anchor": "fig-24",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:25",
+      "kind": "figure",
+      "num": "25",
+      "title": "DoIP connection states",
+      "titleZh": "DoIP 连接状态",
+      "page": 80,
+      "node": "12.6.1",
+      "anchor": "fig-25",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:26",
+      "kind": "figure",
+      "num": "26",
+      "title": "TCP_DATA socket handler",
+      "titleZh": "TCP_DATA 套接字处理器",
+      "page": 83,
+      "node": "12.6.4",
+      "anchor": "fig-26",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:27",
+      "kind": "figure",
+      "num": "27",
+      "title": "Alive check on single TCP_DATA sockets",
+      "titleZh": "单个 TCP_DATA 套接字上的存活检查",
+      "page": 84,
+      "node": "12.6.4",
+      "anchor": "fig-27",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:28",
+      "kind": "figure",
+      "num": "28",
+      "title": "Alive check on all TCP_DATA sockets",
+      "titleZh": "全部 TCP_DATA 套接字上的存活检查",
+      "page": 85,
+      "node": "12.6.4",
+      "anchor": "fig-28",
+      "inMarkdown": true
+    }
+  ],
+  "services": [],
+  "nrcs": [],
+  "terms": [
+    {
+      "term": "diagnostic power mode",
+      "alias": [],
+      "def": "abstract vehicle internal power supply state, which affects the diagnostic capabilities of all servers on the in-vehicle networks and which identifies the state of all servers of all gateway sub-networks that allow diagnostic communication Note 1 to entry: The intent is to provide information to the client DoIP entity about whether diagnostics can be performed on the connected vehicle or whether the vehicle needs to be put into a different diagnostic power mode (i.e. technician interaction required). In this document, the following states are relevant: Not Ready (not all servers accessible via",
+      "nameZh": "诊断电源模式",
+      "defZh": "车辆内部的抽象供电状态，它影响车内网络上所有服务器的诊断能力，并标识允许诊断通信的所有网关子网中所有服务器的状态。注 1：其目的是向客户端 DoIP 实体提供信息，说明能否在已连接的车辆上执行诊断，或者车辆是否需要进入另一种诊断电源模式（即需要技术人员介入）。本文档涉及以下状态：未就绪（并非所有可通过 DoIP 访问的服务器都能通信）、就绪（所有可通过 DoIP 访问的服务器都能通信）和不支持（不支持诊断信息电源模式信息请求消息）。",
+      "ref": "3.1",
+      "kind": "term"
+    },
+    {
+      "term": "DoIP edge node",
+      "alias": [],
+      "def": "host inside the vehicle, where an Ethernet activation line in accordance with ISO 13400-3 is terminated and where the link from the first node/host in the external network is terminated [SOURCE: ISO 13400‑3:2011, 3.1.2, modified — definition editorially revised.]",
+      "nameZh": "DoIP 边缘节点",
+      "defZh": "车内主机，与 ISO 13400-3 一致的以太网激活线在此端接，来自外部网络中第一个节点/主机的链路也在此端接。[来源：ISO 13400‑3:2011，3.1.2，修改——定义经编辑性修订。]",
+      "ref": "3.2",
+      "kind": "term"
+    },
+    {
+      "term": "DoIP entity certificate",
+      "alias": [],
+      "def": "certificate issued by an intermediate CAto the DoIP entity presented during the TLS handshake to the client DoIP entity to verify the authenticity of this DoIP entity",
+      "nameZh": "DoIP 实体证书",
+      "defZh": "由中间 CA 签发、在 TLS 握手期间由 DoIP 实体向客户端 DoIP 实体出示、用于验证该 DoIP 实体真实性的证书。",
+      "ref": "3.3",
+      "kind": "term"
+    },
+    {
+      "term": "host",
+      "alias": [],
+      "def": "node connected to the IP-based network",
+      "nameZh": "主机",
+      "defZh": "连接到基于 IP 的网络的节点。",
+      "ref": "3.4",
+      "kind": "term"
+    },
+    {
+      "term": "intermediate certificate authority",
+      "alias": ["intermediate CA"],
+      "def": "authority, which issues subordinal certificates to another intermediate CA or DoIP entities",
+      "nameZh": "中间证书颁发机构",
+      "defZh": "向另一中间 CA 或各 DoIP 实体签发下级证书的机构。",
+      "ref": "3.5",
+      "kind": "term"
+    },
+    {
+      "term": "intermediate certificate",
+      "alias": [],
+      "def": "certificate either stored in the client DoIP entity or is presented during authentication together with the end node certificate to complete the chain of trust",
+      "nameZh": "中间证书",
+      "defZh": "或存储在客户端 DoIP 实体中、或在认证期间与末端节点证书一并出示以完成信任链的证书。",
+      "ref": "3.6",
+      "kind": "term"
+    },
+    {
+      "term": "invalid source address",
+      "alias": [],
+      "def": "address outside the reserved range for client(s) DoIP entity",
+      "nameZh": "无效源地址",
+      "defZh": "位于客户端 DoIP 实体保留范围之外的地址。",
+      "ref": "3.7",
+      "kind": "term"
+    },
+    {
+      "term": "logical address",
+      "alias": [],
+      "def": "address identifying a diagnostic application layer entity",
+      "nameZh": "逻辑地址",
+      "defZh": "标识一个诊断应用层实体的地址。",
+      "ref": "3.8",
+      "kind": "term"
+    },
+    {
+      "term": "network node",
+      "alias": [],
+      "def": "device connected to the IP-based network (e.g. Ethernet) and which communicates using Internet,,,\\` protocol but does not implement the DoIP protocol Note 1 to entry: Some network nodes might also be connected to a vehicle sub-network, but they are not DoIP gateways as they don’t implement the DoIP protocol. Consequently, these network nodes do not interact with (e.g. respond to) DoIP-compliant client DoIP entity.",
+      "nameZh": "网络节点",
+      "defZh": "连接到基于 IP 的网络（如以太网）、使用互联网协议通信但不实现 DoIP 协议的设备。注 1：某些网络节点也可能连接到车辆子网，但由于不实现 DoIP 协议，它们不是 DoIP 网关。因此，这些网络节点不与符合 DoIP 的客户端 DoIP 实体交互（例如对其作出响应）。",
+      "ref": "3.9",
+      "kind": "term"
+    },
+    {
+      "term": "root certificate authority",
+      "alias": [],
+      "def": "authority, which acts as the root of trust Note 1 to entry: Typically issues intermediate certificates to allow an intermediate CA to further submit certificates.",
+      "nameZh": "根证书颁发机构",
+      "defZh": "充当信任根的机构。注 1：通常签发中间证书，使中间 CA 能够继续签发证书。",
+      "ref": "3.10",
+      "kind": "term"
+    },
+    {
+      "term": "root certificate",
+      "alias": [],
+      "def": "certificate created by the root certificate authority and used as the trust anchor Note 1 to entry: It is securely stored and used by all entities that wants to validate end node certificates (e.g. from the DoIP entity) together with all necessary intermediate certificates in the chain of trust.",
+      "nameZh": "根证书",
+      "defZh": "由根证书颁发机构创建并用作信任锚的证书。注 1：希望借助信任链中所有必要的中间证书来验证末端节点证书（例如来自 DoIP 实体的证书）的所有实体，都安全地存储并使用该证书。",
+      "ref": "3.11",
+      "kind": "term"
+    },
+    {
+      "term": "socket",
+      "alias": [],
+      "def": "unique identification, as defined in IETF RFC 147, to or from which information is transmitted in the network",
+      "nameZh": "套接字",
+      "defZh": "IETF RFC 147 所定义的唯一标识，网络中的信息按此标识发送或接收。",
+      "ref": "3.12",
+      "kind": "term"
+    },
+    {
+      "term": "unknown source address",
+      "alias": [],
+      "def": "address not listed in the connection table entry",
+      "nameZh": "未知源地址",
+      "defZh": "未列在连接表条目中的地址。",
+      "ref": "3.13",
+      "kind": "term"
+    },
+    {
+      "term": "vehicle sub-network",
+      "alias": [],
+      "def": "network not directly connected to the IP-based network Note 1 to entry: Data can only be sent to and from a vehicle sub-network through the connecting DoIP gateway.",
+      "nameZh": "车辆子网",
+      "defZh": "不直接连接到基于 IP 的网络的网络。注 1：数据只能通过所连接的 DoIP 网关进出车辆子网。",
+      "ref": "3.14",
+      "kind": "term"
+    },
+    {
+      "term": "AL",
+      "alias": [],
+      "def": "application layer",
+      "nameZh": "应用层",
+      "defZh": "应用层",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "APP",
+      "alias": [],
+      "def": "application",
+      "nameZh": "应用",
+      "defZh": "应用",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "ARP",
+      "alias": [],
+      "def": "address resolution protocol",
+      "nameZh": "地址解析协议",
+      "defZh": "地址解析协议",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "ASCII",
+      "alias": [],
+      "def": "American standard code for information interchange",
+      "nameZh": "美国信息交换标准代码",
+      "defZh": "美国信息交换标准代码",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "CA",
+      "alias": [],
+      "def": "certificate authority",
+      "nameZh": "证书颁发机构",
+      "defZh": "证书颁发机构",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "CAN",
+      "alias": [],
+      "def": "controller area network",
+      "nameZh": "控制器局域网",
+      "defZh": "控制器局域网",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "CF",
+      "alias": [],
+      "def": "consecutive frame",
+      "nameZh": "连续帧",
+      "defZh": "连续帧",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "DHCP",
+      "alias": [],
+      "def": "dynamic host control protocol",
+      "nameZh": "动态主机控制协议",
+      "defZh": "动态主机控制协议",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "DLL",
+      "alias": [],
+      "def": "data link layer",
+      "nameZh": "数据链路层",
+      "defZh": "数据链路层",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "DNS",
+      "alias": [],
+      "def": "domain name system",
+      "nameZh": "域名系统",
+      "defZh": "域名系统",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "DoIP",
+      "alias": [],
+      "def": "diagnostic communication over Internet Protocol",
+      "nameZh": "基于互联网协议的诊断通信",
+      "defZh": "基于互联网协议的诊断通信",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "EID",
+      "alias": [],
+      "def": "entity identification",
+      "nameZh": "实体标识",
+      "defZh": "实体标识",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "FF",
+      "alias": [],
+      "def": "first frame",
+      "nameZh": "首帧",
+      "defZh": "首帧",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "FMI",
+      "alias": [],
+      "def": "failure mode indicator",
+      "nameZh": "故障模式指示符",
+      "defZh": "故障模式指示符",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "GID",
+      "alias": [],
+      "def": "group identification",
+      "nameZh": "组标识",
+      "defZh": "组标识",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "GUI",
+      "alias": [],
+      "def": "graphical user interface",
+      "nameZh": "图形用户界面",
+      "defZh": "图形用户界面",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "GW",
+      "alias": [],
+      "def": "gateway",
+      "nameZh": "网关",
+      "defZh": "网关",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "IANA",
+      "alias": [],
+      "def": "Internet assigned numbers authority",
+      "nameZh": "互联网号码分配机构",
+      "defZh": "互联网号码分配机构",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "ICMP",
+      "alias": [],
+      "def": "Internet control message protocol",
+      "nameZh": "互联网控制消息协议",
+      "defZh": "互联网控制消息协议",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "IETF RFC",
+      "alias": [],
+      "def": "Internet Engineering Task Force Request for Comments",
+      "nameZh": "互联网工程任务组请求意见文件",
+      "defZh": "互联网工程任务组请求意见文件",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "IP",
+      "alias": [],
+      "def": "Internet protocol",
+      "nameZh": "互联网协议",
+      "defZh": "互联网协议",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "IPv4",
+      "alias": [],
+      "def": "Internet protocol version 4 (see IETF RFC 791)",
+      "nameZh": "互联网协议第 4 版",
+      "defZh": "互联网协议第 4 版（见 IETF RFC 791）",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "IPv6",
+      "alias": [],
+      "def": "Internet protocol version 6 (see IETF RFC 2460)",
+      "nameZh": "互联网协议第 6 版",
+      "defZh": "互联网协议第 6 版（见 IETF RFC 2460）",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "MAC",
+      "alias": [],
+      "def": "media access control",
+      "nameZh": "介质访问控制",
+      "defZh": "介质访问控制",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "MSC",
+      "alias": [],
+      "def": "message sequence chart",
+      "nameZh": "消息序列图",
+      "defZh": "消息序列图",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "MTU",
+      "alias": [],
+      "def": "maximum transport unit",
+      "nameZh": "最大传输单元",
+      "defZh": "最大传输单元",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "NDP",
+      "alias": [],
+      "def": "neighbour discovery protocol",
+      "nameZh": "邻居发现协议",
+      "defZh": "邻居发现协议",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "NL",
+      "alias": [],
+      "def": "network layer",
+      "nameZh": "网络层",
+      "defZh": "网络层",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "OSI",
+      "alias": [],
+      "def": "open systems interconnection",
+      "nameZh": "开放系统互连",
+      "defZh": "开放系统互连",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "PKI",
+      "alias": [],
+      "def": "public key Infrastructure",
+      "nameZh": "公钥基础设施",
+      "defZh": "公钥基础设施",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "SA",
+      "alias": [],
+      "def": "source address",
+      "nameZh": "源地址",
+      "defZh": "源地址",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "SDU",
+      "alias": [],
+      "def": "service data unit",
+      "nameZh": "服务数据单元",
+      "defZh": "服务数据单元",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "SF",
+      "alias": [],
+      "def": "single frame",
+      "nameZh": "单帧",
+      "defZh": "单帧",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "SPN",
+      "alias": [],
+      "def": "suspect parameter number",
+      "nameZh": "可疑参数编号",
+      "defZh": "可疑参数编号",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "SPP",
+      "alias": [],
+      "def": "service primitive parameter",
+      "nameZh": "服务原语参数",
+      "defZh": "服务原语参数",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "TA",
+      "alias": [],
+      "def": "target address",
+      "nameZh": "目标地址",
+      "defZh": "目标地址",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "TCP",
+      "alias": [],
+      "def": "transmission control protocol",
+      "nameZh": "传输控制协议",
+      "defZh": "传输控制协议",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "TL",
+      "alias": [],
+      "def": "transport layer",
+      "nameZh": "传输层",
+      "defZh": "传输层",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "TLS",
+      "alias": [],
+      "def": "transport layer security",
+      "nameZh": "传输层安全",
+      "defZh": "传输层安全",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "UDP",
+      "alias": [],
+      "def": "user datagram protocol",
+      "nameZh": "用户数据报协议",
+      "defZh": "用户数据报协议",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "VIN",
+      "alias": [],
+      "def": "vehicle identification number (see ISO 3779)",
+      "nameZh": "车辆识别号",
+      "defZh": "车辆识别号（见 ISO 3779）",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "VM",
+      "alias": [],
+      "def": "vehicle manufacturer",
+      "nameZh": "车辆制造商",
+      "defZh": "车辆制造商",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "XOR",
+      "alias": [],
+      "def": "exclusive or",
+      "nameZh": "异或",
+      "defZh": "异或",
+      "ref": "4",
+      "kind": "abbr"
+    }
+  ]
+}

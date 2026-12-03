@@ -1,18 +1,22 @@
-"""Build the ISO 14229-1 viewer dataset (viewer/public/data/<stem>/, layout in iso_viewer_dataset.py).
+"""Build an ISO viewer dataset (viewer/public/data/<stem>/, layout in iso_viewer_dataset.py).
 
-Writes the English fields, then merges the Chinese translation memory (build_iso_viewer_i18n.build).
+Writes the English fields, then merges the document's Chinese translation memory in
+viewer/i18n/<stem>/ (build_iso_viewer_i18n.build). A document without a memory directory
+just gets empty Chinese fields.
 
 Sources:
   - PDF outline + per-page text layer (authoritative structure / page numbers)
   - MinerU Markdown (readable body: tables, figures)
 
-The PDF outline is used as the table of contents because MinerU drops many
-headings in this document. Markdown chunks are aligned to outline entries by
-normalized title matching; unaligned entries fall back to PDF page text in the
-viewer.
+The PDF outline is the table of contents because MinerU drops headings. Markdown
+chunks are aligned to outline entries by normalized title matching.
+
+UDS-only extraction (services, NRC, service cards) runs for ISO 14229-1.
+Other documents get the same reader dataset: outline, body, captions, terms.
 
 Usage:
   uv run --project scripts scripts/build_iso_viewer_index.py
+  uv run --project scripts scripts/build_iso_viewer_index.py ISO_13400-2-2019
 """
 
 from __future__ import annotations
@@ -29,7 +33,7 @@ from pathlib import Path
 from pypdf import PdfReader
 
 import build_iso_viewer_i18n
-from iso_viewer_dataset import DEFAULT_DIR, FORMAT, REPO, Dataset, encode_blocks
+from iso_viewer_dataset import FORMAT, REPO, Dataset, dump, encode_blocks
 
 DEFAULT_PDF = REPO / "autosar/dm/iso/ISO 14229-1-2020.pdf"
 DEFAULT_MD = REPO / "autosar/dm/markdown/ISO_14229-1-2020/ISO_14229-1-2020.md"
@@ -139,15 +143,24 @@ def fix_glue(text: str, glue: dict[str, str]) -> str:
     return "".join(parts)
 
 
+_ISO_RUNNING = re.compile(r"^ISO \d[\w.:\-]*\(E\)$")
+_ROMAN_PAGE = re.compile(r"[ivx]{1,6}")
+_WATERMARK = re.compile(r"^[-`',.\s]{12,}$")
+
+
 def strip_header_footer(page_text: str) -> str:
     out = []
     for ln in page_text.splitlines():
         t = ln.strip()
         if not t:
             continue
-        if t.startswith("ISO 14229-1:2020(E)") or "All rights reserved" in t:
+        if _ISO_RUNNING.match(t) or "All rights reserved" in t or t.startswith("© ISO"):
             continue
-        if re.fullmatch(r"\d{1,3}", t):
+        if t.startswith("Copyright International Organization"):
+            continue
+        if re.fullmatch(r"\d{1,3}", t) or _ROMAN_PAGE.fullmatch(t):
+            continue
+        if _WATERMARK.match(t):
             continue
         out.append(ln.rstrip())
     return "\n".join(out)
@@ -296,7 +309,8 @@ def transform_body(md: str, nodes: dict[str, Node], captions: dict[str, dict], g
         if cm:
             key = f"{cm.group(1).lower()}:{cm.group(2)}"
             anchor = anchor_id(key)
-            raw = f'<p class="caption" id="{anchor}">{html.escape(raw.strip("* "), quote=False)}</p>'
+            text = re.sub(r"\\([\\`*_{}[\]()#+\-.!|<>~])", r"\1", raw.strip("* "))
+            raw = f'<p class="caption" id="{anchor}">{html.escape(text, quote=False)}</p>'
         else:
             raw = link_xrefs(raw, nodes, captions)
         out.append(raw)
@@ -329,10 +343,35 @@ def add_page_markers(md: str, first: int, last: int, page_norm: list[str]) -> tu
     return "\n\n".join(out), located
 
 
+def _section_md(nodes: dict[str, Node], nid: str) -> str:
+    """A clause plus the markdown of its outline children (definitions often live in 3.x / 4.x)."""
+    if nid not in nodes:
+        return ""
+    parts = [nodes[nid].md]
+    for child in nodes[nid].children:
+        parts.append(_section_md(nodes, child))
+    return "\n".join(parts)
+
+
+def _abbr_line(ln: str) -> tuple[str, str] | None:
+    if ln.startswith("|"):
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if len(cells) < 2 or not cells[0] or not cells[1] or re.fullmatch(r"[:\- ]+", cells[0]):
+            return None
+        term, defin = cells[0], cells[1]
+        if re.fullmatch(r"[A-Za-z][A-Za-z0-9./() \-]{0,24}", term) and any(ch.isupper() for ch in term):
+            return term, defin
+        return None
+    m = re.match(r"^([A-Z][A-Za-z0-9_./\-]*[A-Za-z0-9])\s+(.+?)\s*$", ln)
+    if m and m.group(1).upper() == m.group(1) and len(m.group(1)) >= 2:
+        return m.group(1), m.group(2)
+    return None
+
+
 def extract_terms(nodes: dict[str, Node]) -> list[dict]:
     terms: list[dict] = []
     if "3" in nodes:
-        lines = [ln.strip() for ln in nodes["3"].md.splitlines()]
+        lines = [ln.strip() for ln in _section_md(nodes, "3").splitlines()]
         i = 0
         while i < len(lines):
             m = re.fullmatch(r"(?:#+\s*)?(3\.\d+)", lines[i])
@@ -364,10 +403,12 @@ def extract_terms(nodes: dict[str, Node]) -> list[dict]:
                 terms.append({"term": names[0], "alias": names[1:], "def": text[:600], "ref": ref, "kind": "term"})
             i = j
     if "4" in nodes:
-        for ln in nodes["4"].md.splitlines():
-            m = re.match(r"^([A-Z][A-Za-z0-9_\\.\-/]*[A-Za-z0-9])\s+(.+?)\s*$", ln.replace("\\_", "_"))
-            if m and m.group(1).upper() == m.group(1) and len(m.group(1)) >= 2:
-                terms.append({"term": m.group(1), "alias": [], "def": m.group(2), "ref": "4", "kind": "abbr"})
+        seen: set[str] = set()
+        for ln in _section_md(nodes, "4").splitlines():
+            got = _abbr_line(ln.replace("\\_", "_").strip())
+            if got and got[0] not in seen:
+                seen.add(got[0])
+                terms.append({"term": got[0], "alias": [], "def": got[1], "ref": "4", "kind": "abbr"})
     return terms
 
 
@@ -504,6 +545,32 @@ def extract_service_cards(
 
         s["requests"] = messages("Request")
         s["responses"] = messages("Positive response")
+
+
+_BODY_CAPTION_RE = re.compile(
+    r'<p class="caption" id="([^"]+)">(Table|Figure)\s+([\w.]+)\s+[—–-]\s*(.*?)</p>'
+)
+
+
+def harvest_body_captions(nodes: dict[str, Node], order: list[str], captions: dict[str, dict]) -> None:
+    """Outline bookmarks often omit tables and figures; pick up the caption paragraphs written into the body."""
+    for nid in order:
+        n = nodes[nid]
+        page = n.page
+        for block in re.split(r"\n\s*\n", n.md):
+            marked = re.fullmatch(r'<div class="pg" data-page="(\d+)"></div>', block.strip())
+            if marked:
+                page = int(marked.group(1))
+                continue
+            for m in _BODY_CAPTION_RE.finditer(block):
+                kind, num = m.group(2).lower(), m.group(3)
+                key = f"{kind}:{num}"
+                if key in captions:
+                    continue
+                title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(4)))).strip()
+                captions[key] = {
+                    "id": key, "kind": kind, "num": num, "title": title, "page": page,
+                }
 
 
 def anchor_id(key: str) -> str:
@@ -702,32 +769,84 @@ def correct_pages(nodes: dict[str, Node], captions: dict[str, dict], pages: list
     return fixed
 
 
+# --------------------------------------------------------------------------- documents
+
+
+# id → sources and the label shown in the viewer. profile "uds" adds service / NRC extraction;
+# every document merges its own translation memory in viewer/i18n/<id>/.
+DOCUMENTS: dict[str, dict] = {
+    "ISO_14229-1-2020": {
+        "title": "ISO 14229-1:2020 Road vehicles — Unified diagnostic services (UDS) — Part 1: Application layer",
+        "short": "ISO 14229-1:2020",
+        "subtitle": "UDS · 应用层",
+        "pdf": DEFAULT_PDF,
+        "md": DEFAULT_MD,
+        "profile": "uds",
+    },
+    "ISO_13400-2-2019": {
+        "title": (
+            "ISO 13400-2:2019 Road vehicles — Diagnostic communication over Internet Protocol (DoIP) "
+            "— Part 2: Transport protocol and network layer services"
+        ),
+        "short": "ISO 13400-2:2019",
+        "subtitle": "DoIP · 传输协议与网络层",
+        "pdf": REPO / "autosar/dm/iso/ISO 13400-2-2019.pdf",
+        "md": REPO / "autosar/dm/markdown/ISO_13400-2-2019/ISO_13400-2-2019.md",
+        "profile": "generic",
+    },
+}
+
+
+def write_catalog() -> None:
+    """viewer/public/data/catalog.json — one entry per dataset that is already on disk."""
+    data_root = REPO / "viewer/public/data"
+    specs = []
+    for doc_id, doc in DOCUMENTS.items():
+        if (data_root / doc_id / "index.json").exists():
+            specs.append({
+                "id": doc_id,
+                "short": doc["short"],
+                "subtitle": doc["subtitle"],
+                "title": doc["title"],
+            })
+    dump(data_root / "catalog.json", {"specs": specs})
+
+
 # --------------------------------------------------------------------------- main
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--pdf", type=Path, default=DEFAULT_PDF)
-    ap.add_argument("--md", type=Path, default=DEFAULT_MD)
-    ap.add_argument("--out", type=Path, default=DEFAULT_DIR, help="dataset directory")
-    ap.add_argument("--no-zh", action="store_true", help="skip merging viewer/i18n/zh into the dataset")
+    ap.add_argument("spec", nargs="?", default="ISO_14229-1-2020", choices=sorted(DOCUMENTS),
+                    help="which document to build (default: ISO 14229-1)")
+    ap.add_argument("--pdf", type=Path, help="override the PDF path")
+    ap.add_argument("--md", type=Path, help="override the Markdown path")
+    ap.add_argument("--out", type=Path, help="dataset directory (default: viewer/public/data/<spec>)")
+    ap.add_argument("--no-zh", action="store_true", help="skip merging the translation memory in viewer/i18n/<spec>/")
     args = ap.parse_args(argv)
+    doc = DOCUMENTS[args.spec]
+    pdf = args.pdf or doc["pdf"]
+    md_path = args.md or doc["md"]
+    out = args.out or (REPO / "viewer/public/data" / args.spec)
 
-    reader = PdfReader(str(args.pdf))
+    reader = PdfReader(str(pdf))
     rows = read_outline(reader)
     nodes, order, captions = build_nodes(rows)
 
     pages = [strip_header_footer(p.extract_text() or "") for p in reader.pages]
     pages_fixed = correct_pages(nodes, captions, pages)
 
-    md_lines = args.md.read_text(encoding="utf-8").splitlines()
+    md_lines = md_path.read_text(encoding="utf-8").splitlines()
     aligned = align_markdown(nodes, order, md_lines)
 
     glue = build_glue_map(pages)
-    nrcs = extract_nrcs(nodes)
-    services = extract_services(nodes, order, nrcs)
+    if doc["profile"] == "uds":
+        nrcs = extract_nrcs(nodes)
+        services = extract_services(nodes, order, nrcs)
+        extract_service_cards(nodes, order, services, pages, glue)
+    else:
+        nrcs, services = [], []
     terms = extract_terms(nodes)
-    extract_service_cards(nodes, order, services, pages, glue)
 
     page_norm = [norm(p) for p in pages]
     blocks_total = blocks_located = 0
@@ -741,6 +860,7 @@ def main(argv=None) -> int:
         blocks_located += located
         blocks_total += sum(1 for b in re.split(r"\n\s*\n", n.md) if b.strip() and not b.startswith('<div class="pg"'))
 
+    harvest_body_captions(nodes, order, captions)
     for key, cap in captions.items():
         anchor = anchor_id(key)
         owner = next((nid for nid in aligned if f'id="{anchor}"' in nodes[nid].md), None)
@@ -755,11 +875,12 @@ def main(argv=None) -> int:
     index = {
         "format": FORMAT,
         "meta": {
-            "id": "ISO_14229-1-2020",
-            "title": "ISO 14229-1:2020 Road vehicles — Unified diagnostic services (UDS) — Part 1: Application layer",
-            "short": "ISO 14229-1:2020",
-            "pdf": rel(args.pdf),
-            "markdown": rel(args.md),
+            "id": args.spec,
+            "title": doc["title"],
+            "short": doc["short"],
+            "subtitle": doc["subtitle"],
+            "pdf": rel(pdf),
+            "markdown": rel(md_path),
             "pageCount": len(reader.pages),
             "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "stats": {
@@ -796,19 +917,23 @@ def main(argv=None) -> int:
             "parent": n.parent, "level": n.level, "children": n.children,
             "blocks": encode_blocks(n.id, n.md),
         })
-    Dataset(index, chapters, pages).write(args.out)
+    Dataset(index, chapters, pages).write(out)
+    write_catalog()
 
     st = index["meta"]["stats"]
-    print(f"wrote {rel(args.out)}/ ({len(chapters)} clause files)")
+    print(f"wrote {rel(out)}/ ({len(chapters)} clause files)")
     for k, v in st.items():
         print(f"  {k}: {v}")
     missing = [nid for nid in order if nodes[nid].md_line < 0]
     if missing:
         print(f"  unaligned ({len(missing)}): {', '.join(missing[:40])}{' …' if len(missing) > 40 else ''}")
-    if not args.no_zh:
-        print("merging Chinese translation memory:")
-        return build_iso_viewer_i18n.build(args.out)
-    return 0
+    memory = build_iso_viewer_i18n.I18N_ROOT / args.spec
+    if args.no_zh or not memory.is_dir():
+        print(f"no Chinese translation memory at {memory.relative_to(REPO).as_posix()}; Chinese fields left empty")
+        return 0
+    print(f"merging Chinese translation memory ({memory.relative_to(REPO).as_posix()}):")
+    build_iso_viewer_i18n.set_spec(args.spec)
+    return build_iso_viewer_i18n.build(out)
 
 
 def root_of(nodes: dict[str, Node], nid: str) -> str:

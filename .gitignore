@@ -1,6 +1,7 @@
 # Local / temp
 .work_*/
 .convert_*/
+.tmp-*/
 *.log
 *.bak
 # MinerU batch convert intermediates under markdown OutDir
@@ -41,7 +42,7 @@ canvas-preview/.scan-roots.json
 # Spec viewer (Node). The dataset under viewer/public/data/ is generated but committed.
 viewer/node_modules/
 viewer/dist/
-viewer/i18n/zh/_src/
+viewer/i18n/*/_src/
 # Annotation database and shared access token (runtime data, never commit)
 viewer/data/
 

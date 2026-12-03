@@ -6,7 +6,7 @@
 
 English and Chinese live in the same records: build_iso_viewer_index.py writes the English fields,
 build_iso_viewer_i18n.py adds the Chinese ones (titleZh, zh, state, hash, file, reviewed, captionsZh,
-nameZh, defZh and index["zh"]) from the translation memory in viewer/i18n/zh/.
+nameZh, defZh and index["zh"]) from the translation memory in viewer/i18n/<stem>/.
 
 node["blocks"] lists the body blocks in source order; a block's position in that list is its index k
 (the "#k" of translation keys). An entry is either a page marker {"page": N} or a content block

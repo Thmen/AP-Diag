@@ -1,0 +1,591 @@
+{
+  "root": "8",
+  "nodes": [
+    {
+      "id": "8",
+      "num": "8",
+      "title": "Service interface",
+      "titleZh": "服务接口",
+      "page": 38,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": ["8.1", "8.2", "8.3"],
+      "blocks": [
+        {"key": "8#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "08.md"}
+      ]
+    },
+    {
+      "id": "8.1",
+      "num": "8.1",
+      "title": "General",
+      "titleZh": "概述",
+      "page": 38,
+      "kind": "clause",
+      "parent": "8",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 38},
+        {
+          "key": "8.1#1",
+          "en": "All transport layer services have the same general structure. To define the services, three types of service primitive are specified:",
+          "zh": "所有传输层服务都具有相同的总体结构。为定义这些服务，规定了三类服务原语：",
+          "state": "t",
+          "hash": "9879bb0d",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#2",
+          "en": "— a service request primitive, used by higher communication layers or the application to pass control information and data required to be transmitted to the network layer;",
+          "zh": "— 服务请求原语，由更高通信层或应用使用，将控制信息以及需发送的数据传递给网络层；",
+          "state": "t",
+          "hash": "e767d2fe",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#3",
+          "en": "— a service indication primitive, used by the DoIP layer to pass status information and received data to upper communication layers or the application;",
+          "zh": "— 服务指示原语，由 DoIP 层使用，将状态信息和接收到的数据传递给上层通信层或应用；",
+          "state": "t",
+          "hash": "efbc96c4",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#4",
+          "en": "— a service confirmation primitive, used by the DoIP layer to pass status information to higher communication layers or the application.",
+          "zh": "— 服务确认原语，由 DoIP 层使用，将状态信息传递给更高通信层或应用。",
+          "state": "t",
+          "hash": "90a82e86",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#5",
+          "en": "This service specification does not specify an application programming interface, but only a set of service primitives that are independent of any implementation. An example of their occurrence during diagnostic communication is shown in Figure 14.",
+          "zh": "本服务规范不规定应用编程接口，只规定一组与任何实现无关的服务原语。<a class=\"xref\" data-ref=\"figure:14\">图 14</a> 给出它们在诊断通信过程中出现的示例。",
+          "state": "t",
+          "hash": "d92af8c7",
+          "file": "08.md"
+        },
+        {"page": 39},
+        {
+          "key": "8.1#7",
+          "en": [
+            "![](./images/c01_b9702af0fbca13bfdc57b4efbf583bca9a62db2c8484ded4a07229818a0cf415.jpg)  ",
+            "<p class=\"caption\" id=\"fig-14\">Figure 14 — DoIP layer service interface</p>"
+          ]
+        },
+        {
+          "key": "8.1#8",
+          "en": "All DoIP layer services have the same general format. Service primitives are written in the form:",
+          "zh": "所有 DoIP 层服务都具有相同的总体格式。服务原语写作以下形式：",
+          "state": "t",
+          "hash": "80eee4ca",
+          "file": "08.md"
+        },
+        {"key": "8.1#9", "en": "service\\_name.type", "state": "s", "hash": "b36edc29", "file": "08.md"},
+        {
+          "key": "8.1#10",
+          "en": ["(   ", "parameter A,   ", "parameter B,   ", "[,parameter C, ...]   ", ")"],
+          "state": "s",
+          "hash": "f6eba357",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#11",
+          "en": "where “service\\_name” is the name of the service, e.g. \\_DoIP\\_Data; “type” indicates the type of the service primitive; and “parameter A, parameter B, [parameter C, ...]” are the DoIP\\_SDU as a list of values passed by the service primitive. The brackets indicate that this part of the parameter list may be empty.",
+          "zh": "其中 “service_name” 为服务名称，例如 _DoIP_Data；“type” 表示服务原语的类型；“parameter A, parameter B, [parameter C, ...]” 为 DoIP_SDU，即该服务原语所传递的取值列表。方括号表示参数列表的这一部分可以为空。",
+          "state": "t",
+          "hash": "5f10addc",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#12",
+          "en": "The service primitives define how a service user (e.g. diagnostic application) cooperates with a service provider (e.g. DoIP layer). The following service primitives are specified in this document: request, indication and confirm.",
+          "zh": "服务原语定义服务用户（例如诊断应用）如何与服务提供者（例如 DoIP 层）协作。本文件规定以下服务原语：请求（request）、指示（indication）和确认（confirm）。",
+          "state": "t",
+          "hash": "bca5174e",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#13",
+          "en": "— Using the service primitive request (service\\_name.request), a service user requests a service from the service provider.",
+          "zh": "— 使用服务原语请求（service_name.request），服务用户向服务提供者请求一项服务。",
+          "state": "t",
+          "hash": "53ce5376",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#14",
+          "en": "Using the service primitive indication (service\\_name.indication), the service provider informs a service user about an internal event of the network layer or the service request of a peer protocol layer entity service user.",
+          "zh": "使用服务原语指示（service_name.indication），服务提供者向服务用户通知网络层的内部事件，或对端协议层实体服务用户的服务请求。",
+          "state": "t",
+          "hash": "699f373b",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#15",
+          "en": "— With the service primitive confirm (service\\_name.confirm), the service provider informs the service user about the result of a preceding service request of the service user.",
+          "zh": "— 使用服务原语确认（service_name.confirm），服务提供者向服务用户通知该服务用户先前服务请求的结果。",
+          "state": "t",
+          "hash": "f629cccf",
+          "file": "08.md"
+        },
+        {
+          "key": "8.1#16",
+          "en": "NOTE The order of parameters provided for each service primitive does not represent the order of the representing data elements in the corresponding messages, but only provides a syntactical description.",
+          "zh": "注：为各服务原语给出的参数顺序并不代表相应消息中数据元素的顺序，仅提供语法上的描述。",
+          "state": "t",
+          "hash": "709c7bd7",
+          "file": "08.md"
+        }
+      ]
+    },
+    {
+      "id": "8.2",
+      "num": "8.2",
+      "title": "Service primitive parameters (SPP)",
+      "titleZh": "服务原语参数（SPP）",
+      "page": 40,
+      "kind": "clause",
+      "parent": "8",
+      "level": 1,
+      "children": ["8.2.1", "8.2.2", "8.2.3", "8.2.4", "8.2.5"],
+      "blocks": [
+        {"key": "8.2#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "08.md"}
+      ]
+    },
+    {
+      "id": "8.2.1",
+      "num": "8.2.1",
+      "title": "SPP data type definitions",
+      "titleZh": "SPP 数据类型定义",
+      "page": 40,
+      "kind": "clause",
+      "parent": "8.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 40},
+        {
+          "key": "8.2.1#1",
+          "en": [
+            "REQ 0.DoIP-182 SPP – SPP data type definitions   ",
+            "The data types shall be in accordance to:   ",
+            "Enum = 8-bit enumeration   ",
+            "Unsigned Byte = 8-bit unsigned numeric value   ",
+            "Unsigned Word = 16-bit unsigned numeric value   ",
+            "Unsigned Long = 32-bit unsigned numeric value   ",
+            "Byte Array = sequence of 8-bit aligned data"
+          ],
+          "zh": [
+            "REQ 0.DoIP-182 SPP——SPP 数据类型定义   ",
+            "数据类型应符合：   ",
+            "Enum = 8 位枚举   ",
+            "Unsigned Byte = 8 位无符号数值   ",
+            "Unsigned Word = 16 位无符号数值   ",
+            "Unsigned Long = 32 位无符号数值   ",
+            "Byte Array = 按 8 位对齐的数据序列"
+          ],
+          "state": "t",
+          "hash": "31f6d81f",
+          "file": "08.md"
+        }
+      ]
+    },
+    {
+      "id": "8.2.2",
+      "num": "8.2.2",
+      "title": "SPP DoIP_AI, address information",
+      "titleZh": "SPP DoIP_AI，地址信息",
+      "page": 40,
+      "kind": "clause",
+      "parent": "8.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 40},
+        {
+          "key": "8.2.2#1",
+          "en": "**8.2.2.1 SPP DoIP\\_AI description**",
+          "zh": "**8.2.2.1 SPP DoIP_AI 描述**",
+          "state": "t",
+          "hash": "3cff6f39",
+          "file": "08.md"
+        },
+        {
+          "key": "8.2.2#2",
+          "en": "The DoIP\\_AI parameters are used to identify the source address (DoIP\\_SA) and target address (DoIP\\_TA) of message senders and recipients as well as the communication model for the message (DoIP\\_TAtype).",
+          "zh": "DoIP_AI 参数用于识别消息发送方与接收方的源地址（DoIP_SA）和目标地址（DoIP_TA），以及该消息所用的通信模型（DoIP_TAtype）。",
+          "state": "t",
+          "hash": "2a4c3ede",
+          "file": "08.md"
+        },
+        {
+          "key": "8.2.2#3",
+          "en": "**8.2.2.2\t SPP DoIP\\_SA, DoIP logical source address**",
+          "zh": "**8.2.2.2 SPP DoIP_SA，DoIP 逻辑源地址**",
+          "state": "t",
+          "hash": "9f2d4954",
+          "file": "08.md"
+        },
+        {
+          "key": "8.2.2#4",
+          "en": [
+            "REQ 0.DoIP-183 SPP – SPP DoIP\\_SA, DoIP logical source address   ",
+            "The DoIP\\_SA parameter shall be of data type Unsigned Word and shall be used to encode the sending DoIP   ",
+            "layer protocol entity.   ",
+            "Range: [0000₁₆ to FFFF₁₆]"
+          ],
+          "zh": [
+            "REQ 0.DoIP-183 SPP——SPP DoIP_SA，DoIP 逻辑源地址   ",
+            "DoIP_SA 参数应为 Unsigned Word 数据类型，应用于编码发送方的 DoIP 层协议实体。   ",
+            "范围：[0000₁₆ 至 FFFF₁₆]"
+          ],
+          "state": "t",
+          "hash": "bfa44b2e",
+          "file": "08.md"
+        },
+        {
+          "key": "8.2.2#5",
+          "en": "**8.2.2.3\t SPP DoIP\\_TA, DoIP logical target address**",
+          "zh": "**8.2.2.3 SPP DoIP_TA，DoIP 逻辑目标地址**",
+          "state": "t",
+          "hash": "19903e78",
+          "file": "08.md"
+        },
+        {
+          "key": "8.2.2#6",
+          "en": [
+            "REQ 0.DoIP- 184 SPP – SPP DoIP\\_TA, DoIP logical target address   ",
+            "The DoIP\\_TA parameter shall be of data type Unsigned Word and shall be used to encode the receiving DoIP   ",
+            "layer protocol entity.   ",
+            "Range: [0000₁₆ to FFFF₁₆]"
+          ],
+          "zh": [
+            "REQ 0.DoIP-184 SPP——SPP DoIP_TA，DoIP 逻辑目标地址   ",
+            "DoIP_TA 参数应为 Unsigned Word 数据类型，应用于编码接收方的 DoIP 层协议实体。   ",
+            "范围：[0000₁₆ 至 FFFF₁₆]"
+          ],
+          "state": "t",
+          "hash": "57e6948c",
+          "file": "08.md"
+        },
+        {
+          "key": "8.2.2#7",
+          "en": "**8.2.2.4\t SPP DoIP\\_TAtype, DoIP logical target address type**",
+          "zh": "**8.2.2.4 SPP DoIP_TAtype，DoIP 逻辑目标地址类型**",
+          "state": "t",
+          "hash": "3a0723a2",
+          "file": "08.md"
+        },
+        {
+          "key": "8.2.2#8",
+          "en": "The parameter DoIP\\_TAtype is an extension to the DoIP\\_TA parameter.",
+          "zh": "DoIP_TAtype 参数是 DoIP_TA 参数的扩展。",
+          "state": "t",
+          "hash": "ac1f07ed",
+          "file": "08.md"
+        },
+        {"page": 41},
+        {
+          "key": "8.2.2#10",
+          "en": [
+            "REQ 0.DoIP- 185 SPP – SPP DoIP\\_TA, DoIP logical target address   ",
+            "The DoIP\\_TAtype parameter shall be of data type Enum and shall be used to encode the communication model   ",
+            "used by the communicating peer entities of the DoIP layer.   ",
+            "Two communication models shall be supported:   ",
+            "1-to-1 communication, called physical addressing (unicast), and   ",
+            "1-to-n communication, called functional addressing (multicast/broadcast).   ",
+            "Range: [00₁₆ to FF₁₆]"
+          ],
+          "zh": [
+            "REQ 0.DoIP-185 SPP——SPP DoIP_TA，DoIP 逻辑目标地址   ",
+            "DoIP_TAtype 参数应为 Enum 数据类型，应用于编码 DoIP 层相互通信的对等实体所使用的通信模型。   ",
+            "应支持两种通信模型：   ",
+            "1 对 1 通信，称为物理寻址（单播）；以及   ",
+            "1 对 n 通信，称为功能寻址（组播/广播）。   ",
+            "范围：[00₁₆ 至 FF₁₆]"
+          ],
+          "state": "t",
+          "hash": "1d87f3d6",
+          "file": "08.md"
+        },
+        {
+          "key": "8.2.2#11",
+          "en": "NOTE See <a class=\"xref\" data-ref=\"node:7.8\">7.8</a> for details on mapping physical and functional logical addresses to IP addresses.",
+          "zh": "注：物理逻辑地址与功能逻辑地址到 IP 地址的映射细节见<a class=\"xref\" data-ref=\"node:7.8\">7.8</a>。",
+          "state": "t",
+          "hash": "67e439fc",
+          "file": "08.md"
+        }
+      ]
+    },
+    {
+      "id": "8.2.3",
+      "num": "8.2.3",
+      "title": "SPP Length, length of PDU",
+      "titleZh": "SPP Length，PDU 长度",
+      "page": 41,
+      "kind": "clause",
+      "parent": "8.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 41},
+        {
+          "key": "8.2.3#1",
+          "en": [
+            "REQ 0.DoIP- 186 SPP – Length, length of PDU   ",
+            "The Length parameter shall be of data type Unsigned Long and shall be used to encode the length of data to   ",
+            "be transmitted/received.   ",
+            "Range: [0000 0000₁₆ to FFFF FFFF₁₆] (0 GB to 4 GB (2³² bytes))"
+          ],
+          "zh": [
+            "REQ 0.DoIP-186 SPP——Length，PDU 长度   ",
+            "Length 参数应为 Unsigned Long 数据类型，应用于编码待发送/接收数据的长度。   ",
+            "范围：[0000 0000₁₆ 至 FFFF FFFF₁₆]（0 GB 至 4 GB（2³² 字节））"
+          ],
+          "state": "t",
+          "hash": "6bb4a2c6",
+          "file": "08.md"
+        }
+      ]
+    },
+    {
+      "id": "8.2.4",
+      "num": "8.2.4",
+      "title": "SPP PDU, protocol data unit",
+      "titleZh": "SPP PDU，协议数据单元",
+      "page": 41,
+      "kind": "clause",
+      "parent": "8.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 41},
+        {
+          "key": "8.2.4#1",
+          "en": [
+            "REQ 0.DoIP- 187 SPP – PDU, protocol data unit   ",
+            "The PDU parameter shall be of data type Byte Array and shall contain the message data content that the   ",
+            "higher layer entities exchange.   ",
+            "Range: [00₁₆ to FF₁₆]"
+          ],
+          "zh": [
+            "REQ 0.DoIP-187 SPP——PDU，协议数据单元   ",
+            "PDU 参数应为 Byte Array 数据类型，应包含上层实体所交换的消息数据内容。   ",
+            "范围：[00₁₆ 至 FF₁₆]"
+          ],
+          "state": "t",
+          "hash": "fdbbec31",
+          "file": "08.md"
+        }
+      ]
+    },
+    {
+      "id": "8.2.5",
+      "num": "8.2.5",
+      "title": "SPP DoIP_Result",
+      "titleZh": "SPP DoIP_Result",
+      "page": 41,
+      "kind": "clause",
+      "parent": "8.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 41},
+        {
+          "key": "8.2.5#1",
+          "en": [
+            "REQ 0.DoIP- 188 SPP – DoIP\\_Result   ",
+            "The  parameter shall be of data type  and shall contain the status relating to the outcome of   ",
+            "a service execution. If two or more errors are discovered at the same time, then the network layer entity shall   ",
+            "use the parameter value first found in this list in the error indication to the higher layers.   ",
+            "Range: [DoIP\\_OK, DoIP\\_HDR\\_ERROR, DoIP\\_TIMEOUT\\_A, DoIP\\_UNKNOWN\\_SA,   ",
+            "DoIP\\_INVALID\\_SA, DoIP\\_UNKNOWN\\_TA, DoIP\\_MESSAGE\\_TOO\\_LARGE, DoIP\\_OUT\\_OF\\_MEMORY,   ",
+            "DoIP\\_TARGET\\_UNREACHABLE, DoIP\\_NO\\_LINK, DoIP\\_NO\\_SOCKET, DoIP\\_ERROR]"
+          ],
+          "zh": [
+            "REQ 0.DoIP-188 SPP——DoIP_Result   ",
+            "该参数应为 Enum 数据类型，应包含与服务执行结果相关的状态。若同时发现两个或更多错误，则网络层实体在向上层给出的错误指示中应使用本列表中首先出现的参数值。   ",
+            "范围：[DoIP_OK、DoIP_HDR_ERROR、DoIP_TIMEOUT_A、DoIP_UNKNOWN_SA、   ",
+            "DoIP_INVALID_SA、DoIP_UNKNOWN_TA、DoIP_MESSAGE_TOO_LARGE、DoIP_OUT_OF_MEMORY、   ",
+            "DoIP_TARGET_UNREACHABLE、DoIP_NO_LINK、DoIP_NO_SOCKET、DoIP_ERROR]"
+          ],
+          "state": "t",
+          "hash": "7d3693b2",
+          "file": "08.md"
+        },
+        {
+          "key": "8.2.5#2",
+          "en": "NOTE DoIP\\_Results are defined by the DoIP diagnostic message handler logic in Figure 17.",
+          "zh": "注：DoIP_Result 由<a class=\"xref\" data-ref=\"figure:17\">图 17</a> 中的 DoIP 诊断消息处理器逻辑定义。",
+          "state": "t",
+          "hash": "0b7b3e85",
+          "file": "08.md"
+        }
+      ]
+    },
+    {
+      "id": "8.3",
+      "num": "8.3",
+      "title": "SPP DoIP layer service interface",
+      "titleZh": "SPP DoIP 层服务接口",
+      "page": 41,
+      "kind": "clause",
+      "parent": "8",
+      "level": 1,
+      "children": ["8.3.1", "8.3.2", "8.3.3"],
+      "blocks": [
+        {"key": "8.3#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "08.md"}
+      ]
+    },
+    {
+      "id": "8.3.1",
+      "num": "8.3.1",
+      "title": "SPP DoIP_Data.request",
+      "titleZh": "SPP DoIP_Data.request",
+      "page": 41,
+      "kind": "clause",
+      "parent": "8.3",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 41},
+        {
+          "key": "8.3.1#1",
+          "en": "The DoIP\\_Data.request service requests transmission of <PDU> with <Length> bytes from the sender to the receiver peer entities identified by the address information in DoIP\\_SA, DoIP\\_TA and DoIP\\_TAtype (see <a class=\"xref\" data-ref=\"node:8.2\">8.2</a> for service primitive parameter definition).",
+          "zh": "DoIP_Data.request 服务请求将 <Length> 字节的 <PDU> 从发送方传输至由 DoIP_SA、DoIP_TA 和 DoIP_TAtype 中的地址信息所标识的接收方对等实体（服务原语参数定义见<a class=\"xref\" data-ref=\"node:8.2\">8.2</a>）。",
+          "state": "t",
+          "hash": "13415cd8",
+          "file": "08.md"
+        },
+        {
+          "key": "8.3.1#2",
+          "en": "Each time the DoIP\\_Data.request service is called, the DoIP layer shall signal the completion (or failure)\\`,,\\` of the message transmission to the service user by issuing a DoIP\\_Data.confirm service call:",
+          "zh": "每次调用 DoIP_Data.request 服务时，DoIP 层都应通过发出 DoIP_Data.confirm 服务调用，向服务用户指示消息传输的完成（或失败）：",
+          "state": "t",
+          "hash": "8de89d82",
+          "file": "08.md"
+        },
+        {"page": 42},
+        {
+          "key": "8.3.1#4",
+          "en": [
+            "```cmake",
+            "DoIP_Data.request (",
+            "DoIP_SA",
+            "DoIP_TA",
+            "DoIP_TAtype",
+            "<PDU>",
+            "<Length>",
+            ")",
+            "```"
+          ],
+          "state": "s",
+          "hash": "70b76b9f",
+          "file": "08.md"
+        }
+      ]
+    },
+    {
+      "id": "8.3.2",
+      "num": "8.3.2",
+      "title": "SPP DoIP_Data.confirm",
+      "titleZh": "SPP DoIP_Data.confirm",
+      "page": 42,
+      "kind": "clause",
+      "parent": "8.3",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 42},
+        {
+          "key": "8.3.2#1",
+          "en": "The DoIP\\_Data.confirm service is issued by the DoIP layer. The service primitive confirms the completion of a DoIP\\_Data.request service identified by the address information in DoIP\\_SA, DoIP\\_TA and DoIP\\_TAtype. The parameter <DoIP\\_Result> provides the status of the service request (see <a class=\"xref\" data-ref=\"node:8.2\">8.2</a> for parameter definition).",
+          "zh": "DoIP_Data.confirm 服务由 DoIP 层发出。该服务原语确认由 DoIP_SA、DoIP_TA 和 DoIP_TAtype 中地址信息所标识的 DoIP_Data.request 服务的完成。参数 <DoIP_Result> 提供服务请求的状态（参数定义见<a class=\"xref\" data-ref=\"node:8.2\">8.2</a>）。",
+          "state": "t",
+          "hash": "826c9317",
+          "file": "08.md"
+        },
+        {
+          "key": "8.3.2#2",
+          "en": [
+            "DoIP\\_Data.confirm (   ",
+            "DoIP\\_SA   ",
+            "DoIP\\_TA   ",
+            "DoIP\\_TAtype   ",
+            "<DoIP\\_Result>   ",
+            ")"
+          ],
+          "state": "s",
+          "hash": "891e0dcc",
+          "file": "08.md"
+        }
+      ]
+    },
+    {
+      "id": "8.3.3",
+      "num": "8.3.3",
+      "title": "SPP DoIP_Data.indication",
+      "titleZh": "SPP DoIP_Data.indication",
+      "page": 42,
+      "kind": "clause",
+      "parent": "8.3",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 42},
+        {
+          "key": "8.3.3#1",
+          "en": "The DoIP\\_Data.indication service is issued by the DoIP layer. The service primitive indicates <DoIP\\_ Result> events and delivers <PDU> with <Length> bytes received from a peer protocol entity identified by the address information in DoIP\\_SA, DoIP\\_TA and DoIP\\_TAtype to the adjacent upper layer (see <a class=\"xref\" data-ref=\"node:8.2\">8.2</a> for parameter definition).",
+          "zh": "DoIP_Data.indication 服务由 DoIP 层发出。该服务原语指示 <DoIP_Result> 事件，并将从由 DoIP_SA、DoIP_TA 和 DoIP_TAtype 中地址信息所标识的对等协议实体接收到的、<Length> 字节的 <PDU> 递交给相邻上层（参数定义见<a class=\"xref\" data-ref=\"node:8.2\">8.2</a>）。",
+          "state": "t",
+          "hash": "0d459f98",
+          "file": "08.md"
+        },
+        {
+          "key": "8.3.3#2",
+          "en": "The parameters <PDU> and <Length> are only valid if <DoIP\\_Result> equals DoIP\\_OK.",
+          "zh": "仅当 <DoIP_Result> 等于 DoIP_OK 时，参数 <PDU> 与 <Length> 才有效。",
+          "state": "t",
+          "hash": "e8d4eab7",
+          "file": "08.md"
+        },
+        {
+          "key": "8.3.3#3",
+          "en": [
+            "DoIP\\_Data.indication (   ",
+            "DoIP\\_SA   ",
+            "DoIP\\_TA   ",
+            "DoIP\\_TAtype   ",
+            "<PDU>   ",
+            "<Length>   ",
+            "<DoIP\\_Result>   ",
+            ")"
+          ],
+          "state": "s",
+          "hash": "09a56c10",
+          "file": "08.md"
+        },
+        {
+          "key": "8.3.3#4",
+          "en": "The DoIP\\_Data.indication service call is issued after the reception of a DoIP diagnostic message.",
+          "zh": "DoIP_Data.indication 服务调用在收到 DoIP 诊断消息之后发出。",
+          "state": "t",
+          "hash": "f262f3c6",
+          "file": "08.md"
+        },
+        {
+          "key": "8.3.3#5",
+          "en": "If the DoIP layer detects any type of error in a DoIP diagnostic message, then the message shall be ignored by the DoIP layer and no DoIP\\_Data.indication shall be issued to the adjacent upper layer.",
+          "zh": "若 DoIP 层在 DoIP 诊断消息中检测到任何类型的错误，则该消息应由 DoIP 层忽略，且不应向相邻上层发出 DoIP_Data.indication。",
+          "state": "t",
+          "hash": "1bd56d93",
+          "file": "08.md"
+        }
+      ]
+    }
+  ]
+}

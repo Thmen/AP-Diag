@@ -1,6 +1,11 @@
 # viewer
 
-本地规范阅读器原型，当前加载 **ISO 14229-1:2020（UDS）**。独立的 Node / pnpm 工程，和 `canvas-preview/`、`scripts/` 互不依赖。
+本地规范阅读器。当前加载两份授权副本，顶栏下拉切换：
+
+- **ISO 14229-1:2020** — UDS 应用层（含中文译文、服务卡片、服务×NRC 矩阵）
+- **ISO 13400-2:2019** — DoIP 传输协议与网络层（仓库里的 DoIP 规范是第 2 部分，不是 13400-1）
+
+独立的 Node / pnpm 工程，和 `canvas-preview/`、`scripts/` 互不依赖。地址里带文档：`#/s/ISO_13400-2-2019/n/6.2`；没有 `/s/` 的旧链接仍打开 14229。
 
 > ISO 原文为授权副本：只在本机或受控局域网内运行（`pnpm dev` / `pnpm serve`），**不要暴露到公网**。页面本身（正文、PDF）不设访问控制，能连上端口的人都能读；只有批注接口需要令牌。
 
@@ -14,15 +19,16 @@ npx --yes pnpm@10 dev       # http://localhost:5180
 
 局域网共享（多人批注）见下文“批注”一节。
 
-插图来自 `autosar/dm/markdown/ISO_14229-1-2020/images/`，clone 后先解压：
+插图来自各规范 Markdown 的 `images/`，clone 后先解压：
 
 ```powershell
 uv run --project scripts scripts/unpack_markdown_images.py --stem ISO_14229-1-2020
+uv run --project scripts scripts/unpack_markdown_images.py --stem ISO_13400-2-2019
 ```
 
 ## 数据
 
-阅读器只读一套数据集 `public/data/ISO_14229-1-2020/`。它由脚本生成、进 Git，不要手改；缩进排版，可直接打开阅读或看 diff。英文和中文放在同一条记录里：章节有 `title` / `titleZh`，正文块有 `en` / `zh`，NRC 有 `name` / `nameZh`。
+阅读器按 `public/data/catalog.json` 加载数据集，每份规范一个目录（`public/data/<stem>/`）。数据集由脚本生成、进 Git，不要手改；缩进排版，可直接打开阅读或看 diff。英文和中文放在同一条记录里：章节有 `title` / `titleZh`，正文块有 `en` / `zh`，NRC 有 `name` / `nameZh`。两份规范都已带上中文；没有服务 / NRC 的规范（如 13400-2）不显示“服务”“NRC”标签和矩阵。
 
 | 文件（`public/data/ISO_14229-1-2020/`） | 内容 |
 |------|------|
@@ -49,8 +55,11 @@ uv run --project scripts scripts/unpack_markdown_images.py --stem ISO_14229-1-20
 重新生成（PDF 或 Markdown 变化后）。会先写英文字段，再自动合入中文译文：
 
 ```powershell
-uv run --project scripts scripts/build_iso_viewer_index.py
+uv run --project scripts scripts/build_iso_viewer_index.py                 # ISO 14229-1，并合入中文
+uv run --project scripts scripts/build_iso_viewer_index.py ISO_13400-2-2019 # DoIP，并合入中文
 ```
+
+两份规范都会合并各自的 `viewer/i18n/<规范 id>/`；目录不存在时才跳过合并。
 
 预处理要点：
 
@@ -65,9 +74,9 @@ uv run --project scripts scripts/build_iso_viewer_index.py
 
 顶栏可切换 **EN / 中文 / 对照**。中文模式下未译段落保留英文并标“未译”；对照模式下每段英文后紧跟中文。PDF 定位、回跳始终按英文原文块匹配，与语言无关。
 
-译文的人工维护源是翻译记忆库 `viewer/i18n/zh/`；`build` 把它写进上面数据集的中文字段：
+译文的人工维护源是**每份规范各一个翻译记忆库** `viewer/i18n/<规范 id>/`（`ISO_14229-1-2020`、`ISO_13400-2-2019`）；`build` 把它写进 `viewer/public/data/<规范 id>/` 的中文字段。分目录是因为块键（如 `10.2#3`）在两份规范里会重复，含义完全不同。
 
-| 文件（`viewer/i18n/zh/`） | 内容 |
+| 文件（`viewer/i18n/<规范 id>/`） | 内容 |
 |------|------|
 | `titles.tsv` / `captions.tsv` | 章节 / 表图标题句式模板（`英文 => 中文`；`<SVC>`、`(XX)`、`#N` 占位符按原文回填） |
 | `terms.tsv` / `nrcs.tsv` | 第 3 章术语、第 4 章缩略语；NRC 中文名（NRC 名本身保留英文） |
@@ -76,19 +85,27 @@ uv run --project scripts scripts/build_iso_viewer_index.py
 
 翻译约定：服务名、SubFunction 名、参数名、Mnemonic、NRC 名保留英文；十六进制写作 `XX₁₆`；server/client 译“服务器/客户端”，positive/negative response 译“肯定/否定响应”，security 译“安保”、safety 译“安全”；“表 N”“图 N”“附录 X”“见 8.7”会自动生成交叉引用。
 
+下列命令都接受 `--spec <规范 id>`（默认 `ISO_14229-1-2020`），用来指定数据集与对应的翻译记忆库：
+
 ```powershell
 uv run --project scripts scripts/build_iso_viewer_i18n.py export 10.4      # 导出某章原文到 _src/10.4.md
+uv run --project scripts scripts/build_iso_viewer_i18n.py --spec ISO_13400-2-2019 export 9 12
 # 在 blocks/ 下新建或编辑译文（指纹可先不写）
 uv run --project scripts scripts/build_iso_viewer_i18n.py stamp            # 给新条目补原文指纹（仅单人操作；并行翻译时禁用）
 uv run --project scripts scripts/build_iso_viewer_i18n.py keys             # 索引新增标题句式时追加待译键
 uv run --project scripts scripts/build_iso_viewer_i18n.py build            # 写入数据集中文字段，并报告覆盖率与过期条目
 ```
 
-只改了译文时跑 `build` 即可；`build_iso_viewer_index.py` 会自动顺带执行它。原文块变化的译文会报为 stale（过期），不会显示。
+只改了译文时跑 `build` 即可（记得带 `--spec`）；`build_iso_viewer_index.py` 会自动顺带执行它。原文块变化的译文会报为 stale（过期），不会显示。
 
-翻译约定、审阅标记（`reviewed=姓名@日期`）与修订流程见 [`i18n/zh/TRANSLATION_GUIDE.md`](i18n/zh/TRANSLATION_GUIDE.md)；原文疑点与转换问题登记在 [`i18n/zh/ISSUES.md`](i18n/zh/ISSUES.md)。阅读器中点段落左侧 `#` 可查看该块的条目键、所在文件和审阅状态。
+翻译约定、审阅标记（`reviewed=姓名@日期`）与修订流程见 [`i18n/ISO_14229-1-2020/TRANSLATION_GUIDE.md`](i18n/ISO_14229-1-2020/TRANSLATION_GUIDE.md)；DoIP 另有一份补充术语约定的 [`i18n/ISO_13400-2-2019/TRANSLATION_GUIDE.md`](i18n/ISO_13400-2-2019/TRANSLATION_GUIDE.md)。原文疑点与转换问题分别登记在各自目录的 `ISSUES.md`。阅读器中点段落左侧 `#` 可查看该块的条目键、所在文件和审阅状态。
 
-当前覆盖：章节标题 684/684、表图标题 627/627、正文 2884/2884 块，术语与 NRC 名全部；人工审阅尚未开始。
+当前覆盖：
+
+| 规范 | 章节标题 | 表图标题 | 正文块 | 人工审阅 |
+|------|------|------|------|------|
+| ISO 14229-1:2020 | 684/684 | 627/627 | 2883/2883 | 未开始 |
+| ISO 13400-2:2019 | 81/81 | 77/77 | 657/657 | 未开始 |
 
 ## 批注
 

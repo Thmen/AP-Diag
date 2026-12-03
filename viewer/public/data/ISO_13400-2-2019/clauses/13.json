@@ -1,0 +1,71 @@
+{
+  "root": "13",
+  "nodes": [
+    {
+      "id": "13",
+      "num": "13",
+      "title": "Data link layer (DLL)",
+      "titleZh": "数据链路层（DLL）",
+      "page": 86,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": ["13.1", "13.2"],
+      "blocks": [
+        {"key": "13#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "13.md"}
+      ]
+    },
+    {
+      "id": "13.1",
+      "num": "13.1",
+      "title": "DLL general",
+      "titleZh": "DLL 概述",
+      "page": 86,
+      "kind": "clause",
+      "parent": "13",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 86},
+        {
+          "key": "13.1#1",
+          "en": "In ISO/IEC/IEEE 8802-3 based systems, there is no provision for fragmentation at the data link layer. The transport layer handles fragmentation [i.e. send a single message in multiple IP packets, which fit into the maximum transport unit (MTU) size of the Ethernet frames].",
+          "zh": "在基于 ISO/IEC/IEEE 8802-3 的系统中，数据链路层不提供分片功能。分片由传输层处理[即把一条消息拆成多个符合以太网帧最大传输单元（MTU）大小的 IP 报文发送]。",
+          "state": "t",
+          "hash": "b321da09",
+          "file": "13.md"
+        }
+      ]
+    },
+    {
+      "id": "13.2",
+      "num": "13.2",
+      "title": "DLL MAC-layer",
+      "titleZh": "DLL MAC 层",
+      "page": 87,
+      "kind": "clause",
+      "parent": "13",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 87},
+        {
+          "key": "13.2#1",
+          "en": "The MAC layer may limit the MTU. For ISO/IEC/IEEE 8802-3 based systems, the limit is usually approximately 1 500 bytes.",
+          "zh": "MAC 层可能限制 MTU。对于基于 ISO/IEC/IEEE 8802-3 的系统，该限制通常约为 1 500 字节。",
+          "state": "t",
+          "hash": "501d9bbe",
+          "file": "13.md"
+        },
+        {
+          "key": "13.2#2",
+          "en": "<table><tr><td>REQ</td><td>2.DoIP-146 DLL – MAC addresses</td></tr><tr><td colspan=\"2\">MAC addresses shall be unique and in accordance with ISO/IEC/IEEE 8802-3.</td></tr></table>",
+          "zh": "<table><tr><td>REQ</td><td>2.DoIP-146 DLL——MAC 地址</td></tr><tr><td colspan=\"2\">MAC 地址应唯一，并符合 ISO/IEC/IEEE 8802-3。</td></tr></table>",
+          "state": "t",
+          "hash": "4abe637d",
+          "file": "13.md"
+        }
+      ]
+    }
+  ]
+}

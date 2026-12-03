@@ -1,0 +1,620 @@
+{
+  "root": "6",
+  "nodes": [
+    {
+      "id": "6",
+      "num": "6",
+      "title": "DoIP introduction",
+      "titleZh": "DoIP 概述",
+      "page": 16,
+      "kind": "clause",
+      "parent": null,
+      "level": 0,
+      "children": ["6.1", "6.2", "6.3", "6.4", "6.5"],
+      "blocks": [
+        {"key": "6#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "06.md"}
+      ]
+    },
+    {
+      "id": "6.1",
+      "num": "6.1",
+      "title": "General information",
+      "titleZh": "一般信息",
+      "page": 16,
+      "kind": "clause",
+      "parent": "6",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 16},
+        {
+          "key": "6.1#1",
+          "en": "This subclause gives an example of a standard workflow of a straightforward DoIP session. In order to keep this introduction as helpful as possible for a reader new to DoIP, exceptions and errors that might occur during a DoIP session are not covered here. Two possible network environments—networked and directly connected—are explained. The figures provide a better understanding of the comprised DoIP components, mechanisms and sequences that allow a proper DoIP session.",
+          "zh": "本条款给出一次简明 DoIP 会话的标准工作流示例。为使这段介绍对初次接触 DoIP 的读者尽可能有帮助，此处不涉及 DoIP 会话期间可能出现的异常与错误。文中说明两种可能的网络环境——联网场景与直接连接场景。相关图示有助于更好地理解构成一次正常 DoIP 会话的 DoIP 组件、机制与序列。",
+          "state": "t",
+          "hash": "4b752090",
+          "file": "06.md"
+        },
+        {
+          "key": "6.1#2",
+          "en": "As only the connection and the vehicle discovery (see <a class=\"xref\" data-ref=\"node:7.4\">7.4</a>) differ between the direct connection and the networked scenarios, the homogeneous parts of the DoIP session are described in Figure 11 for both scenarios.",
+          "zh": "由于直接连接场景与联网场景只在连接和车辆发现（见<a class=\"xref\" data-ref=\"node:7.4\">7.4</a>）上有所不同，两种场景下 DoIP 会话的相同部分在<a class=\"xref\" data-ref=\"figure:11\">图 11</a> 中统一说明。",
+          "state": "t",
+          "hash": "89fe9659",
+          "file": "06.md"
+        }
+      ]
+    },
+    {
+      "id": "6.2",
+      "num": "6.2",
+      "title": "Connection establishment and vehicle discovery",
+      "titleZh": "连接建立与车辆发现",
+      "page": 16,
+      "kind": "clause",
+      "parent": "6",
+      "level": 1,
+      "children": ["6.2.1", "6.2.2", "6.2.3", "6.2.4", "6.2.5"],
+      "blocks": [
+        {"key": "6.2#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "06.md"}
+      ]
+    },
+    {
+      "id": "6.2.1",
+      "num": "6.2.1",
+      "title": "Direct connection scenario",
+      "titleZh": "直接连接场景",
+      "page": 16,
+      "kind": "clause",
+      "parent": "6.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 16},
+        {
+          "key": "6.2.1#1",
+          "en": "In a direct connection scenario with no networking infrastructure, a “crossover” Ethernet cable is used or Auto-MDI(X) is supported by the Ethernet controller by either the client DoIP entity or the DoIP entity (server), in order to directly connect the vehicle to the client DoIP entity.",
+          "zh": "在无网络基础设施的直接连接场景中，使用“交叉”以太网线缆，或由客户端 DoIP 实体或 DoIP 实体（服务器）任一侧的以太网控制器支持 Auto-MDI(X)，以便将车辆直接连接到客户端 DoIP 实体。",
+          "state": "t",
+          "hash": "b6580cb1",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.1#2",
+          "en": "It is assumed that, in such a scenario, no DHCP server is present. Thus, although initiated, the DHCP process is not successful. Rather, a locally valid IP address is determined by the auto-configuration mechanism and afterwards configured for both interfaces involved.",
+          "zh": "假定此类场景中不存在 DHCP 服务器。因此，DHCP 过程虽被发起但不会成功。取而代之，由自动配置机制确定一个本地有效的 IP 地址，随后为所涉及的两个接口进行配置。",
+          "state": "t",
+          "hash": "6ed6b816",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.1#3",
+          "en": "As soon as the DoIP entity’s interface is configured with the obtained IP address, the DoIP entity broadcasts its vehicle identification number (VIN), entity identification (EID), group identification (GID), and logical address through a vehicle announcement message (see <a class=\"xref\" data-ref=\"node:7.4\">7.4</a>). The message is broadcasted (UDP) three times with the destination port UDP\\_DISCOVERY.",
+          "zh": "DoIP 实体接口一旦配置好所获得的 IP 地址，DoIP 实体即通过车辆公告消息（见<a class=\"xref\" data-ref=\"node:7.4\">7.4</a>）广播其车辆识别号（VIN）、实体标识（EID）、组标识（GID）和逻辑地址。该消息以 UDP 形式向目的端口 UDP_DISCOVERY 广播三次。",
+          "state": "t",
+          "hash": "b32574ba",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.1#4",
+          "en": "Depending on whether the client DoIP entity is configured in time for TCP/IP communication to receive the initial vehicle announcement messages, the client DoIP entity may poll for a vehicle using the vehicle identification request message. The Auto-IP mechanism might be delayed on the client DoIP entity as some operating systems start the Auto-IP only after DHCP has failed. As the DoIP entity initiates both mechanisms in parallel, it is likely that its IP configuration is completed quickly and the client DoIP entity does not receive the initial vehicle announcement.",
+          "zh": "取决于客户端 DoIP 实体是否已及时完成 TCP/IP 通信配置以接收最初的车辆公告消息，客户端 DoIP 实体可以使用车辆识别请求消息轮询车辆。客户端 DoIP 实体上的 Auto-IP 机制可能延迟，因为某些操作系统只有在 DHCP 失败后才启动 Auto-IP。由于 DoIP 实体并行启动这两种机制，其 IP 配置很可能很快完成，客户端 DoIP 实体因而收不到最初的车辆公告。",
+          "state": "t",
+          "hash": "feadc128",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.1#5",
+          "en": "Figure 3 shows the connection and vehicle discovery in a direct connection scenario.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:3\">图 3</a> 给出直接连接场景下的连接与车辆发现。",
+          "state": "t",
+          "hash": "06fdffbf",
+          "file": "06.md"
+        },
+        {"page": 17},
+        {
+          "key": "6.2.1#7",
+          "en": [
+            "![](./images/c00_fa61d971607ffaa5c4827b790920ff8227c881e727f66446a5564f031f7783fa.jpg)  ",
+            "<p class=\"caption\" id=\"fig-3\">Figure 3 — Connection and vehicle discovery in a direct connection scenario</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6.2.2",
+      "num": "6.2.2",
+      "title": "Network connection scenario",
+      "titleZh": "网络连接场景",
+      "page": 17,
+      "kind": "clause",
+      "parent": "6.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 17},
+        {
+          "key": "6.2.2#1",
+          "en": "The connection and vehicle discovery process is slightly different in a networked scenario. The physical connections to the network are not necessarily synchronized in time. Accordingly, the points in time when the interfaces are configured and accessible for a TCP/IP connection attempt might differ significantly.",
+          "zh": "在联网场景中，连接与车辆发现过程略有不同。到网络的物理连接在时间上并不一定同步。相应地，各接口完成配置并可进行 TCP/IP 连接尝试的时刻可能相差很大。",
+          "state": "t",
+          "hash": "7f0ac6c9",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.2#2",
+          "en": "In certain network scenarios, there can be multiple vehicles sending vehicle announcement messages. If the vehicle’s DoIP entity does not send a vehicle announcement message, the client DoIP entity can poll for the vehicle announcement message by sending vehicle identification request messages.",
+          "zh": "在某些网络场景中，可能有多台车辆发送车辆公告消息。若车辆的 DoIP 实体未发送车辆公告消息，客户端 DoIP 实体可通过发送车辆识别请求消息来轮询车辆公告消息。",
+          "state": "t",
+          "hash": "5220ced3",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.2#3",
+          "en": "Figure 4 depicts the connection and vehicle discovery in a networked scenario.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:4\">图 4</a> 描述联网场景下的连接与车辆发现。",
+          "state": "t",
+          "hash": "5363c186",
+          "file": "06.md"
+        },
+        {"page": 18},
+        {
+          "key": "6.2.2#5",
+          "en": [
+            "![](./images/c00_75e58c1249471359ed3bd9ad3ce8a861c28db1b39f16bedd2a6682530ed81aa5.jpg)  ",
+            "<p class=\"caption\" id=\"fig-4\">Figure 4 — Connection and vehicle discovery in a networked scenario</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6.2.3",
+      "num": "6.2.3",
+      "title": "Internal tester scenario (optional)",
+      "titleZh": "内部测试设备场景（可选）",
+      "page": 18,
+      "kind": "clause",
+      "parent": "6.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 18},
+        {
+          "key": "6.2.3#1",
+          "en": "Use cases like \"Over-The-Air\" OTA software update or remote diagnostics use vehicle internal test equipment. Internal test equipment can omit dynamic IP address assignment via DHCP or AutoIP to enable minimal interface startup times by using static IP address configuration. This also applies to vehicle announcements on vehicle-internal IP interfaces .",
+          "zh": "诸如“空中下载”（OTA）软件更新或远程诊断等用例使用车内测试设备。车内测试设备可以省略通过 DHCP 或 AutoIP 进行的动态 IP 地址分配，改用静态 IP 地址配置，以实现最短的接口启动时间。这同样适用于车辆内部 IP 接口上的车辆公告。",
+          "state": "t",
+          "hash": "986d704c",
+          "file": "06.md"
+        }
+      ]
+    },
+    {
+      "id": "6.2.4",
+      "num": "6.2.4",
+      "title": "Unsecured DoIP session",
+      "titleZh": "非安全 DoIP 会话",
+      "page": 18,
+      "kind": "clause",
+      "parent": "6.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 18},
+        {
+          "key": "6.2.4#1",
+          "en": "The step “add vehicle to list” (see Figure 5) is not covered by this document and thus it is not mandatory or may not even be necessary. Nevertheless, it is likely, that the vehicle announcement message broadcast in the previous step is processed in some way. For example, the vehicle somehow indicates to be “ready” or an automated process is initiated based on the information that a vehicle is now available for a DoIP session.",
+          "zh": "步骤“将车辆加入列表”（见<a class=\"xref\" data-ref=\"figure:5\">图 5</a>）不在本文件范围内，因此不是强制的，甚至可能并无必要。不过，上一步广播的车辆公告消息很可能会被以某种方式处理。例如，车辆以某种方式指示自身已“就绪”，或者基于车辆现已可用于 DoIP 会话这一信息启动某个自动化流程。",
+          "state": "t",
+          "hash": "8d3f23bf",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.4#2",
+          "en": "Although in the networked scenario there is still the networking equipment between the client and the DoIP entity, the communication is now logically directly between the two communication endpoints. Thus, no network is shown in Figure 5.",
+          "zh": "尽管联网场景中客户端与 DoIP 实体之间仍然存在网络设备，但此时通信在逻辑上直接发生在两个通信端点之间。因此<a class=\"xref\" data-ref=\"figure:5\">图 5</a> 中未画出网络。",
+          "state": "t",
+          "hash": "8876cb44",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.4#3",
+          "en": "The first step in order to initiate a connection between the client DoIP entity and the DoIP entity in the vehicle is to open a socket (destination port is TCP\\_DATA). This is done prior to any message exchange. Therefore, a DoIP entity provides the resources to handle the incoming communication request (e.g. socket resources). The DoIP entity provides sufficient resources to handle the specified number of concurrently supported DoIP sessions (<n>) plus one extra socket (see DoIP-002). If more than <n + 1> connection attempts arrive at the same time, it is possible that no more resources are free and the <n + 2nd> connection attempt is refused (because there are no longer any sockets in the listening state because of DoIP protocol handling).",
+          "zh": "在客户端 DoIP 实体与车内 DoIP 实体之间发起连接的第一步是打开套接字（目的端口为 TCP_DATA）。这一步在任何消息交换之前完成。因此，DoIP 实体需提供处理来向通信请求的资源（例如套接字资源）。DoIP 实体应提供足够资源，以处理规定数量的并发支持 DoIP 会话（<n>）再加一个额外套接字（见 DoIP-002）。若同时到达的连接尝试超过 <n + 1> 个，则可能出现资源耗尽，第 <n + 2> 个连接尝试被拒绝（因为 DoIP 协议处理已不再留有处于侦听状态的套接字）。",
+          "state": "t",
+          "hash": "36f15252",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.4#4",
+          "en": "Once a socket is established, some initializing steps are performed. An initial inactivity timer (see <a class=\"xref\" data-ref=\"node:12.6.3\">12.6.3</a>) and a general inactivity timer (see <a class=\"xref\" data-ref=\"node:12.6.2\">12.6.2</a>) is assigned and started. Additionally, it is necessary to ensure that no arriving data, except the routing activation request message, is routed or processed by setting the connection state to “initialize” (see 12.6.1.3). All subsequent messages are exchanged through this TCP\\_DATA socket. This connection handling is also applied by the DoIP entity in case of secure TLS-based communication and the corresponding TCP\\_DATA TLS socket (see <a class=\"xref\" data-ref=\"node:6.2.5\">6.2.5</a>).",
+          "zh": "套接字建立后，执行一些初始化步骤。分配并启动初始不活动定时器（见<a class=\"xref\" data-ref=\"node:12.6.3\">12.6.3</a>）和通用不活动定时器（见<a class=\"xref\" data-ref=\"node:12.6.2\">12.6.2</a>）。此外，需将连接状态置为“初始化”（见 12.6.1.3），以确保除路由激活请求消息外，到达的数据都不会被路由或处理。所有后续消息均通过该 TCP_DATA 套接字交换。在基于 TLS 的安全通信及相应 TCP_DATA TLS 套接字的情形下，DoIP 实体也采用此连接处理方式（见<a class=\"xref\" data-ref=\"node:6.2.5\">6.2.5</a>）。",
+          "state": "t",
+          "hash": "9f2763a6",
+          "file": "06.md"
+        },
+        {"page": 19},
+        {
+          "key": "6.2.4#6",
+          "en": "To activate routing on the initialized connection, the client sends a routing activation request message (see 12.5.2) to the DoIP entity. If the client DoIP entity is eligible and if there are fewer than <n> active connections registered, the corresponding initial timer is stopped and—assuming that no additional authentication or confirmation or secure TLS connection is required—the socket state changes to “registered [routing active]”. Now valid DoIP messages (e.g. DoIP diagnostic messages) are routed or processed. This is reported to the client DoIP entity by a positive routing activation response message. The general inactivity timer is restarted and remains active.",
+          "zh": "为激活已初始化连接上的路由，客户端向 DoIP 实体发送路由激活请求消息（见 12.5.2）。若客户端 DoIP 实体符合条件，且已注册的活动连接少于 <n> 个，则停止相应的初始定时器，并且——假定无需额外的认证、确认或安全 TLS 连接——套接字状态变为“已注册 [路由激活]”。此时有效的 DoIP 消息（例如 DoIP 诊断消息）才会被路由或处理。这一点通过肯定路由激活响应消息报告给客户端 DoIP 实体。通用不活动定时器被重启并保持运行。",
+          "state": "t",
+          "hash": "0daa3d12",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.4#7",
+          "en": "When receiving any kind of data, the DoIP entity first calls the DoIP header handler. If the payload consists of a diagnostic message (identified through the payload type 8001 in the generic DoIP header, see <a class=\"xref\" data-ref=\"node:9.5\">9.5</a>), the diagnostic message handler is called to process the payload.",
+          "zh": "收到任何类型的数据时，DoIP 实体首先调用 DoIP 头部处理器。若载荷为诊断消息（通过通用 DoIP 头部中的载荷类型 8001 识别，见<a class=\"xref\" data-ref=\"node:9.5\">9.5</a>），则调用诊断消息处理器处理该载荷。",
+          "state": "t",
+          "hash": "23c0bfdf",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.4#8",
+          "en": "When a diagnostic message arrives, the DoIP confirmation is sent to the calling client DoIP entity immediately after the message has successfully passed the diagnostic message handler (confirmation acknowledgement), in essence the message has passed through the corresponding internal routing mechanism but has not yet been processed by the DoIP gateway or forwarded to the final non DoIP server.",
+          "zh": "收到诊断消息时，DoIP 确认在该消息成功通过诊断消息处理器之后（确认应答）立即发送给调用方客户端 DoIP 实体；本质上，该消息已通过相应的内部路由机制，但尚未由 DoIP 网关处理，也未转发至最终的非 DoIP 服务器。",
+          "state": "t",
+          "hash": "238d4af0",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.4#9",
+          "en": "In the case of an ISO 14229-1 conform diagnostic message payload, the destination server DoIP entity sends a diagnostic response back to the client DoIP entity. This behaviour is described by the corresponding diagnostic protocol encapsulated by the DoIP message and thus is not within the scope of this document.",
+          "zh": "对于符合 ISO 14229-1 的诊断消息载荷，目的服务器 DoIP 实体向客户端 DoIP 实体发回诊断响应。该行为由 DoIP 消息所封装的相应诊断协议描述，因此不属于本文件的范围。",
+          "state": "t",
+          "hash": "e2f51542",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.4#10",
+          "en": "When a connection is no longer required by the client DoIP entity, it always closes through TCP/IP protocol mechanisms. The DoIP entity then initiates a finalization process for the connection. That finalization frees the corresponding resources so that the socket is available for a new connection. If the connection is not closed, the resources are freed after a timeout based on the general inactivity timer or after the performance of an alive check.",
+          "zh": "当客户端 DoIP 实体不再需要某连接时，它总是通过 TCP/IP 协议机制关闭该连接。随后 DoIP 实体为该连接启动终结处理。终结过程释放相应资源，使该套接字可用于新连接。若连接未被关闭，则资源在基于通用不活动定时器的超时后、或执行存活检查后释放。",
+          "state": "t",
+          "hash": "7c3a4cb5",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.4#11",
+          "en": "Figure 5 depicts the unsecured DoIP session example.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:5\">图 5</a> 描述非安全 DoIP 会话示例。",
+          "state": "t",
+          "hash": "525a155c",
+          "file": "06.md"
+        },
+        {"page": 20},
+        {
+          "key": "6.2.4#13",
+          "en": [
+            "![](./images/c00_8ba19f8224ec268dfd1ae89fee4bd612e5c11289fdbfff7ec676355878180fa9.jpg)  ",
+            "<p class=\"caption\" id=\"fig-5\">Figure 5 — Unsecured DoIP session example</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6.2.5",
+      "num": "6.2.5",
+      "title": "Secured (TLS) DoIP session",
+      "titleZh": "安全（TLS）DoIP 会话",
+      "page": 20,
+      "kind": "clause",
+      "parent": "6.2",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 20},
+        {
+          "key": "6.2.5#1",
+          "en": "For a secured TCP connection, the TLS dedicated TCP\\_DATA port is used. As for the unsecured DoIP session case, the first step in order to initiate a secure TLS connection between the client DoIP entity and the DoIP entity, is to open a TLS socket (destination port is TLS TCP\\_DATA). This is done prior to any message exchange. Therefore, a DoIP entity provides the resources to handle the incoming communication request (e.g. socket resources). The DoIP entity provides sufficient resources to handle the specified number of concurrently supported DoIP sessions secured with TLS (<k>) plus one extra socket (see [DoIP-159]). If more than <k + 1> connection attempts do arrive at the same time, it is possible that no more resources are available and the <k + 2nd> connection attempt is refused (because there are no longer any sockets in the listening state rather than because of DoIP protocol handling).",
+          "zh": "对于安全 TCP 连接，使用 TLS 专用的 TCP_DATA 端口。与非安全 DoIP 会话的情形相同，在客户端 DoIP 实体与 DoIP 实体之间发起安全 TLS 连接的第一步是打开 TLS 套接字（目的端口为 TLS TCP_DATA）。这一步在任何消息交换之前完成。因此，DoIP 实体需提供处理来向通信请求的资源（例如套接字资源）。DoIP 实体应提供足够资源，以处理规定数量的并发支持 TLS 安全 DoIP 会话（<k>）再加一个额外套接字（见 [DoIP-159]）。若同时到达的连接尝试超过 <k + 1> 个，则可能出现无可用资源、第 <k + 2> 个连接尝试被拒绝的情况（此时原因是没有处于侦听状态的套接字，而非 DoIP 协议处理）。",
+          "state": "t",
+          "hash": "8710015f",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.5#2",
+          "en": "Once a socket is established, the TLS protocol specific handshake initializing steps is performed by the client DoIP entity and the DoIP entity. After the TLS handshake is successfully completed, all subsequent messages are exchanged through this TLS TCP\\_DATA socket (e.g. routing activation and DoIP diagnostic messages).",
+          "zh": "套接字建立后，由客户端 DoIP 实体和 DoIP 实体执行 TLS 协议特定的握手初始化步骤。TLS 握手成功完成后，所有后续消息均通过该 TLS TCP_DATA 套接字交换（例如路由激活与 DoIP 诊断消息）。",
+          "state": "t",
+          "hash": "2d0e09d5",
+          "file": "06.md"
+        },
+        {
+          "key": "6.2.5#3",
+          "en": "Figure 6 shows the DoIP session secured with TLS example.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:6\">图 6</a> 给出使用 TLS 的安全 DoIP 会话示例。",
+          "state": "t",
+          "hash": "0aeebcd7",
+          "file": "06.md"
+        },
+        {"page": 21},
+        {
+          "key": "6.2.5#5",
+          "en": [
+            "![](./images/c00_9e564dcc64eeb136d7988861fccbcb887842fa91012d42b5efd9c4cdb1822c42.jpg)  ",
+            "<p class=\"caption\" id=\"fig-6\">Figure 6 — Secured DoIP session with TLS example</p>"
+          ]
+        },
+        {
+          "key": "6.2.5#6",
+          "en": "When the secured TCP connection is no longer required by the client DoIP entity, it always closes cleanly through TLS and TCP/IP protocol mechanisms (see e.g. TLS 1.2 RFC 5246:2008, 7.2.1, TLS 1.3 RFC 8446:2018, 6.1). The DoIP entity also destroys any TLS related information of the current session and make available the corresponding resources so that the TLS socket is available for a new connection.",
+          "zh": "当客户端 DoIP 实体不再需要该安全 TCP 连接时，它总是通过 TLS 和 TCP/IP 协议机制正常关闭（例如见 TLS 1.2 RFC 5246:2008，7.2.1；TLS 1.3 RFC 8446:2018，6.1）。DoIP 实体还会销毁当前会话的所有 TLS 相关信息，并释放相应资源，使该 TLS 套接字可用于新连接。",
+          "state": "t",
+          "hash": "1747fd9f",
+          "file": "06.md"
+        }
+      ]
+    },
+    {
+      "id": "6.3",
+      "num": "6.3",
+      "title": "Vehicle network integration",
+      "titleZh": "车辆网络集成",
+      "page": 21,
+      "kind": "clause",
+      "parent": "6",
+      "level": 1,
+      "children": ["6.3.1", "6.3.2"],
+      "blocks": [
+        {"key": "6.3#0", "en": "", "state": "s", "hash": "da39a3ee", "file": "06.md"}
+      ]
+    },
+    {
+      "id": "6.3.1",
+      "num": "6.3.1",
+      "title": "Vehicle identification",
+      "titleZh": "车辆识别",
+      "page": 21,
+      "kind": "clause",
+      "parent": "6.3",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 21},
+        {
+          "key": "6.3.1#1",
+          "en": "Vehicle identification specifies how a vehicle and its DoIP entities can be discovered and associated with their IP addresses on the network.",
+          "zh": "车辆识别规定如何发现车辆及其 DoIP 实体，并将其与网络上的 IP 地址关联起来。",
+          "state": "t",
+          "hash": "cba05ab2",
+          "file": "06.md"
+        },
+        {
+          "key": "6.3.1#2",
+          "en": "A vehicle is usually identified by its VIN. In manufacturing or in after-sales environments, several DoIP entities may be installed on the same vehicle, but the vehicle-specific VIN is not yet configured at this point in time. In order to associate newly installed and un-configured DoIP entities with a vehicle, the group ID (GID) can be used instead of the VIN.",
+          "zh": "车辆通常由其 VIN 识别。在制造或售后环境中，同一车辆上可能装有多个 DoIP 实体，但此时尚未配置该车辆专用的 VIN。为将新安装且未配置的 DoIP 实体与某台车辆关联，可使用组标识（GID）替代 VIN。",
+          "state": "t",
+          "hash": "9bb7bc1c",
+          "file": "06.md"
+        }
+      ]
+    },
+    {
+      "id": "6.3.2",
+      "num": "6.3.2",
+      "title": "Multiple vehicles in a single network",
+      "titleZh": "单一网络中的多台车辆",
+      "page": 22,
+      "kind": "clause",
+      "parent": "6.3",
+      "level": 2,
+      "children": [],
+      "blocks": [
+        {"page": 22},
+        {
+          "key": "6.3.2#1",
+          "en": "This subclause gives an example of a sequence by which the external client DoIP entity may be able to identify and group server DoIP entities of all connected vehicles within a network.",
+          "zh": "本条款给出一个序列示例，借此外部客户端 DoIP 实体能够识别并归组一个网络中所有已连接车辆的服务器 DoIP 实体。",
+          "state": "t",
+          "hash": "07142177",
+          "file": "06.md"
+        },
+        {
+          "key": "6.3.2#2",
+          "en": "Figure 7 shows an example of a simplified identification sequence performed by the client DoIP entity. When a vehicle is connected to the DoIP network and the IP address allocation is completed (see Figure 5), the DoIP entities send out vehicle announcements after waiting for A\\_DoIP\\_Announce\\_Wait.",
+          "zh": "<a class=\"xref\" data-ref=\"figure:7\">图 7</a> 给出由客户端 DoIP 实体执行的简化识别序列示例。当车辆连接到 DoIP 网络且 IP 地址分配完成时（见<a class=\"xref\" data-ref=\"figure:5\">图 5</a>），各 DoIP 实体在等待 A_DoIP_Announce_Wait 之后发出车辆公告。",
+          "state": "t",
+          "hash": "fd79153c",
+          "file": "06.md"
+        },
+        {
+          "key": "6.3.2#3",
+          "en": "If the client DoIP entity is connected to the DoIP network at a later time, it should trigger vehicle announcement/identification responses by sending a broadcast vehicle identification request.",
+          "zh": "若客户端 DoIP 实体稍后才接入 DoIP 网络，它宜通过发送广播车辆识别请求来触发车辆公告/识别响应。",
+          "state": "t",
+          "hash": "90da5de2",
+          "file": "06.md"
+        },
+        {
+          "key": "6.3.2#4",
+          "en": "The server DoIP entities in all vehicles respond to a vehicle identification request within A\\_DoIP\\_Ctrl.",
+          "zh": "所有车辆中的服务器 DoIP 实体在 A_DoIP_Ctrl 内响应该车辆识别请求。",
+          "state": "t",
+          "hash": "9c859bd3",
+          "file": "06.md"
+        },
+        {
+          "key": "6.3.2#5",
+          "en": "If a vehicle announcement/vehicle identification is received by the client DoIP entity and contains a VIN/ GID synchronization status incomplete message (10₁₆) , meaning that the VIN or GID is not synchronized with all server DoIP entities in the vehicle, the client DoIP entity starts a vehicle discovery timer for this vehicle (identified by the VIN/GID given by the VIN/GID master in its vehicle announcement/vehicle identification response).",
+          "zh": "若客户端 DoIP 实体收到车辆公告/车辆识别，且其中包含 VIN/GID 同步状态为不完整的消息（10₁₆），意味着该 VIN 或 GID 尚未与车内所有服务器 DoIP 实体同步，则客户端 DoIP 实体为该车辆启动车辆发现定时器（该车辆由 VIN/GID 主控在其车辆公告/车辆识别响应中给出的 VIN/GID 标识）。",
+          "state": "t",
+          "hash": "c537e948",
+          "file": "06.md"
+        },
+        {
+          "key": "6.3.2#6",
+          "en": "This mechanism allows the VIN/GID master to notify the client DoIP entity when some entities need more time for VIN/GID synchronization. When the vehicle discovery timer expires, another vehicle identification request is sent to all those DoIP entities, which reported VIN/GID invalid in their initial vehicle announcement/identification responses.",
+          "zh": "该机制使 VIN/GID 主控能够在某些实体需要更多时间进行 VIN/GID 同步时通知客户端 DoIP 实体。车辆发现定时器到期后，向所有在其初始车辆公告/识别响应中报告 VIN/GID 无效的 DoIP 实体再发送一次车辆识别请求。",
+          "state": "t",
+          "hash": "e301876c",
+          "file": "06.md"
+        },
+        {"page": 23},
+        {
+          "key": "6.3.2#8",
+          "en": [
+            "![](./images/c00_d9462bdc399e27d8535d7ab40b2c80ae0a8ef21976e515a511a97c03d16bfe48.jpg)  ",
+            "<p class=\"caption\" id=\"fig-7\">Figure 7 — Example of a simplified identification sequence of client</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6.4",
+      "num": "6.4",
+      "title": "Communication examples using message sequence charts",
+      "titleZh": "使用消息序列图的通信示例",
+      "page": 23,
+      "kind": "clause",
+      "parent": "6",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 23},
+        {
+          "key": "6.4#1",
+          "en": "Several message sequence charts (MSCs) show the most common communication scenarios of client DoIP entity communication with server DoIP entities of a vehicle.",
+          "zh": "若干消息序列图（MSC）给出客户端 DoIP 实体与车辆服务器 DoIP 实体通信中最常见的场景。",
+          "state": "t",
+          "hash": "7639f87b",
+          "file": "06.md"
+        }
+      ]
+    },
+    {
+      "id": "6.5",
+      "num": "6.5",
+      "title": "IP-based vehicle communication protocol — General information",
+      "titleZh": "基于 IP 的车辆通信协议——一般信息",
+      "page": 24,
+      "kind": "clause",
+      "parent": "6",
+      "level": 1,
+      "children": [],
+      "blocks": [
+        {"page": 24},
+        {
+          "key": "6.5#1",
+          "en": "The tables in <a class=\"xref\" data-ref=\"node:7.4\">7.4</a> to <a class=\"xref\" data-ref=\"node:7.6\">7.6</a>, 9.2 to <a class=\"xref\" data-ref=\"node:9.6\">9.6</a>, and <a class=\"xref\" data-ref=\"node:12.5\">12.5</a> describe each message under the following column headings:",
+          "zh": "7.4 至<a class=\"xref\" data-ref=\"node:7.6\">7.6</a>、<a class=\"xref\" data-ref=\"node:9.2\">9.2</a> 至<a class=\"xref\" data-ref=\"node:9.6\">9.6</a> 以及<a class=\"xref\" data-ref=\"node:12.5\">12.5</a> 中的各表按以下列标题描述每条消息：",
+          "state": "t",
+          "hash": "b68eb8da",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#2",
+          "en": "**— Item:**",
+          "zh": "**— 项（Item）：**",
+          "state": "t",
+          "hash": "9dc3c041",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#3",
+          "en": "This is a short name for the message element. This name is used when the message element is referenced in this document.",
+          "zh": "消息元素的简称。本文件在引用该消息元素时使用此名称。",
+          "state": "t",
+          "hash": "57d3e71d",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#4",
+          "en": "**— Pos.:**",
+          "zh": "**— 位置（Pos.）：**",
+          "state": "t",
+          "hash": "479ba7b8",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#5",
+          "en": "This is the position (byte number) of each individual message element in a DoIP message. The byte position always starts with zero (0) and is counted from the beginning of the PDU.",
+          "zh": "各消息元素在 DoIP 消息中的位置（字节号）。字节位置始终从零（0）开始，从 PDU 起始处计数。",
+          "state": "t",
+          "hash": "a5f6061f",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#6",
+          "en": "**— Len:**",
+          "zh": "**— 长度（Len）：**",
+          "state": "t",
+          "hash": "296aae6c",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#7",
+          "en": "This is the length (number of bytes) of the respective message element.",
+          "zh": "相应消息元素的长度（字节数）。",
+          "state": "t",
+          "hash": "747a14c4",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#8",
+          "en": "**— Description:**",
+          "zh": "**— 描述（Description）：**",
+          "state": "t",
+          "hash": "6d61ac3e",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#9",
+          "en": "This column contains a more detailed description of each individual message element and its purpose.",
+          "zh": "本列对各消息元素及其用途作较详细的描述。",
+          "state": "t",
+          "hash": "deab4580",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#10",
+          "en": "**— Values:**",
+          "zh": "**— 取值（Values）：**",
+          "state": "t",
+          "hash": "6e1422bf",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#11",
+          "en": "This column lists the supported value range and meaning of individual values of the respective message element.",
+          "zh": "本列列出相应消息元素各取值的支持范围与含义。",
+          "state": "t",
+          "hash": "6b703eef",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#12",
+          "en": "**— Support:**",
+          "zh": "**— 支持（Support）：**",
+          "state": "t",
+          "hash": "be4846eb",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#13",
+          "en": "This column contains information on whether a specific message or message element is supported by a DoIP entity. Even if a message itself is defined as optional, it may contain mandatory elements to be implemented if the message itself is supported.",
+          "zh": "本列说明某条消息或某个消息元素是否由 DoIP 实体支持。即使某条消息本身被定义为可选，若该消息受到支持，它也可能包含必须实现的强制元素。",
+          "state": "t",
+          "hash": "3dc28f21",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#14",
+          "en": "**— Port and protocol:**",
+          "zh": "**— 端口与协议（Port and protocol）：**",
+          "state": "t",
+          "hash": "9a65dc9d",
+          "file": "06.md"
+        },
+        {
+          "key": "6.5#15",
+          "en": "This column specifies on which underlying protocol a specific payload type is supported and which port it uses.",
+          "zh": "本列规定某一载荷类型在哪种底层协议上得到支持，以及所使用的端口。",
+          "state": "t",
+          "hash": "1c6dac14",
+          "file": "06.md"
+        }
+      ]
+    }
+  ]
+}
