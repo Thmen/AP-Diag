@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { annotations } from "./server/annotations";
+import { kbProxy, kbService } from "./server/kb";
 
 const SPEC_ROOT = path.resolve(__dirname, "../autosar/dm");
 
@@ -55,10 +56,11 @@ function specFiles(): Plugin {
 // open it by hostname with VIEWER_ALLOWED_HOSTS=name1,name2 (IP addresses are always accepted).
 const host = process.env.VIEWER_HOST || undefined;
 const allowedHosts = process.env.VIEWER_ALLOWED_HOSTS?.split(",").map((s) => s.trim()).filter(Boolean);
-const net = { port: 5180, host, ...(allowedHosts?.length ? { allowedHosts } : {}) };
+// strictPort: never drift to 5181 (the query service's port) when 5180 is still held during a config reload.
+const net = { port: 5180, strictPort: true, host, proxy: kbProxy(), ...(allowedHosts?.length ? { allowedHosts } : {}) };
 
 export default defineConfig({
-  plugins: [react(), specFiles(), annotations({ dataDir: path.resolve(__dirname, "data") })],
+  plugins: [react(), specFiles(), annotations({ dataDir: path.resolve(__dirname, "data") }), kbService(path.resolve(__dirname, ".."))],
   server: net,
   preview: net,
 });

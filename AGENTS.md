@@ -52,9 +52,11 @@ AP-DM/
 │   ├── public/data/<stem>/            # 中英同源阅读数据集（index / pages / clauses/*.json；脚本生成，进 Git）
 │   ├── i18n/<stem>/                   # 中文翻译记忆库（每份规范一份：titles/captions/terms/nrcs + blocks/；进 Git）
 │   ├── server/annotations.ts          # 批注 REST 服务（Vite 中间件；node:sqlite；令牌鉴权 + 限流）
-│   └── data/                          # 批注库 annotations.sqlite* 与 annotation-token.txt（运行时生成；gitignore，勿提交）
+│   ├── server/kb.ts                   # 规范查询服务的 Vite 代理（/kb、/mcp）与随 viewer 启动
+│   ├── KB_SERVICE_DESIGN.md           # 规范查询服务（REST + MCP）设计、接口与评测基线
+│   └── data/                          # 批注库 annotations.sqlite*、annotation-token.txt，查询服务 kb.sqlite、kb-token.txt（运行时生成；gitignore，勿提交）
 ├── scripts/                           # 唯一 Python 项目根（勿在仓库顶层再建 .venv）
-│   ├── pyproject.toml / uv.lock       # uv 依赖锁（当前主要是 pypdf）
+│   ├── pyproject.toml / uv.lock       # uv 依赖锁（pypdf；可选分组 kb = fastapi/uvicorn/mcp；dev 分组 = pytest）
 │   ├── .venv/                         # 本地环境（gitignore；由 uv sync 生成）
 │   ├── mineru_batch_convert.ps1       # PDF → Markdown 批量转换
 │   ├── pack_markdown_images.py        # images/ → images.tar.xz（增量，xz-6）
@@ -66,7 +68,9 @@ AP-DM/
 │   ├── analyze_dm_evolution.py        # 跨版本需求/关键词统计（仅 AP SWS Diagnostics）
 │   ├── iso_viewer_dataset.py          # viewer 数据集格式与读写（两个 build 脚本共用）
 │   ├── build_iso_viewer_index.py      # PDF 书签 + Markdown → 数据集；参数为文档 id（默认 14229，可传 ISO_13400-2-2019）
-│   └── build_iso_viewer_i18n.py       # 中文翻译记忆库 → 数据集中文字段
+│   ├── build_iso_viewer_i18n.py       # 中文翻译记忆库 → 数据集中文字段
+│   ├── iso_kb/                        # 规范查询服务（REST /kb + MCP /mcp）：查询、检索、令牌/配额/审计、测试与问答评测集
+│   └── iso_kb_serve.py                # 查询服务入口：serve / token / eval（需 --extra kb）
 ```
 
 | 路径 | 角色 | 可否随意改 |
@@ -214,7 +218,8 @@ npx --yes pnpm@10 dev       # http://localhost:5180
 - 顶栏切换规范。数据集在 `viewer/public/data/<stem>/`，清单是 `catalog.json`。链接形如 `#/s/ISO_13400-2-2019/n/6.2`；没有 `/s/` 的旧链接仍打开 14229。
 - 目录以 PDF 书签为准，正文来自 MinerU Markdown；开发服务器把 `autosar/dm/**` 映射为 `/spec/**`，不复制 PDF。服务卡片和 NRC 矩阵只在抽到 UDS 服务的文档上出现。
 - ISO 为授权副本：阅读器只在本机或受控局域网运行（`pnpm dev` / `pnpm serve`），**不得暴露公网**。页面本身不做访问控制，仅批注接口要求令牌。
-- 批注：悬停段落点 `✎`；数据在 `viewer/data/annotations.sqlite`（含来源 IP 与审计流水），令牌在 `viewer/data/annotation-token.txt` 或环境变量 `ANNOTATION_TOKEN`。同一库的 `visits` 表记页面访问：页脚显示次数，来源 IP 与具体网址要令牌。这些都是运行时数据，禁止提交、禁止写进分析文档。批注锚定条目键 `节#块序号`，重生成数据集后需留意其漂移。详见 `viewer/README.md`“批注”。
+- 批注：悬停段落点 `✎`；数据在 `viewer/data/annotations.sqlite`（含来源 IP 与审计流水），令牌在 `viewer/data/annotation-token.txt` 或环境变量 `ANNOTATION_TOKEN`。同一库的 `visits` 表记页面访问：页脚显示次数，来源 IP 与具体网址要令牌；页脚点开是统计页（趋势、时段、规范、工具健康度、客户端；有令牌时另有页面、检索词、来源 IP 与配额、最近活动），查询服务（MCP / REST）调用只读自 `viewer/data/kb.sqlite`。这些都是运行时数据，禁止提交、禁止写进分析文档。批注锚定条目键 `节#块序号`，重生成数据集后需留意其漂移。详见 `viewer/README.md`“批注”。
+- 规范查询服务（`scripts/iso_kb/`，Python）：`pnpm dev` / `pnpm serve` 一并拉起（`127.0.0.1:5181`），Vite 把 `/kb`（REST）、`/mcp`（MCP）转发过去。只读，返回原文 + 条款号 + 页码 + 段落链接（`?a=blk-<块序号>`），并附 `viewer/i18n/<id>/ISSUES.md` 中相关的登记问题；UDS 服务中文叫法靠 `scripts/iso_kb/service_aliases.tsv`（检索入口，不是译名）。部署范围为受控局域网 + 内网私有模型；共用令牌 `viewer/data/kb-token.txt`（与批注令牌分开），按来源 IP 限流与每日配额，审计在 `viewer/data/kb.sqlite`。改检索逻辑后跑 `uv run --project scripts --extra kb pytest -q scripts` 与 `... scripts/iso_kb_serve.py eval`，命中率基线记在 `viewer/KB_SERVICE_DESIGN.md`。令牌与审计库同样禁止提交、禁止写进分析文档。
 - 中文译文：人工维护 `viewer/i18n/<规范 id>/`（每份规范一个翻译记忆库：标题/表图句式、术语、正文块），`uv run --project scripts scripts/build_iso_viewer_i18n.py --spec <规范 id> build` 把译文写进 `viewer/public/data/<规范 id>/` 的中文字段（与英文同记录）。两份规范（`ISO_14229-1-2020`、`ISO_13400-2-2019`）均已覆盖。禁止机翻；术语与已有 `analysis/UDS_0x29/` 摘译保持一致。
 - 细节与已知限制见 `viewer/README.md`。
 

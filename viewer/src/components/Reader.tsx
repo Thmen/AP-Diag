@@ -94,12 +94,19 @@ export function Reader(props: Props) {
   useLayoutEffect(() => {
     const root = scroller.current;
     if (!root) return;
-    let el: HTMLElement | null = anchor ? root.querySelector(`#${CSS.escape(anchor)}`) : null;
     const sec = root.querySelector<HTMLElement>(`[data-node="${CSS.escape(targetId)}"]`);
+    // `blk-<k>`: a body block of the target section (links from the query service, keyed like `10.4.1#3`).
+    const blk = anchor ? /^blk-(\d+)$/.exec(anchor) : null;
+    let el: HTMLElement | null = blk
+      ? ((sec?.querySelector(`.bk[data-k="${blk[1]}"]`)?.nextElementSibling as HTMLElement | null) ?? null)
+      : anchor
+        ? root.querySelector(`#${CSS.escape(anchor)}`)
+        : null;
     if (!el && terms.length && sec) el = sec.querySelector("mark");
     if (!el) el = sec;
     suppressSpy.current = true;
-    if (el && targetId !== unit.id) el.scrollIntoView({ block: "start" });
+    if (el && blk && el !== sec) el.scrollIntoView({ block: "center" });
+    else if (el && targetId !== unit.id) el.scrollIntoView({ block: "start" });
     else if (el && anchor) el.scrollIntoView({ block: "center" });
     else root.scrollTop = 0;
     if (el && el !== sec) flash(el);

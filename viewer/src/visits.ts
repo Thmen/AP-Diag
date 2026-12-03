@@ -1,18 +1,110 @@
 import { storedToken } from "./annotations";
 
-/** Counts visible to anyone who can open the viewer. No IP addresses. */
+/** Query-service calls of one interface (tool calls; `denied` = refused before reaching a tool). */
+export interface KbIfaceSummary {
+  calls: number;
+  today: number;
+  ips: number;
+  todayIps: number;
+  denied: number;
+}
+
+/** Counts visible to anyone who can open the viewer. No IP addresses. `kb` is null until the query service has run. */
 export interface VisitSummary {
   views: number;
   ips: number;
   sessions: number;
   today: number;
   todayIps: number;
+  kb: { mcp: KbIfaceSummary; rest: KbIfaceSummary } | null;
 }
 
-export interface VisitDetail extends VisitSummary {
-  days: { day: string; views: number; ips: number }[];
-  paths: { path: string; views: number }[];
-  recent: { at: string; path: string; ip: string; ua: string | null }[];
+/** GET /api/visits/stats (server/stats.ts). The `full` part needs the annotation token. */
+export interface StatsData {
+  period: { days: number; from: string; to: string; periods: number[] };
+  generatedAt: string;
+  kbAvailable: boolean;
+  quotaChars: number;
+  totals: {
+    views: number;
+    viewsPrev: number;
+    ips: number;
+    ipsPrev: number;
+    sessions: number;
+    sessionsPrev: number;
+    pagesPerSession: number;
+    mcp: number;
+    mcpPrev: number;
+    rest: number;
+    restPrev: number;
+    kbIps: number;
+    kbErrors: number;
+    kbDenied: number;
+    kbChars: number;
+    kbAvgMs: number | null;
+    kbP95Ms: number | null;
+    today: { views: number; ips: number; mcp: number; rest: number };
+  };
+  daily: { day: string; views: number; ips: number; sessions: number; mcp: number; rest: number; errors: number }[];
+  /** [weekday 0 = Monday][hour], China time */
+  heat: { views: number[][]; kb: number[][] };
+  specs: { spec: string; label: string; views: number; calls: number }[];
+  tools: { iface: string; tool: string; calls: number; errors: number; chars: number; avgMs: number | null; p95Ms: number | null }[];
+  statuses: { status: string; n: number }[];
+  clients: { pages: { name: string; n: number }[]; kb: { name: string; n: number }[] };
+  full: boolean;
+  pages?: (StatsTarget & { views: number; ips: number })[];
+  targets?: (StatsTarget & { calls: number; mcp: number })[];
+  terms?: { q: string; n: number; last: string; specLabel: string }[];
+  sources?: {
+    ip: string;
+    views: number;
+    sessions: number;
+    mcp: number;
+    rest: number;
+    errors: number;
+    denied: number;
+    chars: number;
+    todayChars: number;
+    last: string;
+    clients: string[];
+  }[];
+  recent?: {
+    at: string;
+    kind: "page" | "mcp" | "rest";
+    ip: string;
+    client: string;
+    what: string;
+    spec: string;
+    href: string | null;
+    status: string;
+    chars: number | null;
+    ms: number | null;
+  }[];
+}
+
+/** GET /api/visits/live (server/stats.ts `live`). `pages` / `ips` need the annotation token. */
+export interface LiveData {
+  minutes: number;
+  windows: number[];
+  generatedAt: string;
+  kbAvailable: boolean;
+  active: { total: number; pages: number; mcp: number; rest: number };
+  perMinute: { t: string; views: number; mcp: number; rest: number }[];
+  specs: { spec: string; label: string; n: number }[];
+  clients: { name: string; n: number }[];
+  full: boolean;
+  pages?: { key: string; label: string; specLabel: string; href: string | null; n: number }[];
+  ips?: { ip: string; tabs: number; mcp: number; rest: number }[];
+}
+
+export interface StatsTarget {
+  key: string;
+  spec: string | null;
+  specLabel: string;
+  kind: string;
+  label: string;
+  href: string | null;
 }
 
 const SESSION_KEY = "viewer.visit.session";
@@ -56,15 +148,23 @@ export async function loadSummary(): Promise<VisitSummary | null> {
   }
 }
 
-/** IP-level detail. Requires the same token as annotations; returns null when it is missing or rejected. */
-export async function loadDetail(): Promise<VisitDetail | null> {
-  const token = storedToken();
-  if (!token) return null;
-  try {
-    const res = await fetch("/api/visits/detail", { headers: { Authorization: `Bearer ${token}` } });
-    if (!res.ok) return null;
-    return (await res.json()) as VisitDetail;
-  } catch {
-    return null;
-  }
+/**
+ * Stats for the last `days` days. With the annotation token (when `withToken`) the response carries the detail
+ * part; a rejected token falls back to the public counts so the page still shows something.
+ */
+export function loadStats(days: number, withToken: boolean): Promise<StatsData> {
+  return getStats<StatsData>(`/api/visits/stats?days=${days}`, withToken);
+}
+
+export function loadLive(minutes: number, withToken: boolean): Promise<LiveData> {
+  return getStats<LiveData>(`/api/visits/live?minutes=${minutes}`, withToken);
+}
+
+async function getStats<T>(url: string, withToken: boolean): Promise<T> {
+  const token = withToken ? storedToken() : null;
+  const get = (auth: boolean) => fetch(url, auth && token ? { headers: { Authorization: `Bearer ${token}` } } : undefined);
+  let res = await get(true);
+  if (res.status === 401 && token) res = await get(false);
+  if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? `HTTP ${res.status}`);
+  return (await res.json()) as T;
 }

@@ -7,7 +7,7 @@
 
 独立的 Node / pnpm 工程，和 `canvas-preview/`、`scripts/` 互不依赖。地址里带文档：`#/s/ISO_13400-2-2019/n/6.2`；没有 `/s/` 的旧链接仍打开 14229。
 
-> ISO 原文为授权副本：只在本机或受控局域网内运行（`pnpm dev` / `pnpm serve`），**不要暴露到公网**。页面本身（正文、PDF）不设访问控制，能连上端口的人都能读；只有批注接口需要令牌。
+> ISO 原文为授权副本：只在本机或受控局域网内运行（`pnpm dev` / `pnpm serve`），**不要暴露到公网**。页面本身（正文、PDF）不设访问控制，能连上端口的人都能读；批注接口和规范查询服务（`/kb`、`/mcp`）需要令牌。
 
 ## 启动
 
@@ -139,7 +139,26 @@ npx --yes pnpm@10 serve
 
 页面每次打开（以及在阅读器里切换章节，地址变化时）向 `POST /api/visits` 报一次当前网址。这个接口不需要令牌，所以没连批注的人也会被计数。同一标签页、同一地址在 1 分钟内的重复上报会丢掉。记录在同一数据库的 `visits` 表：时间（UTC）、网址（路径 + hash）、标签页随机号、来源 IP、User-Agent，保留 180 天。
 
-页脚“访问 N”对所有人可见，只含次数：累计、今日、独立 IP、标签页数。点开后，若已连接批注令牌，才显示来源 IP、具体网址、近 14 天和最近 40 条。`GET /api/visits` 是公开计数；`GET /api/visits/detail` 需要令牌。按日统计用北京时间。
+**查询服务调用**一并统计（MCP 与 REST 分开）：数据只读取自查询服务的审计库 `viewer/data/kb.sqlite`（环境变量 `KB_DB` 同样适用），不另外记录。按工具调用计（`search`、`get_clause` 等，资源读取也算），MCP 握手和工具列表不计；令牌错误、锁定、限流的请求单列为“被拒”。
+
+页脚“访问量：N · MCP：M”对所有人可见。点开是整页的**统计页**（Esc 关闭），上半是实时，下半是历史：
+
+| 部分 | 内容 | 需要批注令牌 |
+|------|------|------|
+| 实时：活跃访客 | 最近 1 / 5 / 30 分钟内有动作的标签页、MCP 客户端、REST 客户端（按接口 + IP 计）；构成条与占比 | 否 |
+| 实时：每分钟 | 最近一小时每分钟的页面访问 / MCP / REST 堆叠柱，悬停看数值；每 10 秒刷新 | 否 |
+| 实时：正在阅读 | 不带令牌按规范计；带令牌列出正在查看的章节（点击打开）和各来源 IP | 部分 |
+| 历史：指标 | 页面访问、访客 IP、标签页会话（每会话页数）、MCP / REST 调用、调用成功率（低于 99% 橙色、低于 90% 红色）、服务端耗时（平均 / P95）、返回内容量；与前一个同长度时段比较的涨跌 | 否 |
+| 历史：每日 | 页面访问 / MCP / REST 堆叠柱，时段可选 7 / 30 / 90 / 180 天（北京时间分日），每分钟刷新 | 否 |
+| 访问排行、客户端 | 按规范的访问（带令牌时另有访问最多的页面）；浏览器、查询客户端（Cursor、Claude、Python、curl…，按 User-Agent 归类）、调用结果 | 部分 |
+| 查询服务 | 工具：调用次数、出错率、P95 耗时（悬停看平均）、返回内容量；带令牌时另有取用最多的内容（章节、表 / 图、服务、NRC、PDF 页、术语）与检索词 | 部分 |
+| 时段分布 | 星期 × 小时热力图，可切换页面访问 / 查询调用，标出最忙时段 | 否 |
+| 来源 | 每个 IP 的页面访问、会话、MCP / REST、出错 / 被拒、返回内容、**今日配额用量**、客户端、最近活动 | 是 |
+| 最近活动 | 页面访问与查询调用合并的时间线（本时段最近 150 条，每次显示 20 条），可按类型、出错、IP / 内容筛选，点击打开对应章节 | 是 |
+
+“活跃”只看最近有没有动作：阅读器只在打开或切换章节时上报，停在一页不动的人会在窗口过后掉出实时计数。
+
+接口：`GET /api/visits` 是页脚用的公开计数；`GET /api/visits/live?minutes=1|5|30` 与 `GET /api/visits/stats?days=7|30|90|180` 返回统计页数据，带有效的批注令牌（`Authorization: Bearer`）时附带明细，令牌错误返回 401 并计入锁定次数。聚合在 `server/stats.ts`，页面在 `src/components/VisitStats.tsx`（图表与控件 `charts.tsx`，无第三方依赖）。
 
 **接口**（均要求 `Authorization: Bearer <令牌>`，JSON）：
 
@@ -155,11 +174,54 @@ npx --yes pnpm@10 serve
 - 局域网内是明文 HTTP，令牌会随请求在网络上传输；这是“受控局域网”前提下的取舍，不要用于不可信网络。
 - 令牌只保护批注接口，不保护规范正文和 PDF。
 - 批注锚定在条目键 `节#块序号` 上。重新生成数据集后块序号可能变；批注里存了提交时的原文指纹，若与当前指纹不同，界面会标“原文已变更”，需人工确认仍然适用。数据集里没有译文记录的块没有指纹，无法做这个检查。
+## 规范查询服务（REST / MCP）
+
+给 Agent 和脚本用的只读查询接口：章节原文、检索、UDS 服务卡片、NRC、术语、表图、PDF 逐页文本。每条结果都带规范、条款号、PDF 页码和阅读器链接。服务在 `scripts/iso_kb/`（Python），设计与评测见 [`KB_SERVICE_DESIGN.md`](KB_SERVICE_DESIGN.md)。
+
+部署范围是受控局域网，配合内网私有模型使用；服务只读，不要暴露到公网。
+
+**启动**：`pnpm dev` / `pnpm serve` 会一并拉起它（监听 `127.0.0.1:5181`，日志前缀 `[kb]`），Vite 把 `/kb`、`/mcp` 转发过去，所以对外仍是 5180 一个端口。需要本机有 `uv`；没有时只是 `/kb`、`/mcp` 不可用，阅读器照常。`KB_SERVICE=0` 不拉起；`pnpm kb` 单独启动。改了 Python 代码要重启查询服务（结束 5181 上的进程后重启 viewer，或单独 `pnpm kb`）。数据集重建后服务会在一分钟内自动重新加载。
+
+**令牌**：所有人共用一个，和批注令牌分开。首次启动生成在 `viewer/data/kb-token.txt`（日志里打印一次），也可用环境变量 `KB_TOKEN` 指定。查看 / 更换：
+
+```powershell
+uv run --project scripts --extra kb scripts/iso_kb_serve.py token            # 在仓库根目录执行
+uv run --project scripts --extra kb scripts/iso_kb_serve.py token --rotate   # 换新令牌，重启查询服务后生效
+```
+
+**在 Cursor 里使用**：`.cursor/mcp.json`（或用户级 `mcp.json`）加入
+
+```json
+{ "mcpServers": { "iso-kb": { "url": "http://<viewer 主机>:5180/mcp", "headers": { "Authorization": "Bearer <令牌>" } } } }
+```
+
+工具：`list_specs`、`search`、`get_toc`、`get_clause`、`get_service`、`get_nrc`、`get_term`、`get_table`、`get_page_text`；另有资源 `iso://{spec}/clause/{id}`、`iso://{spec}/page/{n}` 和提示模板 `answer_with_citations`。Claude Code：`claude mcp add --transport http iso-kb http://<主机>:5180/mcp --header "Authorization: Bearer <令牌>"`。
+
+**REST**：同样的查询在 `/kb/v1/...`，接口文档在 `http://<主机>:5180/kb/docs`（页面右上角 Authorize 填令牌）。例：
+
+```powershell
+curl.exe -H "Authorization: Bearer <令牌>" "http://localhost:5180/kb/v1/14229/services/0x27"
+curl.exe -H "Authorization: Bearer <令牌>" "http://localhost:5180/kb/v1/search?q=routing%20activation&spec=doip"
+```
+
+**限制与审计**（令牌共用，所以按来源 IP 计）：令牌错误 10 分钟内 8 次锁定 10 分钟；每分钟 60 次请求（`KB_RATE_PER_MIN`）；每天返回内容合计 50 万字符（`KB_DAILY_CHARS`，北京时间自然日）。每次请求（含被拒的）记入 `viewer/data/kb.sqlite` 的 `requests` 表：时间、来源 IP、工具、参数、状态、返回字符数，保留 180 天，不存返回正文。链接里的主机地址取自请求，固定地址可设 `KB_PUBLIC_URL`。
+
+**结果说明**：英文原文为准，中文是未审阅的辅助译文（`lang=zh|both`）。十六进制默认写成 `0x27`，`hex=sub16` 保留原文 `27₁₆`。服务卡片和表格来自机器转换，有疑点用 `get_page_text` 按页核对。
+
+- **段落链接**：正文块和检索命中的 `viewerUrl` 形如 `#/s/ISO_14229-1-2020/n/10.4.1?a=blk-3`（块键 `10.4.1#3`），打开后阅读器把该段滚到中部并闪一下。手写链接也可以用这个锚点。
+- **登记的问题**：`i18n/<规范 id>/ISSUES.md` 里的原文疑点与转换问题会随相关结果返回（`knownIssues`）：章节、表 / 图、服务卡片按位置列归属，检索命中只带编号。改了 `ISSUES.md` 不用重启，服务一分钟内自动重载；“位置”列请保持 `10.4 表 40、表 41`、`附录 C 表 C.2`、`12.5 图 23` 这类写法，才能归到正确的章节。
+- **中文服务名**：译文保留英文服务名，所以“例程控制”“安全访问”之类的叫法靠 `scripts/iso_kb/service_aliases.tsv` 识别（检索入口，不是译名）。加别名要具体，泛称会误中别的章节。
+
+**测试**：`uv run --project scripts --extra kb pytest -q scripts`；检索命中率：`uv run --project scripts --extra kb scripts/iso_kb_serve.py eval -v`。
+
 ## 结构
 
 ```
 server/
-  annotations.ts 批注 REST 服务（Vite 中间件）：SQLite 存储、令牌鉴权、限流、审计
+  annotations.ts 批注 REST 服务（Vite 中间件）：SQLite 存储、令牌鉴权、限流、审计；访问统计
+  kbStats.ts     访问统计里的查询服务调用数（只读查询服务审计库）
+  stats.ts       统计页数据：实时（活跃访客、每分钟）与历史（趋势、时段、规范、工具、客户端、来源、最近活动）
+  kb.ts          规范查询服务的代理与随 viewer 启动（服务本体在 scripts/iso_kb/）
 src/
   data.ts        数据集加载与 Spec 模型：节点索引、阅读单元、中英文切换、十六进制格式化
   search.ts      MiniSearch 全文索引 + 快捷跳转解析（SID / NRC / 章节号 / 表图号 / 页码）
@@ -174,6 +236,7 @@ src/
     PdfPane      pdf.js 单页渲染 + 文本层高亮 / 段落定位 / 点击回跳正文
     Palette      Ctrl+K 搜索与跳转面板
     Matrix       服务 × NRC 矩阵
+    VisitStats   页脚计数与统计页（charts.tsx：堆叠柱状图、构成条、排行列表、热力图、分段控件与标签）
 ```
 
 ## 交互速查

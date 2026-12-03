@@ -5,6 +5,8 @@
  *   annotations        one row per annotation, soft-deleted via deleted_at
  *   annotation_events  append-only audit trail (create / resolve / reopen / delete) with actor, IP and time
  *   visits             one row per page view (path, session, source IP, time); counts are public, IP detail needs the token
+ * The visit endpoints also report query-service (MCP / REST) calls, read-only from its audit log (kbStats.ts);
+ * GET /api/visits/stats and /api/visits/live build the stats page (stats.ts).
  *
  * Access: every request needs `Authorization: Bearer <shared token>`. The token comes from
  * ANNOTATION_TOKEN or, if unset, from <dataDir>/annotation-token.txt (generated on first start).
@@ -23,6 +25,8 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import type { Plugin } from "vite";
+import { KbStats } from "./kbStats";
+import { LIVE_WINDOWS, PERIODS, Stats } from "./stats";
 
 export interface AnnotationOptions {
   /** Directory for the database and the token file (git-ignored). */
@@ -211,7 +215,8 @@ function toApi(r: Row) {
 }
 
 class Store {
-  private db: DatabaseSync;
+  /** Also read by the stats page (stats.ts). */
+  readonly db: DatabaseSync;
 
   constructor(file: string) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -245,25 +250,6 @@ class Store {
       today: one(`SELECT count(*) AS n FROM visits WHERE ${DAY} = ?`, day),
       todayIps: one(`SELECT count(DISTINCT source_ip) AS n FROM visits WHERE ${DAY} = ?`, day),
     };
-  }
-
-  visitDetail() {
-    const days = (this.db.prepare(`SELECT ${DAY} AS day, count(*) AS views, count(DISTINCT source_ip) AS ips FROM visits GROUP BY day ORDER BY day DESC LIMIT 14`).all() as unknown as { day: string; views: number; ips: number }[]).map((r) => ({
-      day: r.day,
-      views: Number(r.views),
-      ips: Number(r.ips),
-    }));
-    const paths = (this.db.prepare("SELECT path, count(*) AS views FROM visits GROUP BY path ORDER BY views DESC LIMIT 12").all() as unknown as { path: string; views: number }[]).map((r) => ({
-      path: r.path,
-      views: Number(r.views),
-    }));
-    const recent = (this.db.prepare("SELECT at, path, session, source_ip, user_agent FROM visits ORDER BY id DESC LIMIT 40").all() as unknown as { at: string; path: string; session: string; source_ip: string; user_agent: string | null }[]).map((r) => ({
-      at: r.at,
-      path: r.path,
-      ip: r.source_ip,
-      ua: r.user_agent,
-    }));
-    return { ...this.visitSummary(), days, paths, recent };
   }
 
   private tx<T>(fn: () => T): T {
@@ -456,6 +442,8 @@ function readJson(req: IncomingMessage): Promise<unknown> {
 
 class Service {
   private store: Store;
+  private kb: KbStats;
+  private stats: Stats;
   private limits = new Limits();
   private token: string;
   private trustProxy = process.env.ANNOTATION_TRUST_PROXY === "1";
@@ -468,6 +456,9 @@ class Service {
     this.token = this.tokenInfo.token;
     this.dbFile = process.env.ANNOTATIONS_DB ? path.resolve(process.env.ANNOTATIONS_DB) : path.join(opts.dataDir, "annotations.sqlite");
     this.store = new Store(this.dbFile);
+    // viewer/data -> repository root, where the query service runs.
+    this.kb = new KbStats(opts.dataDir, path.resolve(opts.dataDir, "../.."));
+    this.stats = new Stats(this.store.db, this.kb, path.resolve(opts.dataDir, "../public/data"));
     this.timer = setInterval(() => this.limits.prune(Date.now()), 60_000);
     this.timer.unref();
   }
@@ -475,6 +466,7 @@ class Service {
   close() {
     clearInterval(this.timer);
     this.store.close();
+    this.kb.close();
   }
 
   private ip(req: IncomingMessage): string {
@@ -522,14 +514,26 @@ class Service {
       return send(res, 200, { ok: true });
     }
 
-    if (method === "GET" && path === "/") return send(res, 200, this.store.visitSummary());
+    if (method === "GET" && path === "/") return send(res, 200, { ...this.store.visitSummary(), kb: this.kb.summary() });
 
-    if (method === "GET" && path === "/detail") {
-      if (!tokenOk(req.headers.authorization, this.token)) {
-        this.limits.fail(ip, now);
-        throw new HttpError(401, "访问令牌无效");
+    // Counts for everyone; with a valid annotation token also pages, queries, source IPs and recent activity.
+    if (method === "GET" && (path === "/stats" || path === "/live")) {
+      let full = false;
+      if (req.headers.authorization) {
+        if (!tokenOk(req.headers.authorization, this.token)) {
+          this.limits.fail(ip, now);
+          throw new HttpError(401, "访问令牌无效");
+        }
+        full = true;
       }
-      return send(res, 200, this.store.visitDetail());
+      if (path === "/live") {
+        const minutes = Number(url.searchParams.get("minutes") ?? 5);
+        if (!(LIVE_WINDOWS as readonly number[]).includes(minutes)) throw new HttpError(400, `minutes 只能取 ${LIVE_WINDOWS.join(" / ")}`);
+        return send(res, 200, this.stats.live(minutes, full));
+      }
+      const days = Number(url.searchParams.get("days") ?? 30);
+      if (!(PERIODS as readonly number[]).includes(days)) throw new HttpError(400, `days 只能取 ${PERIODS.join(" / ")}`);
+      return send(res, 200, this.stats.build(days, full));
     }
 
     throw new HttpError(method === "GET" || method === "POST" ? 404 : 405, method === "GET" || method === "POST" ? "接口不存在" : "不支持的请求方法");

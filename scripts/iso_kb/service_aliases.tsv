@@ -1,0 +1,31 @@
+# Chinese names people type for UDS services. Search entry points only: the translation keeps the English
+# service names (viewer/i18n/ISO_14229-1-2020/TRANSLATION_GUIDE.md), so none of these occur in the text.
+# Columns: spec id, SID, aliases separated by "、". An alias in a query adds a service jump, and the query is also
+# searched with the alias replaced by the English service name (those hits come after the original query's).
+# Keep aliases specific: a generic phrase (e.g. 数据传输, which is in the title of clause 11) would misfire.
+ISO_14229-1-2020	10	诊断会话控制、会话控制、诊断会话切换
+ISO_14229-1-2020	11	ECU复位、ECU 复位、电控单元复位
+ISO_14229-1-2020	27	安全访问、安保访问、安全解锁
+ISO_14229-1-2020	28	通信控制、通讯控制
+ISO_14229-1-2020	29	认证服务、身份认证、诊断认证
+ISO_14229-1-2020	3E	测试仪在线、诊断仪在线、测试器在线、诊断保持
+ISO_14229-1-2020	85	DTC设置控制、DTC 设置控制、控制DTC设置、控制 DTC 设置
+ISO_14229-1-2020	86	事件响应、基于事件响应
+ISO_14229-1-2020	87	链路控制、波特率控制
+ISO_14229-1-2020	22	按标识符读数据、通过标识符读数据、读数据标识符、读DID、读 DID
+ISO_14229-1-2020	23	按地址读内存、按地址读存储器、读内存
+ISO_14229-1-2020	24	按标识符读比例数据、读比例数据
+ISO_14229-1-2020	2A	按周期标识符读数据、周期读数据、周期性读取数据
+ISO_14229-1-2020	2C	动态定义数据标识符、动态定义DID、动态定义 DID
+ISO_14229-1-2020	2E	按标识符写数据、通过标识符写数据、写数据标识符、写DID、写 DID
+ISO_14229-1-2020	3D	按地址写内存、按地址写存储器、写内存
+ISO_14229-1-2020	14	清除诊断信息、清除故障码、清除DTC、清除 DTC
+ISO_14229-1-2020	19	读取DTC信息、读取 DTC 信息、读DTC信息、读故障码、读取故障码
+ISO_14229-1-2020	2F	输入输出控制、按标识符输入输出控制、IO控制、IO 控制
+ISO_14229-1-2020	31	例程控制、例行程序控制
+ISO_14229-1-2020	34	请求下载
+ISO_14229-1-2020	35	请求上传
+ISO_14229-1-2020	36	传输数据
+ISO_14229-1-2020	37	请求退出传输、请求传输退出、退出传输
+ISO_14229-1-2020	38	请求文件传输、文件传输
+ISO_14229-1-2020	84	安全数据传输、安保数据传输
