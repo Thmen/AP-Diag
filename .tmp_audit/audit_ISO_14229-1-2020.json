@@ -1,0 +1,15 @@
+{
+ "spec": "ISO_14229-1-2020",
+ "pages": 480,
+ "nodes": 684,
+ "captions": {
+  "pdf": 627,
+  "dataset": 627,
+  "missing": [],
+  "extra": [],
+  "mismatch": []
+ },
+ "xrefs": {
+  "broken": {}
+ }
+}

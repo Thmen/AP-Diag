@@ -6,9 +6,9 @@
     "short": "ISO 13400-2:2019",
     "subtitle": "DoIP · 传输协议与网络层",
     "pdf": "autosar/dm/iso/ISO 13400-2-2019.pdf",
-    "markdown": "autosar/dm/markdown/ISO_13400-2-2019/ISO_13400-2-2019.md",
+    "markdown": "autosar/dm/markdown/ISO_13400-2-2019/ISO_13400-2-2019.revised.md",
     "pageCount": 90,
-    "generated": "2026-12-03T07:07:45+00:00",
+    "generated": "2026-12-04T08:32:41+00:00",
     "stats": {
       "outlineEntries": 81,
       "pagesCorrected": 0,
@@ -22,7 +22,10 @@
       "terms": 57,
       "glueFixes": 748,
       "blocks": 667,
-      "blocksLocated": 630
+      "blocksLocated": 630,
+      "cellsRepaired": 3,
+      "boldTitles": 0,
+      "continuationNotes": 8
     }
   },
   "zh": {
@@ -32,8 +35,8 @@
       "titlesMissing": 0,
       "captions": 77,
       "captionsMissing": 0,
-      "blocks": 657,
-      "blocksTotal": 657,
+      "blocks": 665,
+      "blocksTotal": 665,
       "stale": 0,
       "reviewed": 0,
       "duplicates": 0,
@@ -252,7 +255,7 @@
       "num": "6",
       "title": "Definition of further action code values",
       "titleZh": "进一步动作代码取值定义",
-      "page": 32,
+      "page": 31,
       "node": "7.4",
       "anchor": "tbl-6",
       "inMarkdown": true
@@ -263,7 +266,7 @@
       "num": "7",
       "title": "Definition of VIN/GID synchronization status code values",
       "titleZh": "VIN/GID 同步状态代码取值定义",
-      "page": 32,
+      "page": 31,
       "node": "7.4",
       "anchor": "tbl-7",
       "inMarkdown": true
@@ -406,7 +409,7 @@
       "num": "17",
       "title": "Overview of DoIP payload types",
       "titleZh": "DoIP 载荷类型概览",
-      "page": 49,
+      "page": 48,
       "node": "9.2",
       "anchor": "tbl-17",
       "inMarkdown": true
@@ -505,7 +508,7 @@
       "num": "24",
       "title": "Diagnostic message positive acknowledge codes",
       "titleZh": "诊断消息肯定确认代码",
-      "page": 57,
+      "page": 56,
       "node": "9.5",
       "anchor": "tbl-24",
       "inMarkdown": true
@@ -516,7 +519,7 @@
       "num": "25",
       "title": "Payload type diagnostic message negative acknowledgment structure",
       "titleZh": "载荷类型诊断消息否定确认结构",
-      "page": 57,
+      "page": 56,
       "node": "9.5",
       "anchor": "tbl-25",
       "inMarkdown": true
@@ -835,7 +838,7 @@
       "num": "49",
       "title": "Routing activation response code values",
       "titleZh": "路由激活响应代码取值",
-      "page": 75,
+      "page": 74,
       "node": "12.5",
       "anchor": "tbl-49",
       "inMarkdown": true

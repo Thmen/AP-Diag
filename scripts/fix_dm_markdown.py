@@ -440,6 +440,13 @@ def fix_text(text: str, stem: str) -> tuple[str, FixStats]:
 
 
 def process_file(path: Path, stem: str, *, dry_run: bool, backup: bool) -> FixStats | None:
+    # The ISO stems keep MinerU output in `<stem>.raw.md`, which must stay exactly as produced so the
+    # derivation can be reproduced. Their cleaning lives in normalize_iso_markdown.py instead.
+    if path.name.endswith(".raw.md"):
+        raise SystemExit(
+            f"{path.name} is MinerU's untouched output; clean the derived file instead "
+            f"(scripts/normalize_iso_markdown.py)"
+        )
     original = path.read_text(encoding="utf-8", errors="replace")
     updated, stats = fix_text(original, stem)
     if updated == original:

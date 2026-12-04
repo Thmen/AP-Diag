@@ -389,7 +389,7 @@
         {
           "key": "J.5.3#1",
           "en": "If a server implements multiple client handling on server level the implementation should adhere to the flow chart depicted in Figure J.2.",
-          "zh": "如果服务器在服务器层面实现多客户端处理，则该实现宜遵循图 J.2 所示的流程图。",
+          "zh": "如果服务器在服务器层面实现多客户端处理，则该实现宜遵循<a class=\"xref\" data-ref=\"figure:J.2\">图 J.2</a> 所示的流程图。",
           "state": "t",
           "hash": "2d36b9bc",
           "file": "annex-D-J_front_back.md"
@@ -400,8 +400,7 @@
           "en": [
             "![](./images/c14_ac5c4593b5d5327a4ec2a2d93116aa206a4a20c05db0da3843fa479393d7c724.jpg)  ",
             "<p class=\"caption\" id=\"fig-J-2\">Figure J.2 — Multiple client handling flow</p>"
-          ],
-          "captionsZh": {"fig-J-2": "多客户端处理流程"}
+          ]
         }
       ]
     }

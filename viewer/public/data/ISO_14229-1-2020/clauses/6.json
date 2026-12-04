@@ -16,7 +16,7 @@
         {
           "key": "6#1",
           "en": "Figure 2 depicts the implementation of UDS document reference according to OSI model.",
-          "zh": "图 2 描述了 UDS 系列文件按 OSI 模型的对应关系。",
+          "zh": "<a class=\"xref\" data-ref=\"figure:2\">图 2</a> 描述了 UDS 系列文件按 OSI 模型的对应关系。",
           "state": "t",
           "hash": "65f0201c",
           "file": "00-front-1-6.md"
@@ -27,8 +27,7 @@
           "en": [
             "![](./images/c00_ebdd5211aa1649c64c341a04cc42e3f34feb935188db3e70529cffb163731c4d.jpg)  ",
             "<p class=\"caption\" id=\"fig-2\">Figure 2 — Implementation of UDS document reference according to OSI model</p>"
-          ],
-          "captionsZh": {"fig-2": "UDS 系列文件按 OSI 模型的对应关系"}
+          ]
         }
       ]
     }

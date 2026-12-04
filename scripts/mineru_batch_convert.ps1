@@ -266,7 +266,12 @@ function Merge-ChunkIntoDest {
     $mdText = $mdText -replace '\]\((?:\./)?(c\d{2}_[^)/\s]+\.(?:png|jpg|jpeg|gif|webp|bmp|svg))\)', '](./images/$1)'
     $mdText = $mdText -replace '\]\((?:\./)?([^)/\s]+\.(?:png|jpg|jpeg|gif|webp|bmp|svg))\)', '](./images/$1)'
 
-    $destMd = Join-Path $DestDir "$Stem.md"
+    # Documents that keep a derived sibling (`<stem>.revised.md`) write MinerU output to
+    # `<stem>.raw.md`, so a re-conversion can never clobber the derived file. Everything else keeps
+    # the plain `<stem>.md` name (the AUTOSAR stems, which have no derivation step).
+    $hasRevised = Test-Path (Join-Path $DestDir "$Stem.revised.md")
+    $mdName = if ($hasRevised) { "$Stem.raw.md" } else { "$Stem.md" }
+    $destMd = Join-Path $DestDir $mdName
     if ($ChunkIndex -eq 0 -or -not (Test-Path $destMd)) {
         [System.IO.File]::WriteAllText($destMd, $mdText.TrimEnd() + "`n", [System.Text.UTF8Encoding]::new($false))
     }
@@ -416,7 +421,9 @@ foreach ($pdf in $pdfs) {
     try {
         if (Test-Path $workDir) { Remove-Item -Recurse -Force $workDir }
         New-Item -ItemType Directory -Force -Path $workDir | Out-Null
-        if (Test-Path $destDir) { Remove-Item -Recurse -Force $destDir }
+        # Do NOT delete $destDir: it also holds the derived <stem>.revised.md, <stem>.normalize.md and
+        # images.tar.xz, which this script does not produce. Only the file it writes is replaced.
+        New-Item -ItemType Directory -Force -Path $destDir | Out-Null
 
         $pageCount = Get-PdfPageCount -PdfPath $pdf.FullName
         $rec.page_count = $pageCount
@@ -452,7 +459,7 @@ foreach ($pdf in $pdfs) {
 
         $rec.task_ids = $taskIds.ToArray()
         $rec.task_id = ($taskIds -join ",")
-        $mdPath = Join-Path $destDir "$stem.md"
+        $mdPath = Join-Path $destDir $(if (Test-Path (Join-Path $destDir "$stem.revised.md")) { "$stem.raw.md" } else { "$stem.md" })
         $rec.md_bytes = (Get-Item $mdPath).Length
         $rec.image_count = @(Get-ChildItem -Path (Join-Path $destDir "images") -File -ErrorAction SilentlyContinue).Count
 

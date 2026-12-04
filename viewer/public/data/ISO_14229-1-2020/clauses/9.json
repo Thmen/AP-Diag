@@ -63,15 +63,15 @@
         {
           "key": "9.1#6",
           "en": [
-            "<p class=\"caption\" id=\"tbl-8\">Table 8 — A\\_PDU parameter conventions</p>",
+            "<p class=\"caption\" id=\"tbl-8\">Table 8 — A_PDU parameter conventions</p>",
             "<table><tr><td rowspan=1 colspan=1>Type</td><td rowspan=1 colspan=1>Name</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>Mandatory</td><td rowspan=1 colspan=1>The parameter shall be present in the A_PDU.</td></tr><tr><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>Conditional</td><td rowspan=1 colspan=1>The parameter can be present in the A_PDU, based on certain criteria (e.g.SubFunction/parameters within the A_PDU).</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>Selection</td><td rowspan=1 colspan=1>Indicates that the parameter is mandatory (unless otherwise specified) and is a selection from a parameter list.</td></tr><tr><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>User option</td><td rowspan=1 colspan=1>The parameter may or may not be present, depending on dynamic usage by the user.</td></tr><tr><td rowspan=1 colspan=3>The &quot;&lt;Service Name&gt; Request SID&quot; marked as &#x27;M&#x27; (Mandatory), shall not imply that this service shall be supported by the server. The &#x27;M&#x27; only indicates the mandatory presence of this parameter in the request A_PDU in case the server supports the service.</td></tr></table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-8\">Table 8 — A\\_PDU parameter conventions</p>",
+            "<p class=\"caption\" id=\"tbl-8\">Table 8 — A_PDU parameter conventions</p>",
             "<table><tr><td rowspan=1 colspan=1>类型</td><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>Mandatory（必选）</td><td rowspan=1 colspan=1>该参数应出现在 A_PDU 中。</td></tr><tr><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>Conditional（条件）</td><td rowspan=1 colspan=1>该参数能否出现在 A_PDU 中，取决于特定判据（例如 A_PDU 中的 SubFunction/参数）。</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>Selection（选择）</td><td rowspan=1 colspan=1>表示该参数为必选（除非另有规定），且是从参数列表中选取的。</td></tr><tr><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>User option（用户可选）</td><td rowspan=1 colspan=1>该参数可以出现也可以不出现，取决于用户的动态使用。</td></tr><tr><td rowspan=1 colspan=3>标为“M”（必选）的“&lt;Service Name&gt; 请求 SID”并不意味着服务器应支持该服务。“M”仅表示在服务器支持该服务的情况下，该参数必须出现在请求 A_PDU 中。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "af683633",
+          "hash": "d25fb9f6",
           "file": "09.md"
         }
       ]
@@ -104,16 +104,16 @@
         {"page": 42},
         {
           "key": "9.2.1#1",
-          "en": "This subclause includes one or multiple tables, which define the A\\_PDU (Application layer protocol data unit, see Clause 8) parameters for the service request/indication. There might be a separate table for each SubFunction parameter (\\$Level) in case the request messages of the different SubFunction parameters (\\$Level) differ in the structure of the A\\_Data parameters and cannot be specified clearly in single table.",
+          "en": "This subclause includes one or multiple tables, which define the A\\_PDU (Application layer protocol data unit, see Clause 8) parameters for the service request/indication. There might be a separate table for each SubFunction parameter (Level)incasetherequestmessagesofthedifferentSubFunctionparameters(Level) differ in the structure of the A\\_Data parameters and cannot be specified clearly in single table.",
           "zh": "本条包含一张或多张表，定义服务请求/指示的 A\\_PDU（应用层协议数据单元，见第 8 章）参数。如果不同 SubFunction 参数（\\$Level）的请求消息在 A\\_Data 参数结构上有所不同、无法在单张表中清楚规定，则每个 SubFunction 参数（\\$Level）可以有单独的表。",
           "state": "t",
-          "hash": "c237bd82",
+          "hash": "fa1b0845",
           "file": "09.md"
         },
         {
           "key": "9.2.1#2",
           "en": "Table 9 specifies the request A\\_PDU definition with SubFunction",
-          "zh": "表 9 规定了带 SubFunction 的请求 A\\_PDU 定义。",
+          "zh": "<a class=\"xref\" data-ref=\"table:9\">表 9</a> 规定了带 SubFunction 的请求 A\\_PDU 定义。",
           "state": "t",
           "hash": "1ed8f726",
           "file": "09.md"
@@ -121,17 +121,16 @@
         {
           "key": "9.2.1#3",
           "en": [
-            "<p class=\"caption\" id=\"tbl-9\">Table 9 — Request A\\_PDU definition with SubFunction</p>",
+            "<p class=\"caption\" id=\"tbl-9\">Table 9 — Request A_PDU definition with SubFunction</p>",
             "<table><tr><td rowspan=1 colspan=1>A_PDU parameter</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>MType</td><td rowspan=1 colspan=1>Message type</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>MT</td></tr><tr><td rowspan=1 colspan=1>SA</td><td rowspan=1 colspan=1>Source Address</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>TA</td><td rowspan=1 colspan=1>Target Address</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>TAtype</td><td rowspan=1 colspan=1>Target Address type</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>TAT</td></tr><tr><td rowspan=1 colspan=1>RA</td><td rowspan=1 colspan=1>Remote Address</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>RA</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.SI</td><td rowspan=1 colspan=1>&lt;Service Name&gt; Request SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 1</td><td rowspan=1 colspan=1>SubFunction = [ parameter ]</td><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>LEV_PARAM</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 2:A_Data.Parameter k</td><td rowspan=1 colspan=1>data-parameter#1•data-parameter#k-1</td><td rowspan=1 colspan=1>U:U</td><td rowspan=1 colspan=1>XX:XX</td><td rowspan=1 colspan=1>DP_...#1:DP_...#k-1</td></tr><tr><td rowspan=1 colspan=1>Length</td><td rowspan=1 colspan=1>Length of A_Data</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXXXXXX</td><td rowspan=1 colspan=1>LGT</td></tr><tr><td rowspan=1 colspan=5>C: The RA (Remote Address) PDU parameter is only present in case of remote addressing.</td></tr></table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-9\">Table 9 — Request A\\_PDU definition with SubFunction</p>",
+            "<p class=\"caption\" id=\"tbl-9\">Table 9 — Request A_PDU definition with SubFunction</p>",
             "<table><tr><td rowspan=1 colspan=1>A_PDU 参数</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>MType</td><td rowspan=1 colspan=1>消息类型</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>MT</td></tr><tr><td rowspan=1 colspan=1>SA</td><td rowspan=1 colspan=1>源地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>TA</td><td rowspan=1 colspan=1>目标地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>TAtype</td><td rowspan=1 colspan=1>目标地址类型</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>TAT</td></tr><tr><td rowspan=1 colspan=1>RA</td><td rowspan=1 colspan=1>远程地址</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>RA</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.SI</td><td rowspan=1 colspan=1>&lt;Service Name&gt; 请求 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 1</td><td rowspan=1 colspan=1>SubFunction = [ parameter ]</td><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>LEV_PARAM</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 2<br>:<br>A_Data.Parameter k</td><td rowspan=1 colspan=1>data-parameter#1<br>:<br>data-parameter#k-1</td><td rowspan=1 colspan=1>U<br>:<br>U</td><td rowspan=1 colspan=1>XX<br>:<br>XX</td><td rowspan=1 colspan=1>DP_...#1<br>:<br>DP_...#k-1</td></tr><tr><td rowspan=1 colspan=1>Length</td><td rowspan=1 colspan=1>A_Data 的长度</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXXXXXX</td><td rowspan=1 colspan=1>LGT</td></tr><tr><td rowspan=1 colspan=5>C：RA（远程地址）PDU 参数仅在远程寻址时出现。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "3b5901ff",
-          "file": "09.md",
-          "captionsZh": {"tbl-9": "带 SubFunction 的请求 A_PDU 定义"}
+          "hash": "4e0227ca",
+          "file": "09.md"
         },
         {
           "key": "9.2.1#4",
@@ -145,15 +144,15 @@
         {
           "key": "9.2.1#6",
           "en": [
-            "<p class=\"caption\" id=\"tbl-10\">Table 10 — Request A\\_PDU definition without SubFunction</p>",
+            "<p class=\"caption\" id=\"tbl-10\">Table 10 — Request A_PDU definition without SubFunction</p>",
             "<table><tr><td rowspan=1 colspan=1>A_PDU parameter</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>MType</td><td rowspan=1 colspan=1>Message type</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>MT</td></tr><tr><td rowspan=1 colspan=1>SA</td><td rowspan=1 colspan=1>Source Address</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>TA</td><td rowspan=1 colspan=1>Target Address</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>TAtype</td><td rowspan=1 colspan=1>Target Address type</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>TAT</td></tr><tr><td rowspan=1 colspan=1>RA</td><td rowspan=1 colspan=1>Remote Address</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>RA</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.SI</td><td rowspan=1 colspan=1>&lt;Service Name&gt; Request SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 1:A_Data.Parameter k</td><td rowspan=1 colspan=1>data-parameter#1:data-parameter#k</td><td rowspan=1 colspan=1>U·U</td><td rowspan=1 colspan=1>XX:XX</td><td rowspan=1 colspan=1>DP_...#1:DP_...#k</td></tr><tr><td rowspan=1 colspan=1>Length</td><td rowspan=1 colspan=1>Length of A_Data</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXXXXXX</td><td rowspan=1 colspan=1>LGT</td></tr><tr><td rowspan=1 colspan=5>C: The RA (Remote Address) PDU parameter is only present in case of remote addressing.</td></tr></table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-10\">Table 10 — Request A\\_PDU definition without SubFunction</p>",
+            "<p class=\"caption\" id=\"tbl-10\">Table 10 — Request A_PDU definition without SubFunction</p>",
             "<table><tr><td rowspan=1 colspan=1>A_PDU 参数</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>MType</td><td rowspan=1 colspan=1>消息类型</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>MT</td></tr><tr><td rowspan=1 colspan=1>SA</td><td rowspan=1 colspan=1>源地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>TA</td><td rowspan=1 colspan=1>目标地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>TAtype</td><td rowspan=1 colspan=1>目标地址类型</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>TAT</td></tr><tr><td rowspan=1 colspan=1>RA</td><td rowspan=1 colspan=1>远程地址</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>XXXX</td><td rowspan=1 colspan=1>RA</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.SI</td><td rowspan=1 colspan=1>&lt;Service Name&gt; 请求 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 1<br>:<br>A_Data.Parameter k</td><td rowspan=1 colspan=1>data-parameter#1<br>:<br>data-parameter#k</td><td rowspan=1 colspan=1>U<br>:<br>U</td><td rowspan=1 colspan=1>XX<br>:<br>XX</td><td rowspan=1 colspan=1>DP_...#1<br>:<br>DP_...#k</td></tr><tr><td rowspan=1 colspan=1>Length</td><td rowspan=1 colspan=1>A_Data 的长度</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXXXXXX</td><td rowspan=1 colspan=1>LGT</td></tr><tr><td rowspan=1 colspan=5>C：RA（远程地址）PDU 参数仅在远程寻址时出现。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "747c4604",
+          "hash": "c812bc57",
           "file": "09.md"
         },
         {
@@ -186,10 +185,10 @@
         {"page": 43},
         {
           "key": "9.2.2#1",
-          "en": "This subclause specifies the SubFunction \\$Levels (LEV\\_) parameter(s) defined for the request/indication of the service <Service Name>.",
+          "en": "This subclause specifies the SubFunction $Levels (LEV\\_) parameter(s) defined for the request/indication of the service <Service Name>.",
           "zh": "本条规定为服务 <Service Name> 的请求/指示所定义的 SubFunction \\$Level（LEV\\_）参数。",
           "state": "t",
-          "hash": "765c2b11",
+          "hash": "d74e3294",
           "file": "09.md"
         },
         {
@@ -257,10 +256,10 @@
         },
         {
           "key": "9.2.2#10",
-          "en": "For the client it is recommended not to ask for a big amount of data and set SPRMIB in the same request (e.g. SID 19₁₆ SF 0 A<sub>16</sub> ] , as this would defeat the purpose of SPRMIB. For the server implementation it is recommended to send NRC 78₁₆ (RCRRP) and subsequently also send the positive response, in case paged-buffer-handling is used while SPRMIB is TRUE.",
+          "en": "For the client it is recommended not to ask for a big amount of data and set SPRMIB in the same request (e.g. SID 19₁₆ SF 0A₁₆] , as this would defeat the purpose of SPRMIB. For the server implementation it is recommended to send NRC 78₁₆ (RCRRP) and subsequently also send the positive response, in case paged-buffer-handling is used while SPRMIB is TRUE.",
           "zh": "对于客户端，建议不要在同一请求中既请求大量数据又设置 SPRMIB（例如 SID 19₁₆ SF 0A₁₆），因为这会违背 SPRMIB 的初衷。对于服务器实现，建议在 SPRMIB 为 TRUE 而又使用分页缓冲处理时，发送 NRC 78₁₆（RCRRP），随后也发送肯定响应。",
           "state": "t",
-          "hash": "fd4bc8e5",
+          "hash": "3e5e24fa",
           "file": "09.md"
         },
         {
@@ -288,7 +287,7 @@
         {
           "key": "9.2.2#13",
           "en": "The convention (Cvt) column in the <a class=\"xref\" data-ref=\"table:12\">Table 12</a> above shall be interpreted as defined in Table 13.",
-          "zh": "上面<a class=\"xref\" data-ref=\"table:12\">表 12</a> 中的约定（Cvt）列应按表 13 的定义解释。",
+          "zh": "上面<a class=\"xref\" data-ref=\"table:12\">表 12</a> 中的约定（Cvt）列应按<a class=\"xref\" data-ref=\"table:13\">表 13</a> 的定义解释。",
           "state": "t",
           "hash": "d5b78dc5",
           "file": "09.md"
@@ -305,8 +304,7 @@
           ],
           "state": "t",
           "hash": "4ecc23cf",
-          "file": "09.md",
-          "captionsZh": {"tbl-13": "SubFunction 参数约定"}
+          "file": "09.md"
         },
         {
           "key": "9.2.2#15",
@@ -319,7 +317,7 @@
         {
           "key": "9.2.2#16",
           "en": "Table 14 specifies the calculation of the SubFunction byte value.",
-          "zh": "表 14 规定了 SubFunction 字节值的计算。",
+          "zh": "<a class=\"xref\" data-ref=\"table:14\">表 14</a> 规定了 SubFunction 字节值的计算。",
           "state": "t",
           "hash": "0337cbc1",
           "file": "09.md"
@@ -337,8 +335,7 @@
           ],
           "state": "t",
           "hash": "ab8dcf57",
-          "file": "09.md",
-          "captionsZh": {"tbl-14": "SubFunction 字节值的计算"}
+          "file": "09.md"
         }
       ]
     },
@@ -356,16 +353,16 @@
         {"page": 45},
         {
           "key": "9.2.3#1",
-          "en": "This subclause specifies the data-parameter(s) \\$DataParam (DP\\_) for the request/indication of the service <Service Name>. This subclause does not contain any definition in case the described service does not use any data-parameter. The data-parameter portion can contain multiple bytes. This subclause provides a generic description of each data-parameter. Detailed definitions can be found in the annexes of this document. The specific annex is dependent upon the service. The annexes also specifiy whether a data-parameter shall be supported or is user optional to be supported in case the server supports the service.",
+          "en": "This subclause specifies the data-parameter(s) $DataParam (DP\\_) for the request/indication of the service <Service Name>. This subclause does not contain any definition in case the described service does not use any data-parameter. The data-parameter portion can contain multiple bytes. This subclause provides a generic description of each data-parameter. Detailed definitions can be found in the annexes of this document. The specific annex is dependent upon the service. The annexes also specifiy whether a data-parameter shall be supported or is user optional to be supported in case the server supports the service.",
           "zh": "本条规定服务 <Service Name> 的请求/指示的数据参数 \\$DataParam（DP\\_）。如果所描述的服务不使用任何数据参数，则本条不包含任何定义。数据参数部分可以包含多个字节。本条给出每个数据参数的通用描述，详细定义见本文件各附录，具体附录取决于服务。附录还规定了在服务器支持该服务的情况下，某个数据参数是应支持的还是由用户选择是否支持的。",
           "state": "t",
-          "hash": "b9b2bf68",
+          "hash": "c806ce16",
           "file": "09.md"
         },
         {
           "key": "9.2.3#2",
           "en": "Table 15 specifies the request message data-parameters.",
-          "zh": "表 15 规定了请求消息的数据参数。",
+          "zh": "<a class=\"xref\" data-ref=\"table:15\">表 15</a> 规定了请求消息的数据参数。",
           "state": "t",
           "hash": "565b7379",
           "file": "09.md"
@@ -382,8 +379,7 @@
           ],
           "state": "t",
           "hash": "79a91748",
-          "file": "09.md",
-          "captionsZh": {"tbl-15": "请求消息数据参数定义"}
+          "file": "09.md"
         }
       ]
     },
@@ -415,10 +411,10 @@
         {"page": 45},
         {
           "key": "9.3.1#1",
-          "en": "This subclause specifies the A\\_PDU parameters for the service response/confirmation (see <a class=\"xref\" data-ref=\"node:8.2\">8.2</a> for a detailed description of the application layer protocol data unit A\\_PDU). There might be a separate table for each SubFunction parameter \\$Level when the response messages of the different SubFunction parameters \\$Level differ in the structure of the A\\_Data parameters.",
+          "en": "This subclause specifies the A\\_PDU parameters for the service response/confirmation (see <a class=\"xref\" data-ref=\"node:8.2\">8.2</a> for a detailed description of the application layer protocol data unit A\\_PDU). There might be a separate table for each SubFunction parameter LevelwhentheresponsemessagesofthedifferentSubFunctionparametersLevel differ in the structure of the A\\_Data parameters.",
           "zh": "本条规定服务响应/确认的 A\\_PDU 参数（应用层协议数据单元 A\\_PDU 的详细描述见<a class=\"xref\" data-ref=\"node:8.2\">8.2</a>）。如果不同 SubFunction 参数 \\$Level 的响应消息在 A\\_Data 参数结构上有所不同，则每个 SubFunction 参数 \\$Level 可以有单独的表。",
           "state": "t",
-          "hash": "c308215b",
+          "hash": "436cce25",
           "file": "09.md"
         },
         {
@@ -432,7 +428,7 @@
         {
           "key": "9.3.1#3",
           "en": "Table 16 specifies the positive response A\\_PDU.",
-          "zh": "表 16 规定了肯定响应 A\\_PDU。",
+          "zh": "<a class=\"xref\" data-ref=\"table:16\">表 16</a> 规定了肯定响应 A\\_PDU。",
           "state": "t",
           "hash": "ac80c21b",
           "file": "09.md"
@@ -440,17 +436,16 @@
         {
           "key": "9.3.1#4",
           "en": [
-            "<p class=\"caption\" id=\"tbl-16\">Table 16 — Positive response A\\_PDU</p>",
+            "<p class=\"caption\" id=\"tbl-16\">Table 16 — Positive response A_PDU</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">A_PDU parameter</td><td colspan=\"1\" rowspan=\"1\">Parameter Name</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">SA</td><td colspan=\"1\" rowspan=\"1\">Source Address</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">XXXX</td><td colspan=\"1\" rowspan=\"1\">SA</td></tr><tr><td colspan=\"1\" rowspan=\"1\">TA</td><td colspan=\"1\" rowspan=\"1\">Target Address</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">XXXX</td><td colspan=\"1\" rowspan=\"1\">TA</td></tr><tr><td colspan=\"1\" rowspan=\"1\">TAtype</td><td colspan=\"1\" rowspan=\"1\">Target Address type</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">XX</td><td colspan=\"1\" rowspan=\"1\">TAT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RA</td><td colspan=\"1\" rowspan=\"1\">Remote Address</td><td colspan=\"1\" rowspan=\"1\">C</td><td colspan=\"1\" rowspan=\"1\">XXXX</td><td colspan=\"1\" rowspan=\"1\">RA</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data.A_PCI.SI</td><td colspan=\"1\" rowspan=\"1\">&lt;Service Name&gt; Response SID</td><td colspan=\"1\" rowspan=\"1\">S</td><td colspan=\"1\" rowspan=\"1\">XX</td><td colspan=\"1\" rowspan=\"1\">SIDPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data.Parameter 1</td><td colspan=\"1\" rowspan=\"1\">data-parameter#1</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">XX</td><td colspan=\"1\" rowspan=\"1\">DP_...#1</td></tr><tr><td colspan=\"1\" rowspan=\"1\">•A_Data.Parameter k </td><td colspan=\"1\" rowspan=\"1\">data-parameter#k</td><td colspan=\"1\" rowspan=\"1\">·U</td><td colspan=\"1\" rowspan=\"1\">XX</td><td colspan=\"1\" rowspan=\"1\">DP_...#k</td></tr><tr><td colspan=\"5\" rowspan=\"1\">C: The RA (Remote Address) PDU parameter is only present in case of remote addressing.</td></tr></table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-16\">Table 16 — Positive response A\\_PDU</p>",
+            "<p class=\"caption\" id=\"tbl-16\">Table 16 — Positive response A_PDU</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">A_PDU 参数</td><td colspan=\"1\" rowspan=\"1\">参数名</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">SA</td><td colspan=\"1\" rowspan=\"1\">源地址</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">XXXX</td><td colspan=\"1\" rowspan=\"1\">SA</td></tr><tr><td colspan=\"1\" rowspan=\"1\">TA</td><td colspan=\"1\" rowspan=\"1\">目标地址</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">XXXX</td><td colspan=\"1\" rowspan=\"1\">TA</td></tr><tr><td colspan=\"1\" rowspan=\"1\">TAtype</td><td colspan=\"1\" rowspan=\"1\">目标地址类型</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">XX</td><td colspan=\"1\" rowspan=\"1\">TAT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RA</td><td colspan=\"1\" rowspan=\"1\">远程地址</td><td colspan=\"1\" rowspan=\"1\">C</td><td colspan=\"1\" rowspan=\"1\">XXXX</td><td colspan=\"1\" rowspan=\"1\">RA</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data.A_PCI.SI</td><td colspan=\"1\" rowspan=\"1\">&lt;Service Name&gt; 响应 SID</td><td colspan=\"1\" rowspan=\"1\">S</td><td colspan=\"1\" rowspan=\"1\">XX</td><td colspan=\"1\" rowspan=\"1\">SIDPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data.Parameter 1</td><td colspan=\"1\" rowspan=\"1\">data-parameter#1</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">XX</td><td colspan=\"1\" rowspan=\"1\">DP_...#1</td></tr><tr><td colspan=\"1\" rowspan=\"1\">:<br>A_Data.Parameter k</td><td colspan=\"1\" rowspan=\"1\">:<br>data-parameter#k</td><td colspan=\"1\" rowspan=\"1\">:<br>U</td><td colspan=\"1\" rowspan=\"1\">:<br>XX</td><td colspan=\"1\" rowspan=\"1\">:<br>DP_...#k</td></tr><tr><td colspan=\"5\" rowspan=\"1\">C：RA（远程地址）PDU 参数仅在远程寻址时出现。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "4ac38d1e",
-          "file": "09.md",
-          "captionsZh": {"tbl-16": "肯定响应 A_PDU"}
+          "hash": "3ea43cb4",
+          "file": "09.md"
         },
         {"page": 46},
         {
@@ -502,7 +497,7 @@
         {
           "key": "9.3.2#3",
           "en": "Table 17 specifies the response data-parameters.",
-          "zh": "表 17 规定了响应数据参数。",
+          "zh": "<a class=\"xref\" data-ref=\"table:17\">表 17</a> 规定了响应数据参数。",
           "state": "t",
           "hash": "350538f9",
           "file": "09.md"
@@ -519,8 +514,7 @@
           ],
           "state": "t",
           "hash": "0ee0434a",
-          "file": "09.md",
-          "captionsZh": {"tbl-17": "响应数据参数定义"}
+          "file": "09.md"
         }
       ]
     },
@@ -622,7 +616,7 @@
         {
           "key": "9.5#4",
           "en": "Table 20 specifies the positive response message flow example.",
-          "zh": "表 20 规定了肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:20\">表 20</a> 规定了肯定响应消息流示例。",
           "state": "t",
           "hash": "831cc49d",
           "file": "09.md"
@@ -639,18 +633,20 @@
           ],
           "state": "t",
           "hash": "4a76aaca",
-          "file": "09.md",
-          "captionsZh": {"tbl-20": "肯定响应消息流示例"}
+          "file": "09.md"
         },
         {
           "key": "9.5#6",
           "en": [
-            "There might be multiple examples if applicable to the service <Service Name> (e.g. one for each SubFunction parameter \\$Level).  ",
+            "There might be multiple examples if applicable to the service <Service Name> (e.g. one for each SubFunction parameter $Level).  ",
             "Table 21 shows a message flow example for a negative response message."
           ],
-          "zh": ["如适用于服务 <Service Name>，可以有多个示例（例如每个 SubFunction 参数 \\$Level 一个）。  ", "表 21 给出了否定响应消息的消息流示例。"],
+          "zh": [
+            "如适用于服务 <Service Name>，可以有多个示例（例如每个 SubFunction 参数 \\$Level 一个）。  ",
+            "<a class=\"xref\" data-ref=\"table:21\">表 21</a> 给出了否定响应消息的消息流示例。"
+          ],
           "state": "t",
-          "hash": "15aed2ad",
+          "hash": "603f65ac",
           "file": "09.md"
         },
         {"page": 48},
@@ -658,16 +654,15 @@
           "key": "9.5#8",
           "en": [
             "<p class=\"caption\" id=\"tbl-21\">Table 21 — Negative response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>server → client</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Response</td></tr><tr><td rowspan=1 colspan=1>A_Data</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1 (A_PCI.NR_SI)</td><td rowspan=1 colspan=2>Negative Response SID</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDRSIDNRQ</td></tr><tr><td rowspan=1 colspan=1>#2 (A_PCI.SI)</td><td rowspan=1 colspan=2>&lt;Service Name&gt; Request SID</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>responseCode</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>server → client</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Response</td></tr><tr><td rowspan=1 colspan=1>A_Data</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1 (A_PCI.NR_SI)</td><td rowspan=1 colspan=2>Negative Response SID</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDRSIDNRQ</td></tr><tr><td rowspan=1 colspan=1>#2 (A_PCI.SI)</td><td rowspan=1 colspan=2>&lt;Service Name&gt; Request SID</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>response code</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-21\">Table 21 — Negative response message flow example</p>",
             "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1 (A_PCI.NR_SI)</td><td rowspan=1 colspan=2>否定响应 SID</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDRSIDNRQ</td></tr><tr><td rowspan=1 colspan=1>#2 (A_PCI.SI)</td><td rowspan=1 colspan=2>&lt;Service Name&gt; 请求 SID</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>responseCode</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
           ],
           "state": "t",
-          "hash": "2ec7e3ae",
-          "file": "09.md",
-          "captionsZh": {"tbl-21": "否定响应消息流示例"}
+          "hash": "ebf3379f",
+          "file": "09.md"
         }
       ]
     }

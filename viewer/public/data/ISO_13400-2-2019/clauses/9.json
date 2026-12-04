@@ -273,7 +273,12 @@
           "hash": "64d2115a",
           "file": "09.md"
         },
-        {"page": 45},
+        {
+          "key": "9.1.2#14",
+          "en": ["**Table 15 (continued)**", "<div class=\"pg\" data-page=\"45\"></div>"],
+          "state": "s",
+          "hash": "e51da11d"
+        },
         {
           "key": "9.1.2#15",
           "en": "**REQ 7.DoIP-018 AL – IPv4 DoIP entity concurrent AutoIP-based and DHCP-assigned IP address**",
@@ -613,7 +618,12 @@
           "hash": "2f2eda18",
           "file": "09.md"
         },
-        {"page": 49},
+        {
+          "key": "9.2#12",
+          "en": ["**Table 16 (continued)**", "<div class=\"pg\" data-page=\"49\"></div>"],
+          "state": "s",
+          "hash": "fac8bd6e"
+        },
         {
           "key": "9.2#13",
           "en": "Table 17 provides an overview of the payload types that are specified for DoIP.",
@@ -636,7 +646,12 @@
           "hash": "de16d172",
           "file": "09.md"
         },
-        {"page": 50},
+        {
+          "key": "9.2#15",
+          "en": ["**Table 17 (continued)**", "<div class=\"pg\" data-page=\"50\"></div>"],
+          "state": "s",
+          "hash": "98982b9c"
+        },
         {
           "key": "9.2#16",
           "en": "Figure 16 shows the DoIP generic header handler.",
@@ -869,7 +884,12 @@
           "hash": "29dceaeb",
           "file": "09.md"
         },
-        {"page": 54},
+        {
+          "key": "9.4#3",
+          "en": ["**Table 20 (continued)**", "<div class=\"pg\" data-page=\"54\"></div>"],
+          "state": "s",
+          "hash": "0e327d45"
+        },
         {
           "key": "9.4#4",
           "en": "NOTE 2 In case of secured communication, only the TCP connection over the dedicated TCP\\_DATA port 3496 for TLS is secured. For Vehicle discovery and UDP protocol based DoIP communication, no secured communication and no dedicated ports are applied.",
@@ -1002,7 +1022,12 @@
           "hash": "7e822c01",
           "file": "09.md"
         },
-        {"page": 57},
+        {
+          "key": "9.5#13",
+          "en": ["**Table 23 (continued)**", "<div class=\"pg\" data-page=\"57\"></div>"],
+          "state": "s",
+          "hash": "0356b1e1"
+        },
         {
           "key": "9.5#14",
           "en": [

@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import re
 import sys
 from pathlib import Path
@@ -90,6 +91,11 @@ def subtree(nodes: dict, nid: str) -> list[str]:
 # --------------------------------------------------------------------------- generalized titles
 
 
+def spaced(name: str) -> str:
+    """`SecurityAccess` → `security access`: the PDF sometimes sets a service name as plain words."""
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name).lower()
+
+
 def generalize(title: str, services: list[str]) -> tuple[str, list[tuple[str, str]]]:
     """Return (key, values) where values are (token, original) in order of appearance.
 
@@ -98,7 +104,10 @@ def generalize(title: str, services: list[str]) -> tuple[str, list[tuple[str, st
     """
     alts = [r"(?P<XX>\([0-9A-F]{2,8}" + SUB16 + r"\))", r"(?P<N>#\s?\d+)"]
     if services:
-        alts.append(r"\b(?P<SVC>" + "|".join(sorted(services, key=len, reverse=True)) + r")\b")
+        # The PDF prints a service name both capitalised and split ("SecurityAccess", "security access").
+        names = sorted({s for s in services} | {s.lower() for s in services} | {spaced(s) for s in services if spaced(s)},
+                       key=len, reverse=True)
+        alts.append(r"\b(?P<SVC>" + "|".join(re.escape(n) for n in names if n) + r")\b")
     pattern = re.compile("|".join(alts))
     values: list[tuple[str, str]] = []
 
@@ -211,6 +220,20 @@ def load_index(directory: Path | None = None) -> dict:
 CAPTION_P_RE = re.compile(r'<p class="caption" id="([^"]+)">(?:Table|Figure)\s+[\w.]+\s+[—–-]\s*(.*?)</p>', re.S)
 
 
+def caption_key_title(title: str) -> str:
+    """Fold a caption title to the form the translation keys use.
+
+    MinerU escapes the markup inside a title (`A\\_PDU`, `2F&lt;sub&gt;16&lt;/sub&gt;`), while the
+    dataset stores the rendered text (`A_PDU`, `2F₁₆`); the keys must not depend on that difference.
+    Everything else — in particular the service name — is left exactly as the PDF prints it.
+    """
+    t = html.unescape(title)
+    t = re.sub(r"<sub>\s*1\s*6\s*</sub>", SUB16, t)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = t.replace("\\_", "_")
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def all_captions(d: dict) -> dict[str, str]:
     """anchor id → English caption title, from the outline and from caption lines in the body."""
     out = {c["anchor"]: c["title"] for c in d["captions"]}
@@ -301,10 +324,13 @@ def build(directory: Path | None = None) -> int:
         else:
             missing_t += 1
     for anchor, title in all_captions(d).items():
-        k, vals = generalize(title, services)
-        zh = caps_tm.get(k, [""])[0]
+        k, vals = generalize(caption_key_title(title), services)
+        zh = (caps_tm.get(k) or caps_tm.get(k.replace("_", "\\_")) or caps_tm.get(k.replace(SUB16, "16")) or [""])[0]
         if zh:
-            captions_zh[anchor] = specialize(zh, vals)
+            # `vals` were captured from the key form; re-take them from the printed title so the
+            # substitution restores what the PDF says (`SecurityAccess`, not `security access`).
+            _, real = generalize(title, services)
+            captions_zh[anchor] = specialize(zh, real or vals)
         else:
             missing_c += 1
 

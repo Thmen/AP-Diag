@@ -386,7 +386,12 @@
           "hash": "7dc1d7ca",
           "file": "07.md"
         },
-        {"page": 32},
+        {
+          "key": "7.4#25",
+          "en": ["**Table 5 (continued)**", "<div class=\"pg\" data-page=\"32\"></div>"],
+          "state": "s",
+          "hash": "10b5a100"
+        },
         {
           "key": "7.4#26",
           "en": [

@@ -40,6 +40,9 @@ AP-DM/
 │   │   │   └── images/                # 本地解压；gitignore
 │   │   ├── AUTOSAR_CP_SWS_DiagnosticCommunicationManager_R25-11/
 │   │   ├── ISO_14229-1-2020/          # 文件名含空格的 PDF 转换时用无空格 stem
+│   │   │   ├── ISO_14229-1-2020.raw.md      # MinerU 原始产物，不改；重转覆盖这里
+│   │   │   ├── ISO_14229-1-2020.revised.md  # 派生：raw + repair + normalize，viewer 读这份
+│   │   │   └── ISO_14229-1-2020.normalize.md # 噪声规模与人工补录记录（供重转后核对）
 │   │   ├── ISO_13400-2-2019/          # DoIP；同上，stem 与数据集 id 一致
 │   │   └── _audit/                    # Markdown 审计快照（可选证据）
 │   └── analysis/                      # 人工/半自动分析报告（主要交付物）
@@ -67,6 +70,11 @@ AP-DM/
 │   ├── markdown_image_bundles.py      # 图片打包/解压共享逻辑
 │   ├── analyze_dm_evolution.py        # 跨版本需求/关键词统计（仅 AP SWS Diagnostics）
 │   ├── iso_viewer_dataset.py          # viewer 数据集格式与读写（两个 build 脚本共用）
+│   ├── iso_markdown_clean.py          # ISO Markdown 的文本级清洗（公式/下标/断词），normalize 与 build 共用
+│   ├── normalize_iso_markdown.py      # 就地清洗 ISO Markdown，并写 <stem>.normalize.md 噪声记录
+│   ├── repair_iso_markdown.py         # 补回 MinerU 整段丢失的正文（按 PDF 原文，幂等）
+│   ├── audit_iso_viewer.py            # viewer 数据集 ↔ PDF 比对审计（8 类检查）
+│   ├── restamp_i18n.py                # 仅噪声级变化的译文指纹重打
 │   ├── build_iso_viewer_index.py      # PDF 书签 + Markdown → 数据集；参数为文档 id（默认 14229，可传 ISO_13400-2-2019）
 │   ├── build_iso_viewer_i18n.py       # 中文翻译记忆库 → 数据集中文字段
 │   ├── iso_kb/                        # 规范查询服务（REST /kb + MCP /mcp）：查询、检索、令牌/配额/审计、测试与问答评测集
@@ -77,7 +85,7 @@ AP-DM/
 |------|------|------------|
 | `autosar/dm/autosar/*.pdf` | AUTOSAR 权威原文 | 否（只增补官方版本） |
 | `autosar/dm/iso/*.pdf` | 相关 ISO 原文 | 否（只增补已获授权副本） |
-| `autosar/dm/markdown/**` | PDF 机器转换结果 | 勿手工大改；需重转则用脚本覆盖 |
+| `autosar/dm/markdown/**` | PDF 机器转换结果 | `*.raw.md` 是 MinerU 原样产物，勿改；其余用脚本派生，重转后重跑 |
 | `autosar/dm/analysis/**` | 分析结论与报告 | 是（主工作区） |
 | `scripts/pyproject.toml` / `uv.lock` | 脚本依赖契约 | 可改，但须 `uv lock` 并保持可复现 |
 | `scripts/**`（其余） | 转换与分析工具 | 是（保持可复现） |
@@ -98,7 +106,7 @@ AP-DM/
 ### A. PDF → Markdown
 
 - 脚本：`scripts/mineru_batch_convert.ps1`
-- 默认 PDF 目录：`autosar/dm/autosar`。该目录现含 **AP SWS 全版本 + Manifest TPS + DEXT TPS + CP DCM**（远超 3 个）。**默认扫描会拒绝**，除非显式 `-AllowMany`（且会按 stem **清空已有 markdown 再写**）。
+- 默认 PDF 目录：`autosar/dm/autosar`。该目录现含 **AP SWS 全版本 + Manifest TPS + DEXT TPS + CP DCM**（远超 3 个）。**默认扫描会拒绝**，除非显式 `-AllowMany`（且会**覆盖同名 `<stem>.raw.md`**，不影响 `.revised.md` / `.normalize.md` / `images.*`）。
 - **只转一份或一小批**：把 PDF 复制到 gitignore 的 `.convert_<name>/`（无空格 stem），再 `-PdfDir` 指向该目录。ISO 文件名含空格时同样处理。
 - 默认输出：`autosar/dm/markdown/<stem>/<stem>.md`（及图片资源）
 - 默认 API：`http://10.24.195.54:8000`（异步 `/tasks`；与脚本 `-ApiBase` 默认值一致）
@@ -110,6 +118,7 @@ AP-DM/
 - 可选后处理：加 `-PostProcess` 会 `uv run --project scripts scripts/fix_dm_markdown.py --stem <pdf stem>`。通用噪声清洗可用于 SWS/TPS/DCM；**仅 AP SWS Diagnostics stem 会补丁缺失 `[SWS_DM_*]`**。
 - 转换出图后须打包再提交：`uv run --project scripts scripts/pack_markdown_images.py`（增量；仅变更的 stem 会重写 `images.tar.xz`）
 - 批次中间产物：`markdown/batch_run.log`、`batch_report.md`、`batch_report.json`（已 gitignore，勿提交）
+- 转换脚本按目录里有没有 `<stem>.revised.md` 决定输出名：有（ISO 两份）就写 `<stem>.raw.md`，没有（AUTOSAR 各 stem）仍写 `<stem>.md`。**转换不再删除整个 stem 目录**——只覆盖它自己写的那一个文件，`.revised.md` / `.normalize.md` / `images.*` 都保留。
 - 中断的本地转换：无残留 `mineru_batch_convert` 进程后，可删 `.convert_*/`、`markdown/.work_<stem>/`。MinerU 无 DELETE/cancel；完成/失败任务默认保留约 24h 后由服务端清理。
 
 ```powershell
@@ -286,6 +295,6 @@ Short subject line.
 
 1. 引用的版本与路径是否正确（AUTOSAR PDF 在 `autosar/dm/autosar/`，ISO 在 `iso/`，Markdown 在 `markdown/`；0x29 报告在 `analysis/UDS_0x29/`）？  
 2. 是否区分了“脚本统计结果”与“经 Change History 核实的结论”？AP 演进脚本未覆盖 CP DCM。  
-3. 是否误改了 `markdown/` 或 PDF？是否误提交了 `.convert_*` / `batch_*` / `.venv`？是否对默认 `autosar/` 整目录转换（会清空已有 stem）？  
+3. 是否误改了 `markdown/` 或 PDF？是否误提交了 `.convert_*` / `batch_*` / `.venv`？是否对默认 `autosar/` 整目录转换（会覆盖各 stem 的 `.raw.md`）？  
 4. Python 是否走 `uv run --project scripts`，且未在顶层重建 `.venv`？`-PostProcess` 必须带 `--project`。  
 5. 新结论是否链回已有演进/五大方向/SOVD/0x29 文档？AP 与 CP、APCE 与 ACR 是否写混？  

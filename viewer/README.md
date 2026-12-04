@@ -19,12 +19,14 @@ npx --yes pnpm@10 dev       # http://localhost:5180
 
 局域网共享（多人批注）见下文“批注”一节。
 
-插图来自各规范 Markdown 的 `images/`，clone 后先解压：
+插图来自各规范 Markdown 目录下的 `images/`（该目录由 `images.tar.xz` 解出，与正文是同一 stem 目录），clone 后先解压：
 
 ```powershell
 uv run --project scripts scripts/unpack_markdown_images.py --stem ISO_14229-1-2020
 uv run --project scripts scripts/unpack_markdown_images.py --stem ISO_13400-2-2019
 ```
+
+正文来源是 `autosar/dm/markdown/<stem>/<stem>.revised.md`：`<stem>.raw.md` 是 MinerU 原样输出（不改），`.revised.md` 由 `repair_iso_markdown.py` 与 `normalize_iso_markdown.py` 从 raw 派生。PDF 或 Markdown 变化后重跑这两个脚本再重建数据集，见仓库根 `AGENTS.md`。
 
 ## 数据
 

@@ -4,24 +4,28 @@
     "id": "ISO_14229-1-2020",
     "title": "ISO 14229-1:2020 Road vehicles — Unified diagnostic services (UDS) — Part 1: Application layer",
     "short": "ISO 14229-1:2020",
+    "subtitle": "UDS · 应用层",
     "pdf": "autosar/dm/iso/ISO 14229-1-2020.pdf",
-    "markdown": "autosar/dm/markdown/ISO_14229-1-2020/ISO_14229-1-2020.md",
+    "markdown": "autosar/dm/markdown/ISO_14229-1-2020/ISO_14229-1-2020.revised.md",
     "pageCount": 480,
-    "generated": "2026-12-03T02:26:08+00:00",
+    "generated": "2026-12-04T08:32:05+00:00",
     "stats": {
       "outlineEntries": 1300,
       "pagesCorrected": 186,
       "nodes": 684,
       "alignedNodes": 684,
-      "tables": 406,
-      "figures": 23,
-      "captionsInMarkdown": 429,
+      "tables": 566,
+      "figures": 61,
+      "captionsInMarkdown": 627,
       "services": 26,
       "nrcs": 74,
       "terms": 43,
       "glueFixes": 2831,
-      "blocks": 2808,
-      "blocksLocated": 2726
+      "blocks": 2809,
+      "blocksLocated": 2727,
+      "cellsRepaired": 121,
+      "boldTitles": 479,
+      "continuationNotes": 0
     }
   },
   "zh": {
@@ -31,8 +35,8 @@
       "titlesMissing": 0,
       "captions": 627,
       "captionsMissing": 0,
-      "blocks": 2883,
-      "blocksTotal": 2883,
+      "blocks": 2876,
+      "blocksTotal": 2884,
       "stale": 0,
       "reviewed": 0,
       "duplicates": 0,
@@ -4790,6 +4794,2184 @@
       "node": "J.4",
       "anchor": "tbl-J-2",
       "inMarkdown": true
+    },
+    {
+      "id": "table:1",
+      "kind": "table",
+      "num": "1",
+      "title": "Example of diagnostic/programming specifications applicable to the OSI layers",
+      "titleZh": "适用于 OSI 各层的诊断/编程规范示例",
+      "page": 11,
+      "node": "front:introduction",
+      "anchor": "tbl-1",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:2",
+      "kind": "figure",
+      "num": "2",
+      "title": "Implementation of UDS document reference according to OSI model",
+      "titleZh": "UDS 系列文件按 OSI 模型的对应关系",
+      "page": 19,
+      "node": "6",
+      "anchor": "fig-2",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:3",
+      "kind": "figure",
+      "num": "3",
+      "title": "Application layer service primitives – Confirmed service",
+      "titleZh": "应用层服务原语——确认服务",
+      "page": 20,
+      "node": "7.1",
+      "anchor": "fig-3",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:2",
+      "kind": "table",
+      "num": "2",
+      "title": "Service identifier values",
+      "titleZh": "服务标识符取值",
+      "page": 29,
+      "node": "8.4",
+      "anchor": "tbl-2",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:3",
+      "kind": "table",
+      "num": "3",
+      "title": "Negative response A_PDU",
+      "titleZh": "否定响应 A_PDU",
+      "page": 30,
+      "node": "8.6",
+      "anchor": "tbl-3",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:5",
+      "kind": "figure",
+      "num": "5",
+      "title": "General server response behaviour",
+      "titleZh": "服务器的一般响应行为",
+      "page": 32,
+      "node": "8.7.2",
+      "anchor": "fig-5",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:6",
+      "kind": "figure",
+      "num": "6",
+      "title": "General server response behaviour for request messages with SubFunction parameter",
+      "titleZh": "带 SubFunction 参数的请求消息的服务器一般响应行为",
+      "page": 33,
+      "node": "8.7.3.1",
+      "anchor": "fig-6",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:4",
+      "kind": "table",
+      "num": "4",
+      "title": "Physically addressed request message with SubFunction parameter and server response behaviour",
+      "titleZh": "物理寻址、带 SubFunction 参数的请求消息及服务器响应行为",
+      "page": 34,
+      "node": "8.7.3.2",
+      "anchor": "tbl-4",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:5",
+      "kind": "table",
+      "num": "5",
+      "title": "Functionally addressed request message with SubFunction parameter and server response behaviour",
+      "titleZh": "功能寻址、带 SubFunction 参数的请求消息及服务器响应行为",
+      "page": 36,
+      "node": "8.7.3.3",
+      "anchor": "tbl-5",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:6",
+      "kind": "table",
+      "num": "6",
+      "title": "Physically addressed request message without SubFunction parameter and server response behaviour",
+      "titleZh": "物理寻址、不带 SubFunction 参数的请求消息及服务器响应行为",
+      "page": 38,
+      "node": "8.7.4.2",
+      "anchor": "tbl-6",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:7",
+      "kind": "table",
+      "num": "7",
+      "title": "Functionally addressed request message without SubFunction parameter and server response behaviour",
+      "titleZh": "功能寻址、不带 SubFunction 参数的请求消息及服务器响应行为",
+      "page": 39,
+      "node": "8.7.4.3",
+      "anchor": "tbl-7",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:9",
+      "kind": "table",
+      "num": "9",
+      "title": "Request A_PDU definition with SubFunction",
+      "titleZh": "带 SubFunction 的请求 A_PDU 定义",
+      "page": 42,
+      "node": "9.2.1",
+      "anchor": "tbl-9",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:13",
+      "kind": "table",
+      "num": "13",
+      "title": "SubFunction parameter conventions",
+      "titleZh": "SubFunction 参数约定",
+      "page": 44,
+      "node": "9.2.2",
+      "anchor": "tbl-13",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:14",
+      "kind": "table",
+      "num": "14",
+      "title": "Calculation of the SubFunction byte value",
+      "titleZh": "SubFunction 字节值的计算",
+      "page": 45,
+      "node": "9.2.2",
+      "anchor": "tbl-14",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:15",
+      "kind": "table",
+      "num": "15",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 45,
+      "node": "9.2.3",
+      "anchor": "tbl-15",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:16",
+      "kind": "table",
+      "num": "16",
+      "title": "Positive response A_PDU",
+      "titleZh": "肯定响应 A_PDU",
+      "page": 45,
+      "node": "9.3.1",
+      "anchor": "tbl-16",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:17",
+      "kind": "table",
+      "num": "17",
+      "title": "Response data-parameter definition",
+      "titleZh": "响应数据参数定义",
+      "page": 46,
+      "node": "9.3.2",
+      "anchor": "tbl-17",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:20",
+      "kind": "table",
+      "num": "20",
+      "title": "Positive response message flow example",
+      "titleZh": "肯定响应消息流示例",
+      "page": 47,
+      "node": "9.5",
+      "anchor": "tbl-20",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:21",
+      "kind": "table",
+      "num": "21",
+      "title": "Negative response message flow example",
+      "titleZh": "否定响应消息流示例",
+      "page": 48,
+      "node": "9.5",
+      "anchor": "tbl-21",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:7",
+      "kind": "figure",
+      "num": "7",
+      "title": "Server diagnostic session state diagram",
+      "titleZh": "服务器诊断会话状态图",
+      "page": 50,
+      "node": "10.2.1",
+      "anchor": "fig-7",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:23",
+      "kind": "table",
+      "num": "23",
+      "title": "Services allowed during default and non-default diagnostic session",
+      "titleZh": "默认与非默认诊断会话中允许的服务",
+      "page": 51,
+      "node": "10.2.1",
+      "anchor": "tbl-23",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:24",
+      "kind": "table",
+      "num": "24",
+      "title": "Request message definition",
+      "titleZh": "请求消息定义",
+      "page": 52,
+      "node": "10.2.2.1",
+      "anchor": "tbl-24",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:25",
+      "kind": "table",
+      "num": "25",
+      "title": "Request message SubFunction parameter definition",
+      "titleZh": "请求消息 SubFunction 参数定义",
+      "page": 52,
+      "node": "10.2.2.2",
+      "anchor": "tbl-25",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:26",
+      "kind": "table",
+      "num": "26",
+      "title": "Positive response message definition",
+      "titleZh": "肯定响应消息定义",
+      "page": 54,
+      "node": "10.2.3.1",
+      "anchor": "tbl-26",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:27",
+      "kind": "table",
+      "num": "27",
+      "title": "Response message data-parameter definition",
+      "titleZh": "响应消息数据参数定义",
+      "page": 54,
+      "node": "10.2.3.2",
+      "anchor": "tbl-27",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:29",
+      "kind": "table",
+      "num": "29",
+      "title": "sessionParameterRecord content definition",
+      "titleZh": "sessionParameterRecord 内容定义",
+      "page": 54,
+      "node": "10.2.3.2",
+      "anchor": "tbl-29",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:30",
+      "kind": "table",
+      "num": "30",
+      "title": "Supported negative response codes",
+      "titleZh": "支持的否定响应码",
+      "page": 55,
+      "node": "10.2.4",
+      "anchor": "tbl-30",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:31",
+      "kind": "table",
+      "num": "31",
+      "title": "DiagnosticSessionControl request message flow example",
+      "titleZh": "DiagnosticSessionControl 请求消息流示例",
+      "page": 55,
+      "node": "10.2.5",
+      "anchor": "tbl-31",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:32",
+      "kind": "table",
+      "num": "32",
+      "title": "DiagnosticSessionControl positive response message flow example",
+      "titleZh": "DiagnosticSessionControl 肯定响应消息流示例",
+      "page": 55,
+      "node": "10.2.5",
+      "anchor": "tbl-32",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:33",
+      "kind": "table",
+      "num": "33",
+      "title": "Request message definition",
+      "titleZh": "请求消息定义",
+      "page": 56,
+      "node": "10.3.2.1",
+      "anchor": "tbl-33",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:38",
+      "kind": "table",
+      "num": "38",
+      "title": "ECUReset request message flow example #1",
+      "titleZh": "ECUReset 请求消息流示例 #1",
+      "page": 59,
+      "node": "10.3.5",
+      "anchor": "tbl-38",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:39",
+      "kind": "table",
+      "num": "39",
+      "title": "ECUReset positive response message flow example #1",
+      "titleZh": "ECUReset 肯定响应消息流示例 #1",
+      "page": 59,
+      "node": "10.3.5",
+      "anchor": "tbl-39",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:40",
+      "kind": "table",
+      "num": "40",
+      "title": "Request message definition - SubFunction = requestSeed",
+      "titleZh": "请求消息定义——SubFunction = requestSeed",
+      "page": 61,
+      "node": "10.4.2.1",
+      "anchor": "tbl-40",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:43",
+      "kind": "table",
+      "num": "43",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 62,
+      "node": "10.4.2.3",
+      "anchor": "tbl-43",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:46",
+      "kind": "table",
+      "num": "46",
+      "title": "Supported negative response codes",
+      "titleZh": "支持的否定响应码",
+      "page": 63,
+      "node": "10.4.4",
+      "anchor": "tbl-46",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:47",
+      "kind": "table",
+      "num": "47",
+      "title": "security access request message flow example #1 – step #1",
+      "titleZh": "security access 请求消息流示例 #1——步骤 #1",
+      "page": 64,
+      "node": "10.4.5.2.1",
+      "anchor": "tbl-47",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:48",
+      "kind": "table",
+      "num": "48",
+      "title": "security access positive response message flow example #1 – step #1",
+      "titleZh": "security access 肯定响应消息流示例 #1——步骤 #1",
+      "page": 65,
+      "node": "10.4.5.2.1",
+      "anchor": "tbl-48",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:49",
+      "kind": "table",
+      "num": "49",
+      "title": "security access request message flow example #1 – step #2",
+      "titleZh": "security access 请求消息流示例 #1——步骤 #2",
+      "page": 65,
+      "node": "10.4.5.2.2",
+      "anchor": "tbl-49",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:50",
+      "kind": "table",
+      "num": "50",
+      "title": "security access positive response message flow example #1 – step #2",
+      "titleZh": "security access 肯定响应消息流示例 #1——步骤 #2",
+      "page": 65,
+      "node": "10.4.5.2.2",
+      "anchor": "tbl-50",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:51",
+      "kind": "table",
+      "num": "51",
+      "title": "security access request message flow example #2 – step #1",
+      "titleZh": "security access 请求消息流示例 #2——步骤 #1",
+      "page": 65,
+      "node": "10.4.5.3.1",
+      "anchor": "tbl-51",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:59",
+      "kind": "table",
+      "num": "59",
+      "title": "CommunicationControl request message flow example",
+      "titleZh": "CommunicationControl 请求消息流示例",
+      "page": 69,
+      "node": "10.5.5",
+      "anchor": "tbl-59",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:62",
+      "kind": "table",
+      "num": "62",
+      "title": "CommunicationControl positive response message flow example",
+      "titleZh": "CommunicationControl 肯定响应消息流示例",
+      "page": 70,
+      "node": "10.5.6",
+      "anchor": "tbl-62",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:8",
+      "kind": "figure",
+      "num": "8",
+      "title": "Overview over the Authentication service security concepts",
+      "titleZh": "Authentication 服务安全概念总览",
+      "page": 71,
+      "node": "10.6.1",
+      "anchor": "fig-8",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:9",
+      "kind": "figure",
+      "num": "9",
+      "title": "Authentication sequence with PKI Certificate Exchange (APCE)",
+      "titleZh": "基于 PKI 证书交换（APCE）的 Authentication 时序",
+      "page": 76,
+      "node": "10.6.2",
+      "anchor": "fig-9",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:65",
+      "kind": "table",
+      "num": "65",
+      "title": "Request message definition - SubFunction = deAuthenticate",
+      "titleZh": "请求消息定义——SubFunction = deAuthenticate",
+      "page": 83,
+      "node": "10.6.5.1",
+      "anchor": "tbl-65",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:66",
+      "kind": "table",
+      "num": "66",
+      "title": "Request message definition - SubFunction = verifyCertificateUnidirectional",
+      "titleZh": "请求消息定义——SubFunction = verifyCertificateUnidirectional",
+      "page": 83,
+      "node": "10.6.5.1",
+      "anchor": "tbl-66",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:68",
+      "kind": "table",
+      "num": "68",
+      "title": "Request message definition - SubFunction = proofOfOwnership",
+      "titleZh": "请求消息定义——SubFunction = proofOfOwnership",
+      "page": 84,
+      "node": "10.6.5.1",
+      "anchor": "tbl-68",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:75",
+      "kind": "table",
+      "num": "75",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 89,
+      "node": "10.6.5.3",
+      "anchor": "tbl-75",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:77",
+      "kind": "table",
+      "num": "77",
+      "title": "Response message definition - SubFunction = verifyCertificateUnidirectional",
+      "titleZh": "响应消息定义——SubFunction = verifyCertificateUnidirectional",
+      "page": 90,
+      "node": "10.6.6.1",
+      "anchor": "tbl-77",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:79",
+      "kind": "table",
+      "num": "79",
+      "title": "Response message definition - SubFunction = proofOfOwnership",
+      "titleZh": "响应消息定义——SubFunction = proofOfOwnership",
+      "page": 92,
+      "node": "10.6.6.1",
+      "anchor": "tbl-79",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:80",
+      "kind": "table",
+      "num": "80",
+      "title": "Response message definition - SubFunction = transmitCertificate",
+      "titleZh": "响应消息定义——SubFunction = transmitCertificate",
+      "page": 92,
+      "node": "10.6.6.1",
+      "anchor": "tbl-80",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:82",
+      "kind": "table",
+      "num": "82",
+      "title": "Response message definition - SubFunction = verifyProofOfOwnershipUnidirectional",
+      "titleZh": "响应消息定义——SubFunction = verifyProofOfOwnershipUnidirectional",
+      "page": 94,
+      "node": "10.6.6.1",
+      "anchor": "tbl-82",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:84",
+      "kind": "table",
+      "num": "84",
+      "title": "Response message definition - SubFunction = authenticationConfiguration",
+      "titleZh": "响应消息定义——SubFunction = authenticationConfiguration",
+      "page": 95,
+      "node": "10.6.6.1",
+      "anchor": "tbl-84",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:85",
+      "kind": "table",
+      "num": "85",
+      "title": "Response message data-parameter definition",
+      "titleZh": "响应消息数据参数定义",
+      "page": 95,
+      "node": "10.6.6.2",
+      "anchor": "tbl-85",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:86",
+      "kind": "table",
+      "num": "86",
+      "title": "Supported negative response codes",
+      "titleZh": "支持的否定响应码",
+      "page": 97,
+      "node": "10.6.7",
+      "anchor": "tbl-86",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:11",
+      "kind": "figure",
+      "num": "11",
+      "title": "Evaluation sequence for Authentication service NRCs",
+      "titleZh": "Authentication 服务 NRC 的判定顺序",
+      "page": 98,
+      "node": "10.6.7",
+      "anchor": "fig-11",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:87",
+      "kind": "table",
+      "num": "87",
+      "title": "Unidirectional Authentication with PKI Certificate Exchange without session key establishment request message flow example #1 – step #1",
+      "titleZh": "基于 PKI 证书交换、不建立会话密钥的单向 Authentication：请求消息流示例 #1——步骤 #1",
+      "page": 99,
+      "node": "10.6.8.1.2",
+      "anchor": "tbl-87",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:90",
+      "kind": "table",
+      "num": "90",
+      "title": "Unidirectional Authentication with PKI Certificate Exchange without session key establishment positive response message flow example #1 - step #2",
+      "titleZh": "基于 PKI 证书交换、不建立会话密钥的单向 Authentication：肯定响应消息流示例 #1——步骤 #2",
+      "page": 100,
+      "node": "10.6.8.1.3",
+      "anchor": "tbl-90",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:93",
+      "kind": "table",
+      "num": "93",
+      "title": "ECUReset request message after successful Authentication request message attempt – example #1 - step #4",
+      "titleZh": "ECUReset 请求成功后的 Authentication 请求消息——示例 #1——步骤 #4",
+      "page": 101,
+      "node": "10.6.8.1.5",
+      "anchor": "tbl-93",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:96",
+      "kind": "table",
+      "num": "96",
+      "title": "Unidirectional Authentication with PKI Certificate Exchange without session key establishment negative response message flow example #2 - step #1",
+      "titleZh": "基于 PKI 证书交换、不建立会话密钥的单向 Authentication：否定响应消息流示例 #2——步骤 #1",
+      "page": 103,
+      "node": "10.6.8.2.2",
+      "anchor": "tbl-96",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:101",
+      "kind": "table",
+      "num": "101",
+      "title": "Unidirectional Authentication using Challenge-Response with asymmetric cryptography without session key establishment request message flow example #4 – step #1",
+      "titleZh": "使用非对称密码学挑战–响应、不建立会话密钥的单向 Authentication：请求消息流示例 #4——步骤 #1",
+      "page": 106,
+      "node": "10.6.8.4.2",
+      "anchor": "tbl-101",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:102",
+      "kind": "table",
+      "num": "102",
+      "title": "Unidirectional Authentication using Challenge-Response with asymmetric cryptography without session key establishment positive response message flow example #4 – step #1",
+      "titleZh": "使用非对称密码学挑战–响应、不建立会话密钥的单向 Authentication：肯定响应消息流示例 #4——步骤 #1",
+      "page": 106,
+      "node": "10.6.8.4.2",
+      "anchor": "tbl-102",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:103",
+      "kind": "table",
+      "num": "103",
+      "title": "Unidirectional Authentication using Challenge-Response with asymmetric cryptography without session key establishment request message flow example #4 - step #2",
+      "titleZh": "使用非对称密码学挑战–响应、不建立会话密钥的单向 Authentication：请求消息流示例 #4——步骤 #2",
+      "page": 106,
+      "node": "10.6.8.4.3",
+      "anchor": "tbl-103",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:104",
+      "kind": "table",
+      "num": "104",
+      "title": "Unidirectional Authentication using Challenge-Response with asymmetric cryptography without session key establishment positive response message flow example #4 - step #2",
+      "titleZh": "使用非对称密码学挑战–响应、不建立会话密钥的单向 Authentication：肯定响应消息流示例 #4——步骤 #2",
+      "page": 107,
+      "node": "10.6.8.4.3",
+      "anchor": "tbl-104",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:106",
+      "kind": "table",
+      "num": "106",
+      "title": "Unidirectional Authentication using Challenge-Response with asymmetric cryptography without session key establishment positive response message flow example #4 - step #3",
+      "titleZh": "使用非对称密码学挑战–响应、不建立会话密钥的单向 Authentication：肯定响应消息流示例 #4——步骤 #3",
+      "page": 109,
+      "node": "10.6.8.4.4",
+      "anchor": "tbl-106",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:108",
+      "kind": "table",
+      "num": "108",
+      "title": "Unidirectional Authentication using Challenge-Response with asymmetric cryptography without session key establishment positive response message flow example #5 - step #1",
+      "titleZh": "使用非对称密码学挑战–响应、不建立会话密钥的单向 Authentication：肯定响应消息流示例 #5——步骤 #1",
+      "page": 110,
+      "node": "10.6.8.5.2",
+      "anchor": "tbl-108",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:117",
+      "kind": "table",
+      "num": "117",
+      "title": "Unidirectional Authentication using Challenge-Response (ACR) with symmetric cryptography without session key establishment request message flow example #7 - step #2",
+      "titleZh": "使用对称密码学挑战–响应（ACR）、不建立会话密钥的单向 Authentication：请求消息流示例 #7——步骤 #2",
+      "page": 118,
+      "node": "10.6.8.7.3",
+      "anchor": "tbl-117",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:12",
+      "kind": "figure",
+      "num": "12",
+      "title": "ResponseOnEvent service – Client and server behaviour",
+      "titleZh": "ResponseOnEvent 服务——客户端与服务器行为",
+      "page": 126,
+      "node": "10.9.1",
+      "anchor": "fig-12",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:14",
+      "kind": "figure",
+      "num": "14",
+      "title": "Concurrent requests when the event occurs",
+      "titleZh": "事件发生时的并发请求",
+      "page": 131,
+      "node": "10.9.1",
+      "anchor": "fig-14",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:15",
+      "kind": "figure",
+      "num": "15",
+      "title": "Event occurrence during a message in progress",
+      "titleZh": "消息处理过程中发生事件",
+      "page": 132,
+      "node": "10.9.1",
+      "anchor": "fig-15",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:138",
+      "kind": "table",
+      "num": "138",
+      "title": "Request message definition",
+      "titleZh": "请求消息定义",
+      "page": 133,
+      "node": "10.9.2.1",
+      "anchor": "tbl-138",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:139",
+      "kind": "table",
+      "num": "139",
+      "title": "eventType SubFunction bit 6 definition - storageState",
+      "titleZh": "eventType SubFunction 位 6 定义——storageState",
+      "page": 134,
+      "node": "10.9.2.2.1",
+      "anchor": "tbl-139",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:140",
+      "kind": "table",
+      "num": "140",
+      "title": "Request message SubFunction parameter definition",
+      "titleZh": "请求消息 SubFunction 参数定义",
+      "page": 134,
+      "node": "10.9.2.2.1",
+      "anchor": "tbl-140",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:141",
+      "kind": "table",
+      "num": "141",
+      "title": "SubFunction onComparisonOfValues parameters definition",
+      "titleZh": "SubFunction onComparisonOfValues 参数定义",
+      "page": 138,
+      "node": "10.9.2.2.6",
+      "anchor": "tbl-141",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:142",
+      "kind": "table",
+      "num": "142",
+      "title": "Comparison logic parameter definition",
+      "titleZh": "比较逻辑参数定义",
+      "page": 139,
+      "node": "10.9.2.2.6",
+      "anchor": "tbl-142",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:144",
+      "kind": "table",
+      "num": "144",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 139,
+      "node": "10.9.2.3",
+      "anchor": "tbl-144",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:145",
+      "kind": "table",
+      "num": "145",
+      "title": "Positive response message definition for all SubFunctions but reportActivatedEvents",
+      "titleZh": "除 reportActivatedEvents 外所有 SubFunction 的肯定响应消息定义",
+      "page": 140,
+      "node": "10.9.3.1",
+      "anchor": "tbl-145",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:146",
+      "kind": "table",
+      "num": "146",
+      "title": "Positive response message definition for SubFunction = reportActivatedEvents",
+      "titleZh": "SubFunction = reportActivatedEvents 的肯定响应消息定义",
+      "page": 140,
+      "node": "10.9.3.1",
+      "anchor": "tbl-146",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:149",
+      "kind": "table",
+      "num": "149",
+      "title": "Setup of ResponseOnEvent request message flow example #1",
+      "titleZh": "设置 ResponseOnEvent 的请求消息流示例 #1",
+      "page": 144,
+      "node": "10.9.5.2",
+      "anchor": "tbl-149",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:152",
+      "kind": "table",
+      "num": "152",
+      "title": "ResponseOnEvent positive response message flow example #1",
+      "titleZh": "ResponseOnEvent 肯定响应消息流示例 #1",
+      "page": 145,
+      "node": "10.9.5.2",
+      "anchor": "tbl-152",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:154",
+      "kind": "table",
+      "num": "154",
+      "title": "ResponseOnEvent request number of active events message flow example #1",
+      "titleZh": "ResponseOnEvent 请求激活事件数量的消息流示例 #1",
+      "page": 146,
+      "node": "10.9.5.2",
+      "anchor": "tbl-154",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:155",
+      "kind": "table",
+      "num": "155",
+      "title": "ResponseOnEvent reportActivatedEvents positive response message flow example #1",
+      "titleZh": "ResponseOnEvent reportActivatedEvents 肯定响应消息流示例 #1",
+      "page": 146,
+      "node": "10.9.5.2",
+      "anchor": "tbl-155",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:16",
+      "kind": "figure",
+      "num": "16",
+      "title": "Finite event window – No event during active event window",
+      "titleZh": "有限事件窗口——事件窗口有效期间无事件",
+      "page": 148,
+      "node": "10.9.5.2",
+      "anchor": "fig-16",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:18",
+      "kind": "figure",
+      "num": "18",
+      "title": "Infinite event window – No event during active event window",
+      "titleZh": "无限事件窗口——事件窗口有效期间无事件",
+      "page": 152,
+      "node": "10.9.5.3",
+      "anchor": "fig-18",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:19",
+      "kind": "figure",
+      "num": "19",
+      "title": "Infinite event window – Multiple events during active event window",
+      "titleZh": "无限事件窗口——事件窗口有效期间发生多个事件",
+      "page": 153,
+      "node": "10.9.5.3",
+      "anchor": "fig-19",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:168",
+      "kind": "table",
+      "num": "168",
+      "title": "Request message definition (linkControlType = verifyModeTransitionWithFixedParameter)",
+      "titleZh": "请求消息定义（linkControlType = verifyModeTransitionWithFixedParameter）",
+      "page": 159,
+      "node": "10.10.2.1",
+      "anchor": "tbl-168",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:172",
+      "kind": "table",
+      "num": "172",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 160,
+      "node": "10.10.2.3",
+      "anchor": "tbl-172",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:173",
+      "kind": "table",
+      "num": "173",
+      "title": "Positive response message definition",
+      "titleZh": "肯定响应消息定义",
+      "page": 161,
+      "node": "10.10.3.1",
+      "anchor": "tbl-173",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:191",
+      "kind": "table",
+      "num": "191",
+      "title": "ReadDataByIdentifier request message flow example #1",
+      "titleZh": "ReadDataByIdentifier 请求消息流示例 #1",
+      "page": 169,
+      "node": "11.2.5.2",
+      "anchor": "tbl-191",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:193",
+      "kind": "table",
+      "num": "193",
+      "title": "ReadDataByIdentifier request message flow example #2",
+      "titleZh": "ReadDataByIdentifier 请求消息流示例 #2",
+      "page": 170,
+      "node": "11.2.5.3",
+      "anchor": "tbl-193",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:195",
+      "kind": "table",
+      "num": "195",
+      "title": "Request message definition",
+      "titleZh": "请求消息定义",
+      "page": 172,
+      "node": "11.3.2.1",
+      "anchor": "tbl-195",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:196",
+      "kind": "table",
+      "num": "196",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 172,
+      "node": "11.3.2.3",
+      "anchor": "tbl-196",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:197",
+      "kind": "table",
+      "num": "197",
+      "title": "Positive response message definition",
+      "titleZh": "肯定响应消息定义",
+      "page": 173,
+      "node": "11.3.3.1",
+      "anchor": "tbl-197",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:21",
+      "kind": "figure",
+      "num": "21",
+      "title": "NRC handling for ReadMemoryByAddress service",
+      "titleZh": "ReadMemoryByAddress 服务的 NRC 处理",
+      "page": 175,
+      "node": "11.3.4",
+      "anchor": "fig-21",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:200",
+      "kind": "table",
+      "num": "200",
+      "title": "ReadMemoryByAddress request message flow example #1",
+      "titleZh": "ReadMemoryByAddress 请求消息流示例 #1",
+      "page": 176,
+      "node": "11.3.5.2",
+      "anchor": "tbl-200",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:202",
+      "kind": "table",
+      "num": "202",
+      "title": "ReadMemoryByAddress request message flow example #2",
+      "titleZh": "ReadMemoryByAddress 请求消息流示例 #2",
+      "page": 176,
+      "node": "11.3.5.3",
+      "anchor": "tbl-202",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:203",
+      "kind": "table",
+      "num": "203",
+      "title": "ReadMemoryByAddress positive response message flow example #2",
+      "titleZh": "ReadMemoryByAddress 肯定响应消息流示例 #2",
+      "page": 177,
+      "node": "11.3.5.3",
+      "anchor": "tbl-203",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:204",
+      "kind": "table",
+      "num": "204",
+      "title": "ReadMemoryByAddress request message flow example #3",
+      "titleZh": "ReadMemoryByAddress 请求消息流示例 #3",
+      "page": 177,
+      "node": "11.3.5.4",
+      "anchor": "tbl-204",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:205",
+      "kind": "table",
+      "num": "205",
+      "title": "ReadMemoryByAddress first positive response message, example #3",
+      "titleZh": "ReadMemoryByAddress 首个肯定响应消息，示例 #3",
+      "page": 177,
+      "node": "11.3.5.4",
+      "anchor": "tbl-205",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:22",
+      "kind": "figure",
+      "num": "22",
+      "title": "NRC handling for ReadScalingDataByIdentifier service",
+      "titleZh": "ReadScalingDataByIdentifier 服务的 NRC 处理",
+      "page": 181,
+      "node": "11.4.4",
+      "anchor": "fig-22",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:213",
+      "kind": "table",
+      "num": "213",
+      "title": "ReadScalingDataByIdentifier request message flow example #2",
+      "titleZh": "ReadScalingDataByIdentifier 请求消息流示例 #2",
+      "page": 182,
+      "node": "11.4.5.3",
+      "anchor": "tbl-213",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:218",
+      "kind": "table",
+      "num": "218",
+      "title": "Request message definition",
+      "titleZh": "请求消息定义",
+      "page": 188,
+      "node": "11.5.2.1",
+      "anchor": "tbl-218",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:24",
+      "kind": "figure",
+      "num": "24",
+      "title": "Example #2 – periodicDataIdentifiers scheduled at medium rate",
+      "titleZh": "示例 #2——以中速调度的 periodicDataIdentifier",
+      "page": 195,
+      "node": "11.5.5.3.2",
+      "anchor": "fig-24",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:230",
+      "kind": "table",
+      "num": "230",
+      "title": "Example #2: Periodic scheduler table for scheduler type 1",
+      "titleZh": "示例 #2：调度器类型 1 的周期调度表",
+      "page": 196,
+      "node": "11.5.5.3.2",
+      "anchor": "tbl-230",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:25",
+      "kind": "figure",
+      "num": "25",
+      "title": "Example #3 – periodicDataIdentifiers scheduled at fast and medium rate",
+      "titleZh": "示例 #3——以快速和中速调度的 periodicDataIdentifier",
+      "page": 198,
+      "node": "11.5.5.4.2",
+      "anchor": "fig-25",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:233",
+      "kind": "table",
+      "num": "233",
+      "title": "Example #3: Periodic scheduler table for scheduler type 2",
+      "titleZh": "示例 #3：调度器类型 2 的周期调度表",
+      "page": 200,
+      "node": "11.5.5.4.2",
+      "anchor": "tbl-233",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:234",
+      "kind": "table",
+      "num": "234",
+      "title": "Example #4: Periodic scheduler table",
+      "titleZh": "示例 #4：周期调度表",
+      "page": 201,
+      "node": "11.5.5.5",
+      "anchor": "tbl-234",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:238",
+      "kind": "table",
+      "num": "238",
+      "title": "Request message definition - SubFunction = clearDynamicallyDefinedDataIdentifier",
+      "titleZh": "请求消息定义——SubFunction = clearDynamicallyDefinedDataIdentifier",
+      "page": 205,
+      "node": "11.6.2.1",
+      "anchor": "tbl-238",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:240",
+      "kind": "table",
+      "num": "240",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 206,
+      "node": "11.6.2.3",
+      "anchor": "tbl-240",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:250",
+      "kind": "table",
+      "num": "250",
+      "title": "ReadDataByIdentifier positive response DDDDI F301₁₆ message flow example #1",
+      "titleZh": "ReadDataByIdentifier 肯定响应 DDDDI F301₁₆ 消息流示例 #1",
+      "page": 212,
+      "node": "11.6.5.2",
+      "anchor": "tbl-250",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:252",
+      "kind": "table",
+      "num": "252",
+      "title": "DynamicallyDefineDataIdentifier positive response DDDDI F302₁₆ message flow example #2",
+      "titleZh": "DynamicallyDefineDataIdentifier 肯定响应 DDDDI F302₁₆ 消息流示例 #2",
+      "page": 214,
+      "node": "11.6.5.3",
+      "anchor": "tbl-252",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:254",
+      "kind": "table",
+      "num": "254",
+      "title": "ReadDataByIdentifier positive response DDDDI F302₁₆ message flow example #2",
+      "titleZh": "ReadDataByIdentifier 肯定响应 DDDDI F302₁₆ 消息流示例 #2",
+      "page": 214,
+      "node": "11.6.5.3",
+      "anchor": "tbl-254",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:256",
+      "kind": "table",
+      "num": "256",
+      "title": "DynamicallyDefineDataIdentifier positive response DDDDI F302₁₆ message flow example #3",
+      "titleZh": "DynamicallyDefineDataIdentifier 肯定响应 DDDDI F302₁₆ 消息流示例 #3",
+      "page": 215,
+      "node": "11.6.5.4",
+      "anchor": "tbl-256",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:261",
+      "kind": "table",
+      "num": "261",
+      "title": "ReadDataByPeriodicIdentifier request DDDDI F2E7₁₆ message flow example #4",
+      "titleZh": "ReadDataByPeriodicIdentifier 请求 DDDDI F2E7₁₆ 消息流示例 #4",
+      "page": 218,
+      "node": "11.6.5.5",
+      "anchor": "tbl-261",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:282",
+      "kind": "table",
+      "num": "282",
+      "title": "WriteDataByIdentifier request message flow example #1",
+      "titleZh": "WriteDataByIdentifier 请求消息流示例 #1",
+      "page": 228,
+      "node": "11.7.5.2",
+      "anchor": "tbl-282",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:283",
+      "kind": "table",
+      "num": "283",
+      "title": "WriteDataByIdentifier positive response message flow example #1",
+      "titleZh": "WriteDataByIdentifier 肯定响应消息流示例 #1",
+      "page": 228,
+      "node": "11.7.5.2",
+      "anchor": "tbl-283",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:296",
+      "kind": "table",
+      "num": "296",
+      "title": "Request message definition",
+      "titleZh": "请求消息定义",
+      "page": 236,
+      "node": "12.2.2.1",
+      "anchor": "tbl-296",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:298",
+      "kind": "table",
+      "num": "298",
+      "title": "Positive response message definition",
+      "titleZh": "肯定响应消息定义",
+      "page": 237,
+      "node": "12.2.3.1",
+      "anchor": "tbl-298",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:28",
+      "kind": "figure",
+      "num": "28",
+      "title": "NRC handling for ClearDiagnosticInformation service",
+      "titleZh": "ClearDiagnosticInformation 服务的 NRC 处理",
+      "page": 238,
+      "node": "12.2.4",
+      "anchor": "fig-28",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:300",
+      "kind": "table",
+      "num": "300",
+      "title": "ClearDiagnosticInformation request message flow example #1",
+      "titleZh": "ClearDiagnosticInformation 请求消息流示例 #1",
+      "page": 239,
+      "node": "12.2.5",
+      "anchor": "tbl-300",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:302",
+      "kind": "table",
+      "num": "302",
+      "title": "Request message definition - SubFunction = reportNumberOfDTCByStatusMask, reportDTCByStatusMask",
+      "titleZh": "请求消息定义——SubFunction = reportNumberOfDTCByStatusMask、reportDTCByStatusMask",
+      "page": 251,
+      "node": "12.3.2.1",
+      "anchor": "tbl-302",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:303",
+      "kind": "table",
+      "num": "303",
+      "title": "Request message definition - SubFunction = reportDTCSnapshotIdentification, reportDTCSnapshotRecordByDTCNumber",
+      "titleZh": "请求消息定义——SubFunction = reportDTCSnapshotIdentification、reportDTCSnapshotRecordByDTCNumber",
+      "page": 251,
+      "node": "12.3.2.1",
+      "anchor": "tbl-303",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:304",
+      "kind": "table",
+      "num": "304",
+      "title": "Request message definition - SubFunction = reportDTCStoredDataByRecordNumber",
+      "titleZh": "请求消息定义——SubFunction = reportDTCStoredDataByRecordNumber",
+      "page": 251,
+      "node": "12.3.2.1",
+      "anchor": "tbl-304",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:312",
+      "kind": "table",
+      "num": "312",
+      "title": "Request message definition - SubFunction = reportUserDefMemoryDTCExtDataRecordByDTCNumber",
+      "titleZh": "请求消息定义——SubFunction = reportUserDefMemoryDTCExtDataRecordByDTCNumber",
+      "page": 254,
+      "node": "12.3.2.1",
+      "anchor": "tbl-312",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:321",
+      "kind": "table",
+      "num": "321",
+      "title": "Response message definition - SubFunction = reportSnapshotIdentification",
+      "titleZh": "响应消息定义——SubFunction = reportSnapshotIdentification",
+      "page": 262,
+      "node": "12.3.3.1",
+      "anchor": "tbl-321",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:323",
+      "kind": "table",
+      "num": "323",
+      "title": "Response message definition - SubFunction = reportDTCStoredDataByRecordNumber",
+      "titleZh": "响应消息定义——SubFunction = reportDTCStoredDataByRecordNumber",
+      "page": 264,
+      "node": "12.3.3.1",
+      "anchor": "tbl-323",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:324",
+      "kind": "table",
+      "num": "324",
+      "title": "Response message definition - SubFunction = reportDTCExtDataRecordByDTCNumber",
+      "titleZh": "响应消息定义——SubFunction = reportDTCExtDataRecordByDTCNumber",
+      "page": 265,
+      "node": "12.3.3.1",
+      "anchor": "tbl-324",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:325",
+      "kind": "table",
+      "num": "325",
+      "title": "Response message definition - SubFunction = reportDTCBySeverityMaskRecord, reportSeverityInformationOfDTC",
+      "titleZh": "响应消息定义——SubFunction = reportDTCBySeverityMaskRecord、reportSeverityInformationOfDTC",
+      "page": 266,
+      "node": "12.3.3.1",
+      "anchor": "tbl-325",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:326",
+      "kind": "table",
+      "num": "326",
+      "title": "Response message definition - SubFunction = reportDTCFaultDetectionCounter",
+      "titleZh": "响应消息定义——SubFunction = reportDTCFaultDetectionCounter",
+      "page": 267,
+      "node": "12.3.3.1",
+      "anchor": "tbl-326",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:327",
+      "kind": "table",
+      "num": "327",
+      "title": "Response message definition - SubFunction = reportDTCExtDataRecordByRecordNumber",
+      "titleZh": "响应消息定义——SubFunction = reportDTCExtDataRecordByRecordNumber",
+      "page": 267,
+      "node": "12.3.3.1",
+      "anchor": "tbl-327",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:329",
+      "kind": "table",
+      "num": "329",
+      "title": "Response message definition - SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber",
+      "titleZh": "响应消息定义——SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber",
+      "page": 269,
+      "node": "12.3.3.1",
+      "anchor": "tbl-329",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:331",
+      "kind": "table",
+      "num": "331",
+      "title": "Response message definition - SubFunction = reportSupportedDTCExtDataRecord",
+      "titleZh": "响应消息定义——SubFunction = reportSupportedDTCExtDataRecord",
+      "page": 270,
+      "node": "12.3.3.1",
+      "anchor": "tbl-331",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:332",
+      "kind": "table",
+      "num": "332",
+      "title": "Response message definition - SubFunction = reportWWHOBDDTCByMaskRecord",
+      "titleZh": "响应消息定义——SubFunction = reportWWHOBDDTCByMaskRecord",
+      "page": 271,
+      "node": "12.3.3.1",
+      "anchor": "tbl-332",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:334",
+      "kind": "table",
+      "num": "334",
+      "title": "Response message definition - SubFunction = reportDTCByReadinessGroupIdentifier",
+      "titleZh": "响应消息定义——SubFunction = reportDTCByReadinessGroupIdentifier",
+      "page": 272,
+      "node": "12.3.3.1",
+      "anchor": "tbl-334",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:335",
+      "kind": "table",
+      "num": "335",
+      "title": "Response data-parameter definition",
+      "titleZh": "响应数据参数定义",
+      "page": 273,
+      "node": "12.3.3.2",
+      "anchor": "tbl-335",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:340",
+      "kind": "table",
+      "num": "340",
+      "title": "ReadDTCInformation, SubFunction = reportNumberOfDTCByStatusMask, request message flow example #1",
+      "titleZh": "ReadDTCInformation，SubFunction = reportNumberOfDTCByStatusMask，请求消息流示例 #1",
+      "page": 278,
+      "node": "12.3.5.2.3",
+      "anchor": "tbl-340",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:352",
+      "kind": "table",
+      "num": "352",
+      "title": "ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, positive response, example #4",
+      "titleZh": "ReadDTCInformation，SubFunction = reportDTCSnapshotIdentification，肯定响应，示例 #4",
+      "page": 284,
+      "node": "12.3.5.5.3",
+      "anchor": "tbl-352",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:358",
+      "kind": "table",
+      "num": "358",
+      "title": "ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, positive response, example #6",
+      "titleZh": "ReadDTCInformation，SubFunction = reportDTCStoredDataByRecordNumber，肯定响应，示例 #6",
+      "page": 287,
+      "node": "12.3.5.7.3",
+      "anchor": "tbl-358",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:383",
+      "kind": "table",
+      "num": "383",
+      "title": "ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, positive response, example #14",
+      "titleZh": "ReadDTCInformation，SubFunction = reportDTCFaultDetectionCounter，肯定响应，示例 #14",
+      "page": 299,
+      "node": "12.3.5.15.3",
+      "anchor": "tbl-383",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:391",
+      "kind": "table",
+      "num": "391",
+      "title": "ReadDTCInformation response, SubFunction = reportWWHOBDDTCByStatusMask",
+      "titleZh": "ReadDTCInformation 响应，SubFunction = reportWWHOBDDTCByStatusMask",
+      "page": 305,
+      "node": "12.3.5.18.3",
+      "anchor": "tbl-391",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:393",
+      "kind": "table",
+      "num": "393",
+      "title": "statusOfDTC = 2F₁₆ of DTC P0805-11",
+      "titleZh": "DTC P0805-11 的 statusOfDTC = 2F₁₆",
+      "page": 306,
+      "node": "12.3.5.19.2",
+      "anchor": "tbl-393",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:397",
+      "kind": "table",
+      "num": "397",
+      "title": "ReadDTCInformation, SubFunction = reportDTCByReadinessGroupIdentifier, positive response, example #19",
+      "titleZh": "ReadDTCInformation，SubFunction = reportDTCByReadinessGroupIdentifier，肯定响应，示例 #19",
+      "page": 308,
+      "node": "12.3.5.20.3",
+      "anchor": "tbl-397",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:399",
+      "kind": "table",
+      "num": "399",
+      "title": "Request message definition",
+      "titleZh": "请求消息定义",
+      "page": 310,
+      "node": "13.2.2.1",
+      "anchor": "tbl-399",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:404",
+      "kind": "table",
+      "num": "404",
+      "title": "ReadDataByIdentifier request message flow example #1 - step #1",
+      "titleZh": "ReadDataByIdentifier 请求消息流示例 #1——步骤 #1",
+      "page": 314,
+      "node": "13.2.5.2.1",
+      "anchor": "tbl-404",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:405",
+      "kind": "table",
+      "num": "405",
+      "title": "ReadDataByIdentifier positive response message flow example #1 - step #1",
+      "titleZh": "ReadDataByIdentifier 肯定响应消息流示例 #1——步骤 #1",
+      "page": 314,
+      "node": "13.2.5.2.1",
+      "anchor": "tbl-405",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:406",
+      "kind": "table",
+      "num": "406",
+      "title": "InputOutputControlByIdentifier request message flow example #1 - step #2",
+      "titleZh": "InputOutputControlByIdentifier 请求消息流示例 #1——步骤 #2",
+      "page": 314,
+      "node": "13.2.5.2.2",
+      "anchor": "tbl-406",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:410",
+      "kind": "table",
+      "num": "410",
+      "title": "InputOutputControlByIdentifier request message flow example #1 - step #4",
+      "titleZh": "InputOutputControlByIdentifier 请求消息流示例 #1——步骤 #4",
+      "page": 316,
+      "node": "13.2.5.2.4",
+      "anchor": "tbl-410",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:411",
+      "kind": "table",
+      "num": "411",
+      "title": "InputOutputControlByIdentifier positive response message flow example #1 - step #4",
+      "titleZh": "InputOutputControlByIdentifier 肯定响应消息流示例 #1——步骤 #4",
+      "page": 316,
+      "node": "13.2.5.2.4",
+      "anchor": "tbl-411",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:412",
+      "kind": "table",
+      "num": "412",
+      "title": "InputOutputControlByIdentifier request message flow example #1 - step #5",
+      "titleZh": "InputOutputControlByIdentifier 请求消息流示例 #1——步骤 #5",
+      "page": 316,
+      "node": "13.2.5.2.5",
+      "anchor": "tbl-412",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:423",
+      "kind": "table",
+      "num": "423",
+      "title": "InputOutputControlByIdentifier positive response message flow example #2 – Case #4",
+      "titleZh": "InputOutputControlByIdentifier 肯定响应消息流示例 #2——情形 #4",
+      "page": 322,
+      "node": "13.2.5.3.5",
+      "anchor": "tbl-423",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:436",
+      "kind": "table",
+      "num": "436",
+      "title": "RequestRoutineResults positive response message flow - example #3",
+      "titleZh": "RequestRoutineResults 肯定响应消息流——示例 #3",
+      "page": 332,
+      "node": "14.2.5.3",
+      "anchor": "tbl-436",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:444",
+      "kind": "table",
+      "num": "444",
+      "title": "Supported negative response codes",
+      "titleZh": "支持的否定响应码",
+      "page": 336,
+      "node": "15.2.4",
+      "anchor": "tbl-444",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:446",
+      "kind": "table",
+      "num": "446",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 338,
+      "node": "15.3.2.3",
+      "anchor": "tbl-446",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:451",
+      "kind": "table",
+      "num": "451",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 343,
+      "node": "15.4.2.3",
+      "anchor": "tbl-451",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:458",
+      "kind": "table",
+      "num": "458",
+      "title": "Response message data-parameter definition",
+      "titleZh": "响应消息数据参数定义",
+      "page": 348,
+      "node": "15.5.3.2",
+      "anchor": "tbl-458",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:34",
+      "kind": "figure",
+      "num": "34",
+      "title": "NRC handling for RequestTransferExit service",
+      "titleZh": "RequestTransferExit 服务的 NRC 处理",
+      "page": 349,
+      "node": "15.5.4",
+      "anchor": "fig-34",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:466",
+      "kind": "table",
+      "num": "466",
+      "title": "TransferData request message flow example",
+      "titleZh": "TransferData 请求消息流示例",
+      "page": 351,
+      "node": "15.5.5.1.3",
+      "anchor": "tbl-466",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:470",
+      "kind": "table",
+      "num": "470",
+      "title": "Definition of transferRequestParameter values",
+      "titleZh": "transferRequestParameter 取值定义",
+      "page": 353,
+      "node": "15.5.5.2",
+      "anchor": "tbl-470",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:471",
+      "kind": "table",
+      "num": "471",
+      "title": "Definition of transferResponseParameter value",
+      "titleZh": "transferResponseParameter 取值定义",
+      "page": 353,
+      "node": "15.5.5.2",
+      "anchor": "tbl-471",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:476",
+      "kind": "table",
+      "num": "476",
+      "title": "TransferData request message flow example",
+      "titleZh": "TransferData 请求消息流示例",
+      "page": 355,
+      "node": "15.5.5.2.2",
+      "anchor": "tbl-476",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:478",
+      "kind": "table",
+      "num": "478",
+      "title": "RequestTransferExit request message flow example",
+      "titleZh": "RequestTransferExit 请求消息流示例",
+      "page": 355,
+      "node": "15.5.5.2.3",
+      "anchor": "tbl-478",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:481",
+      "kind": "table",
+      "num": "481",
+      "title": "Request message data-parameter definition",
+      "titleZh": "请求消息数据参数定义",
+      "page": 357,
+      "node": "15.6.2.3",
+      "anchor": "tbl-481",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:39",
+      "kind": "figure",
+      "num": "39",
+      "title": "Security sub-layer – Server response behaviour",
+      "titleZh": "安全子层——服务器响应行为",
+      "page": 370,
+      "node": "16.1.4",
+      "anchor": "fig-39",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:491",
+      "kind": "table",
+      "num": "491",
+      "title": "Definition of Signature/Encryption calculation parameter",
+      "titleZh": "签名/加密计算参数定义",
+      "page": 372,
+      "node": "16.2.2.3",
+      "anchor": "tbl-491",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:498",
+      "kind": "table",
+      "num": "498",
+      "title": "SecuredDataTransmission response message flow example #1",
+      "titleZh": "SecuredDataTransmission 响应消息流示例 #1",
+      "page": 376,
+      "node": "16.2.5.2",
+      "anchor": "tbl-498",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:40",
+      "kind": "figure",
+      "num": "40",
+      "title": "Non-volatile server memory programming process overview",
+      "titleZh": "服务器非易失性存储器编程过程概览",
+      "page": 379,
+      "node": "17.1",
+      "anchor": "fig-40",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:41",
+      "kind": "figure",
+      "num": "41",
+      "title": "Preprogramming step of phase 1 (STP1)",
+      "titleZh": "阶段 1 的编程前步骤（STP1）",
+      "page": 384,
+      "node": "17.2.1.1",
+      "anchor": "fig-41",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:42",
+      "kind": "figure",
+      "num": "42",
+      "title": "Programming step of phase 1 (STP2)",
+      "titleZh": "阶段 1 的编程步骤（STP2）",
+      "page": 387,
+      "node": "17.2.1.2",
+      "anchor": "fig-42",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:46",
+      "kind": "figure",
+      "num": "46",
+      "title": "Post-programming step of phase 2 (STP6)",
+      "titleZh": "阶段 2 的编程后步骤（STP6）",
+      "page": 391,
+      "node": "17.2.1.6",
+      "anchor": "fig-46",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:47",
+      "kind": "figure",
+      "num": "47",
+      "title": "Example of typical interaction and transitions between application and boot software",
+      "titleZh": "应用软件与引导软件之间典型交互与切换的示例",
+      "page": 392,
+      "node": "17.3.1.1.1",
+      "anchor": "fig-47",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:501",
+      "kind": "table",
+      "num": "501",
+      "title": "Boot software diagnostic service support during preprogramming step of phase #1",
+      "titleZh": "阶段 #1 编程前步骤中引导软件对诊断服务的支持",
+      "page": 393,
+      "node": "17.3.1.1.2",
+      "anchor": "tbl-501",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:502",
+      "kind": "table",
+      "num": "502",
+      "title": "Boot software diagnostic service support during programming step of phase #1",
+      "titleZh": "阶段 #1 编程步骤中引导软件对诊断服务的支持",
+      "page": 393,
+      "node": "17.3.1.1.2",
+      "anchor": "tbl-502",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:515",
+      "kind": "table",
+      "num": "515",
+      "title": "TransferData — Module #1 (block #3)",
+      "titleZh": "TransferData——模块 #1（数据块 #3）",
+      "page": 398,
+      "node": "17.4.3",
+      "anchor": "tbl-515",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:524",
+      "kind": "table",
+      "num": "524",
+      "title": "ECUReset — hardReset",
+      "titleZh": "ECUReset——hardReset",
+      "page": 401,
+      "node": "17.4.4",
+      "anchor": "tbl-524",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:A.1",
+      "kind": "table",
+      "num": "A.1",
+      "title": "Negative Response Code (NRC) definition and values",
+      "titleZh": "否定响应码（NRC）定义及取值",
+      "page": 402,
+      "node": "A.1",
+      "anchor": "tbl-A-1",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:B.2",
+      "kind": "table",
+      "num": "B.2",
+      "title": "Definition of eventWindowTime parameter values",
+      "titleZh": "eventWindowTime 参数取值定义",
+      "page": 413,
+      "node": "B.2",
+      "anchor": "tbl-B-2",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:B.4",
+      "kind": "table",
+      "num": "B.4",
+      "title": "Definition of nodeIdentificationNumber values",
+      "titleZh": "nodeIdentificationNumber 取值定义",
+      "page": 415,
+      "node": "B.4",
+      "anchor": "tbl-B-4",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:C.2",
+      "kind": "table",
+      "num": "C.2",
+      "title": "scalingByte (High Nibble) parameter definitions",
+      "titleZh": "scalingByte（高半字节）参数定义",
+      "page": 424,
+      "node": "C.2",
+      "anchor": "tbl-C-2",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:D.3",
+      "kind": "table",
+      "num": "D.3",
+      "title": "DTC status bit 0 testFailed definitions",
+      "titleZh": "DTC 状态位 0 testFailed 定义",
+      "page": 437,
+      "node": "D.2.3",
+      "anchor": "tbl-D-3",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.1",
+      "kind": "figure",
+      "num": "D.1",
+      "title": "DTC status bit 0 testFailed logic",
+      "titleZh": "DTC 状态位 0 testFailed 逻辑",
+      "page": 438,
+      "node": "D.2.3",
+      "anchor": "fig-D-1",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.2",
+      "kind": "figure",
+      "num": "D.2",
+      "title": "DTC status bit 1 testFailedThisOperationCycle logic",
+      "titleZh": "DTC 状态位 1 testFailedThisOperationCycle 逻辑",
+      "page": 439,
+      "node": "D.2.3",
+      "anchor": "fig-D-2",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:D.5",
+      "kind": "table",
+      "num": "D.5",
+      "title": "DTC status bit 2 pendingDTC definitions",
+      "titleZh": "DTC 状态位 2 pendingDTC 定义",
+      "page": 439,
+      "node": "D.2.3",
+      "anchor": "tbl-D-5",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.3",
+      "kind": "figure",
+      "num": "D.3",
+      "title": "DTC status bit 2 pendingDTC logic",
+      "titleZh": "DTC 状态位 2 pendingDTC 逻辑",
+      "page": 440,
+      "node": "D.2.3",
+      "anchor": "fig-D-3",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.4",
+      "kind": "figure",
+      "num": "D.4",
+      "title": "DTC status bit 3 confirmedDTC logic",
+      "titleZh": "DTC 状态位 3 confirmedDTC 逻辑",
+      "page": 441,
+      "node": "D.2.3",
+      "anchor": "fig-D-4",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.5",
+      "kind": "figure",
+      "num": "D.5",
+      "title": "DTC status bit 4 testNotCompletedSinceLastClear logic",
+      "titleZh": "DTC 状态位 4 testNotCompletedSinceLastClear 逻辑",
+      "page": 442,
+      "node": "D.2.3",
+      "anchor": "fig-D-5",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:D.8",
+      "kind": "table",
+      "num": "D.8",
+      "title": "DTC status bit 5 testFailedSinceLastClear definitions",
+      "titleZh": "DTC 状态位 5 testFailedSinceLastClear 定义",
+      "page": 443,
+      "node": "D.2.3",
+      "anchor": "tbl-D-8",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.6",
+      "kind": "figure",
+      "num": "D.6",
+      "title": "DTC status bit 5 testFailedSinceLastClear logic",
+      "titleZh": "DTC 状态位 5 testFailedSinceLastClear 逻辑",
+      "page": 443,
+      "node": "D.2.3",
+      "anchor": "fig-D-6",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:D.9",
+      "kind": "table",
+      "num": "D.9",
+      "title": "DTC status bit 6 testNotCompletedThisOperationCycle definitions",
+      "titleZh": "DTC 状态位 6 testNotCompletedThisOperationCycle 定义",
+      "page": 444,
+      "node": "D.2.3",
+      "anchor": "tbl-D-9",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.7",
+      "kind": "figure",
+      "num": "D.7",
+      "title": "DTC status bit 6 testNotCompletedThisOperationCycle logic",
+      "titleZh": "DTC 状态位 6 testNotCompletedThisOperationCycle 逻辑",
+      "page": 445,
+      "node": "D.2.3",
+      "anchor": "fig-D-7",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:D.10",
+      "kind": "table",
+      "num": "D.10",
+      "title": "DTC status bit 7 WarningIndicator requested definitions",
+      "titleZh": "DTC 状态位 7 WarningIndicator 请求定义",
+      "page": 445,
+      "node": "D.2.3",
+      "anchor": "tbl-D-10",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.9",
+      "kind": "figure",
+      "num": "D.9",
+      "title": "Example of a two operation cycle emissions-related OBD DTC",
+      "titleZh": "两个操作周期的排放相关 OBD DTC 示例",
+      "page": 448,
+      "node": "D.2.4",
+      "anchor": "fig-D-9",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.10",
+      "kind": "figure",
+      "num": "D.10",
+      "title": "Example of DTCFaultDetectionCounter operation for non-emissions related server",
+      "titleZh": "非排放相关服务器的 DTCFaultDetectionCounter 运行示例",
+      "page": 454,
+      "node": "D.6",
+      "anchor": "fig-D-10",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:D.11",
+      "kind": "figure",
+      "num": "D.11",
+      "title": "DTCAgingCounter example",
+      "titleZh": "DTCAgingCounter 示例",
+      "page": 455,
+      "node": "D.7",
+      "anchor": "fig-D-11",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:E.1",
+      "kind": "table",
+      "num": "E.1",
+      "title": "inputOutputControlParameter definitions",
+      "titleZh": "inputOutputControlParameter 定义",
+      "page": 456,
+      "node": "E",
+      "anchor": "tbl-E-1",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:F.1",
+      "kind": "table",
+      "num": "F.1",
+      "title": "routineIdentifier definition",
+      "titleZh": "routineIdentifier 定义",
+      "page": 457,
+      "node": "F",
+      "anchor": "tbl-F-1",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:I.1",
+      "kind": "figure",
+      "num": "I.1",
+      "title": "security access state chart",
+      "titleZh": "security access 状态图",
+      "page": 463,
+      "node": "I.2",
+      "anchor": "fig-I-1",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:I.2",
+      "kind": "table",
+      "num": "I.2",
+      "title": "State transitions – disjunctive normal form representation",
+      "titleZh": "状态转换——析取范式表示",
+      "page": 465,
+      "node": "I.2",
+      "anchor": "tbl-I-2",
+      "inMarkdown": true
+    },
+    {
+      "id": "figure:J.2",
+      "kind": "figure",
+      "num": "J.2",
+      "title": "Multiple client handling flow",
+      "titleZh": "多客户端处理流程",
+      "page": 475,
+      "node": "J.5.3",
+      "anchor": "fig-J-2",
+      "inMarkdown": true
     }
   ],
   "services": [
@@ -5005,7 +7187,7 @@
             ["#3", "powerDownTime", "C", "00₁₆ to FF₁₆", "PDT"]
           ],
           "notes": [
-            "C: This parameter is present if the SubFunction parameter is set to the enableRapidPowerShutDown value ( 04₁₆ ) ;"
+            "C: This parameter is present if the SubFunction parameter is set to the enableRapidPowerShutDown value (04₁₆);"
           ]
         }
       ]
@@ -5087,7 +7269,7 @@
               "#2",
               "SubFunction = [securityAccessType = requestSeed ]",
               "M",
-              "01₁₆ , 03₁₆ , 05₁₆ , 0 716t0 ~ 7D₁₆",
+              "01₁₆, 03₁₆, 05₁₆, 07₁₆ to 7D₁₆",
               "LEV_SAT_RSD"
             ],
             [
@@ -5110,7 +7292,7 @@
               "#2",
               "SubFunction = [ securityAccessType = sendKey ]",
               "M",
-              "02₁₆ , 04₁₆ , 06₁₆ , 0 816t0 ~ 7E₁₆",
+              "02₁₆, 04₁₆, 06₁₆, 08₁₆ to 7E₁₆",
               "LEV_SAT_SK"
             ],
             [
@@ -5130,7 +7312,7 @@
           "table": "table:44",
           "node": "10.4.3.1",
           "rows": [
-            ["#1", "SecurityAccess Response SID", "M", "67", "SAPR"],
+            ["#1", "security access Response SID", "M", "67", "SAPR"],
             ["#2", "SubFunction = [ securityAccessType ]", "M", "00-7F", "LEV_SAT_SK"],
             [
               "#3：#n",
@@ -5386,7 +7568,7 @@
             ],
             ["#6#m+5", "certificateClient [] = [byte#1byte#m ]", "M1M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CECL"],
             [
-              "# m + 6 #m+7",
+              "m+6 #m+7",
               "lengthOfChallengeClient [] = [byte#1 (MSB)byte#2 (LSB)]",
               "MM",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -5421,19 +7603,13 @@
             ],
             ["#6:#m+5", "certificateClient [] = [byte#1:byte#m ]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CECL"],
             [
-              "# m + 6 #m+7",
+              "m+6 #m+7",
               "lengthOfChallengeClient [] = [byte#1 (MSB)byte#2 (LSB)]",
               "MM",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "LOCHCL"
             ],
-            [
-              "# m + 8 #n+m+7",
-              "challengeClient [] = [byte#1：byte#n]",
-              "M:M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "CHCL"
-            ]
+            ["m+8 #n+m+7", "challengeClient [] = [byte#1：byte#n]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CHCL"]
           ],
           "notes": []
         },
@@ -5459,7 +7635,7 @@
               "POWNCL"
             ],
             [
-              "# m + 5 # m + 6",
+              "m+5 m+6",
               "lengthOfEphemeralPublicKeyClient [] = [byte#1 (MSB)byte#2 (LSB)]",
               "MM",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -5507,8 +7683,7 @@
             ],
             ["#4", "algorithmIndicator [] = [", "", "", "AI"],
             [":", "byte#1", "M", "00₁₆ to FF₁₆", ""],
-            ["#19", ":", "•", "", ""],
-            ["Table 71", "byte#16]", "M definition", "00₁₆ to FF₁₆ SubFunction", ""]
+            ["#19", ":", "M", "00₁₆ to FF₁₆", ""]
           ],
           "notes": []
         },
@@ -5549,7 +7724,7 @@
             ["#n+m+25 #o+n+m+24", "", "", "", ""],
             [
               "C1 The presence of this parameter depends on the length information parameter of the lengthOfChallengeClient. If",
-              "additionalParameter [] = [ byte#1",
+              "additional parameter [] = [ byte#1",
               "C2",
               "00₁₆ to FF₁₆",
               "AP"
@@ -5608,14 +7783,14 @@
             ],
             [
               "#n+m+25#o+n+m+24",
-              "additionalParameter [] = [byte#1:byte#o]",
+              "additional parameter [] = [byte#1:byte#o]",
               "C:C",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "AP"
             ]
           ],
           "notes": [
-            "C The presence of this parameter depends on the length information parameter of the lengthOfAdditionalParameter. If lengthOfAdditionalParameter is equal to 0000₁₆ then the parameter additionalParameter will not be transmitted."
+            "C The presence of this parameter depends on the length information parameter of the lengthOfAdditionalParameter. If lengthOfAdditionalParameter is equal to 0000₁₆ then the parameter additional parameter will not be transmitted."
           ]
         },
         {
@@ -5670,7 +7845,7 @@
           "node": "10.7.2.1",
           "rows": [
             ["#1", "TesterPresent Request SID", "M", "3E₁₆", "TP"],
-            ["#2", "SubFunction = [ zeroSubFunction ]", "M", "00₁₆ / 80₁₆", "LEV_ZSUBF"]
+            ["#2", "SubFunction = [ zeroSubFunction ]", "M", "00₁₆/80₁₆", "LEV_ZSUBF"]
           ],
           "notes": []
         }
@@ -5785,12 +7960,12 @@
       "page": 126,
       "unit": "10",
       "unitTitle": "Diagnostic and communication management functional unit",
-      "nrcs": ["12", "13", "22"],
+      "nrcs": ["12", "13", "22", "31"],
       "rsid": "C6",
       "sessions": {
         "default": {
           "state": "cond",
-          "note": "It is implementation specific whether the ResponseOnEvent service is also allowed during the defaultSession."
+          "note": "It is implementation specific whether the ResponseOnEvent service is also allowed during the default session."
         },
         "nonDefault": {"state": "yes"}
       },
@@ -5932,7 +8107,7 @@
               "ETR_ETP1ETPm"
             ],
             [
-              "# n - ( r - 1) - 1 #n-(r-1)#n",
+              "n-(r-1)-1 #n-(r-1)#n",
               "serviceToRespondToRecord[] = [serviceId serviceParameter 1serviceParameter r]",
               "MC2：C2",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆:0016 to FF₁₆",
@@ -5954,14 +8129,14 @@
             ["#4", "eventTypeOfActiveEvent#1", "C1", "00₁₆ to FF₁₆", "EVOAE"],
             ["#5", "eventWindowTime#1", "C1", "00₁₆ to FF₁₆", "EWT"],
             [
-              "#6: # ( m - 1) + 6",
+              "#6: (m-1)+6",
               "eventTypeRecord#1[] = [eventTypeParameter 1eventTypeParameter m ]",
               "C2：C2",
               "00₁₆ to FF₁₆: 00₁₆ to FF₁₆",
               "ETR_ETP1ETPm"
             ],
             [
-              "$\\begin{array} { c } { { \\# \\mathrm { p } \\mathrm { - } \\big (\\mathrm { o } \\mathrm { - } 1 \\big) \\mathrm { - } 1 } } \\\\ { { \\# \\mathrm { p } \\mathrm { - } \\big (\\mathrm { o } \\mathrm { - } 1 \\big) } } \\end{array}\\# \\mathfrak { p }$",
+              "p-(o-1)-1 p-(o-1) p",
               "serviceToRespondToRecord#1[] = [serviceId serviceParameter 1serviceParameter o ]",
               "C3C4：C4",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ ： 00₁₆ to FF₁₆",
@@ -5971,7 +8146,7 @@
             ["#n-(r-1)-4-(q-1)", "eventTypeOfActiveEvent#k", "C1", "00₁₆ to FF₁₆", "EVOAE"],
             ["#n-(r-1)-3-(q-1)", "eventWindowTime#k", "C1", "00₁₆ to FF₁₆", "EWT"],
             [
-              "# n - ( r - 1) - 2 - ( q - 1) # n - ( r - 1) - 2",
+              "n-(r-1)-2-(q- 1) n-(r-1)-2",
               "eventTypeRecord#k[] = [eventTypeParameter 1eventTypeParameter q ]",
               "C2:C2",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -6129,7 +8304,7 @@
       "sessions": {
         "default": {
           "state": "cond",
-          "note": "Secured dataIdentifiers require a SecurityAccess service and therefore a non-default diagnostic session."
+          "note": "Secured dataIdentifiers require a security access service and therefore a non-default diagnostic session."
         },
         "nonDefault": {"state": "yes"}
       },
@@ -6142,11 +8317,11 @@
           "node": "11.2.2.1",
           "rows": [
             ["#1", "ReadDataByIdentifier Request SID", "M", "22₁₆", "RDBI"],
-            ["", "dataIdentifier[]#1 = [", "", "", "DID_"],
+            ["", "data identifier[]#1 = [", "", "", "DID_"],
             ["#2", "byte#1 (MSB)", "M", "00₁₆ to FF₁₆", "HB"],
             ["#3", "byte#2]", "M", "00₁₆ to FF₁₆", "LB"],
             ["：", "", ":", ".", ""],
-            ["", "dataIdentifier[]#m = [", "", "", "DID_"],
+            ["", "data identifier[]#m = [", "", "", "DID_"],
             ["#n-1", "", "U", "00₁₆ to FF₁₆", "HB"],
             ["#n", "byte#1 (MSB) byte#2]", "U", "00₁₆ to FF₁₆", "LB"]
           ],
@@ -6160,10 +8335,16 @@
           "node": "11.2.3.1",
           "rows": [
             ["#1", "ReadDataByIdentifier Response SID", "M", "62₁₆", "RDBIPR"],
-            ["#2#3", "dataIdentifier[]#1 = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"],
+            [
+              "#2#3",
+              "data identifier[]#1 = [byte#1 (MSB)byte#2]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DID_HBLB"
+            ],
             [
               "#4•#(k-1)+4",
-              "dataRecord[]#1 = [data#1data#k]",
+              "data record[]#1 = [data#1data#k]",
               "M1U",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "DREC_DATA_1DATA_k"
@@ -6171,14 +8352,14 @@
             ["", "•", "•", "", "•"],
             [
               "#n-(o-1)-2#n-(o-1)-1",
-              "dataIdentifier[]#m = [byte#1 (MSB)byte#2]",
+              "data identifier[]#m = [byte#1 (MSB)byte#2]",
               "UU",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "DID_HBLB"
             ],
             [
               "#n-(o-1)#n",
-              "dataRecord[]#m = [data#1•data#o]",
+              "data record[]#m = [data#1•data#o]",
               "U:U",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "DREC_DATA_1DATA_0"
@@ -6195,12 +8376,12 @@
       "page": 171,
       "unit": "11",
       "unitTitle": "Data transmission functional unit",
-      "nrcs": ["13", "14", "22", "33"],
+      "nrcs": ["13", "14", "22", "31", "33"],
       "rsid": "63",
       "sessions": {
         "default": {
           "state": "cond",
-          "note": "Secured memory areas require a SecurityAccess service and therefore a non-default diagnostic session."
+          "note": "Secured memory areas require a security access service and therefore a non-default diagnostic session."
         },
         "nonDefault": {"state": "yes"}
       },
@@ -6222,7 +8403,7 @@
               "MAB1Bm"
             ],
             [
-              "# n - ( k - 1) :#n",
+              "n-(k-1) :#n",
               "memorySize[] = [byte#1 (MSB)byte#k]",
               "M：C2",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -6241,7 +8422,7 @@
           "node": "11.3.3.1",
           "rows": [
             ["#1", "ReadMemoryByAddress Response SID", "M", "63₁₆", "RMBAPR"],
-            ["#2：#n", "dataRecord[] = [data#1data#m]", "M:U", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DREC_DATA_1DATA_m"]
+            ["#2：#n", "data record[] = [data#1data#m]", "M:U", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DREC_DATA_1DATA_m"]
           ],
           "notes": []
         }
@@ -6259,7 +8440,7 @@
       "sessions": {
         "default": {
           "state": "cond",
-          "note": "Secured dataIdentifiers require a SecurityAccess service and therefore a non-default diagnostic session."
+          "note": "Secured dataIdentifiers require a security access service and therefore a non-default diagnostic session."
         },
         "nonDefault": {"state": "yes"}
       },
@@ -6272,7 +8453,7 @@
           "node": "11.4.2.1",
           "rows": [
             ["#1", "ReadScalingDataByIdentifier Request SID", "M", "24₁₆", "RSDBI"],
-            ["#2#3", "dataIdentifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"]
+            ["#2#3", "data identifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"]
           ],
           "notes": []
         }
@@ -6286,23 +8467,23 @@
             ["#1", "ReadScalingDataByIdentifier Response SID", "M", "64₁₆", "RSDBIPR"],
             [
               "#2#3",
-              "dataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
+              "data identifier[] = [byte#1 (MSB)byte#2 (LSB)]",
               "MM",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "DID_HBLB"
             ],
             ["#4", "scalingByte#1", "M", "00₁₆ to FF₁₆", "SB_1"],
             [
-              "#5 # (p - 1) + 5",
+              "#5 (p-1)+5",
               "scalingByteExtension[]#1 = [scalingByteExtensionParameter#1scalingByteExtensionParameter#p1",
               "C1:C1",
               "00₁₆ to FF₁₆ : 00₁₆ to FF₁₆",
               "SBE_PAR1 PARp"
             ],
             [":", "•", ":", "…", "•"],
-            ["# n - r", "scalingByte#k", "C2", "00₁₆ to FF₁₆", "SB_k"],
+            ["n-r", "scalingByte#k", "C2", "00₁₆ to FF₁₆", "SB_k"],
             [
-              "# n - ( r - 1) # n",
+              "n-(r-1) n",
               "scalingByteExtension[]#k = [scalingByteExtensionParameter#1scalingByteExtensionParameter#r一",
               "C1:C1",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -6371,7 +8552,7 @@
       "sessions": {
         "default": {
           "state": "cond",
-          "note": "A dataIdentifier can be defined dynamically in the default and non-default diagnostic session."
+          "note": "A data identifier can be defined dynamically in the default and non-default diagnostic session."
         },
         "nonDefault": {"state": "yes"}
       },
@@ -6389,7 +8570,7 @@
               "#3#4",
               "dynamicallyDefinedDataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
               "MM",
-              "F 216 / F 316 00₁₆ to FF₁₆",
+              "F2₁₆/F3₁₆ 00₁₆ to FF₁₆",
               "DDDDI_HBLB"
             ],
             [
@@ -6425,19 +8606,19 @@
               "#3#4",
               "dynamicallyDefinedDataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
               "MM",
-              "F 216 / F 316 00₁₆ to FF₁₆",
+              "F2₁₆/F3₁₆ 00₁₆ to FF₁₆",
               "DDDDI_HBLB"
             ],
             ["#5", "addressAndLengthFormatIdentifier", "M1", "00₁₆ to FF₁₆", "ALFID"],
             [
-              "#6• # ( m - 1) + 6",
+              "#6• (m-1)+6",
               "memoryAddress[] = [byte#1 (MSB)byte#m]",
               "M:C1",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "MA_B1Bm"
             ],
             [
-              "# m + 6 # m + 6 + ( k - 1)",
+              "m+6 m+6+(k-1)",
               "memorySize[] = [byte#1 (MSB)byte#k]",
               "M：C2",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -6445,14 +8626,14 @@
             ],
             ["", "•", "•", "", ":"],
             [
-              "# n - k - ( m - 1) #n-k",
+              "n-k-(m-1) #n-k",
               "memoryAddress[] = [byte#1 (MSB)byte#m]",
               "UU/C1",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "MA_B1Bm"
             ],
             [
-              "# n - ( k - 1) :#n",
+              "n-(k-1) :#n",
               "memorySize[] = [byte#1 (MSB)•byte#k]",
               "U:U/C2",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -6480,7 +8661,7 @@
               "#3#4",
               "dynamicallyDefinedDataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
               "CC",
-              "F 216 / F 316 00₁₆ to FF₁₆",
+              "F2₁₆/F3₁₆ 00₁₆ to FF₁₆",
               "DDDDI_HBLB"
             ]
           ],
@@ -6523,7 +8704,7 @@
       "sessions": {
         "default": {
           "state": "cond",
-          "note": "Secured dataIdentifiers require a SecurityAccess service and therefore a non-default diagnostic session."
+          "note": "Secured dataIdentifiers require a security access service and therefore a non-default diagnostic session."
         },
         "nonDefault": {"state": "yes"}
       },
@@ -6536,10 +8717,10 @@
           "node": "11.7.2.1",
           "rows": [
             ["#1", "WriteDataByIdentifier Request SID", "M", "2E₁₆", "WDBI"],
-            ["#2#3", "dataIdentifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"],
+            ["#2#3", "data identifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"],
             [
               "#4:#m+3",
-              "dataRecord[] = [data#1•data#m]",
+              "data record[] = [data#1•data#m]",
               "M：U",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "DREC_DATA_1DATA_m"
@@ -6555,7 +8736,7 @@
           "node": "11.7.3.1",
           "rows": [
             ["#1", "WriteDataByIdentifier Response SID", "M", "6E₁₆", "WDBIPR"],
-            ["#2#3", "dataIdentifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"]
+            ["#2#3", "data identifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"]
           ],
           "notes": []
         }
@@ -6573,7 +8754,7 @@
       "sessions": {
         "default": {
           "state": "cond",
-          "note": "Secured memory areas require a SecurityAccess service and therefore a non-default diagnostic session."
+          "note": "Secured memory areas require a security access service and therefore a non-default diagnostic session."
         },
         "nonDefault": {"state": "yes"}
       },
@@ -6595,7 +8776,7 @@
               "MA_B1•Bm"
             ],
             [
-              "# n - r - 2 - ( k - 1 ) # n - - 2",
+              "n-r-2-(k-1) n--2",
               "memorySize[] = [byte#1 (MSB)byte#k]",
               "M:C2",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -6603,7 +8784,7 @@
             ],
             [
               "#n-(r-1):#n",
-              "dataRecord[] = [data#1data#r]",
+              "data record[] = [data#1data#r]",
               "M:U",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "DREC_DATA_1DATA_r"
@@ -6623,14 +8804,14 @@
             ["#1", "WriteMemoryByAddress Response SID", "M", "7D₁₆", "WMBAPR"],
             ["#2", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
             [
-              "#3: # ( m - 1) + 3",
+              "#3: (m-1)+3",
               "memoryAddress[] = [byte#1 (MSB)byte#m ]",
               "M：C1",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "MA_B1:Bm"
             ],
             [
-              "# n - ( k - 1) #n",
+              "n-(k-1) #n",
               "memorySize[] = [byte#1 (MSB)byte#k]",
               "M:C2",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -6939,7 +9120,7 @@
               "#2",
               "SubFunction = [ reportType =reportNumberOfDTCByStatusMask reportDTCByStatusMask",
               "M",
-              "01r16 02₁₆",
+              "01₁₆ 02₁₆",
               "LEV_RNODTCBSMRDTCBSM"
             ],
             ["#3", "DTCStatusMask", "M", "00₁₆ to FF₁₆", "DTCSM"]
@@ -7070,7 +9251,7 @@
               "#2",
               "SubFunction = [ reportType =reportDTCExtDataRecordByRecordNumber]",
               "M",
-              "16 . 616",
+              "16.6₁₆",
               "LEV_RDTCEDRBR"
             ],
             ["#3", "DTCExtDataRecordNumber", "M", "00₁₆ to EF₁₆", "DTCEDRN"]
@@ -7236,20 +9417,20 @@
             ["#1", "InputOutputControlByIdentifier Request SID", "M", "2F₁₆", "IOCBI"],
             [
               "#2#3",
-              "dataIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "data identifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
               "MM",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "I0I_B1B2"
             ],
             [
-              "#4: # 4 + ( m - 1)",
+              "#4: 4+(m-1)",
               "controlOptionRecord [] = [inputOutputControlParameter controlState#1controlState#m ]",
               "M1C1:C1",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "CSR_IOCPCS_CS_"
             ],
             [
-              "#4+m # 4 + m + (r - 1)",
+              "#4+m 4+m+(r-1)",
               "controlEnableMaskRecord#1[] = [controlMask#1controlMask#r ]",
               "C2:C2",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -7257,7 +9438,7 @@
             ]
           ],
           "notes": [
-            "M₁: InputOutputControlParameter shall be implemented as defined in Table E.1.C1: The presence of this parameter depends on the dataIdentifier and the inputOutputControlParameter (see Table E.1).C2: If the controlEnableMask concept is supported by the vehicle manufacturer, this parameter shall be included if the dataIdentifier consists of more than one parameter (see controlEnableMaskRecord definition)."
+            "M₁: InputOutputControlParameter shall be implemented as defined in Table E.1.C1: The presence of this parameter depends on the data identifier and the inputOutputControlParameter (see Table E.1).C2: If the controlEnableMask concept is supported by the vehicle manufacturer, this parameter shall be included if the dataIdentifier consists of more than one parameter (see controlEnableMaskRecord definition)."
           ]
         }
       ],
@@ -7270,13 +9451,13 @@
             ["#1", "InputOutputControlByIdentifier Response SID", "M", "6F₁₆", "IOCBIPR"],
             [
               "#2#3",
-              "dataIdentifier [] = [byte#1 (MSB)byte#2 (LSB)]",
+              "data identifier [] = [byte#1 (MSB)byte#2 (LSB)]",
               "MM",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "I0I_B1B2"
             ],
             [
-              "#4#5: # 5 + ( m - 1)",
+              "#4#5: 5+(m-1)",
               "controlStatusRecord [] = [inputOutputControlParameter controlState#1controlState#m ]",
               "MC1:C1",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -7284,7 +9465,7 @@
             ]
           ],
           "notes": [
-            "C1: The presence of this parameter depends on the dataIdentifier and the inputOutputControlParameter (see Table E.1)."
+            "C1: The presence of this parameter depends on the data identifier and the inputOutputControlParameter (see Table E.1)."
           ]
         }
       ]
@@ -7301,7 +9482,7 @@
       "sessions": {
         "default": {
           "state": "cond",
-          "note": "Secured routines require a SecurityAccess service and therefore a non-default diagnostic session. A routine that requires to be stopped actively by the client also requires a non-default session."
+          "note": "Secured routines require a security access service and therefore a non-default diagnostic session. A routine that requires to be stopped actively by the client also requires a non-default session."
         },
         "nonDefault": {"state": "yes"}
       },
@@ -7340,7 +9521,7 @@
           "table": "table:425",
           "node": "14.2.2.1",
           "rows": [
-            ["#1", "RoutineControl Request SID", "M", "31r16", "RC"],
+            ["#1", "routine control Request SID", "M", "31₁₆", "RC"],
             ["#2", "SubFunction = [routineControlType ]", "M", "00₁₆ to FF₁₆", "LEV_RCTP_"],
             [
               "#3#4",
@@ -7366,7 +9547,7 @@
           "table": "table:428",
           "node": "14.2.3.1",
           "rows": [
-            ["#1", "RoutineControl Response SID", "M", "71₁₆", "RCPR"],
+            ["#1", "routine control Response SID", "M", "71₁₆", "RCPR"],
             ["#2", "routineControlType", "M", "00₁₆ to 7F₁₆", "RCTP_"],
             [
               "#3#4",
@@ -7415,7 +9596,7 @@
             ["#2", "dataFormatIdentifier", "M", "00₁₆ to FF₁₆", "DFI_"],
             ["#3", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
             [
-              "#4: # ( m - 1) + 4",
+              "#4: (m-1)+4",
               "memoryAddress[] = [byte#1 (MSB)byte#m ]",
               "M:C1",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
@@ -7440,7 +9621,7 @@
           "table": "table:442",
           "node": "15.2.3.1",
           "rows": [
-            ["#1", "RequestDownload Response SID", "M", "74 .16", "RDPR"],
+            ["#1", "RequestDownload Response SID", "M", "74.₁₆", "RDPR"],
             ["#2", "lengthFormatIdentifier", "M", "00₁₆ to FO16", "LFID"],
             [
               "#3：#n",
@@ -7525,7 +9706,7 @@
       "page": 342,
       "unit": "15",
       "unitTitle": "Upload download functional unit",
-      "nrcs": ["13", "24", "71", "72", "73", "92"],
+      "nrcs": ["13", "24", "31", "71", "72", "73", "92"],
       "rsid": "76",
       "sessions": {
         "default": {"state": "no"},
@@ -7683,9 +9864,9 @@
             ["#2", "modeOfOperation", "M", "01₁₆ to 06₁₆", "MOOP"],
             ["#3", "lengthFormatIdentifier", "C1", "00₁₆ to FF₁₆", "LFID"],
             [
-              "#4: # 4 + ( m - 1)",
+              "#4: 4+(m-1)",
               "maxNumberOfBlockLength = [byte#1 (MSB):byte#m]",
-              "C1 , 2 • C1 , 2",
+              "C1,2 • C1,2",
               "00₁₆ to FF₁₆ :0016 to FF₁₆",
               "MNROB_B1.Bm"
             ],
@@ -7700,14 +9881,14 @@
             [
               "#4+m+3#4+m+3+k-1",
               "fileSizeUncompressedOrDirInfoLength= [byte#1 (MSB):byte#k]",
-              "C1 , 3 C1 , 3",
+              "C1,3 C1,3",
               "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
               "FSUDIL_B1•FSUDIL_Bk"
             ],
             [
-              "#4+m+3+k # 4 + m + 3 + 2k - 1",
+              "#4+m+3+k 4+m+3+2k-1",
               "fileSizeCompressed= [byte#1 (MSB)byte#k]",
-              "C1 , 3 C1 , 3",
+              "C1,3 C1,3",
               "00₁₆ to FF₁₆ •. 00₁₆ to FF₁₆",
               "FSC_B1FSC_Bk"
             ],
@@ -7774,7 +9955,7 @@
               "SRVSPECPARAM"
             ],
             [
-              "# 9 + n + 1 # 9 + n + m",
+              "9+n+1 9+n+m",
               "Signature/MAC Byte #1•.Signature/MAC Byte #m",
               "UU",
               "00₁₆ to FF₁₆•: 00₁₆ to FF₁₆",
@@ -7836,7 +10017,7 @@
             ],
             ["#9", "Internal Message Negative Response SID", "M", "7F₁₆", "INTMSGNRSPID"],
             ["#10", "Internal Message Service Request ID", "M", "00₁₆ to FF₁₆", "INTMSGREQID"],
-            ["#11", "Internal Message responseCode", "M", "00₁₆ to FF₁₆", "INTMSGRSPCODE"],
+            ["#11", "Internal Message response code", "M", "00₁₆ to FF₁₆", "INTMSGRSPCODE"],
             [
               "#12• #12+m",
               "Signature/MAC Byte #1:Signature/MAC Byte #m",
@@ -8019,7 +10200,7 @@
       "name": "FailurePreventsExecutionOfRequestedAction",
       "nameZh": "故障阻止执行所请求的操作",
       "mnemonic": "FPEORA",
-      "desc": "This NRC indicates that the requested action will not be taken because a failure condition, identified by a DTC (with at least one DTC status bit for TestFailed, Pending, Confirmed or TestFailedSinceLastClear set to 1), has occurred and that this failure condition prevents the server from performing the requested action. This NRC can, for example, direct the technician to read DTCs in order to identify and fix the problem. Diagnostic services used to access DTCs shall not implement this NRC, because an external test tool may check for the above NRC and automatically request DTCs whenever the above NRC has been received. This NRC is in general supported by each diagnostic service (except the services mentioned above), as not otherwise stated in the data link specific",
+      "desc": "This NRC indicates that the requested action will not be taken because a failure condition, identified by a DTC (with at least one DTC status bit for TestFailed, Pending, Confirmed or TestFailedSinceLastClear set to 1), has occurred and that this failure condition prevents the server from performing the requested action. This NRC can, for example, direct the technician to read DTCs in order to identify and fix the problem. Diagnostic services used to access DTCs shall not implement this NRC, because an external test tool may check for the above NRC and automatically request DTCs whenever the above NRC has been received. This NRC is in general supported by each diagnostic service (except the services mentioned above), as not otherwise stated in the data link specific implementation document, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": []
     },
     {
@@ -8027,7 +10208,7 @@
       "end": "30",
       "name": "ISOSAEReserved",
       "mnemonic": "ISOSAERESRVD",
-      "desc": "response codes of the diagnostic services. ISOSAEReserved This range of values is reserved by this document for future definition.",
+      "desc": "This range of values is reserved by this document for future definition.",
       "services": []
     },
     {
@@ -8041,8 +10222,10 @@
         "27",
         "28",
         "85",
+        "86",
         "87",
         "22",
+        "23",
         "24",
         "2A",
         "2C",
@@ -8054,6 +10237,7 @@
         "31",
         "34",
         "35",
+        "36",
         "37",
         "38"
       ]

@@ -33,8 +33,11 @@ CHANGE_RELEASE_RE = re.compile(
 
 
 def read_text(stem: str) -> str:
-    path = BASE / stem / f"{stem}.md"
-    return path.read_text(encoding="utf-8", errors="replace")
+    # Shares the naming rule with the converter: `<stem>.raw.md` where a derived `.revised.md` exists,
+    # else `<stem>.md`. Today only the AUTOSAR stems are analysed, all of which use the plain name.
+    from dm_markdown_common import md_path
+
+    return md_path(stem).read_text(encoding="utf-8", errors="replace")
 
 
 def extract_req_ids(text: str) -> set[str]:

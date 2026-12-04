@@ -95,7 +95,7 @@
         {
           "key": "7.1#10",
           "en": "Figure 3 depicts the application layer service primitives - confirmed service.",
-          "zh": "图 3 描述了应用层服务原语——确认服务。",
+          "zh": "<a class=\"xref\" data-ref=\"figure:3\">图 3</a> 描述了应用层服务原语——确认服务。",
           "state": "t",
           "hash": "3d217f9a",
           "file": "07.md"
@@ -106,8 +106,7 @@
             "![](./images/c00_fa2158e0f76465fd8212b90c6ed1885af819b05db4e658b5ce704c23bf4f945e.jpg)  ",
             "<p class=\"caption\" id=\"fig-3\">Figure 3 — Application layer service primitives – Confirmed service</p>",
             "<a class=\"xref\" data-ref=\"figure:4\">Figure 4</a> depicts the application layer service primitives – Unconfirmed service."
-          ],
-          "captionsZh": {"fig-3": "应用层服务原语——确认服务"}
+          ]
         },
         {"page": 21},
         {
@@ -277,10 +276,10 @@
         },
         {
           "key": "7.3.1#9",
-          "en": "\"[,parameter 1, ...]\" are parameters that depend on the specific service (e.g. parameter 1 can be the diagnosticSession for the DiagnosticSessionControl service). The brackets indicate that this part of the parameter list may be empty.",
+          "en": "\"[,parameter 1, ...]\" are parameters that depend on the specific service (e.g. parameter 1 can be the diagnostic session for the DiagnosticSessionControl service). The brackets indicate that this part of the parameter list may be empty.",
           "zh": "“[,parameter 1, ...]”是与具体服务相关的参数（例如，对 DiagnosticSessionControl 服务，parameter 1 可以是 diagnosticSession）。方括号表示参数列表的这一部分可以为空。",
           "state": "t",
-          "hash": "9581507f",
+          "hash": "9a2e0d8b",
           "file": "07.md"
         }
       ]

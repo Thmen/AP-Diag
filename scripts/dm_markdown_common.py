@@ -37,7 +37,17 @@ def version_tag(stem: str) -> str:
 
 
 def md_path(stem: str) -> Path:
-    return MARKDOWN_DIR / stem / f"{stem}.md"
+    """Markdown produced by the conversion.
+
+    Documents that keep a derived `.revised.md` have MinerU output in `<stem>.raw.md`; the others
+    (the AUTOSAR stems) use `<stem>.md`.
+    """
+    d = MARKDOWN_DIR / stem
+    raw = d / f"{stem}.raw.md"
+    plain = d / f"{stem}.md"
+    if raw.exists() and not plain.exists():
+        return raw
+    return plain if plain.exists() else raw
 
 
 def pdf_path(stem: str) -> Path:

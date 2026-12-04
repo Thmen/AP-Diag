@@ -61,7 +61,7 @@ TestFailed 位的状态不应与监控器状态所关联的失效安全行为直
 @@ D.2.1#20 f34f5824
 老化阈值（Aging Threshold）：DTC 的老化定义为：在给定数量的、由车辆制造商或法规定义的操作周期中，某测试均未报告“Failed”结果；至于相应循环是否按测试在该循环中是否运行至完成来触发老化计数器递增，由车辆制造商规定。实现可以使用老化计数器（见图 D.11）作为将确认状态从 1 变为 0、并从非易失性存储器中擦除 DTC 信息的触发条件。老化计数器统计满足前述判据的循环（例如暖机循环）数。若该计数器达到阈值（例如 40 个暖机循环），则确认位从 1 变为 0。
 
-@@ D.2.1#21 8932fcd8
+@@ D.2.1#21 45acca12
 驾驶循环（Driving cycle）：用于排放相关 ECU 的一种特定类型的操作周期。详见“OperationCycle”。在排放相关 ECU 中，应只支持一个操作周期，该操作周期与法规所定义的驾驶循环相同。
 
 @@ D.2.1#22 07960c61
@@ -103,13 +103,13 @@ DTC 存储条件（DTC Storage Condition）：由车辆制造商定义的条件�
 @@ D.2.3#11 cce683c1
 表 D.5 规定了 DTC 状态位“2”pendingDTC。
 
-@@ D.2.3#12 937363cf
+@@ D.2.3#12 9854d8a7
 <table><tr><td>位</td><td colspan="2">描述</td><td>Cvt</td><td>助记符</td></tr><tr><td>2</td><td colspan="2">pendingDTC</td><td>U</td><td>PDTC</td></tr><tr><td rowspan="8"></td><td colspan="5">该位应指示在当前或上一个已完成的操作周期中的任何时刻，诊断测试是否报告过 testFailed 结果。只有当测试运行并完成时，才应更新该状态。置位 pendingDTC 位与置位 TestFailedThisOperationCycle 位的判据相同。区别在于 testFailedThisOperationCycle 在每个操作周期开始时被清除，</td></tr><tr><td colspan="2">而 pendingDTC 位要等到某个操作周期完成、且在该循环中测试至少通过一次且从未失败后才被清除。如果测试在当前操作周期中未完成，则不应改变该状态位。例如，</td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td colspan="2">如果监控器在已确认 DTC 被置位后停止运行，pendingDTC 应保持置位 = “1”。对于 OBD DTC，要求在第一个驾驶</td></tr><tr><td colspan="2">循环中检测到故障后即存储待定 DTC。成功执行 ClearDiagnosticInformation 服务后的位状态</td><td colspan="2">逻辑“0”</td></tr><tr><td colspan="2">调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td><td colspan="2"></td></tr><tr><td colspan="4">位状态定义：“0” = 在完成一个测试已完成且未检测到故障的操作周期之后，或在调用 ClearDiagnosticInformation 服务时，该位应置为 0。“1” = 如果在当前操作周期中检测到故障，该位应置为 1 并锁存。</td></tr><tr><td># 伪代码操作 1 IF (initializationFlag_PDTC == FALSE)</td><td colspan="3"></td></tr><tr><td>2 3 4 5</td><td colspan="3">Set initializationFlag_PDTC = TRUE Set pendingDTC = 0 IF (ClearDiagnosticInformation requested == TRUE) Set pendingDTC = 0</td></tr><tr><td>6 7 8</td><td colspan="3">ELSE IF (most recent test result == FAILED) Set pendingDTC = 1 ELSE IF ((currentOperationCycle == stop) AND</td></tr><tr><td>9 Set pendingDTC = 0</td><td colspan="3">(testNotCompletedThisOperationCycle == 0) AND (testFailedThisOperationCycle == 0))</td></tr></table>
 
 @@ D.2.3#14 4172f2e9
 图 D.3 规定了 DTC 状态位“2”pendingDTC 的逻辑。
 
-@@ D.2.3#16 2b81636b
+@@ D.2.3#16 502a9d80
 表 D.6 规定了 DTC 状态位“3”confirmedDTC。
 
 @@ D.2.3#17 57c59922
@@ -160,7 +160,7 @@ threshold satisfied == TRUE))
 @@ D.2.3#32 aa25afe4
 **表 D.9 规定了 DTC 状态位“6”testNotCompletedThisOperationCycle。**
 
-@@ D.2.3#33 1a10ff24
+@@ D.2.3#33 cdb250ee
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=17 colspan=1>6</td><td rowspan=1 colspan=2>testNotCompletedThisOperationCycle</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TNCTOC</td></tr><tr><td rowspan=1 colspan=4>该位应指示在当前操作周期中（或在当前操作周期中、最近一次调用 ClearDiagnosticInformation 之后），DTC 测试是否曾运行并完成。<br>逻辑“1”应表示 DTC 测试在当前操作周期中尚未运行至完成。如果测试运行并通过或失败，则该位应置为“0”（并锁存），直到新的操作周期开始。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“1”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“1”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = 在当前驾驶循环中（或在当前操作周期中、最近一次清除诊断信息之后），DTC 测试已返回通过结果或 testFailedThisOperationCycle = “1”结果。<br>“1” = 在本操作周期中（或在本操作周期中、最近一次清除诊断信息之后），DTC 测试尚未运行至完成。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2</td><td rowspan=11 colspan=3>IF(initializationFlag_TNCTOC == FALSE)<br>Set initializationFlag_TNCTOC = TRUE<br>Set testNotCompletedThisOperationCycle = 1<br>Set lastOperationCycle = currentOperationCycle<br>IF (ClearDiagnosticInformation requested == TRUE)<br>Set testNotCompletedThisOperationCycle = 1<br>ELSE IF(currentOperationCycle != lastOperationCycle)<br>Set lastOperationCycle = currentOperationCycle<br>Set testNotCompletedThisOperationCycle = 1<br>ELSE IF ((most recent test result == PASSED) OR (most recent test result == FAILED))<br>Set testNotCompletedThisOperationCycle = 0</td></tr><tr><td rowspan=1 colspan=1>3</td></tr><tr><td rowspan=1 colspan=1>4</td></tr><tr><td rowspan=1 colspan=1>5</td></tr><tr><td rowspan=1 colspan=1>6</td></tr><tr><td rowspan=1 colspan=1>7</td></tr><tr><td rowspan=1 colspan=1>8</td></tr><tr><td rowspan=1 colspan=1>9</td></tr><tr><td rowspan=1 colspan=1>10</td></tr><tr><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>11</td></tr></table>
 
 @@ D.2.3#35 5abac0ef
@@ -174,7 +174,7 @@ threshold satisfied == TRUE))
 @@ D.2.3#37 a895f3a6
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=5 colspan=1>7</td><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>WIR</td></tr><tr><td rowspan=1 colspan=3>该位应报告与特定 DTC 相关联的任何警告指示器的状态。警告输出可以包括指示灯、显示的文本信息等。如果某个 DTC 不存在警告指示器，则该状态应默认为逻辑“0”状态。<br>激活警告指示器的条件应由车辆制造商/实现定义；但如果某个 DTC 的警告指示器处于点亮状态，则 confirmedDTC 也应被置为“1”（下述例外情况除外）。</td></tr><tr><td rowspan=1 colspan=1>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=3>调用 ClearDiagnosticInformation 后复位为逻辑“0”。某些 ECU 可能会在当前操作周期内锁存与特定已确认故障相关联的失效安全策略。如果在调用 ClearDiagnosticInformation 后，由于该锁存的失效安全策略仍在请求警告指示器，则该位不应被清除为逻辑“0”，而应保持为逻辑“1”，直到失效安全策略不再激活为止（例如测试完成并通过）。其他复位条件应由车辆制造商/实现定义。</td></tr><tr><td rowspan=1 colspan=3>位状态定义：<br>“0” = 服务器未请求激活 warningIndicator<br>“1” = 服务器正在请求激活 warningIndicator</td></tr></table>
 
-@@ D.2.3#39 5536520d
+@@ D.2.3#39 3585f37c
 **伪代码操作**
 1 IF (initializationFlag\_WIR == FALSE)   
 2 Set initializationFlag\_WIR = TRUE   
@@ -202,7 +202,7 @@ enable criteria are satisfied)))
 3、4、5、6 相关诊断监控器报告了足够数量、满足 DTC 失败判据的失败测试样本 → testFailed、testFailedThisMonitoringCycle、pendingDTC 和 testFailedSinceLastClear 位从 0 变为 1，表示已检测到故障，但该故障尚未在 2 个操作周期内得到确认   
 7 相关诊断监控器报告了足够数量、满足 DTC 通过判据的通过测试样本 → testFailed 位从 1 变为 0，表示该故障当前未激活
 
-@@ D.2.4#4 e50d553d
+@@ D.2.4#4 b7a900bb
 图 D.9 定义了一个两操作周期的排放相关 OBD DTC 示例。
 <table><tr><td rowspan="9">Y 1 操作周期 0 1 8 0 1 B 0</td><td colspan="2">0</td><td colspan="4">操作周期 1</td><td colspan="2">停止 启动</td><td colspan="4">操作周期 2</td></tr><tr><td rowspan="2"></td><td rowspan="2"></td><td></td><td></td><td></td><td></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td rowspan="2">通过 testResult：无结果 失败</td><td rowspan="2"></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td rowspan="2"></td><td rowspan="2">3</td></tr><tr><td></td><td></td><td>7</td><td>8</td><td></td><td>11</td><td></td><td></td><td>13</td></tr><tr><td rowspan="2">testFailed（位 0）</td><td rowspan="2"></td><td></td><td rowspan="2">4</td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2">9</td><td colspan="2" rowspan="2"></td><td colspan="2" rowspan="2">14</td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td></td><td></td></tr><tr><td rowspan="2">testFailedThis- OperationCycle（位 1）</td><td rowspan="2"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td colspan="2"></td><td></td></tr><tr><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2">5</td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td></td></tr><tr><td rowspan="2">confirmedDTC（位 3）</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2">15</td><td rowspan="2"></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="2">testNotCompleted- SinceLastClear（位 4）</td><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="2">testFailedSince-LastClear（位 5）</td><td></td><td></td><td></td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>1 E 0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="4">testNotCompleted- ThisOperationCycle（位 6）</td><td>80</td><td></td><td>2</td><td></td><td></td><td></td><td></td><td>10</td><td></td><td>12</td><td></td><td></td></tr><tr><td>1 0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2 1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan="2">16</td><td></td></tr><tr><td>發</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="4">TripCounter</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
 
@@ -260,7 +260,7 @@ DTC 类别定义适用于符合 VOBD GTR 的 OBD 系统。类别 A、B1、B2 或
 @@ D.4#1 6929401a
 该参数值规定服务器所报告 DTC 的格式。一个给定的服务器应只支持一种 DTCFormatIdentifier。见表 D.14。
 
-@@ D.4#2 1004a155
+@@ D.4#2 887886ce
 <table><tr><td colspan="1" rowspan="1">字节值</td><td colspan="1" rowspan="1">描述</td><td colspan="1" rowspan="1">Cvt</td><td colspan="1" rowspan="1">助记符</td></tr><tr><td colspan="1" rowspan="1">00₁₆</td><td colspan="1" rowspan="1"><b>SAE_J2012-DA_DTCFormat_00</b><br>该参数值标识服务器所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">J2012-DADTCF00</td></tr><tr><td colspan="1" rowspan="1">01₁₆</td><td colspan="1" rowspan="1"><b>ISO_14229-1_DTCFormat</b><br>该参数值标识服务器所报告的 DTC 格式为本表中由参数 DTCAndStatusRecord 所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">14229-1DTCF</td></tr><tr><td colspan="1" rowspan="1">02₁₆</td><td colspan="1" rowspan="1"><b>SAE_J1939-73_DTCFormat</b><br>该参数值标识服务器所报告的 DTC 格式为 SAE J1939-73 所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">J1939-73DTCF</td></tr><tr><td colspan="1" rowspan="1">03₁₆</td><td colspan="1" rowspan="1"><b>ISO_11992-4_DTCFormat</b><br>该参数值标识服务器所报告的 DTC 格式为 ISO 11992-4 规范所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">11992-4DTCF</td></tr><tr><td colspan="1" rowspan="1">04₁₆</td><td colspan="1" rowspan="1"><b>SAE_J2012-DA_DTCFormat_04</b><br>该参数值标识服务器所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">J2012-DADTCF04</td></tr><tr><td colspan="1" rowspan="1">05₁₆ 至 FF₁₆</td><td colspan="1" rowspan="1"><b>ISO/SAE reserved</b><br>本文件保留该取值，供将来定义。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">ISOSAERESRVD</td></tr></table>
 
 @@ D.5#1 73fe6932
@@ -281,7 +281,7 @@ FunctionalGroupIdentifier 规定一个功能系统组，用于：
 @@ D.5#6 44602fa0
 表 D.15 规定了 FunctionalGroupIdentifier。
 
-@@ D.5#7 98a31aec
+@@ D.5#7 83d84944
 <table><tr><td colspan="1" rowspan="1">字节值</td><td colspan="1" rowspan="1">描述</td><td colspan="1" rowspan="1">Cvt</td><td colspan="1" rowspan="1">助记符</td></tr><tr><td colspan="1" rowspan="1">00₁₆ 至 32₁₆</td><td colspan="1" rowspan="1"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">ISOSAERESRVD</td></tr><tr><td colspan="1" rowspan="1">33₁₆</td><td colspan="1" rowspan="1"><b>Emissions-system group</b><br>该值标识服务器中的排放系统。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">EMSYSGRP</td></tr><tr><td colspan="1" rowspan="1">34₁₆ 至 CF₁₆</td><td colspan="1" rowspan="1"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">ISOSAERESRVD</td></tr><tr><td colspan="1" rowspan="1">D0₁₆</td><td colspan="1" rowspan="1"><b>Safety-system group</b><br>该值标识服务器中的安全系统。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">SAFESYSGRP</td></tr><tr><td colspan="1" rowspan="1">D1₁₆ 至 DF₁₆</td><td colspan="1" rowspan="1"><b>Legislative system group</b><br>本文件保留该取值范围，供将来定义法规要求的组标识符。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">LEGSYSGRP</td></tr><tr><td colspan="1" rowspan="1">E0₁₆ 至 FD₁₆</td><td colspan="1" rowspan="1"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">ISOSAERESRVD</td></tr><tr><td colspan="1" rowspan="1">FE₁₆</td><td colspan="1" rowspan="1"><b>VOBD system</b><br>该值标识 VOBD 系统设备。根据所实现的 VOBD 策略，可以只由网关、专用 VOBD ECU 或实现了 VOBD 功能的任何其他 ECU（例如发动机控制器）作出响应。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">VOBDSYSGRP</td></tr><tr><td colspan="1" rowspan="1">FF₁₆</td><td colspan="1" rowspan="1"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">ISOSAERESRVD</td></tr></table>
 
 @@ D.6#1 9e6803bb
@@ -344,7 +344,7 @@ FunctionalGroupIdentifier 规定一个功能系统组，用于：
 @@ D.8#1 cfeb3611
 **表 D.16 规定了 DTCExtendedDataRecordNumber 参数的取值范围和取值。**
 
-@@ D.8#2 e41b7102
+@@ D.8#2 c41315de
 <table><tr><td rowspan=1 colspan=1>值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该值。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆ 至 8F₁₆</td><td rowspan=1 colspan=1><b>vehicleManufacturerSpecific</b><br>该取值范围请求服务器报告车辆制造商专用的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ 至 9F₁₆</td><td rowspan=1 colspan=1><b>RegulatedEmissionsOBDDTCExtDataRecords</b><br>该取值范围请求服务器报告受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。具体取值在 SAE J1979-DA 中规定。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>A0₁₆ 至 EF₁₆</td><td rowspan=1 colspan=1><b>RegulatedDTCExtDataRecords</b><br>该取值范围请求服务器报告受法规约束的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>F0₁₆ 至 FD₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该取值范围。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>FE₁₆</td><td rowspan=1 colspan=1><b>AllRegulatedEmissionsOBDDTCExtDataRecords</b><br>该值请求服务器报告所有受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>AREGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1><b>AllDTCExtDataRecords</b><br>该值请求服务器报告所有已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ADTCEXTDREC</td></tr></table>
 
 @@ D.2#0 da39a3ee

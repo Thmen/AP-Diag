@@ -33,12 +33,26 @@ from pathlib import Path
 from pypdf import PdfReader
 
 import build_iso_viewer_i18n
+from iso_markdown_clean import (  # text-level cleaning, shared with normalize_iso_markdown.py
+    SENTENCE_STARTERS,
+    SUB16,
+    WORD_RE,
+    _ISO_RUNNING,
+    _ROMAN_PAGE,
+    _WATERMARK,
+    build_glue_map,
+    delatex,
+    fix_glue,
+    hexify,
+    norm,
+    strip_header_footer,
+)
 from iso_viewer_dataset import FORMAT, REPO, Dataset, dump, encode_blocks
 
 DEFAULT_PDF = REPO / "autosar/dm/iso/ISO 14229-1-2020.pdf"
-DEFAULT_MD = REPO / "autosar/dm/markdown/ISO_14229-1-2020/ISO_14229-1-2020.md"
+# The viewer reads the derived file: raw is MinerU's output, revised is raw + normalize + repair.
+DEFAULT_MD = REPO / "autosar/dm/markdown/ISO_14229-1-2020/ISO_14229-1-2020.revised.md"
 
-SUB16 = "\u2081\u2086"  # ₁₆
 
 CLAUSE_RE = re.compile(r"^((?:\d{1,2}|[A-J])(?:\.\d{1,2})*)\s+(.+)$")
 ANNEX_RE = re.compile(r"^Annex\s+([A-J])\s+\((normative|informative)\)\s*(.*)$")
@@ -51,119 +65,21 @@ LATEX_SYMBOLS = {
     r"\rightarrow": "→", r"\to": "→", r"\leftarrow": "←", r"\infty": "∞",
     r"\mu": "µ", r"\%": "%", r"\colon": ":", r"\#": "#", r"\&": "&",
 }
+# Commands whose name stands for one character; the rest are structure and dropped.
 
 
-# --------------------------------------------------------------------------- text cleanup
-
-
-def norm(s: str) -> str:
-    s = s.replace("\\_", "_")
-    s = re.sub(r"\\[a-zA-Z]+", "", s)
-    return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
 def hex_title(s: str) -> str:
     return re.sub(r"\(([0-9A-F]{2,8})16\)", lambda m: f"({m.group(1)}{SUB16})", s)
 
 
-def _delatex_segment(seg: str) -> str:
-    s = seg
-    for k, v in sorted(LATEX_SYMBOLS.items(), key=lambda kv: -len(kv[0])):
-        s = s.replace(k, v)
-    s = s.replace("\\ ", " ").replace("\\,", "").replace("\\;", "")
-    s = re.sub(r"\\[a-zA-Z]+", "", s)
-    s = s.replace("{", "").replace("}", "")
-    compact = re.sub(r"\s+", "", s)
-    m = re.fullmatch(r"\(?([0-9A-FS]{2,8}?)[iLl]?_?(?:16|i6)\)?(:?)", compact) or re.fullmatch(
-        r"\(?([0-9A-FS]{2})\)?(:?)", compact
-    )
-    if m:
-        digits = m.group(1).replace("S", "5")
-        if re.fullmatch(r"[0-9A-F]+", digits) and len(digits) % 2 == 0:
-            body = f"{digits}{SUB16}"
-            if compact.startswith("("):
-                body = f"({body})"
-            return body + m.group(2)
-    m = re.fullmatch(r"\(?([0-9A-F]{2,8}?)_?16(?:to|t0|t\^|\^|–|-|t)([0-9A-F]{2,8}?)_?16\)?", compact)
-    if m:
-        return f"{m.group(1)}{SUB16} to {m.group(2)}{SUB16}"
-    s = re.sub(r"\s+", " ", s).strip()
-    s = re.sub(r"(?<=\b\w) (?=\w\b)", "", s)
-    s = re.sub(r"\b([0-9A-F]{2,8})\s*_\s*(?:16|i6)(?![0-9])", lambda m: f"{m.group(1)}{SUB16}", s)
-    s = re.sub(SUB16 + r"\s*t[o0]\s*~?\s*", f"{SUB16} to ", s)
-    s = re.sub(r"\s*\^\s*([A-Za-z0-9]+)", r"<sup>\1</sup>", s)
-    s = re.sub(r"\s*_\s*([A-Za-z0-9]+)", r"<sub>\1</sub>", s)
-    return s.strip()
 
 
-def delatex(text: str) -> str:
-    return re.sub(r"(?<!\\)\$([^$\n]{1,200}?)(?<!\\)\$", lambda m: _delatex_segment(m.group(1)), text)
 
 
-HEX_PLAIN_RE = re.compile(r"(?<![\w.:/\-])(?<!ISO )(?<!IEC )(?<!ISO°)((?:[0-9A-F]{2}){1,4})16(?![\w])")
 
 
-def hexify(text: str) -> str:
-    text = HEX_PLAIN_RE.sub(lambda m: f"{m.group(1)}{SUB16}", text)
-    return re.sub(r"\b([0-9A-F]{2})16(?=[0-9A-F]{2}" + SUB16 + ")", lambda m: f"{m.group(1)}{SUB16} ", text)
-
-
-WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
-SENTENCE_STARTERS = {
-    "This", "The", "These", "If", "In", "It", "For", "When", "Each", "A", "An", "No", "Only", "Any", "All",
-    "Note", "NOTE", "EXAMPLE", "See", "Refer", "Date", "Signature", "Certificate", "Delivered", "Setting",
-}
-
-
-def build_glue_map(pages: list[str]) -> dict[str, str]:
-    """MinerU drops the space at PDF line breaks ("required tosupport"); rebuild those joins from the PDF text layer."""
-    vocab: set[str] = set()
-    pairs: dict[str, str] = {}
-    for page in pages:
-        lines = [ln.strip() for ln in page.splitlines() if ln.strip()]
-        for ln in lines:
-            vocab.update(WORD_RE.findall(ln))
-        for a_ln, b_ln in zip(lines, lines[1:]):
-            a = WORD_RE.findall(a_ln)
-            b = WORD_RE.findall(b_ln)
-            if not a or not b or not a_ln.endswith(a[-1]) or not b_ln.startswith(b[0]):
-                continue
-            left, right = a[-1], b[0]
-            if right[0].islower():
-                pairs[left + right] = f"{left} {right}"
-            elif right in SENTENCE_STARTERS:
-                pairs[left + right] = f"{left}<br>{right}"
-    return {k: v for k, v in pairs.items() if k not in vocab}
-
-
-def fix_glue(text: str, glue: dict[str, str]) -> str:
-    parts = re.split(r"(<[^>]+>|!\[[^\]]*\]\([^)]*\))", text)
-    for i in range(0, len(parts), 2):
-        parts[i] = WORD_RE.sub(lambda m: glue.get(m.group(0), m.group(0)), parts[i])
-    return "".join(parts)
-
-
-_ISO_RUNNING = re.compile(r"^ISO \d[\w.:\-]*\(E\)$")
-_ROMAN_PAGE = re.compile(r"[ivx]{1,6}")
-_WATERMARK = re.compile(r"^[-`',.\s]{12,}$")
-
-
-def strip_header_footer(page_text: str) -> str:
-    out = []
-    for ln in page_text.splitlines():
-        t = ln.strip()
-        if not t:
-            continue
-        if _ISO_RUNNING.match(t) or "All rights reserved" in t or t.startswith("© ISO"):
-            continue
-        if t.startswith("Copyright International Organization"):
-            continue
-        if re.fullmatch(r"\d{1,3}", t) or _ROMAN_PAGE.fullmatch(t):
-            continue
-        if _WATERMARK.match(t):
-            continue
-        out.append(ln.rstrip())
-    return "\n".join(out)
 
 
 # --------------------------------------------------------------------------- outline
@@ -292,7 +208,12 @@ def align_markdown(nodes: dict[str, Node], order: list[str], md_lines: list[str]
 # --------------------------------------------------------------------------- body transforms
 
 
-def transform_body(md: str, nodes: dict[str, Node], captions: dict[str, dict], glue: dict[str, str]) -> str:
+def transform_body(md: str, nodes: dict[str, Node], captions: dict[str, dict], glue: dict[str, str],
+                   pages: list[str], page: int) -> str:
+    # `$$ … $$` spans several lines, so the LaTeX pass runs on the whole block of text.
+    md = delatex(md)
+    # A table flattened into one line by MinerU has no line breaks left for the per-line pass below.
+    md = fix_glue(md, glue)
     out = []
     for ln in md.split("\n"):
         raw = ln
@@ -302,14 +223,24 @@ def transform_body(md: str, nodes: dict[str, Node], captions: dict[str, dict], g
                 pass
             elif not CAPTION_RE.match(raw):
                 raw = f"**{raw}**"
-        raw = delatex(raw)
-        raw = fix_glue(raw, glue)
         raw = hexify(raw)
+        if "<table" in raw:
+            # Inside HTML a `\_` stays a literal backslash; only the Markdown text needs the escape.
+            raw = raw.replace("\\_", "_")
         cm = CAPTION_RE.match(raw.strip("* "))
         if cm:
             key = f"{cm.group(1).lower()}:{cm.group(2)}"
             anchor = anchor_id(key)
             text = re.sub(r"\\([\\`*_{}[\]()#+\-.!|<>~])", r"\1", raw.strip("* "))
+            # MinerU escapes the markup of a title's hex value (`&lt;sub&gt;16`); fold it back to `₁₆`.
+            text = html.unescape(text)
+            text = re.sub(r"<sub>\s*1\s*6\s*</sub>", SUB16, text)
+            # `statusOfDT C = 26₁₆`: a word split by a stray maths group, with the spaces lost.
+            text = re.sub(r"(?<=[A-Za-z])C(?=\s*=)", " C ", text)
+            text = re.sub(r"\s*=\s*", " = ", text)
+            text = re.sub(r"\s+", " ", text).strip()
+            # The word split above leaves `statusOfDT C`; the PDF prints `statusOfDTC`.
+            text = re.sub(r"\b(statusOfDT) C\b", r"\1C", text)
             raw = f'<p class="caption" id="{anchor}">{html.escape(text, quote=False)}</p>'
         else:
             raw = link_xrefs(raw, nodes, captions)
@@ -317,9 +248,397 @@ def transform_body(md: str, nodes: dict[str, Node], captions: dict[str, dict], g
     return "\n".join(out)
 
 
+def add_continuation_notes(nodes: dict[str, Node], order: list[str], pages: list[str]) -> int:
+    """Mark a table that runs over a page break with the PDF's own `Table N (continued)` line.
+
+    MinerU drops that line, so a table that continues on the next page looks like a new, unrelated
+    table. The note is appended to the block the continuation starts in, which keeps the block count
+    (and therefore the translation keys) unchanged.
+    """
+    added = 0
+    cont = re.compile(r"^(Table|Figure)\s+([\w.]+)\s+\((?:continued|cont\.)\)\s*$")
+    for i, page_text in enumerate(pages, 1):
+        marks = [cont.match(ln.strip()) for ln in page_text.splitlines()]
+        marks = [m for m in marks if m]
+        if not marks:
+            continue
+        for m in marks:
+            label = f"{m.group(1)} {m.group(2)} (continued)"
+            # Find the block that starts on this page and belongs to the same table.
+            owner = None
+            for nid in order:
+                n = nodes[nid]
+                if n.page > i:
+                    break
+                for k, block in enumerate(re.split(r"\n\s*\n", n.md)):
+                    pm = re.fullmatch(r'<div class="pg" data-page="(\d+)"></div>', block.strip())
+                    if pm and int(pm.group(1)) == i:
+                        owner = (nid, k)
+                        break
+                if owner:
+                    break
+            if not owner:
+                continue
+            nid, k = owner
+            blocks = re.split(r"\n\s*\n", nodes[nid].md)
+            if k >= len(blocks):
+                continue
+            # The note goes into the same block (single newline, no blank line), so the number of
+            # blocks — and therefore every translation key below it — stays exactly as it was.
+            if "(continued)" in blocks[k]:
+                continue
+            blocks[k] = f"**{label}**\n{blocks[k]}"
+            nodes[nid].md = "\n\n".join(blocks)
+            added += 1
+    return added
+
+
 def _block_norm(block: str) -> str:
     text = re.sub(r"<[^>]+>|!\[[^\]]*\]\([^)]*\)", " ", block).replace(SUB16, "16")
     return norm(html.unescape(text))
+
+
+TRUNC_TAIL = re.compile(
+    r"(?:\b(?:of|the|a|an|to|in|is|are|be|and|or|for|with|by|that|which|this|see|as|at|from|on|shall|can|may"
+    r"|not|was|were|has|have|if|when|then|than|all|any|its|their|it|per|into|only|also|each|such|upon))"
+    r"[.,;:]?$",
+    re.I,
+)
+ROW_RE = re.compile(r"<tr>[\s\S]*?</tr>")
+CELL_RE = re.compile(r"<td([^>]*)>([\s\S]*?)</td>")
+
+
+def _norm_with_index(raw: str) -> tuple[str, list[int]]:
+    """Lower-case alphanumeric form of `raw` plus, for each character, its index in `raw`."""
+    out: list[str] = []
+    idx: list[int] = []
+    for i, ch in enumerate(raw):
+        n = ch.lower()
+        if "a" <= n <= "z" or "0" <= n <= "9":
+            out.append(n)
+            idx.append(i)
+    return "".join(out), idx
+
+
+def merge_split_cells(md: str) -> tuple[str, int]:
+    """Join a table cell the converter carried over into the next row.
+
+    MinerU restarts the row when a wrapped cell crosses a line, so `… corresponding to a` ends one row
+    and `specific "Seed" value.` starts the next. When a cell ends mid-sentence and the following row's
+    first cell is a lower-case continuation, the two cells are joined and the emptied row is dropped.
+    """
+    merged = 0
+    rows = re.findall(r"<tr>[\s\S]*?</tr>", md)
+    for prev, nxt in zip(rows, rows[1:]):
+        last = re.findall(r"<td[^>]*>([\s\S]*?)</td>", prev)
+        first = re.findall(r"<td[^>]*>([\s\S]*?)</td>", nxt)
+        if not last or not first:
+            continue
+        a = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", last[-1])).strip()
+        b = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", first[0])).strip()
+        if not TRUNC_TAIL.search(a) or not b or not b[0].islower():
+            continue
+        merged += 1
+        joined = prev.replace(last[-1], f"{last[-1].rstrip()} {first[0].lstrip()}".strip(), 1)
+        remainder = nxt.replace(first[0], "", 1)
+        if not re.search(r"<td[^>]*>[^<]*[A-Za-z0-9]", remainder):
+            remainder = ""  # the row carried nothing but the continuation
+        md = md.replace(prev + nxt, joined + remainder, 1)
+    return md, merged
+
+
+def drop_empty_rows(md: str) -> tuple[str, int]:
+    """Remove table rows left with no text at all after a cell was rejoined with its row below."""
+    dropped = 0
+
+    def fix_table(m: re.Match) -> str:
+        nonlocal dropped
+        table = m.group(0)
+        for row in re.findall(r"<tr>[\s\S]*?</tr>", table):
+            cells = re.findall(r"<td[^>]*>([\s\S]*?)</td>", row)
+            if cells and not any(re.sub(r"<[^>]+>|\s|&nbsp;", "", c) for c in cells):
+                table = table.replace(row, "", 1)
+                dropped += 1
+        return table
+
+    return re.sub(r"<table>[\s\S]*?</table>", fix_table, md), dropped
+
+
+def merge_split_cells(md: str) -> tuple[str, int]:
+    """Rejoin table rows the converter restarted in the middle of a wrapped paragraph.
+
+    MinerU ends the row after the first line of a wrapped cell and puts the rest at the start of the
+    next row, so one paragraph is split across cells. Two shapes occur in this document:
+
+    * the next row holds only that continuation (the sentence is simply cut in two), and
+    * the next row holds a continuation *and* another cell that continues the same paragraph.
+
+    Both are verified against the PDF: the halves are one cell there. The join is refused when the
+    continuation does not start lower-case, which is what separates it from a genuine new sub-row.
+    """
+    merged = 0
+
+    def fix_table(m: re.Match) -> str:
+        nonlocal merged
+        table = m.group(0)
+        changed = True
+        while changed:
+            changed = False
+            rows = ROW_RE.findall(table)
+            for i in range(len(rows) - 1):
+                a_cells = CELL_RE.findall(rows[i])
+                b_cells = CELL_RE.findall(rows[i + 1])
+                if not a_cells or not b_cells:
+                    continue
+                a_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", a_cells[-1][1])).strip()
+                b_texts = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c[1])).strip() for c in b_cells]
+                head = b_texts[0] if b_texts else ""
+                # A row with a single cell continues the *description* column of a rowspan row above
+                # it; it does not need to start lower-case and it does not start mid-sentence.
+                if len(b_cells) == 1 and re.search(r'rowspan="?[2-9]', rows[i]):
+                    # The continuation belongs to the spanned cell that has no explicit rowspan —
+                    # the description column, not the trailing mnemonic.
+                    spans = [int(x or 1) for x in re.findall(r'rowspan="?(\d+)', rows[i])]
+                    target = None
+                    for idx_cell, (attrs, _c) in enumerate(a_cells):
+                        if "rowspan" not in attrs:
+                            target = idx_cell
+                    if target is None:
+                        continue
+                    joined = rows[i].replace(
+                        a_cells[target][1],
+                        f"{a_cells[target][1].rstrip()} {b_cells[0][1].lstrip()}", 1)
+                    # After the join this row holds the complete description, so no cell in it may
+                    # still span the rows below (that is what shifted the columns).
+                    joined = re.sub(r'\s*rowspan="?\d+"?', "", joined)
+                    table = table.replace(rows[i] + rows[i + 1], joined, 1)
+                    merged += 1
+                    changed = True
+                    break
+                if not TRUNC_TAIL.search(a_text) or not head or not head[0].islower():
+                    continue
+                # Only a single-cell row is a plain continuation; leaving it in place is better than
+                # inventing a cell layout the PDF does not have.
+                if len(b_cells) != 1:
+                    continue
+                joined = rows[i].replace(
+                    a_cells[-1][1], f"{a_cells[-1][1].rstrip()} {b_cells[0][1].lstrip()}", 1)
+                table = table.replace(rows[i] + rows[i + 1], joined, 1)
+                merged += 1
+                changed = True
+                break
+        return table
+
+    return re.sub(r"<table>[\s\S]*?</table>", fix_table, md), merged
+
+
+def drop_empty_rows(md: str) -> tuple[str, int]:
+    """Remove table rows left with no text at all after a cell was rejoined with its row below."""
+    dropped = 0
+
+    def fix_table(m: re.Match) -> str:
+        nonlocal dropped
+        table = m.group(0)
+        for row in ROW_RE.findall(table):
+            cells = CELL_RE.findall(row)
+            if cells and not any(re.sub(r"<[^>]+>|\s|&nbsp;", "", c[1]) for c in cells):
+                table = table.replace(row, "", 1)
+                dropped += 1
+        return table
+
+    return re.sub(r"<table>[\s\S]*?</table>", fix_table, md), dropped
+
+
+def read_bold_text(pdf, pages: list[str]) -> list[set[str]]:
+    """Bold phrase per page, read from the font of each text run in the PDF text layer.
+
+    A cell's parameter name is set in a bold face (`Cambria-Bold`) and its prose in a regular one
+    (`Cambria`). MinerU drops that distinction, so it is recovered here. A phrase is a run of
+    consecutive bold fragments; whitespace and case are folded by `norm`.
+    """
+    reader = pdf if hasattr(pdf, "pages") else PdfReader(str(pdf))
+    out: list[set[str]] = []
+    for page in reader.pages:
+        runs: list[tuple[str, bool]] = []
+
+        def visit(text, cm, tm, font_dict, font_size, _runs=runs):
+            base = str((font_dict or {}).get("/BaseFont") or "").lower()
+            _runs.append((text, "bold" in base))
+
+        page.extract_text(visitor_text=visit)
+        phrases: set[str] = set()
+        buf: list[str] = []
+        for text, bold in runs + [("", False)]:
+            keeps_going = bold and text.strip()
+            if keeps_going:
+                buf.append(text.strip())
+                continue
+            if buf:
+                phrase = norm(" ".join(buf))
+                if 4 <= len(phrase) <= 160:
+                    phrases.add(phrase)
+                    # A bold run often continues into the next column of the same table row
+                    # (`requestOutOfRange` + `ROOR`); each word prefix is a usable phrase too.
+                    for cut in range(4, len(phrase) + 1):
+                        phrases.add(phrase[:cut])
+                buf = []
+        out.append(phrases)
+    return out
+
+
+def bold_title_lines(md: str, bold: list[set[str]], page: int) -> tuple[str, int]:
+    """Split `**name** prose` out of a table cell whose parameter name ran into its description.
+
+    A cell qualifies only when the whole leading phrase is printed bold in the PDF — the parameter
+    name — and prose follows it directly. A cell that merely *starts* with a bold word (`Server`,
+    `Address-ing` in a header row) is left alone.
+    """
+    fixed = 0
+    candidates: set[str] = set()
+    # A node can span several pages (an annex table often runs over four); take them all.
+    for p in range(max(1, page - 1), min(len(bold), page + 4) + 1):
+        candidates |= bold[p - 1]
+
+    def move_trailing_title(cell_match: re.Match, next_match: re.Match) -> tuple[str, str] | None:
+        """`… value. securityAccessDataRecord` + `This parameter record …` → title belongs to the next cell."""
+        tail_cell, head_cell = cell_match.group(2), next_match.group(2)
+        if "<b>" in tail_cell or "<b>" in head_cell:
+            return None
+        tail_text = html.unescape(re.sub(r"<[^>]+>", " ", tail_cell)).strip()
+        head_text = html.unescape(re.sub(r"<[^>]+>", " ", head_cell)).strip()
+        if not re.match(r"(?:The|This|A|An|It|In|For|When|If|Used|Indicates|Contains|Values?|Defined|Requests?|Identifies|Refer|See)\b", head_text):
+            return None
+        words = tail_text.split()
+        for cut in range(min(9, len(words) - 1), 0, -1):
+            phrase = " ".join(words[-cut:]).strip()
+            if norm(phrase) not in candidates:
+                continue
+            kept = " ".join(words[:-cut]).strip()
+            return (kept, phrase, head_text) if kept else None
+        return None
+
+    # Order matters: move a misplaced title first, then bold the titles of the reordered cells.
+    cells = list(re.finditer(r"<td([^>]*)>([\s\S]*?)</td>", md))
+    for prev, nxt in zip(cells, cells[1:]):
+        moved = move_trailing_title(prev, nxt)
+        if not moved:
+            continue
+        kept, phrase, head_text = moved
+        md = md.replace(prev.group(0), f"<td{prev.group(1)}>{html.escape(kept)}</td>", 1)
+        md = md.replace(nxt.group(0), f"<td{nxt.group(1)}>{html.escape(phrase)} {html.escape(head_text)}</td>", 1)
+        fixed += 1
+        cells = list(re.finditer(r"<td([^>]*)>([\s\S]*?)</td>", md))
+
+    def fix_cell(m: re.Match) -> str:
+        nonlocal fixed
+        attrs, inner = m.group(1), m.group(2)
+        if "<b>" in inner or "<br" in inner:
+            return m.group(0)
+        text = html.unescape(re.sub(r"<[^>]+>", " ", inner))
+        # Shape 1: the bold name ran straight into the sentence (`requestOutOfRangeThis NRC …`),
+        # so there is no space to split on — match a known bold phrase as a prefix instead.
+        for phrase in sorted(candidates, key=len, reverse=True):
+            if len(phrase) < 8 or not re.match(r"[A-Za-z]", text):
+                continue
+            flat = norm(text)
+            if not flat.startswith(phrase):
+                continue
+            # Recover the original spelling and the character position where the phrase ends.
+            consumed = 0
+            pos = 0
+            for pos, ch in enumerate(text):
+                if ch.isalnum():
+                    consumed += 1
+                if consumed >= len(phrase):
+                    break
+            raw_head = text[: pos + 1]
+            rest = text[pos + 1 :].strip()
+            if not rest or not re.match(r"(?:The|This|A|An|It|In)\b", rest):
+                continue
+            fixed += 1
+            return f"<td{attrs}><b>{html.escape(raw_head.strip())}</b><br>{html.escape(rest)}</td>"
+        words = text.split()
+        # Try the longest bold phrase first: the PDF marks exactly the parameter name.
+        for cut in range(min(9, len(words) - 1), 0, -1):
+            candidate = " ".join(words[:cut]).strip()
+            # A title does not open on `)` or close on punctuation; the bold run sometimes carries
+            # the neighbouring bracket or comma along.
+            lead_off = ""
+            while candidate and candidate[0] in ").,;:":
+                lead_off += candidate[0]
+                candidate = candidate[1:].lstrip()
+            trailing = ""
+            while candidate and candidate[-1] in ",.;:":
+                trailing = candidate[-1] + trailing
+                candidate = candidate[:-1].rstrip()
+            key = norm(candidate)
+            if len(key) < 6 or key not in candidates:
+                continue
+            # The parameter names this rule restores are identifiers (`memorySize`,
+            # `addressAndLengthFormatIdentifier`) set in bold *followed by prose in the same cell*.
+            # Ordinary header words (`message`, `address`) and bullet items (`- DoIP entity …`) are not.
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_ ()/#,.\-]{1,48}", candidate):
+                continue
+            if not re.search(r"[a-z][A-Z]|_", candidate):
+                continue
+            if candidate.startswith("-"):
+                continue
+            rest = " ".join(words[cut:]).strip()
+            # Prose must follow: a sentence, not another table value.
+            if not re.match(r"(?:The|This|A|An|It|In|For|When|If|Used|Indicates|Contains|Values?|Defined|Requests?|Identifies|Refer|See)\b", rest):
+                continue
+            fixed += 1
+            body = f"{lead_off} {trailing} {rest}".replace("  ", " ").strip()
+            return f"<td{attrs}><b>{html.escape(candidate)}</b><br>{html.escape(body)}</td>"
+        return m.group(0)
+
+    return re.sub(r"<td([^>]*)>([\s\S]*?)</td>", fix_cell, md), fixed
+
+
+def repair_table_cells(md: str, pages: list[str], page: int) -> tuple[str, int]:
+    """Restore table cells the converter cut at a line break.
+
+    MinerU sometimes keeps the first line of a wrapped cell and drops the rest. When a cell ends
+    mid-sentence, the PDF text right after that fragment holds the rest of the sentence, so it is put
+    back inside the cell. The search folds punctuation and hex spellings, so a curly quote or a
+    `27₁₆` in the PDF still matches the cell.
+    """
+    fixed = 0
+    window = []
+    for p in range(max(1, page), min(len(pages), page + 2) + 1):
+        page_norm, page_idx = _norm_with_index(re.sub(r"\s+", " ", pages[p - 1]))
+        window.append((p, page_norm, page_idx))
+
+    def fix_cell(m: re.Match) -> str:
+        nonlocal fixed
+        attrs, inner = m.group(1), m.group(2)
+        text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner))).strip()
+        if len(text) < 30 or not TRUNC_TAIL.search(text):
+            return m.group(0)
+        head_norm, _ = _norm_with_index(text)
+        tail = head_norm[-40:]
+        if len(tail) < 30:
+            return m.group(0)
+        for _p, page_norm, page_idx in window:
+            at = page_norm.find(tail)
+            if at < 0:
+                continue
+            # Position in the original page text just after the matched fragment.
+            after = page_idx[at + len(tail) - 1] + 1
+            raw_rest = re.sub(r"\s+", " ", pages[_p - 1])[after : after + 240]
+            stop = re.search(r"[.;](?:\s|$)", raw_rest)
+            extra = (raw_rest[: stop.start() + 1] if stop else "").strip()
+            extra = re.sub(r"^[\s.,;:]+", "", extra)
+            if not extra or len(extra) > 200:
+                continue
+            if _norm_with_index(extra)[0] in _norm_with_index(re.sub(r"\s+", " ", md))[0]:
+                return m.group(0)  # the continuation is already rendered somewhere in this block
+            fixed += 1
+            glue = "" if re.match(r"^[.,;:)\]]", extra) or inner.rstrip().endswith((" ", "(", "[", "/")) else " "
+            return f"<td{attrs}>{inner.rstrip()}{glue}{html.escape(extra)}</td>"
+        return m.group(0)
+
+    return re.sub(r"<td([^>]*)>([\s\S]*?)</td>", fix_cell, md), fixed
 
 
 def add_page_markers(md: str, first: int, last: int, page_norm: list[str]) -> tuple[str, int]:
@@ -791,7 +1110,7 @@ DOCUMENTS: dict[str, dict] = {
         "short": "ISO 13400-2:2019",
         "subtitle": "DoIP · 传输协议与网络层",
         "pdf": REPO / "autosar/dm/iso/ISO 13400-2-2019.pdf",
-        "md": REPO / "autosar/dm/markdown/ISO_13400-2-2019/ISO_13400-2-2019.md",
+        "md": REPO / "autosar/dm/markdown/ISO_13400-2-2019/ISO_13400-2-2019.revised.md",
         "profile": "generic",
     },
 }
@@ -835,6 +1154,7 @@ def main(argv=None) -> int:
 
     pages = [strip_header_footer(p.extract_text() or "") for p in reader.pages]
     pages_fixed = correct_pages(nodes, captions, pages)
+    bold = read_bold_text(reader, pages)
 
     md_lines = md_path.read_text(encoding="utf-8").splitlines()
     aligned = align_markdown(nodes, order, md_lines)
@@ -849,17 +1169,29 @@ def main(argv=None) -> int:
     terms = extract_terms(nodes)
 
     page_norm = [norm(p) for p in pages]
-    blocks_total = blocks_located = 0
+    blocks_total = blocks_located = cells_repaired = bold_titles = 0
     for idx, nid in enumerate(order):
         n = nodes[nid]
         if not n.md:
             continue
-        n.md = transform_body(n.md, nodes, captions, glue)
+        n.md = transform_body(n.md, nodes, captions, glue, pages, n.page)
         last = nodes[order[idx + 1]].page if idx + 1 < len(order) else len(pages)
+        n.md, repaired = repair_table_cells(n.md, pages, n.page)
+        cells_repaired += repaired
+        n.md, rejoined = merge_split_cells(n.md)
+        cells_repaired += rejoined
+        n.md, dropped = drop_empty_rows(n.md)
+        cells_repaired += dropped
+        # The bold parameter-name cells are a UDS-spec convention (data-parameter definition tables);
+        # the DoIP document sets nothing that way, so the rule is only applied to the UDS profile.
+        if doc["profile"] == "uds":
+            n.md, titled = bold_title_lines(n.md, bold, n.page)
+            bold_titles += titled
         n.md, located = add_page_markers(n.md, n.page, max(n.page, last), page_norm)
         blocks_located += located
         blocks_total += sum(1 for b in re.split(r"\n\s*\n", n.md) if b.strip() and not b.startswith('<div class="pg"'))
 
+    cont_notes = add_continuation_notes(nodes, order, pages)
     harvest_body_captions(nodes, order, captions)
     for key, cap in captions.items():
         anchor = anchor_id(key)
@@ -897,6 +1229,9 @@ def main(argv=None) -> int:
                 "glueFixes": len(glue),
                 "blocks": blocks_total,
                 "blocksLocated": blocks_located,
+                "cellsRepaired": cells_repaired,
+                "boldTitles": bold_titles,
+                "continuationNotes": cont_notes,
             },
         },
         "chapters": [],
