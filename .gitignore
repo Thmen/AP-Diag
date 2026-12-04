@@ -2,6 +2,8 @@
 .work_*/
 .convert_*/
 .tmp-*/
+.tmp_*/
+.tmp_audit/
 *.log
 *.bak
 # MinerU batch convert intermediates under markdown OutDir
