@@ -30,7 +30,7 @@
         {
           "key": "7.1#1",
           "en": "Application layer services are usually referred to as diagnostic services. The application layer services are used in client-server based systems to perform functions such as test, inspection, monitoring or diagnosis of on-board vehicle servers. The client, usually referred to as external test equipment, uses the application layer services to request diagnostic functions to be performed in one or more servers. The server, usually a function that is part of an ECU, uses the application layer services to send response data, provided by the requested diagnostic service, back to the client. The client is usually an off-board tester, but can in some systems also be an on-board tester. The usage of application layer services is independent from the client being an off-board or on-board tester. It is possible to have more than one client in the same vehicle system.",
-          "zh": "应用层服务通常称为诊断服务。应用层服务用于基于客户端–服务器的系统中，对车载服务器执行测试、检查、监测或诊断等功能。客户端（通常称为外部测试设备）使用应用层服务，请求在一个或多个服务器中执行诊断功能。服务器（通常是 ECU 中的一项功能）使用应用层服务，将所请求诊断服务提供的响应数据发回客户端。客户端通常是非车载测试设备，但在某些系统中也可以是车载测试设备。应用层服务的使用与客户端是非车载还是车载测试设备无关。同一车辆系统中可以存在多个客户端。",
+          "zh": "应用层服务通常称为诊断服务。应用层服务用于基于客户端–服务端的系统中，对车载服务端执行测试、检查、监测或诊断等功能。客户端（通常称为外部测试设备）使用应用层服务，请求在一个或多个服务端中执行诊断功能。服务端（通常是 ECU 中的一项功能）使用应用层服务，将所请求诊断服务提供的响应数据发回客户端。客户端通常是非车载诊断仪，但在某些系统中也可以是车载诊断仪。应用层服务的使用与客户端是非车载还是车载诊断仪无关。同一车辆系统中可以存在多个客户端。",
           "state": "t",
           "hash": "99ff296f",
           "file": "07.md"
@@ -46,7 +46,7 @@
         {
           "key": "7.1#3",
           "en": "— a service request primitive, used by the client function in the diagnostic tester application, to pass data about a requested diagnostic service to the diagnostics application layer;",
-          "zh": "— 服务请求原语：由诊断测试设备应用中的客户端功能使用，将所请求诊断服务的相关数据传给诊断应用层；",
+          "zh": "— 服务请求原语：由诊断仪应用中的客户端功能使用，将所请求诊断服务的相关数据传给诊断应用层；",
           "state": "t",
           "hash": "561bb918",
           "file": "07.md"
@@ -55,7 +55,7 @@
         {
           "key": "7.1#5",
           "en": "a service request-confirmation primitive, used by the client function in the diagnostic tester application, to indicate that the data passed in the service request primitive is successfully sent on the vehicle communication bus the diagnostic tester is connected to;",
-          "zh": "服务请求确认原语：由诊断测试设备应用中的客户端功能使用，用于指示服务请求原语所传数据已成功发送到诊断测试设备所连接的车辆通信总线上；",
+          "zh": "服务请求确认原语：由诊断仪应用中的客户端功能使用，用于指示服务请求原语所传数据已成功发送到诊断仪所连接的车辆通信总线上；",
           "state": "t",
           "hash": "c16567df",
           "file": "07.md"
@@ -63,7 +63,7 @@
         {
           "key": "7.1#6",
           "en": "— a service indication primitive, used by the diagnostics application layer, to pass data to the server function of the ECU diagnostic application;",
-          "zh": "— 服务指示原语：由诊断应用层使用，将数据传给 ECU 诊断应用中的服务器功能；",
+          "zh": "— 服务指示原语：由诊断应用层使用，将数据传给 ECU 诊断应用中的服务端功能；",
           "state": "t",
           "hash": "665116fc",
           "file": "07.md"
@@ -71,7 +71,7 @@
         {
           "key": "7.1#7",
           "en": "— a service response primitive, used by the server function in the ECU diagnostic application, to pass response data provided by the requested diagnostic service to the diagnostics application layer;",
-          "zh": "— 服务响应原语：由 ECU 诊断应用中的服务器功能使用，将所请求诊断服务提供的响应数据传给诊断应用层；",
+          "zh": "— 服务响应原语：由 ECU 诊断应用中的服务端功能使用，将所请求诊断服务提供的响应数据传给诊断应用层；",
           "state": "t",
           "hash": "2440d3b8",
           "file": "07.md"
@@ -79,7 +79,7 @@
         {
           "key": "7.1#8",
           "en": "a service response-confirmation primitive, used by the server function in the ECU diagnostic application, to indicate that the data passed in the service response primitive is successfully sent on the vehicle communication bus the ECU received the diagnostic request on;",
-          "zh": "服务响应确认原语：由 ECU 诊断应用中的服务器功能使用，用于指示服务响应原语所传数据已成功发送到 ECU 接收该诊断请求的车辆通信总线上；",
+          "zh": "服务响应确认原语：由 ECU 诊断应用中的服务端功能使用，用于指示服务响应原语所传数据已成功发送到 ECU 接收该诊断请求的车辆通信总线上；",
           "state": "t",
           "hash": "f9e77970",
           "file": "07.md"
@@ -87,7 +87,7 @@
         {
           "key": "7.1#9",
           "en": "— a service confirmation primitive, used by the diagnostics application layer to pass data to the client function in the diagnostic tester application.",
-          "zh": "— 服务确认原语：由诊断应用层使用，将数据传给诊断测试设备应用中的客户端功能。",
+          "zh": "— 服务确认原语：由诊断应用层使用，将数据传给诊断仪应用中的客户端功能。",
           "state": "t",
           "hash": "2432f908",
           "file": "07.md"
@@ -119,7 +119,7 @@
         {
           "key": "7.1#14",
           "en": "For a given service, the request-confirmation primitive and the response-confirmation primitive always have the same service data unit. The purpose of these service primitives is to indicate the completion of an earlier request or response service primitive invocation. The service descriptions in this document will not make use of those service primitives, but the data link specific implementation documents might use those to define, for example service execution reference points (e.g. the ECUReset service would invoke the reset when the response is completely transmitted to the client which is indicated in the server via the service response-confirm primitive).",
-          "zh": "对于给定服务，请求确认原语与响应确认原语始终具有相同的服务数据单元。这两个服务原语的用途是指示先前一次请求或响应服务原语调用已经完成。本文件的服务描述不使用这两个服务原语，但数据链路相关的实施文件可以使用它们来定义诸如服务执行参考点之类的内容（例如，ECUReset 服务在响应完全发送给客户端后才执行复位，而服务器通过服务响应确认原语获知这一点）。",
+          "zh": "对于给定服务，请求确认原语与响应确认原语始终具有相同的服务数据单元。这两个服务原语的用途是指示先前一次请求或响应服务原语调用已经完成。本文件的服务描述不使用这两个服务原语，但数据链路相关的实施文件可以使用它们来定义诸如服务执行参考点之类的内容（例如，ECUReset 服务在响应完全发送给客户端后才执行复位，而服务端通过服务响应确认原语获知这一点）。",
           "state": "t",
           "hash": "d2b08b88",
           "file": "07.md"
@@ -149,7 +149,7 @@
         {
           "key": "7.2#2",
           "en": "If the vehicle system is configured so that the client can address all servers by using the A\\_SA and A\\_TA address parameters, the default format of application layer services shall be used. This implies A\\_Mtype = diagnostics.",
-          "zh": "如果车辆系统的配置使客户端能够使用 A\\_SA 和 A\\_TA 地址参数寻址所有服务器，则应使用应用层服务的默认格式。这意味着 A\\_Mtype = diagnostics。",
+          "zh": "如果车辆系统的配置使客户端能够使用 A\\_SA 和 A\\_TA 地址参数寻址所有服务端，则应使用应用层服务的默认格式。这意味着 A\\_Mtype = diagnostics。",
           "state": "t",
           "hash": "57b6f552",
           "file": "07.md"
@@ -157,7 +157,7 @@
         {
           "key": "7.2#3",
           "en": "If the vehicle system is configured so that the client needs address information in addition to the A\\_SA and A\\_TA address parameters allowing to address certain servers, the remote format of application layers services shall be used. This implies A\\_Mtype = remote diagnostics.",
-          "zh": "如果车辆系统的配置使客户端在 A\\_SA 和 A\\_TA 地址参数之外，还需要其他地址信息才能寻址某些服务器，则应使用应用层服务的远程格式。这意味着 A\\_Mtype = remote diagnostics。",
+          "zh": "如果车辆系统的配置使客户端在 A\\_SA 和 A\\_TA 地址参数之外，还需要其他地址信息才能寻址某些服务端，则应使用应用层服务的远程格式。这意味着 A\\_Mtype = remote diagnostics。",
           "state": "t",
           "hash": "2db7eee2",
           "file": "07.md"
@@ -165,7 +165,7 @@
         {
           "key": "7.2#4",
           "en": "If the vehicle system is configured so that the client can address the server which treats secure data by using the A\\_SA and A\\_TA address parameters, the secure format of application layer services shall be used. This implies A\\_Mtype = secure diagnostics.",
-          "zh": "如果车辆系统的配置使客户端能够使用 A\\_SA 和 A\\_TA 地址参数寻址处理安全数据的服务器，则应使用应用层服务的安全格式。这意味着 A\\_Mtype = secure diagnostics。",
+          "zh": "如果车辆系统的配置使客户端能够使用 A\\_SA 和 A\\_TA 地址参数寻址处理安全数据的服务端，则应使用应用层服务的安全格式。这意味着 A\\_Mtype = secure diagnostics。",
           "state": "t",
           "hash": "49691a51",
           "file": "07.md"
@@ -173,7 +173,7 @@
         {
           "key": "7.2#5",
           "en": "If the vehicle system is configured so that the client needs address information in addition to the A\\_SA and A\\_TA address parameters allowing to address the server which treats secure data, the secure remote format of application layers services shall be used. This implies A\\_Mtype = secure remote diagnostics.",
-          "zh": "如果车辆系统的配置使客户端在 A\\_SA 和 A\\_TA 地址参数之外，还需要其他地址信息才能寻址处理安全数据的服务器，则应使用应用层服务的安全远程格式。这意味着 A\\_Mtype = secure remote diagnostics。",
+          "zh": "如果车辆系统的配置使客户端在 A\\_SA 和 A\\_TA 地址参数之外，还需要其他地址信息才能寻址处理安全数据的服务端，则应使用应用层服务的安全远程格式。这意味着 A\\_Mtype = secure remote diagnostics。",
           "state": "t",
           "hash": "13cba4cc",
           "file": "07.md"
@@ -335,7 +335,7 @@
         {
           "key": "7.3.2#3",
           "en": "The request primitive is used by the client function in the diagnostic tester application, to initiate the service and pass data about the requested diagnostic service to the application layer.",
-          "zh": "请求原语由诊断测试设备应用中的客户端功能使用，用于发起服务，并将所请求诊断服务的相关数据传给应用层。",
+          "zh": "请求原语由诊断仪应用中的客户端功能使用，用于发起服务，并将所请求诊断服务的相关数据传给应用层。",
           "state": "t",
           "hash": "45f4f0ea",
           "file": "07.md"
@@ -371,7 +371,7 @@
         {
           "key": "7.3.2#5",
           "en": "The indication primitive is used by the application layer, to indicate an internal event which is significant to the ECU diagnostic application and pass data about the requested diagnostic service to the server function of the ECU diagnostic application.",
-          "zh": "指示原语由应用层使用，用于指示对 ECU 诊断应用有意义的内部事件，并将所请求诊断服务的相关数据传给 ECU 诊断应用中的服务器功能。",
+          "zh": "指示原语由应用层使用，用于指示对 ECU 诊断应用有意义的内部事件，并将所请求诊断服务的相关数据传给 ECU 诊断应用中的服务端功能。",
           "state": "t",
           "hash": "3a7e6402",
           "file": "07.md"
@@ -379,7 +379,7 @@
         {
           "key": "7.3.2#6",
           "en": "The request and indication primitive of a specific application layer service always have the same parameters and parameter values. This means that the values of individual parameters shall not be changed by the communicating peer protocol entities of the application layer when the data is transmitted from the client to the server. The same values that are passed by the client function in the client application to the application layer in the service request call shall be received by the server function of the diagnostic application from the service indication of the peer application layer.",
-          "zh": "特定应用层服务的请求原语与指示原语始终具有相同的参数和参数值。这意味着数据从客户端传送到服务器时，应用层中进行通信的对等协议实体不应改变各个参数的值。客户端应用中的客户端功能在服务请求调用中传给应用层的值，应与诊断应用中的服务器功能从对等应用层的服务指示中收到的值相同。",
+          "zh": "特定应用层服务的请求原语与指示原语始终具有相同的参数和参数值。这意味着数据从客户端传送到服务端时，应用层中进行通信的对等协议实体不应改变各个参数的值。客户端应用中的客户端功能在服务请求调用中传给应用层的值，应与诊断应用中的服务端功能从对等应用层的服务指示中收到的值相同。",
           "state": "t",
           "hash": "ceef6db2",
           "file": "07.md"
@@ -437,7 +437,7 @@
         {
           "key": "7.3.3#3",
           "en": "The response primitive is used by the server function in the ECU diagnostic application, to initiate the service and pass response data provided by the requested diagnostic service to the application layer.",
-          "zh": "响应原语由 ECU 诊断应用中的服务器功能使用，用于发起服务，并将所请求诊断服务提供的响应数据传给应用层。",
+          "zh": "响应原语由 ECU 诊断应用中的服务端功能使用，用于发起服务，并将所请求诊断服务提供的响应数据传给应用层。",
           "state": "t",
           "hash": "7286e3bf",
           "file": "07.md"
@@ -473,7 +473,7 @@
         {
           "key": "7.3.3#5",
           "en": "The confirm primitive is used by the application layer to indicate an internal event which is significant to the client application and pass results of an associated previous service request to the client function in the diagnostic tester application. It does not necessarily indicate any activity at the remote peer interface, e.g if the requested service is not supported by the server or if the communication is broken.",
-          "zh": "确认原语由应用层使用，用于指示对客户端应用有意义的内部事件，并将先前一次相关服务请求的结果传给诊断测试设备应用中的客户端功能。它不一定表示远端对等接口上有任何活动，例如所请求的服务不被服务器支持，或通信中断的情况。",
+          "zh": "确认原语由应用层使用，用于指示对客户端应用有意义的内部事件，并将先前一次相关服务请求的结果传给诊断仪应用中的客户端功能。它不一定表示远端对等接口上有任何活动，例如所请求的服务不被服务端支持，或通信中断的情况。",
           "state": "t",
           "hash": "8535664d",
           "file": "07.md"
@@ -481,7 +481,7 @@
         {
           "key": "7.3.3#6",
           "en": "The response and confirm primitive of a specific application layer service always have the same parameters and parameter values. This means that the values of individual parameters shall not be changed by the communicating peer protocol entities of the application layer when the data is transmitted from the server to the client. The same values that are passed by the server function of the ECU diagnostic application to the application layer in the service response call shall be received by the client function in the diagnostic tester application from the service confirmation of the peer application layer.",
-          "zh": "特定应用层服务的响应原语与确认原语始终具有相同的参数和参数值。这意味着数据从服务器传送到客户端时，应用层中进行通信的对等协议实体不应改变各个参数的值。ECU 诊断应用中的服务器功能在服务响应调用中传给应用层的值，应与诊断测试设备应用中的客户端功能从对等应用层的服务确认中收到的值相同。",
+          "zh": "特定应用层服务的响应原语与确认原语始终具有相同的参数和参数值。这意味着数据从服务端传送到客户端时，应用层中进行通信的对等协议实体不应改变各个参数的值。ECU 诊断应用中的服务端功能在服务响应调用中传给应用层的值，应与诊断仪应用中的客户端功能从对等应用层的服务确认中收到的值相同。",
           "state": "t",
           "hash": "222a0648",
           "file": "07.md"
@@ -497,7 +497,7 @@
         {
           "key": "7.3.3#8",
           "en": "— A positive response and positive confirm primitive shall be used with the first service data unit if the requested diagnostic service could be successfully performed by the server function in the ECU.",
-          "zh": "— 如果 ECU 中的服务器功能能够成功执行所请求的诊断服务，则肯定响应原语和肯定确认原语应使用第一种服务数据单元。",
+          "zh": "— 如果 ECU 中的服务端功能能够成功执行所请求的诊断服务，则正响应原语和正确认原语应使用第一种服务数据单元。",
           "state": "t",
           "hash": "e03558c4",
           "file": "07.md"
@@ -505,7 +505,7 @@
         {
           "key": "7.3.3#9",
           "en": "— A negative response and confirm primitive shall be used with the second service data unit if the requested diagnostic service failed or could not be completed in time by the server function in the ECU.",
-          "zh": "— 如果 ECU 中的服务器功能执行所请求的诊断服务失败，或未能及时完成，则否定响应原语和确认原语应使用第二种服务数据单元。",
+          "zh": "— 如果 ECU 中的服务端功能执行所请求的诊断服务失败，或未能及时完成，则负响应原语和确认原语应使用第二种服务数据单元。",
           "state": "t",
           "hash": "46ce56cc",
           "file": "07.md"
@@ -552,7 +552,7 @@
         {
           "key": "7.3.4#5",
           "en": "The request-confirm primitive is used by the application layer to indicate an internal event, which is significant to the client application, and pass communication results of an associated previous service request to the client function in the diagnostic tester application.",
-          "zh": "请求确认原语由应用层使用，用于指示对客户端应用有意义的内部事件，并将先前一次相关服务请求的通信结果传给诊断测试设备应用中的客户端功能。",
+          "zh": "请求确认原语由应用层使用，用于指示对客户端应用有意义的内部事件，并将先前一次相关服务请求的通信结果传给诊断仪应用中的客户端功能。",
           "state": "t",
           "hash": "c0183023",
           "file": "07.md"
@@ -586,7 +586,7 @@
         {
           "key": "7.3.4#7",
           "en": "The response-confirm primitive is used by the application layer to indicate an internal event, which is significant to the server application, and pass communication results of an associated previous service response to the server function in the ECU application.",
-          "zh": "响应确认原语由应用层使用，用于指示对服务器应用有意义的内部事件，并将先前一次相关服务响应的通信结果传给 ECU 应用中的服务器功能。",
+          "zh": "响应确认原语由应用层使用，用于指示对服务端应用有意义的内部事件，并将先前一次相关服务响应的通信结果传给 ECU 应用中的服务端功能。",
           "state": "t",
           "hash": "595610eb",
           "file": "07.md"
@@ -759,7 +759,7 @@
         {
           "key": "7.4.1.3#4",
           "en": "The parameter SA shall be used to encode client and server identifiers.",
-          "zh": "参数 SA 用于编码客户端标识符和服务器标识符。",
+          "zh": "参数 SA 用于编码客户端标识符和服务端标识符。",
           "state": "t",
           "hash": "ba3b6e40",
           "file": "07.md"
@@ -767,7 +767,7 @@
         {
           "key": "7.4.1.3#5",
           "en": "For service requests (and service indications), A\\_SA represents the address of the client function that has requested the diagnostic service. Each client function that requests diagnostic services shall be represented with one A\\_SA value. If more than one client function is implemented in the same diagnostic tester, then each client function shall have its own client identifier and corresponding A\\_SA value.",
-          "zh": "对于服务请求（及服务指示），A\\_SA 表示请求该诊断服务的客户端功能的地址。每个请求诊断服务的客户端功能都应以一个 A\\_SA 值表示。如果同一诊断测试设备中实现了多个客户端功能，则每个客户端功能都应有自己的客户端标识符及对应的 A\\_SA 值。",
+          "zh": "对于服务请求（及服务指示），A\\_SA 表示请求该诊断服务的客户端功能的地址。每个请求诊断服务的客户端功能都应以一个 A\\_SA 值表示。如果同一诊断仪中实现了多个客户端功能，则每个客户端功能都应有自己的客户端标识符及对应的 A\\_SA 值。",
           "state": "t",
           "hash": "5d8801b2",
           "file": "07.md"
@@ -775,7 +775,7 @@
         {
           "key": "7.4.1.3#6",
           "en": "For service responses (and service confirmations), A\\_SA represents the address of the server function that has performed the requested diagnostic service. A server function may be implemented in one ECU only or be distributed and implemented in several ECUs. If a server function is implemented in one ECU only, then it shall be encoded with one A\\_SA value only. If a server function is distributed and implemented in several ECUs, then the respective server function addresses shall be encoded with one A\\_SA value for each individual server function.",
-          "zh": "对于服务响应（及服务确认），A\\_SA 表示执行了所请求诊断服务的服务器功能的地址。服务器功能可以只在一个 ECU 中实现，也可以分布在多个 ECU 中实现。如果服务器功能只在一个 ECU 中实现，则应只用一个 A\\_SA 值编码；如果服务器功能分布在多个 ECU 中实现，则各个服务器功能的地址应各用一个 A\\_SA 值编码。",
+          "zh": "对于服务响应（及服务确认），A\\_SA 表示执行了所请求诊断服务的服务端功能的地址。服务端功能可以只在一个 ECU 中实现，也可以分布在多个 ECU 中实现。如果服务端功能只在一个 ECU 中实现，则应只用一个 A\\_SA 值编码；如果服务端功能分布在多个 ECU 中实现，则各个服务端功能的地址应各用一个 A\\_SA 值编码。",
           "state": "t",
           "hash": "5047e520",
           "file": "07.md"
@@ -783,7 +783,7 @@
         {
           "key": "7.4.1.3#7",
           "en": "If a remote client or server is the original source for a message, then A\\_SA represents the local server that is the gate from the remote network to the main network.",
-          "zh": "如果消息的原始来源是远程客户端或远程服务器，则 A\\_SA 表示作为远程网络通往主网络之网关的本地服务器。",
+          "zh": "如果消息的原始来源是远程客户端或远程服务端，则 A\\_SA 表示作为远程网络通往主网络之网关的本地服务端。",
           "state": "t",
           "hash": "53f5e44c",
           "file": "07.md"
@@ -837,7 +837,7 @@
         {
           "key": "7.4.1.4#4",
           "en": "The parameter A\\_TA shall be used to encode client and server identifiers.",
-          "zh": "参数 A\\_TA 用于编码客户端标识符和服务器标识符。",
+          "zh": "参数 A\\_TA 用于编码客户端标识符和服务端标识符。",
           "state": "t",
           "hash": "d959fbbc",
           "file": "07.md"
@@ -877,7 +877,7 @@
         {
           "key": "7.4.1.4#9",
           "en": "Physical addressing shall always be a dedicated message to a server implemented in one ECU. When physical addressing is used, the communication is a point-to-point communication between the client and the server.",
-          "zh": "物理寻址的消息始终是发给在一个 ECU 中实现的某个服务器的专用消息。使用物理寻址时，通信是客户端与服务器之间的点对点通信。",
+          "zh": "物理寻址的消息始终是发给在一个 ECU 中实现的某个服务端的专用消息。使用物理寻址时，通信是客户端与服务端之间的点对点通信。",
           "state": "t",
           "hash": "de1758c3",
           "file": "07.md"
@@ -885,7 +885,7 @@
         {
           "key": "7.4.1.4#10",
           "en": "Functional addressing is used by the client if it does not know the physical address of the server function that shall respond to a diagnostic service request or if the server function is implemented as a distributed function in several ECUs. When functional addressing is used, the communication is a broadcast communication from the client to a server implemented in one or more ECUs.",
-          "zh": "当客户端不知道应响应诊断服务请求的服务器功能的物理地址，或该服务器功能作为分布式功能在多个 ECU 中实现时，客户端使用功能寻址。使用功能寻址时，通信是从客户端到在一个或多个 ECU 中实现的服务器的广播通信。",
+          "zh": "当客户端不知道应响应诊断服务请求的服务端功能的物理地址，或该服务端功能作为分布式功能在多个 ECU 中实现时，客户端使用功能寻址。使用功能寻址时，通信是从客户端到在一个或多个 ECU 中实现的服务端的广播通信。",
           "state": "t",
           "hash": "3022bc2b",
           "file": "07.md"
@@ -893,7 +893,7 @@
         {
           "key": "7.4.1.4#11",
           "en": "For service requests (and service indications), A\\_TA represents the server identifier for the server that shall perform the requested diagnostic service. If a remote server is being addressed, then A\\_TA represents the local server that is the gate from the main network to the remote network.",
-          "zh": "对于服务请求（及服务指示），A\\_TA 表示应执行所请求诊断服务的服务器的标识符。如果寻址的是远程服务器，则 A\\_TA 表示作为主网络通往远程网络之网关的本地服务器。",
+          "zh": "对于服务请求（及服务指示），A\\_TA 表示应执行所请求诊断服务的服务端的标识符。如果寻址的是远程服务端，则 A\\_TA 表示作为主网络通往远程网络之网关的本地服务端。",
           "state": "t",
           "hash": "2e9e64f5",
           "file": "07.md"
@@ -901,7 +901,7 @@
         {
           "key": "7.4.1.4#12",
           "en": "For service responses (and service confirmations), A\\_TA represents the address of the client function that originally requested the diagnostic service and shall receive the requested data (i.e. A\\_SA of the request). Service responses (and service confirmations) shall always use physical addressing. If a remote client is being addressed, then A\\_TA represents the local server that is the gate from the main network to the remote network.",
-          "zh": "对于服务响应（及服务确认），A\\_TA 表示最初请求该诊断服务、并应接收所请求数据的客户端功能的地址（即请求的 A\\_SA）。服务响应（及服务确认）应始终使用物理寻址。如果寻址的是远程客户端，则 A\\_TA 表示作为主网络通往远程网络之网关的本地服务器。",
+          "zh": "对于服务响应（及服务确认），A\\_TA 表示最初请求该诊断服务、并应接收所请求数据的客户端功能的地址（即请求的 A\\_SA）。服务响应（及服务确认）应始终使用物理寻址。如果寻址的是远程客户端，则 A\\_TA 表示作为主网络通往远程网络之网关的本地服务端。",
           "state": "t",
           "hash": "2c42db18",
           "file": "07.md"
@@ -1114,7 +1114,7 @@
         {
           "key": "7.4.2#1",
           "en": "The vehicle manufacturer shall ensure that each server in the system has a unique server identifier. The vehicle manufacturer shall also ensure that each client in the system has a unique client identifier.",
-          "zh": "车辆制造商应确保系统中的每个服务器都有唯一的服务器标识符，还应确保系统中的每个客户端都有唯一的客户端标识符。",
+          "zh": "车辆制造商应确保系统中的每个服务端都有唯一的服务端标识符，还应确保系统中的每个客户端都有唯一的客户端标识符。",
           "state": "t",
           "hash": "3653d67d",
           "file": "07.md"
@@ -1122,7 +1122,7 @@
         {
           "key": "7.4.2#2",
           "en": "All client and server addresses of the diagnostic network in a vehicle system shall be encoded into the same range of source addresses. This means that a client and a server shall not be represented by the same A\\_SA value in a given vehicle system.",
-          "zh": "车辆系统中诊断网络的所有客户端地址和服务器地址，都应编码在同一源地址范围内。这意味着在给定车辆系统中，客户端和服务器不应使用相同的 A\\_SA 值表示。",
+          "zh": "车辆系统中诊断网络的所有客户端地址和服务端地址，都应编码在同一源地址范围内。这意味着在给定车辆系统中，客户端和服务端不应使用相同的 A\\_SA 值表示。",
           "state": "t",
           "hash": "ba7fda23",
           "file": "07.md"
@@ -1130,7 +1130,7 @@
         {
           "key": "7.4.2#3",
           "en": "The physical target address for a server shall always be the same as the source address for the server.",
-          "zh": "服务器的物理目标地址应始终与该服务器的源地址相同。",
+          "zh": "服务端的物理目标地址应始终与该服务端的源地址相同。",
           "state": "t",
           "hash": "d5d65e59",
           "file": "07.md"
@@ -1138,7 +1138,7 @@
         {
           "key": "7.4.2#4",
           "en": "Remote server identifiers can be assigned independently from client and server identifiers on the main network.",
-          "zh": "远程服务器标识符的分配可以独立于主网络上的客户端和服务器标识符。",
+          "zh": "远程服务端标识符的分配可以独立于主网络上的客户端和服务端标识符。",
           "state": "t",
           "hash": "b3a9ffb1",
           "file": "07.md"
@@ -1146,7 +1146,7 @@
         {
           "key": "7.4.2#5",
           "en": "In general, only the server(s) addressed shall respond to the client request message.",
-          "zh": "一般而言，只有被寻址的服务器才应响应客户端请求消息。",
+          "zh": "一般而言，只有被寻址的服务端才应响应客户端请求消息。",
           "state": "t",
           "hash": "f5fc3033",
           "file": "07.md"
@@ -1192,7 +1192,7 @@
         {
           "key": "7.4.3#4",
           "en": "A\\_AE is used to extend the available address range to encode client and server identifiers. A\\_AE shall only be used in vehicles that implement the concept of local servers and remote servers. Remote addresses represent their own address range and are independent from the addresses on the main network.",
-          "zh": "A\\_AE 用于扩展可用的地址范围，以编码客户端标识符和服务器标识符。A\\_AE 只应在实现了本地服务器与远程服务器概念的车辆中使用。远程地址构成自有的地址范围，独立于主网络上的地址。",
+          "zh": "A\\_AE 用于扩展可用的地址范围，以编码客户端标识符和服务端标识符。A\\_AE 只应在实现了本地服务端与远程服务端概念的车辆中使用。远程地址构成自有的地址范围，独立于主网络上的地址。",
           "state": "t",
           "hash": "5920f0c1",
           "file": "07.md"
@@ -1200,7 +1200,7 @@
         {
           "key": "7.4.3#5",
           "en": "The parameter A\\_AE shall be used to encode remote client and server identifiers. A\\_AE can represent either a remote target address or a remote source address depending on the direction of the message carrying the A\\_AE.",
-          "zh": "参数 A\\_AE 用于编码远程客户端标识符和远程服务器标识符。根据携带 A\\_AE 的消息的方向，A\\_AE 既可以表示远程目标地址，也可以表示远程源地址。",
+          "zh": "参数 A\\_AE 用于编码远程客户端标识符和远程服务端标识符。根据携带 A\\_AE 的消息的方向，A\\_AE 既可以表示远程目标地址，也可以表示远程源地址。",
           "state": "t",
           "hash": "79923e85",
           "file": "07.md"
@@ -1208,7 +1208,7 @@
         {
           "key": "7.4.3#6",
           "en": "For service requests (and service indications) sent by a client on the main network, A\\_AE represents the remote server identifier (remote target address) for the server that shall perform the requested diagnostic service.",
-          "zh": "对于主网络上的客户端发出的服务请求（及服务指示），A\\_AE 表示应执行所请求诊断服务的服务器的远程服务器标识符（远程目标地址）。",
+          "zh": "对于主网络上的客户端发出的服务请求（及服务指示），A\\_AE 表示应执行所请求诊断服务的服务端的远程服务端标识符（远程目标地址）。",
           "state": "t",
           "hash": "7f61a2dc",
           "file": "07.md"
@@ -1232,7 +1232,7 @@
         {
           "key": "7.4.3#9",
           "en": "For service responses (and service confirmations) sent by a remote server, A\\_AE represents the physical location (remote source address) of the remote server that has performed the requested diagnostic service.",
-          "zh": "对于远程服务器发出的服务响应（及服务确认），A\\_AE 表示执行了所请求诊断服务的远程服务器的物理位置（远程源地址）。",
+          "zh": "对于远程服务端发出的服务响应（及服务确认），A\\_AE 表示执行了所请求诊断服务的远程服务端的物理位置（远程源地址）。",
           "state": "t",
           "hash": "4e1bb20a",
           "file": "07.md"
@@ -1240,7 +1240,7 @@
         {
           "key": "7.4.3#10",
           "en": "A remote server may be implemented in one ECU only or be distributed and implemented in several ECUs. If a remote server is implemented in one ECU only, then it shall be encoded with one A\\_AE value only. If a remote server is distributed and implemented in several ECUs, then the remote server identifier shall be encoded with one A\\_AE value for each physical location of the remote server.",
-          "zh": "远程服务器可以只在一个 ECU 中实现，也可以分布在多个 ECU 中实现。如果远程服务器只在一个 ECU 中实现，则应只用一个 A\\_AE 值编码；如果远程服务器分布在多个 ECU 中实现，则应为远程服务器的每个物理位置各用一个 A\\_AE 值编码其远程服务器标识符。",
+          "zh": "远程服务端可以只在一个 ECU 中实现，也可以分布在多个 ECU 中实现。如果远程服务端只在一个 ECU 中实现，则应只用一个 A\\_AE 值编码；如果远程服务端分布在多个 ECU 中实现，则应为远程服务端的每个物理位置各用一个 A\\_AE 值编码其远程服务端标识符。",
           "state": "t",
           "hash": "bf099e21",
           "file": "07.md"

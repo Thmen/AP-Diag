@@ -88,7 +88,7 @@
         {
           "key": "D.2.1#1",
           "en": "This subclause specifies the mapping of the DTCStatusMask/statusOfDTC parameters used with the ReadDTCInformation service. Every server shall adhere to the convention for storing bit-packed DTC status information as defined in the table below. Actual usage of the bit-fields shall be defined in the implementation standards.",
-          "zh": "本条规定与 ReadDTCInformation 服务一同使用的 DTCStatusMask/statusOfDTC 参数的映射。每个服务器都应遵守下表所定义的、按位打包存储 DTC 状态信息的约定。各位域的实际用法应在实施标准中定义。",
+          "zh": "本条规定与 ReadDTCInformation 服务一同使用的 DTCStatusMask/statusOfDTC 参数的映射。每个服务端都应遵守下表所定义的、按位打包存储 DTC 状态信息的约定。各位域的实际用法应在实施标准中定义。",
           "state": "t",
           "hash": "550be920",
           "file": "D.md"
@@ -652,7 +652,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-D-10\">Table D.10 — DTC status bit 7 WarningIndicator requested definitions</p>",
-            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=5 colspan=1>7</td><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>WIR</td></tr><tr><td rowspan=1 colspan=3>该位应报告与特定 DTC 相关联的任何警告指示器的状态。警告输出可以包括指示灯、显示的文本信息等。如果某个 DTC 不存在警告指示器，则该状态应默认为逻辑“0”状态。<br>激活警告指示器的条件应由车辆制造商/实现定义；但如果某个 DTC 的警告指示器处于点亮状态，则 confirmedDTC 也应被置为“1”（下述例外情况除外）。</td></tr><tr><td rowspan=1 colspan=1>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=3>调用 ClearDiagnosticInformation 后复位为逻辑“0”。某些 ECU 可能会在当前操作周期内锁存与特定已确认故障相关联的失效安全策略。如果在调用 ClearDiagnosticInformation 后，由于该锁存的失效安全策略仍在请求警告指示器，则该位不应被清除为逻辑“0”，而应保持为逻辑“1”，直到失效安全策略不再激活为止（例如测试完成并通过）。其他复位条件应由车辆制造商/实现定义。</td></tr><tr><td rowspan=1 colspan=3>位状态定义：<br>“0” = 服务器未请求激活 warningIndicator<br>“1” = 服务器正在请求激活 warningIndicator</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=5 colspan=1>7</td><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>WIR</td></tr><tr><td rowspan=1 colspan=3>该位应报告与特定 DTC 相关联的任何警告指示器的状态。警告输出可以包括指示灯、显示的文本信息等。如果某个 DTC 不存在警告指示器，则该状态应默认为逻辑“0”状态。<br>激活警告指示器的条件应由车辆制造商/实现定义；但如果某个 DTC 的警告指示器处于点亮状态，则 confirmedDTC 也应被置为“1”（下述例外情况除外）。</td></tr><tr><td rowspan=1 colspan=1>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=3>调用 ClearDiagnosticInformation 后复位为逻辑“0”。某些 ECU 可能会在当前操作周期内锁存与特定已确认故障相关联的失效安全策略。如果在调用 ClearDiagnosticInformation 后，由于该锁存的失效安全策略仍在请求警告指示器，则该位不应被清除为逻辑“0”，而应保持为逻辑“1”，直到失效安全策略不再激活为止（例如测试完成并通过）。其他复位条件应由车辆制造商/实现定义。</td></tr><tr><td rowspan=1 colspan=3>位状态定义：<br>“0” = 服务端未请求激活 warningIndicator<br>“1” = 服务端正在请求激活 warningIndicator</td></tr></table>"
           ],
           "state": "t",
           "hash": "a895f3a6",
@@ -876,7 +876,7 @@
         {
           "key": "D.3.1#1",
           "en": "This subclause specifies the mapping of the DTCSeverityMask/DTCSeverity parameters used with the ReadDTCInformation service. Every server shall adhere to the convention for storing bit-packed DTC severity information as defined in <a class=\"xref\" data-ref=\"table:D.11\">Table D.11</a>.",
-          "zh": "本条规定与 ReadDTCInformation 服务一同使用的 DTCSeverityMask/DTCSeverity 参数的映射。每个服务器都应遵守<a class=\"xref\" data-ref=\"table:D.11\">表 D.11</a> 所定义的、按位打包存储 DTC 严重度信息的约定。",
+          "zh": "本条规定与 ReadDTCInformation 服务一同使用的 DTCSeverityMask/DTCSeverity 参数的映射。每个服务端都应遵守<a class=\"xref\" data-ref=\"table:D.11\">表 D.11</a> 所定义的、按位打包存储 DTC 严重度信息的约定。",
           "state": "t",
           "hash": "b080166c",
           "file": "D.md"
@@ -884,7 +884,7 @@
         {
           "key": "D.3.1#2",
           "en": "The DTCSeverityMask/DTCSeverity byte contains DTC severity and DTC class information. The DTCSeverityMask/DTCSeverity byte is reported in a 1-Byte value as defined in <a class=\"xref\" data-ref=\"table:D.11\">Table D.11</a>. The optional upper 3 bits (bit 7 to 5) of the 1-Byte value are used to represent the DTC severity information. If not supported by the server those bits shall be set to \"0\". The mandatory lower 5 bits (bit 4 to 0) of the 1- Byte value are used to represent the DTC class information.",
-          "zh": "DTCSeverityMask/DTCSeverity 字节包含 DTC 严重度信息和 DTC 类别信息。DTCSeverityMask/DTCSeverity 字节按<a class=\"xref\" data-ref=\"table:D.11\">表 D.11</a> 的定义以 1 字节值报告。该 1 字节值中可选的高 3 位（位 7 至位 5）用于表示 DTC 严重度信息；如果服务器不支持，这些位应置为“0”。该 1 字节值中必备的低 5 位（位 4 至位 0）用于表示 DTC 类别信息。",
+          "zh": "DTCSeverityMask/DTCSeverity 字节包含 DTC 严重度信息和 DTC 类别信息。DTCSeverityMask/DTCSeverity 字节按<a class=\"xref\" data-ref=\"table:D.11\">表 D.11</a> 的定义以 1 字节值报告。该 1 字节值中可选的高 3 位（位 7 至位 5）用于表示 DTC 严重度信息；如果服务端不支持，这些位应置为“0”。该 1 字节值中必备的低 5 位（位 4 至位 0）用于表示 DTC 类别信息。",
           "state": "t",
           "hash": "aa98dc78",
           "file": "D.md"
@@ -1001,7 +1001,7 @@
         {
           "key": "D.4#1",
           "en": "This parameter value specifies the format of a DTC reported by the server. A given server shall support only one DTCFormatIdentifier. See <a class=\"xref\" data-ref=\"table:D.14\">Table D.14</a>.",
-          "zh": "该参数值规定服务器所报告 DTC 的格式。一个给定的服务器应只支持一种 DTCFormatIdentifier。见<a class=\"xref\" data-ref=\"table:D.14\">表 D.14</a>。",
+          "zh": "该参数值规定服务端所报告 DTC 的格式。一个给定的服务端应只支持一种 DTCFormatIdentifier。见<a class=\"xref\" data-ref=\"table:D.14\">表 D.14</a>。",
           "state": "t",
           "hash": "6929401a",
           "file": "D.md"
@@ -1014,7 +1014,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-D-14\">Table D.14 — Definition of DTCFormatIdentifier (DTCFID_)</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">00₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SAE_J2012-DA_DTCFormat_00</b><br>该参数值标识服务器所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J2012-DADTCF00</td></tr><tr><td colspan=\"1\" rowspan=\"1\">01₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO_14229-1_DTCFormat</b><br>该参数值标识服务器所报告的 DTC 格式为本表中由参数 DTCAndStatusRecord 所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">14229-1DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">02₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SAE_J1939-73_DTCFormat</b><br>该参数值标识服务器所报告的 DTC 格式为 SAE J1939-73 所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J1939-73DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">03₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO_11992-4_DTCFormat</b><br>该参数值标识服务器所报告的 DTC 格式为 ISO 11992-4 规范所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">11992-4DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">04₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SAE_J2012-DA_DTCFormat_04</b><br>该参数值标识服务器所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J2012-DADTCF04</td></tr><tr><td colspan=\"1\" rowspan=\"1\">05₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">00₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SAE_J2012-DA_DTCFormat_00</b><br>该参数值标识服务端所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J2012-DADTCF00</td></tr><tr><td colspan=\"1\" rowspan=\"1\">01₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO_14229-1_DTCFormat</b><br>该参数值标识服务端所报告的 DTC 格式为本表中由参数 DTCAndStatusRecord 所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">14229-1DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">02₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SAE_J1939-73_DTCFormat</b><br>该参数值标识服务端所报告的 DTC 格式为 SAE J1939-73 所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J1939-73DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">03₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO_11992-4_DTCFormat</b><br>该参数值标识服务端所报告的 DTC 格式为 ISO 11992-4 规范所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">11992-4DTCF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">04₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SAE_J2012-DA_DTCFormat_04</b><br>该参数值标识服务端所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">J2012-DADTCF04</td></tr><tr><td colspan=\"1\" rowspan=\"1\">05₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
           ],
           "state": "t",
           "hash": "887886ce",
@@ -1037,7 +1037,7 @@
         {
           "key": "D.5#1",
           "en": "The FunctionalGroupIdentifier specifies different functional system groups. The identifier is used to distinguish commands sent by the test equipment between different functional system groups within an electrical architecture which consists of many different servers. If a server has implemented software of the emissions system as well as other systems which may be inspected during an I/M test, it is important that only the DTC information of the requested functional system group is reported. An emissions I/M test should not be failed because another functional system group (e.g. safety system group) has DTC information stored.",
-          "zh": "FunctionalGroupIdentifier 规定不同的功能系统组。在由许多不同服务器组成的电气架构中，该标识符用于区分测试设备发往不同功能系统组的命令。如果某服务器既实现了排放系统的软件，又实现了在 I/M 检测中可能被检查的其他系统的软件，那么只报告所请求功能系统组的 DTC 信息是很重要的。排放 I/M 检测不宜因另一个功能系统组（例如安全系统组）存储了 DTC 信息而判为不合格。",
+          "zh": "FunctionalGroupIdentifier 规定不同的功能系统组。在由许多不同服务端组成的电气架构中，该标识符用于区分测试设备发往不同功能系统组的命令。如果某服务端既实现了排放系统的软件，又实现了在 I/M 检测中可能被检查的其他系统的软件，那么只报告所请求功能系统组的 DTC 信息是很重要的。排放 I/M 检测不宜因另一个功能系统组（例如安全系统组）存储了 DTC 信息而判为不合格。",
           "state": "t",
           "hash": "73fe6932",
           "file": "D.md"
@@ -1090,7 +1090,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-D-15\">Table D.15 — Definition of FunctionalGroupIdentifiers (FGID_)</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 32₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Emissions-system group</b><br>该值标识服务器中的排放系统。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">EMSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">34₁₆ 至 CF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">D0₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Safety-system group</b><br>该值标识服务器中的安全系统。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">SAFESYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">D1₁₆ 至 DF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Legislative system group</b><br>本文件保留该取值范围，供将来定义法规要求的组标识符。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">LEGSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E0₁₆ 至 FD₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">FE₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>VOBD system</b><br>该值标识 VOBD 系统设备。根据所实现的 VOBD 策略，可以只由网关、专用 VOBD ECU 或实现了 VOBD 功能的任何其他 ECU（例如发动机控制器）作出响应。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">VOBDSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">FF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 32₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Emissions-system group</b><br>该值标识服务端中的排放系统。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">EMSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">34₁₆ 至 CF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">D0₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Safety-system group</b><br>该值标识服务端中的安全系统。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">SAFESYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">D1₁₆ 至 DF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>Legislative system group</b><br>本文件保留该取值范围，供将来定义法规要求的组标识符。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">LEGSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">E0₁₆ 至 FD₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">FE₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>VOBD system</b><br>该值标识 VOBD 系统设备。根据所实现的 VOBD 策略，可以只由网关、专用 VOBD ECU 或实现了 VOBD 功能的任何其他 ECU（例如发动机控制器）作出响应。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">VOBDSYSGRP</td></tr><tr><td colspan=\"1\" rowspan=\"1\">FF₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISO/SAE reserved</b><br>本文件保留该取值范围，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>"
           ],
           "state": "t",
           "hash": "83d84944",
@@ -1113,7 +1113,7 @@
         {
           "key": "D.6#1",
           "en": "The DTC fault detection counter operation for non-emissions related servers is shown in Figure D.10.",
-          "zh": "<a class=\"xref\" data-ref=\"figure:D.10\">图 D.10</a> 展示了非排放相关服务器的 DTC 故障检测计数器运作方式。",
+          "zh": "<a class=\"xref\" data-ref=\"figure:D.10\">图 D.10</a> 展示了非排放相关服务端的 DTC 故障检测计数器运作方式。",
           "state": "t",
           "hash": "9e6803bb",
           "file": "D.md"
@@ -1138,7 +1138,7 @@
         {
           "key": "D.6#5",
           "en": "4 the ConfirmedDTC bit is set (change from 0 to 1) at the same time as the pendingDTC bit because this example is for a non emissions-related server/ECU with a confirmation threshold of 1",
-          "zh": "4 ConfirmedDTC 位与 pendingDTC 位同时被置位（从 0 变为 1），因为本例针对的是确认阈值为 1 的非排放相关服务器/ECU",
+          "zh": "4 ConfirmedDTC 位与 pendingDTC 位同时被置位（从 0 变为 1），因为本例针对的是确认阈值为 1 的非排放相关服务端/ECU",
           "state": "t",
           "hash": "7f288224",
           "file": "D.md"
@@ -1322,7 +1322,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-D-16\">Table D.16 — DTCExtendedDataRecordNumber value definition</p>",
-            "<table><tr><td rowspan=1 colspan=1>值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该值。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆ 至 8F₁₆</td><td rowspan=1 colspan=1><b>vehicleManufacturerSpecific</b><br>该取值范围请求服务器报告车辆制造商专用的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ 至 9F₁₆</td><td rowspan=1 colspan=1><b>RegulatedEmissionsOBDDTCExtDataRecords</b><br>该取值范围请求服务器报告受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。具体取值在 SAE J1979-DA 中规定。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>A0₁₆ 至 EF₁₆</td><td rowspan=1 colspan=1><b>RegulatedDTCExtDataRecords</b><br>该取值范围请求服务器报告受法规约束的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>F0₁₆ 至 FD₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该取值范围。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>FE₁₆</td><td rowspan=1 colspan=1><b>AllRegulatedEmissionsOBDDTCExtDataRecords</b><br>该值请求服务器报告所有受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>AREGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1><b>AllDTCExtDataRecords</b><br>该值请求服务器报告所有已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ADTCEXTDREC</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该值。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆ 至 8F₁₆</td><td rowspan=1 colspan=1><b>vehicleManufacturerSpecific</b><br>该取值范围请求服务端报告车辆制造商专用的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ 至 9F₁₆</td><td rowspan=1 colspan=1><b>RegulatedEmissionsOBDDTCExtDataRecords</b><br>该取值范围请求服务端报告受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。具体取值在 SAE J1979-DA 中规定。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>A0₁₆ 至 EF₁₆</td><td rowspan=1 colspan=1><b>RegulatedDTCExtDataRecords</b><br>该取值范围请求服务端报告受法规约束的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>F0₁₆ 至 FD₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该取值范围。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>FE₁₆</td><td rowspan=1 colspan=1><b>AllRegulatedEmissionsOBDDTCExtDataRecords</b><br>该值请求服务端报告所有受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>AREGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1><b>AllDTCExtDataRecords</b><br>该值请求服务端报告所有已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ADTCEXTDREC</td></tr></table>"
           ],
           "state": "t",
           "hash": "c41315de",

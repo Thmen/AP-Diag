@@ -30,7 +30,7 @@
         {
           "key": "8.1#1",
           "en": "The application layer protocol shall always be a confirmed message transmission, meaning that for each service request sent from the client, there shall be one or more corresponding responses sent from the server.",
-          "zh": "应用层协议应始终为确认型消息传输，即客户端发出的每个服务请求，服务器都应发出一个或多个相应的响应。",
+          "zh": "应用层协议应始终为确认型消息传输，即客户端发出的每个服务请求，服务端都应发出一个或多个相应的响应。",
           "state": "t",
           "hash": "97c0243e",
           "file": "08.md"
@@ -38,7 +38,7 @@
         {
           "key": "8.1#2",
           "en": "The only exception from this rule shall be a few cases when functional addressing is used or the request/indication specifies that no response/confirmation shall be generated. In order not to burden the system with many unnecessary messages, there are a few cases when a negative response message shall not be sent even if the server failed to complete the requested diagnostic service. These exception cases are described at the relevant subclauses within this document (e.g. see <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>).",
-          "zh": "此规则仅有的例外，是使用功能寻址时的少数情形，或请求/指示规定不应生成响应/确认的情形。为避免系统承受大量不必要的消息，有少数情形即使服务器未能完成所请求的诊断服务，也不应发送否定响应消息。这些例外情形在本文件相关条款中说明（例如见<a class=\"xref\" data-ref=\"node:8.7\">8.7</a>）。",
+          "zh": "此规则仅有的例外，是使用功能寻址时的少数情形，或请求/指示规定不应生成响应/确认的情形。为避免系统承受大量不必要的消息，有少数情形即使服务端未能完成所请求的诊断服务，也不应发送负响应消息。这些例外情形在本文件相关条款中说明（例如见<a class=\"xref\" data-ref=\"node:8.7\">8.7</a>）。",
           "state": "t",
           "hash": "fea36d84",
           "file": "08.md"
@@ -46,7 +46,7 @@
         {
           "key": "8.1#3",
           "en": "The application layer protocol shall be handled in parallel with the session layer protocol. This means that even if the client is waiting for a response to a previous request, it shall maintain proper session layer timing (e.g. sending a TesterPresent request if that is needed to keep a diagnostic session going in other servers; the implementation depends on the data link layer used).",
-          "zh": "应用层协议应与会话层协议并行处理。这意味着即使客户端正在等待对先前请求的响应，也应保持正确的会话层定时（例如，若需要在其他服务器中维持诊断会话，则发送 TesterPresent 请求；具体实现取决于所用的数据链路层）。",
+          "zh": "应用层协议应与会话层协议并行处理。这意味着即使客户端正在等待对先前请求的响应，也应保持正确的会话层定时（例如，若需要在其他服务端中维持诊断会话，则发送 TesterPresent 请求；具体实现取决于所用的数据链路层）。",
           "state": "t",
           "hash": "fa3f362e",
           "file": "08.md"
@@ -193,7 +193,7 @@
         {
           "key": "8.3#8",
           "en": "— \"NR\\_SI\" is the special parameter identifying negative service responses/confirmations;",
-          "zh": "— “NR\\_SI”是标识否定服务响应/确认的特殊参数；",
+          "zh": "— “NR\\_SI”是标识负服务响应/确认的特殊参数；",
           "state": "t",
           "hash": "6b0a7223",
           "file": "08.md"
@@ -252,7 +252,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-2\">Table 2 — Service identifier values</p>",
-            "<table><tr><td rowspan=1 colspan=1>A<sub>SI</sub></td><td rowspan=1 colspan=1>服务类型（位 6）</td><td rowspan=1 colspan=1>定义于</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>01₁₆ 至 0F₁₆</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979 规定的服务</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979</td></tr><tr><td rowspan=1 colspan=1>10₁₆ 至 3E₁₆</td><td rowspan=1 colspan=1>本文件规定的服务请求</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>3F₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>40₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>41₁₆ 至 4F₁₆</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979 肯定服务响应</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979</td></tr><tr><td rowspan=1 colspan=1>50₁₆ 至 7E₁₆</td><td rowspan=1 colspan=1>本文件规定的肯定服务响应</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>否定响应服务标识符</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>80₁₆ 至 82₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>83₁₆ 至 88₁₆</td><td rowspan=1 colspan=1>服务请求</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>89₁₆ 至 B9₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>BA₁₆ 至 BE₁₆</td><td rowspan=1 colspan=1>服务请求</td><td rowspan=1 colspan=1>由系统供应商定义</td></tr><tr><td rowspan=1 colspan=1>BF₁₆ 至 C2₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>C3₁₆ 至 C8₁₆</td><td rowspan=1 colspan=1>本文件规定的肯定服务响应</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>C9₁₆ 至 F9₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>FA₁₆ 至 FE₁₆</td><td rowspan=1 colspan=1>肯定服务响应</td><td rowspan=1 colspan=1>由系统供应商定义</td></tr><tr><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>A<sub>SI</sub></td><td rowspan=1 colspan=1>服务类型（位 6）</td><td rowspan=1 colspan=1>定义于</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>01₁₆ 至 0F₁₆</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979 规定的服务</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979</td></tr><tr><td rowspan=1 colspan=1>10₁₆ 至 3E₁₆</td><td rowspan=1 colspan=1>本文件规定的服务请求</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>3F₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>40₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>41₁₆ 至 4F₁₆</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979 正服务响应</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979</td></tr><tr><td rowspan=1 colspan=1>50₁₆ 至 7E₁₆</td><td rowspan=1 colspan=1>本文件规定的正服务响应</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>负响应服务标识符</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>80₁₆ 至 82₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>83₁₆ 至 88₁₆</td><td rowspan=1 colspan=1>服务请求</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>89₁₆ 至 B9₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>BA₁₆ 至 BE₁₆</td><td rowspan=1 colspan=1>服务请求</td><td rowspan=1 colspan=1>由系统供应商定义</td></tr><tr><td rowspan=1 colspan=1>BF₁₆ 至 C2₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>C3₁₆ 至 C8₁₆</td><td rowspan=1 colspan=1>本文件规定的正服务响应</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>C9₁₆ 至 F9₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>FA₁₆ 至 FE₁₆</td><td rowspan=1 colspan=1>正服务响应</td><td rowspan=1 colspan=1>由系统供应商定义</td></tr><tr><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr></table>"
           ],
           "state": "t",
           "hash": "834de7ae",
@@ -261,7 +261,7 @@
         {
           "key": "8.4#4",
           "en": "NOTE There is a one-to-one correspondence between service identifiers for request messages and service identifiers for positive response messages, with bit 6 of the SI byte value indicating the service type. All request messages have SI bit 6=0. . All positive response messages have SI bit 6=1 , except periodic data response messages of the ReadDataByPeriodicIdentifier (2A₁₆, see <a class=\"xref\" data-ref=\"node:11.5\">11.5</a>) service.",
-          "zh": "注：请求消息的服务标识符与肯定响应消息的服务标识符一一对应，SI 字节值的位 6 表示服务类型。所有请求消息的 SI 位 6 = 0；所有肯定响应消息的 SI 位 6 = 1，但 ReadDataByPeriodicIdentifier 服务（2A₁₆，见<a class=\"xref\" data-ref=\"node:11.5\">11.5</a>）的周期数据响应消息除外。",
+          "zh": "注：请求消息的服务标识符与正响应消息的服务标识符一一对应，SI 字节值的位 6 表示服务类型。所有请求消息的 SI 位 6 = 0；所有正响应消息的 SI 位 6 = 1，但 ReadDataByPeriodicIdentifier 服务（2A₁₆，见<a class=\"xref\" data-ref=\"node:11.5\">11.5</a>）的周期数据响应消息除外。",
           "state": "t",
           "hash": "b26ce034",
           "file": "08.md"
@@ -277,7 +277,7 @@
         {
           "key": "8.4#6",
           "en": "The SI shall be used to encode the specific service that has been called in the service primitive. Each request service shall be assigned a unique SI value. Each positive response service shall be assigned a corresponding unique SI value.",
-          "zh": "SI 用于编码服务原语中所调用的具体服务。每个请求服务都应分配一个唯一的 SI 值；每个肯定响应服务都应分配一个与之对应的唯一 SI 值。",
+          "zh": "SI 用于编码服务原语中所调用的具体服务。每个请求服务都应分配一个唯一的 SI 值；每个正响应服务都应分配一个与之对应的唯一 SI 值。",
           "state": "t",
           "hash": "13bc7c47",
           "file": "08.md"
@@ -296,7 +296,7 @@
       "id": "8.5",
       "num": "8.5",
       "title": "A_NR_SI, Negative response service identifier",
-      "titleZh": "A_NR_SI，否定响应服务标识符",
+      "titleZh": "A_NR_SI，负响应服务标识符",
       "page": 29,
       "kind": "clause",
       "parent": "8",
@@ -331,7 +331,7 @@
         {
           "key": "8.5#4",
           "en": "The parameter NR\\_SI is a special parameter identifying negative service responses/confirmations. It shall be part of the A\\_PCI for negative response/confirm messages.",
-          "zh": "参数 NR\\_SI 是标识否定服务响应/确认的特殊参数，应作为否定响应/确认消息 A\\_PCI 的一部分。",
+          "zh": "参数 NR\\_SI 是标识负服务响应/确认的特殊参数，应作为负响应/确认消息 A\\_PCI 的一部分。",
           "state": "t",
           "hash": "fc7b10cf",
           "file": "08.md"
@@ -351,7 +351,7 @@
       "id": "8.6",
       "num": "8.6",
       "title": "Negative response/confirmation service primitive",
-      "titleZh": "否定响应/确认服务原语",
+      "titleZh": "负响应/确认服务原语",
       "page": 30,
       "kind": "clause",
       "parent": "8",
@@ -362,7 +362,7 @@
         {
           "key": "8.6#1",
           "en": "Each diagnostic service has a negative response/negative confirmation message specified with message A\\_Data bytes according to Table 3. The first A\\_Data byte (A\\_PCI.NR\\_SI) is always the specific negative response service identifier. The second A\\_Data byte (A\\_PCI.SI) shall be a copy of the service identifier value from the service request/indication message that the negative response message corresponds to.",
-          "zh": "每项诊断服务都按<a class=\"xref\" data-ref=\"table:3\">表 3</a> 规定了否定响应/否定确认消息的 A\\_Data 字节。第一个 A\\_Data 字节（A\\_PCI.NR\\_SI）始终是专用的否定响应服务标识符。第二个 A\\_Data 字节（A\\_PCI.SI）应为该否定响应消息所对应的服务请求/指示消息中服务标识符值的副本。",
+          "zh": "每项诊断服务都按<a class=\"xref\" data-ref=\"table:3\">表 3</a> 规定了负响应/负确认消息的 A\\_Data 字节。第一个 A\\_Data 字节（A\\_PCI.NR\\_SI）始终是专用的负响应服务标识符。第二个 A\\_Data 字节（A\\_PCI.SI）应为该负响应消息所对应的服务请求/指示消息中服务标识符值的副本。",
           "state": "t",
           "hash": "f07c4d2c",
           "file": "08.md"
@@ -375,7 +375,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-3\">Table 3 — Negative response A_PDU</p>",
-            "<table><tr><td rowspan=1 colspan=1>A_PDU 参数</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>SA</td><td rowspan=1 colspan=1>源地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX₁₆</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>TA</td><td rowspan=1 colspan=1>目标地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX₁₆</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>TAtype</td><td rowspan=1 colspan=1>目标地址类型</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>TAT</td></tr><tr><td rowspan=1 colspan=1>RA</td><td rowspan=1 colspan=1>远程地址（可选）</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>XXXX₁₆</td><td rowspan=1 colspan=1>RA</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.NR_SI</td><td rowspan=1 colspan=1>否定响应 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDNR</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.SI</td><td rowspan=1 colspan=1>&lt;服务名&gt;请求 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 1</td><td rowspan=1 colspan=1>responseCode</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>NRC_</td></tr><tr><td rowspan=1 colspan=5>M（必选）：发出否定响应 A_PDU 时，这些 A_PDU 参数应存在。<br>C（条件）：RA（远程地址）PDU 参数仅在远程寻址时存在。</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>A_PDU 参数</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>SA</td><td rowspan=1 colspan=1>源地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX₁₆</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>TA</td><td rowspan=1 colspan=1>目标地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX₁₆</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>TAtype</td><td rowspan=1 colspan=1>目标地址类型</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>TAT</td></tr><tr><td rowspan=1 colspan=1>RA</td><td rowspan=1 colspan=1>远程地址（可选）</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>XXXX₁₆</td><td rowspan=1 colspan=1>RA</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.NR_SI</td><td rowspan=1 colspan=1>负响应 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDNR</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.SI</td><td rowspan=1 colspan=1>&lt;服务名&gt;请求 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 1</td><td rowspan=1 colspan=1>responseCode</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>NRC_</td></tr><tr><td rowspan=1 colspan=5>M（必选）：发出负响应 A_PDU 时，这些 A_PDU 参数应存在。<br>C（条件）：RA（远程地址）PDU 参数仅在远程寻址时存在。</td></tr></table>"
           ],
           "state": "t",
           "hash": "85559497",
@@ -384,7 +384,7 @@
         {
           "key": "8.6#3",
           "en": "NOTE A\\_Data represents the message data bytes of the negative response message.",
-          "zh": "注：A\\_Data 表示否定响应消息的消息数据字节。",
+          "zh": "注：A\\_Data 表示负响应消息的消息数据字节。",
           "state": "t",
           "hash": "158456ba",
           "file": "08.md"
@@ -392,7 +392,7 @@
         {
           "key": "8.6#4",
           "en": "The parameter response code is used in the negative response message to indicate why the diagnostic service failed or could not be completed in time. Values are defined in <a class=\"xref\" data-ref=\"node:A.1\">A.1</a>.",
-          "zh": "参数 responseCode 用于在否定响应消息中指明诊断服务失败或未能及时完成的原因，其取值在<a class=\"xref\" data-ref=\"node:A.1\">A.1</a> 中定义。",
+          "zh": "参数 responseCode 用于在负响应消息中指明诊断服务失败或未能及时完成的原因，其取值在<a class=\"xref\" data-ref=\"node:A.1\">A.1</a> 中定义。",
           "state": "t",
           "hash": "2a0d8a1a",
           "file": "08.md"
@@ -403,7 +403,7 @@
       "id": "8.7",
       "num": "8.7",
       "title": "Server response implementation rules",
-      "titleZh": "服务器响应实现规则",
+      "titleZh": "服务端响应实现规则",
       "page": 30,
       "kind": "clause",
       "parent": "8",
@@ -428,7 +428,7 @@
         {
           "key": "8.7.1#1",
           "en": "The following subclauses specify the behaviour of the server when executing a service. The server and the client shall follow these implementation rules.",
-          "zh": "以下各条款规定服务器执行服务时的行为。服务器和客户端都应遵循这些实现规则。",
+          "zh": "以下各条款规定服务端执行服务时的行为。服务端和客户端都应遵循这些实现规则。",
           "state": "t",
           "hash": "c613017d",
           "file": "08.md"
@@ -437,7 +437,7 @@
         {
           "key": "8.7.1#3",
           "en": "<table><tr><td colspan=\"2\">Abbreviation</td></tr><tr><td></td><td>Description suppressPosRspMsgIndicationBit TRUE = server shall NOT send a positive response message (exception see <a class=\"xref\" data-ref=\"node:A.1\">A.1</a> in definition of NRC 78₁₆)</td></tr><tr><td></td><td>FALSE = server shall send a positive or negative response message</td></tr><tr><td>PosRsp</td><td>Abbreviation for positive response message</td></tr><tr><td>NegRsp</td><td>Abbreviation for negative response message</td></tr><tr><td>NoRsp</td><td>Abbreviation for NOT sending a positive or negative response message</td></tr><tr><td>NRC</td><td>Abbreviation for negative response code</td></tr><tr><td>ALL</td><td>All of the requested data-parameters of the client request message are supported by the server</td></tr><tr><td>At least 1</td><td>At least 1 data-parameter of the client request message shall be supported by the server</td></tr><tr><td>None</td><td>None of the requested data-parameter of the client request message is supported by the server</td></tr><tr><td>DataParam</td><td>Data parameter</td></tr><tr><td>SI</td><td>Service identifier</td></tr><tr><td>SF</td><td>SubFunction</td></tr></table>",
-          "zh": "<table><tr><td colspan=\"2\">缩写</td></tr><tr><td>suppressPosRspMsgIndicationBit</td><td>描述：TRUE = 服务器不应发送肯定响应消息（例外见<a class=\"xref\" data-ref=\"node:A.1\">A.1</a> 中 NRC 78₁₆ 的定义）</td></tr><tr><td></td><td>FALSE = 服务器应发送肯定或否定响应消息</td></tr><tr><td>PosRsp</td><td>肯定响应消息的缩写</td></tr><tr><td>NegRsp</td><td>否定响应消息的缩写</td></tr><tr><td>NoRsp</td><td>表示既不发送肯定响应消息、也不发送否定响应消息的缩写</td></tr><tr><td>NRC</td><td>否定响应码的缩写</td></tr><tr><td>ALL</td><td>服务器支持客户端请求消息中所请求的全部数据参数</td></tr><tr><td>At least 1</td><td>服务器应至少支持客户端请求消息中的 1 个数据参数</td></tr><tr><td>None</td><td>服务器不支持客户端请求消息中所请求的任何数据参数</td></tr><tr><td>DataParam</td><td>数据参数</td></tr><tr><td>SI</td><td>服务标识符</td></tr><tr><td>SF</td><td>SubFunction</td></tr></table>",
+          "zh": "<table><tr><td colspan=\"2\">缩写</td></tr><tr><td>suppressPosRspMsgIndicationBit</td><td>描述：TRUE = 服务端不应发送正响应消息（例外见<a class=\"xref\" data-ref=\"node:A.1\">A.1</a> 中 NRC 78₁₆ 的定义）</td></tr><tr><td></td><td>FALSE = 服务端应发送正响应或负响应消息</td></tr><tr><td>PosRsp</td><td>正响应消息的缩写</td></tr><tr><td>NegRsp</td><td>负响应消息的缩写</td></tr><tr><td>NoRsp</td><td>表示既不发送正响应消息、也不发送负响应消息的缩写</td></tr><tr><td>NRC</td><td>负响应码的缩写</td></tr><tr><td>ALL</td><td>服务端支持客户端请求消息中所请求的全部数据参数</td></tr><tr><td>At least 1</td><td>服务端应至少支持客户端请求消息中的 1 个数据参数</td></tr><tr><td>None</td><td>服务端不支持客户端请求消息中所请求的任何数据参数</td></tr><tr><td>DataParam</td><td>数据参数</td></tr><tr><td>SI</td><td>服务标识符</td></tr><tr><td>SF</td><td>子服务</td></tr></table>",
           "state": "t",
           "hash": "1cb169a9",
           "file": "08.md"
@@ -446,7 +446,7 @@
         {
           "key": "8.7.1#5",
           "en": "The server shall support its list of diagnostic services regardless of addressing mode (physical, functional addressing type).",
-          "zh": "无论采用何种寻址方式（物理寻址或功能寻址），服务器都应支持其诊断服务列表。",
+          "zh": "无论采用何种寻址方式（物理寻址或功能寻址），服务端都应支持其诊断服务列表。",
           "state": "t",
           "hash": "2d094c82",
           "file": "08.md"
@@ -454,7 +454,7 @@
         {
           "key": "8.7.1#6",
           "en": "IMPORTANT — As required by the tables in the following subclauses, negative response messages with negative response codes of SNS (serviceNotSupported), SNSIAS (serviceNotSupportedIn-ActiveSession), SFNS (SubFunctionNotSupported), SFNSIAS (SubFunctionNotSupportedInActive-Session), and ROOR (requestOutOfRange) shall not be transmitted when functional addressing was used for the request message (exception see <a class=\"xref\" data-ref=\"node:A.1\">A.1</a> in definition of NRC 78₁₆).",
-          "zh": "重要——按以下各条款中表格的要求，当请求消息使用功能寻址时，不应发送带有以下否定响应码的否定响应消息：SNS（serviceNotSupported）、SNSIAS（serviceNotSupportedInActiveSession）、SFNS（SubFunctionNotSupported）、SFNSIAS（SubFunctionNotSupportedInActiveSession）和 ROOR（requestOutOfRange）（例外见<a class=\"xref\" data-ref=\"node:A.1\">A.1</a> 中 NRC 78₁₆ 的定义）。",
+          "zh": "重要——按以下各条款中表格的要求，当请求消息使用功能寻址时，不应发送带有以下负响应码的负响应消息：SNS（serviceNotSupported）、SNSIAS（serviceNotSupportedInActiveSession）、SFNS（SubFunctionNotSupported）、SFNSIAS（SubFunctionNotSupportedInActiveSession）和 ROOR（requestOutOfRange）（例外见<a class=\"xref\" data-ref=\"node:A.1\">A.1</a> 中 NRC 78₁₆ 的定义）。",
           "state": "t",
           "hash": "14faac82",
           "file": "08.md"
@@ -465,7 +465,7 @@
       "id": "8.7.2",
       "num": "8.7.2",
       "title": "General server response behaviour",
-      "titleZh": "服务器响应的一般行为",
+      "titleZh": "服务端响应的一般行为",
       "page": 31,
       "kind": "clause",
       "parent": "8.7",
@@ -476,7 +476,7 @@
         {
           "key": "8.7.2#1",
           "en": "The general server response behaviour specified in this subclause is mandatory for all request messages. The validation steps start with the reception of the request message. The figure is divided into three subclauses:",
-          "zh": "本条款规定的服务器一般响应行为对所有请求消息都是强制性的。校验步骤从收到请求消息开始。该图分为三部分：",
+          "zh": "本条款规定的服务端一般响应行为对所有请求消息都是强制性的。校验步骤从收到请求消息开始。该图分为三部分：",
           "state": "t",
           "hash": "9adf2a8e",
           "file": "08.md"
@@ -516,7 +516,7 @@
         {
           "key": "8.7.2#6",
           "en": "Figure 5 depicts the general server response behaviour.",
-          "zh": "<a class=\"xref\" data-ref=\"figure:5\">图 5</a> 描述了服务器的一般响应行为。",
+          "zh": "<a class=\"xref\" data-ref=\"figure:5\">图 5</a> 描述了服务端的一般响应行为。",
           "state": "t",
           "hash": "5b972d95",
           "file": "08.md"
@@ -535,7 +535,7 @@
       "id": "8.7.3",
       "num": "8.7.3",
       "title": "Request message with SubFunction parameter and server response behaviour",
-      "titleZh": "带 SubFunction 参数的请求消息及服务器响应行为",
+      "titleZh": "带子服务参数的请求消息及服务端响应行为",
       "page": 33,
       "kind": "clause",
       "parent": "8.7",
@@ -549,7 +549,7 @@
       "id": "8.7.3.1",
       "num": "8.7.3.1",
       "title": "General server response behaviour for request messages with SubFunction parameter",
-      "titleZh": "带 SubFunction 参数的请求消息的服务器一般响应行为",
+      "titleZh": "带子服务参数的请求消息的服务端一般响应行为",
       "page": 33,
       "kind": "clause",
       "parent": "8.7.3",
@@ -560,7 +560,7 @@
         {
           "key": "8.7.3.1#1",
           "en": "The general server response behaviour specified in this subclause is mandatory for all request messages with SubFunction parameter. A request message in the context of this subclause is defined as a service request message adhering to the formatting requirements defined in this document. Figure 6 depicts the general server response behaviour for request messages with SubFunction parameter.",
-          "zh": "本条款规定的服务器一般响应行为对所有带 SubFunction 参数的请求消息都是强制性的。本条款中的请求消息，定义为符合本文件格式要求的服务请求消息。<a class=\"xref\" data-ref=\"figure:6\">图 6</a> 描述了带 SubFunction 参数的请求消息的服务器一般响应行为。",
+          "zh": "本条款规定的服务端一般响应行为对所有带子服务参数的请求消息都是强制性的。本条款中的请求消息，定义为符合本文件格式要求的服务请求消息。<a class=\"xref\" data-ref=\"figure:6\">图 6</a> 描述了带子服务参数的请求消息的服务端一般响应行为。",
           "state": "t",
           "hash": "e4e96e40",
           "file": "08.md"
@@ -595,7 +595,7 @@
         {
           "key": "8.7.3.2#1",
           "en": "The server response behaviour specified in this subclause is referenced in the service description of each service, which supports a SubFunction parameter in the physically addressed request message received from the client.",
-          "zh": "本条款规定的服务器响应行为，在每项支持 SubFunction 参数的服务的服务描述中被引用，适用于从客户端收到的物理寻址请求消息。",
+          "zh": "本条款规定的服务端响应行为，在每项支持子服务参数的服务的服务描述中被引用，适用于从客户端收到的物理寻址请求消息。",
           "state": "t",
           "hash": "c5e8bdd7",
           "file": "08.md"
@@ -616,7 +616,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-4\">Table 4 — Physically addressed request message with SubFunction parameter and server response behaviour</p>",
-            "<table><tr><td rowspan=3 colspan=1>服务器情形 #</td><td rowspan=1 colspan=2>客户端请求</td><td rowspan=1 colspan=3>服务器能力</td><td rowspan=1 colspan=2>服务器响应</td><td rowspan=3 colspan=1>服务器响应说明</td></tr><tr><td rowspan=2 colspan=1>寻址方式</td><td rowspan=2 colspan=1>SF（suppressPosRspMsgIndicationBit）</td><td rowspan=1 colspan=1>SI</td><td rowspan=1 colspan=1>SF</td><td rowspan=2 colspan=1>支持的 DataParam（仅在适用时）</td><td rowspan=2 colspan=1>消息</td><td rowspan=2 colspan=1>NRC</td></tr><tr><td rowspan=1 colspan=2>是否支持</td></tr><tr><td rowspan=1 colspan=1>a)</td><td rowspan=10 colspan=1>物理</td><td rowspan=5 colspan=1>FALSE（位 = 0）</td><td rowspan=3 colspan=1>是</td><td rowspan=3 colspan=1>是</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>PosRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器发送肯定响应</td></tr><tr><td rowspan=1 colspan=1>b)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=4 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>处理请求消息的数据参数时出错，服务器发送否定响应</td></tr><tr><td rowspan=1 colspan=1>c)</td><td rowspan=1 colspan=1>None</td><td rowspan=1 colspan=1>NRC=ROOR</td><td rowspan=1 colspan=1>以 NRC 31₁₆ 否定响应</td></tr><tr><td rowspan=1 colspan=1>d)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SNS 或 SNSIAS</td><td rowspan=1 colspan=1>以 NRC 11₁₆ 或 NRC 7F₁₆ 否定响应</td></tr><tr><td rowspan=1 colspan=1>e)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SFNS 或 SFNSIAS</td><td rowspan=1 colspan=1>以 NRC 12₁₆ 或 NRC 7E₁₆ 否定响应</td></tr><tr><td rowspan=1 colspan=1>f)</td><td rowspan=5 colspan=1>TRUE（位 = 1）</td><td rowspan=3 colspan=1>是</td><td rowspan=3 colspan=1>是</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NoRsp</td><td rowspan=1 colspan=1>---</td><td rowspan=1 colspan=1>服务器不发送响应</td></tr><tr><td rowspan=1 colspan=1>g)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=4 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>读取请求消息的数据参数时出错，服务器发送否定响应</td></tr><tr><td rowspan=1 colspan=1>h)</td><td rowspan=1 colspan=1>None</td><td rowspan=1 colspan=1>NRC=ROOR</td><td rowspan=1 colspan=1>以 NRC 31₁₆ 否定响应</td></tr><tr><td rowspan=1 colspan=1>i)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SNS</td><td rowspan=1 colspan=1>以 NRC 11₁₆ 或 7F₁₆ 否定响应</td></tr><tr><td rowspan=1 colspan=1>j)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SFNS</td><td rowspan=1 colspan=1>以 NRC 12₁₆ 或 7E₁₆ 否定响应</td></tr></table>"
+            "<table><tr><td rowspan=3 colspan=1>服务端情形 #</td><td rowspan=1 colspan=2>客户端请求</td><td rowspan=1 colspan=3>服务端能力</td><td rowspan=1 colspan=2>服务端响应</td><td rowspan=3 colspan=1>服务端响应说明</td></tr><tr><td rowspan=2 colspan=1>寻址方式</td><td rowspan=2 colspan=1>SF（suppressPosRspMsgIndicationBit）</td><td rowspan=1 colspan=1>SI</td><td rowspan=1 colspan=1>SF</td><td rowspan=2 colspan=1>支持的 DataParam（仅在适用时）</td><td rowspan=2 colspan=1>消息</td><td rowspan=2 colspan=1>NRC</td></tr><tr><td rowspan=1 colspan=2>是否支持</td></tr><tr><td rowspan=1 colspan=1>a)</td><td rowspan=10 colspan=1>物理</td><td rowspan=5 colspan=1>FALSE（位 = 0）</td><td rowspan=3 colspan=1>是</td><td rowspan=3 colspan=1>是</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>PosRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端发送正响应</td></tr><tr><td rowspan=1 colspan=1>b)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=4 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>处理请求消息的数据参数时出错，服务端发送负响应</td></tr><tr><td rowspan=1 colspan=1>c)</td><td rowspan=1 colspan=1>None</td><td rowspan=1 colspan=1>NRC=ROOR</td><td rowspan=1 colspan=1>以 NRC 31₁₆ 负响应</td></tr><tr><td rowspan=1 colspan=1>d)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SNS 或 SNSIAS</td><td rowspan=1 colspan=1>以 NRC 11₁₆ 或 NRC 7F₁₆ 负响应</td></tr><tr><td rowspan=1 colspan=1>e)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SFNS 或 SFNSIAS</td><td rowspan=1 colspan=1>以 NRC 12₁₆ 或 NRC 7E₁₆ 负响应</td></tr><tr><td rowspan=1 colspan=1>f)</td><td rowspan=5 colspan=1>TRUE（位 = 1）</td><td rowspan=3 colspan=1>是</td><td rowspan=3 colspan=1>是</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NoRsp</td><td rowspan=1 colspan=1>---</td><td rowspan=1 colspan=1>服务端不发送响应</td></tr><tr><td rowspan=1 colspan=1>g)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=4 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>读取请求消息的数据参数时出错，服务端发送负响应</td></tr><tr><td rowspan=1 colspan=1>h)</td><td rowspan=1 colspan=1>None</td><td rowspan=1 colspan=1>NRC=ROOR</td><td rowspan=1 colspan=1>以 NRC 31₁₆ 负响应</td></tr><tr><td rowspan=1 colspan=1>i)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SNS</td><td rowspan=1 colspan=1>以 NRC 11₁₆ 或 7F₁₆ 负响应</td></tr><tr><td rowspan=1 colspan=1>j)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SFNS</td><td rowspan=1 colspan=1>以 NRC 12₁₆ 或 7E₁₆ 负响应</td></tr></table>"
           ],
           "state": "t",
           "hash": "13f12adb",
@@ -625,7 +625,7 @@
         {
           "key": "8.7.3.2#4",
           "en": "Description of server response cases on physically addressed client request messages with SubFunction:",
-          "zh": "物理寻址、带 SubFunction 的客户端请求消息的服务器响应情形说明：",
+          "zh": "物理寻址、带子服务的客户端请求消息的服务端响应情形说明：",
           "state": "t",
           "hash": "8996865b",
           "file": "08.md"
@@ -633,7 +633,7 @@
         {
           "key": "8.7.3.2#5",
           "en": "a) Server sends a positive response message because the service identifier and SubFunction parameter are supported of the client's request with indication for a response message.",
-          "zh": "a) 客户端请求的服务标识符和 SubFunction 参数均受支持，且请求指示需要响应消息，因此服务器发送肯定响应消息。",
+          "zh": "a) 客户端请求的服务标识符和子服务参数均受支持，且请求指示需要响应消息，因此服务端发送正响应消息。",
           "state": "t",
           "hash": "41bdf433",
           "file": "08.md"
@@ -641,7 +641,7 @@
         {
           "key": "8.7.3.2#6",
           "en": "b) Server sends a negative response message (e.g. IMLOIF: incorrectMessageLengthOrIncorrectFormat) because the service identifier and SubFunction parameter are supported of the client's request, but some other error appeared (e.g. wrong PDU length according to service identifier and SubFunction parameter in the request message) during processing of the SubFunction.",
-          "zh": "b) 客户端请求的服务标识符和 SubFunction 参数均受支持，但在处理该 SubFunction 期间出现其他错误（例如，按请求消息中的服务标识符和 SubFunction 参数判断 PDU 长度错误），因此服务器发送否定响应消息（例如 IMLOIF：incorrectMessageLengthOrIncorrectFormat）。",
+          "zh": "b) 客户端请求的服务标识符和子服务参数均受支持，但在处理该子服务期间出现其他错误（例如，按请求消息中的服务标识符和子服务参数判断 PDU 长度错误），因此服务端发送负响应消息（例如 IMLOIF：incorrectMessageLengthOrIncorrectFormat）。",
           "state": "t",
           "hash": "293af30c",
           "file": "08.md"
@@ -650,7 +650,7 @@
         {
           "key": "8.7.3.2#8",
           "en": "c) Server sends a negative response message with the negative response code ROOR (requestOutOfRange) because the service identifier and SubFunction parameter are supported but none of the requested data-parameters are supported by the client's request message.",
-          "zh": "c) 服务标识符和 SubFunction 参数均受支持，但客户端请求消息中所请求的数据参数均不受支持，因此服务器发送带否定响应码 ROOR（requestOutOfRange）的否定响应消息。",
+          "zh": "c) 服务标识符和子服务参数均受支持，但客户端请求消息中所请求的数据参数均不受支持，因此服务端发送带负响应码 ROOR（requestOutOfRange）的负响应消息。",
           "state": "t",
           "hash": "508cabda",
           "file": "08.md"
@@ -658,7 +658,7 @@
         {
           "key": "8.7.3.2#9",
           "en": "d) Server sends a negative response message with the negative response code SNS (serviceNotSupported) or SNSIAS (serviceNotSupportedInActiveSession) because the service identifier is not supported of the client's request with indication for a response message.",
-          "zh": "d) 客户端请求的服务标识符不受支持，且请求指示需要响应消息，因此服务器发送带否定响应码 SNS（serviceNotSupported）或 SNSIAS（serviceNotSupportedInActiveSession）的否定响应消息。",
+          "zh": "d) 客户端请求的服务标识符不受支持，且请求指示需要响应消息，因此服务端发送带负响应码 SNS（serviceNotSupported）或 SNSIAS（serviceNotSupportedInActiveSession）的负响应消息。",
           "state": "t",
           "hash": "a3498ce8",
           "file": "08.md"
@@ -666,7 +666,7 @@
         {
           "key": "8.7.3.2#10",
           "en": "e) Server sends a negative response message with the negative response code SFNS (SubFunctionNotSupported) or SFNSIAS (SubFunctionNotSupportedInActiveSession) because the service identifier is supported and the SubFunction parameter is not supported for the dataparameters (if applicable) of the client's request with indication for a response message.",
-          "zh": "e) 服务标识符受支持，但对于客户端请求的数据参数（如适用），SubFunction 参数不受支持，且请求指示需要响应消息，因此服务器发送带否定响应码 SFNS（SubFunctionNotSupported）或 SFNSIAS（SubFunctionNotSupportedInActiveSession）的否定响应消息。",
+          "zh": "e) 服务标识符受支持，但对于客户端请求的数据参数（如适用），子服务参数不受支持，且请求指示需要响应消息，因此服务端发送带负响应码 SFNS（SubFunctionNotSupported）或 SFNSIAS（SubFunctionNotSupportedInActiveSession）的负响应消息。",
           "state": "t",
           "hash": "70bbc1dc",
           "file": "08.md"
@@ -674,7 +674,7 @@
         {
           "key": "8.7.3.2#11",
           "en": "f) Server sends no response message because the service identifier and SubFunction parameter are supported of the client's request with indication for no response message.",
-          "zh": "f) 客户端请求的服务标识符和 SubFunction 参数均受支持，且请求指示不需要响应消息，因此服务器不发送响应消息。",
+          "zh": "f) 客户端请求的服务标识符和子服务参数均受支持，且请求指示不需要响应消息，因此服务端不发送响应消息。",
           "state": "t",
           "hash": "1c5fa72d",
           "file": "08.md"
@@ -682,7 +682,7 @@
         {
           "key": "8.7.3.2#12",
           "en": "If a negative response code RCRRP (requestCorrectlyReceivedResponsePending) is used, a final response shall be given independent of the suppressPosRspMsgIndicationBit value.",
-          "zh": "如果使用了否定响应码 RCRRP（requestCorrectlyReceivedResponsePending），则无论 suppressPosRspMsgIndicationBit 取何值，都应给出最终响应。",
+          "zh": "如果使用了负响应码 RCRRP（requestCorrectlyReceivedResponsePending），则无论 suppressPosRspMsgIndicationBit 取何值，都应给出最终响应。",
           "state": "t",
           "hash": "de468808",
           "file": "08.md"
@@ -690,7 +690,7 @@
         {
           "key": "8.7.3.2#13",
           "en": "g) Same effect as in b) (i.e. a negative response message is sent) because the suppressPosRspMsgIndicationBit is ignored for any negative response that needs to be sent upon a physically addressed request messages.",
-          "zh": "g) 与 b) 效果相同（即发送否定响应消息），因为对于物理寻址请求消息需要发送的任何否定响应，都忽略 suppressPosRspMsgIndicationBit。",
+          "zh": "g) 与 b) 效果相同（即发送负响应消息），因为对于物理寻址请求消息需要发送的任何负响应，都忽略 suppressPosRspMsgIndicationBit。",
           "state": "t",
           "hash": "0ba30213",
           "file": "08.md"
@@ -698,7 +698,7 @@
         {
           "key": "8.7.3.2#14",
           "en": "h) Same effect as in c) (i.e. the negative response message is sent) because the suppressPosRspMsgIndicationBit is ignored for any negative response that needs to be sent upon receipt of a physically addressed request messages.",
-          "zh": "h) 与 c) 效果相同（即发送否定响应消息），因为对于收到物理寻址请求消息后需要发送的任何否定响应，都忽略 suppressPosRspMsgIndicationBit。",
+          "zh": "h) 与 c) 效果相同（即发送负响应消息），因为对于收到物理寻址请求消息后需要发送的任何负响应，都忽略 suppressPosRspMsgIndicationBit。",
           "state": "t",
           "hash": "ae57a5fb",
           "file": "08.md"
@@ -706,7 +706,7 @@
         {
           "key": "8.7.3.2#15",
           "en": "i) Same effect as in d) (i.e. the negative response message is sent) because the suppressPosRspMsgIndicationBit is ignored for any negative response that needs to be sent upon a physically addressed request messages.",
-          "zh": "i) 与 d) 效果相同（即发送否定响应消息），因为对于物理寻址请求消息需要发送的任何否定响应，都忽略 suppressPosRspMsgIndicationBit。",
+          "zh": "i) 与 d) 效果相同（即发送负响应消息），因为对于物理寻址请求消息需要发送的任何负响应，都忽略 suppressPosRspMsgIndicationBit。",
           "state": "t",
           "hash": "7eced79e",
           "file": "08.md"
@@ -714,7 +714,7 @@
         {
           "key": "8.7.3.2#16",
           "en": "j) Same effect as in e) (i.e. the negative response message is sent) because the suppressPosRspMsgIndicationBit is ignored for any negative response that needs to be sent upon a physically addressed request messages.",
-          "zh": "j) 与 e) 效果相同（即发送否定响应消息），因为对于物理寻址请求消息需要发送的任何否定响应，都忽略 suppressPosRspMsgIndicationBit。",
+          "zh": "j) 与 e) 效果相同（即发送负响应消息），因为对于物理寻址请求消息需要发送的任何负响应，都忽略 suppressPosRspMsgIndicationBit。",
           "state": "t",
           "hash": "fff83eb2",
           "file": "08.md"
@@ -736,7 +736,7 @@
         {
           "key": "8.7.3.3#1",
           "en": "The server response behaviour specified in this subclause is referenced in the service description of each service, which supports a SubFunction parameter in the functionally addressed request message received from the client.",
-          "zh": "本条款规定的服务器响应行为，在每项支持 SubFunction 参数的服务的服务描述中被引用，适用于从客户端收到的功能寻址请求消息。",
+          "zh": "本条款规定的服务端响应行为，在每项支持子服务参数的服务的服务描述中被引用，适用于从客户端收到的功能寻址请求消息。",
           "state": "t",
           "hash": "321faecb",
           "file": "08.md"
@@ -758,7 +758,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-5\">Table 5 — Functionally addressed request message with SubFunction parameter and server response behaviour</p>",
-            "<table><tr><td rowspan=2 colspan=1>服务器情形 #</td><td rowspan=1 colspan=2>客户端请求</td><td rowspan=1 colspan=3>服务器能力</td><td rowspan=1 colspan=2>服务器响应</td><td rowspan=2 colspan=1>服务器响应说明</td></tr><tr><td rowspan=1 colspan=1>寻址方式</td><td rowspan=1 colspan=1>SF（suppressPosRspMsgIndicationBit）</td><td rowspan=1 colspan=1>SI</td><td rowspan=1 colspan=1>SF</td><td rowspan=1 colspan=1>支持的 DataParam（仅在适用时）</td><td rowspan=1 colspan=1>消息</td><td rowspan=1 colspan=1>NRC</td></tr><tr><td rowspan=1 colspan=1>a)</td><td rowspan=7 colspan=1>功能</td><td rowspan=5 colspan=1>FALSE（位 = 0）</td><td rowspan=2 colspan=1>是</td><td rowspan=2 colspan=1>是</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>PosRsp</td><td rowspan=1 colspan=1>---</td><td rowspan=1 colspan=1>服务器发送肯定响应</td></tr><tr><td rowspan=1 colspan=1>b)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>处理请求消息的数据参数时出错，服务器发送否定响应</td></tr><tr><td rowspan=1 colspan=1>c)</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>None</td><td rowspan=3 colspan=1>NoRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器不发送响应</td></tr><tr><td rowspan=1 colspan=1>d)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器不发送响应</td></tr><tr><td rowspan=1 colspan=1>e)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器不发送响应</td></tr><tr><td rowspan=1 colspan=1>f)</td><td rowspan=2 colspan=1>TRUE</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NoRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器不发送响应</td></tr><tr><td rowspan=1 colspan=1>g)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>读取请求消息的数据参数时出错，服务器发送否定响应</td></tr><tr><td rowspan=1 colspan=1>h)</td><td rowspan=3 colspan=1></td><td rowspan=3 colspan=1>（位 = 1）</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>None</td><td rowspan=3 colspan=1>NoRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器不发送响应</td></tr><tr><td rowspan=1 colspan=1>i)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器不发送响应</td></tr><tr><td rowspan=1 colspan=1>j)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器不发送响应</td></tr></table>"
+            "<table><tr><td rowspan=2 colspan=1>服务端情形 #</td><td rowspan=1 colspan=2>客户端请求</td><td rowspan=1 colspan=3>服务端能力</td><td rowspan=1 colspan=2>服务端响应</td><td rowspan=2 colspan=1>服务端响应说明</td></tr><tr><td rowspan=1 colspan=1>寻址方式</td><td rowspan=1 colspan=1>SF（suppressPosRspMsgIndicationBit）</td><td rowspan=1 colspan=1>SI</td><td rowspan=1 colspan=1>SF</td><td rowspan=1 colspan=1>支持的 DataParam（仅在适用时）</td><td rowspan=1 colspan=1>消息</td><td rowspan=1 colspan=1>NRC</td></tr><tr><td rowspan=1 colspan=1>a)</td><td rowspan=7 colspan=1>功能</td><td rowspan=5 colspan=1>FALSE（位 = 0）</td><td rowspan=2 colspan=1>是</td><td rowspan=2 colspan=1>是</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>PosRsp</td><td rowspan=1 colspan=1>---</td><td rowspan=1 colspan=1>服务端发送正响应</td></tr><tr><td rowspan=1 colspan=1>b)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>处理请求消息的数据参数时出错，服务端发送负响应</td></tr><tr><td rowspan=1 colspan=1>c)</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>None</td><td rowspan=3 colspan=1>NoRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端不发送响应</td></tr><tr><td rowspan=1 colspan=1>d)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端不发送响应</td></tr><tr><td rowspan=1 colspan=1>e)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端不发送响应</td></tr><tr><td rowspan=1 colspan=1>f)</td><td rowspan=2 colspan=1>TRUE</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NoRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端不发送响应</td></tr><tr><td rowspan=1 colspan=1>g)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>读取请求消息的数据参数时出错，服务端发送负响应</td></tr><tr><td rowspan=1 colspan=1>h)</td><td rowspan=3 colspan=1></td><td rowspan=3 colspan=1>（位 = 1）</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>None</td><td rowspan=3 colspan=1>NoRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端不发送响应</td></tr><tr><td rowspan=1 colspan=1>i)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端不发送响应</td></tr><tr><td rowspan=1 colspan=1>j)</td><td rowspan=1 colspan=1>是</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端不发送响应</td></tr></table>"
           ],
           "state": "t",
           "hash": "8867bc8d",
@@ -767,7 +767,7 @@
         {
           "key": "8.7.3.3#5",
           "en": "Description of server response cases on functionally addressed client request messages with SubFunction:",
-          "zh": "功能寻址、带 SubFunction 的客户端请求消息的服务器响应情形说明：",
+          "zh": "功能寻址、带子服务的客户端请求消息的服务端响应情形说明：",
           "state": "t",
           "hash": "c418014d",
           "file": "08.md"
@@ -775,7 +775,7 @@
         {
           "key": "8.7.3.3#6",
           "en": "a) Server sends a positive response message because the service identifier and SubFunction parameter are supported of the client's request with indication for a response message.",
-          "zh": "a) 客户端请求的服务标识符和 SubFunction 参数均受支持，且请求指示需要响应消息，因此服务器发送肯定响应消息。",
+          "zh": "a) 客户端请求的服务标识符和子服务参数均受支持，且请求指示需要响应消息，因此服务端发送正响应消息。",
           "state": "t",
           "hash": "41bdf433",
           "file": "08.md"
@@ -783,7 +783,7 @@
         {
           "key": "8.7.3.3#7",
           "en": "b) Server sends a negative response message (e.g. IMLOIF: incorrectMessageLengthOrIncorrectFormat) because the service identifier and SubFunction parameter are supported of the client's request, but some other error appeared (e.g. wrong PDU length according to service identifier and SubFunction parameter in the request message) during processing of the SubFunction.",
-          "zh": "b) 客户端请求的服务标识符和 SubFunction 参数均受支持，但在处理该 SubFunction 期间出现其他错误（例如，按请求消息中的服务标识符和 SubFunction 参数判断 PDU 长度错误），因此服务器发送否定响应消息（例如 IMLOIF：incorrectMessageLengthOrIncorrectFormat）。",
+          "zh": "b) 客户端请求的服务标识符和子服务参数均受支持，但在处理该子服务期间出现其他错误（例如，按请求消息中的服务标识符和子服务参数判断 PDU 长度错误），因此服务端发送负响应消息（例如 IMLOIF：incorrectMessageLengthOrIncorrectFormat）。",
           "state": "t",
           "hash": "293af30c",
           "file": "08.md"
@@ -791,7 +791,7 @@
         {
           "key": "8.7.3.3#8",
           "en": "c) Server sends no response message because the negative response code ROOR (requestOutOfRange, which is identified by the server because the service identifier and SubFunction parameter are supported but a required data-parameter is not supported of the client's request) is always suppressed in case of a functionally addressed request message. The suppressPosRspMsgIndicationBit does not matter in such case.",
-          "zh": "c) 服务器不发送响应消息。原因是：对于功能寻址请求消息，否定响应码 ROOR（requestOutOfRange，服务器在服务标识符和 SubFunction 参数均受支持、但客户端请求所需的某个数据参数不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
+          "zh": "c) 服务端不发送响应消息。原因是：对于功能寻址请求消息，负响应码 ROOR（requestOutOfRange，服务端在服务标识符和子服务参数均受支持、但客户端请求所需的某个数据参数不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
           "state": "t",
           "hash": "cdd48064",
           "file": "08.md"
@@ -800,7 +800,7 @@
         {
           "key": "8.7.3.3#10",
           "en": "d) Server sends no response message because the negative response codes SNS (serviceNotSupported) and SNSIAS (serviceNotSupportedInActiveSession), which are identified by the server because the service identifier is not supported of the client's request, are always suppressed in case of a functionally addressed request message. The suppressPosRspMsgIndicationBit does not matter in such case.",
-          "zh": "d) 服务器不发送响应消息。原因是：对于功能寻址请求消息，否定响应码 SNS（serviceNotSupported）和 SNSIAS（serviceNotSupportedInActiveSession）（服务器在客户端请求的服务标识符不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
+          "zh": "d) 服务端不发送响应消息。原因是：对于功能寻址请求消息，负响应码 SNS（serviceNotSupported）和 SNSIAS（serviceNotSupportedInActiveSession）（服务端在客户端请求的服务标识符不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
           "state": "t",
           "hash": "ec6a8823",
           "file": "08.md"
@@ -808,7 +808,7 @@
         {
           "key": "8.7.3.3#11",
           "en": "e) Server sends no response message because the negative response codes SFNS (SubFunctionNotSupported) and SFNSIAS (SubFunctionNotSupportedInActiveSession), which are identified by the server because the service identifier is supported and the SubFunction parameter is not supported for the data parameters (if applicable) of the client's request, are always suppressed in case of a functionally addressed request. The suppressPosRspMsgIndicationBit does not matter in such case.",
-          "zh": "e) 服务器不发送响应消息。原因是：对于功能寻址请求，否定响应码 SFNS（SubFunctionNotSupported）和 SFNSIAS（SubFunctionNotSupportedInActiveSession）（服务器在服务标识符受支持、但对于客户端请求的数据参数（如适用）SubFunction 参数不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
+          "zh": "e) 服务端不发送响应消息。原因是：对于功能寻址请求，负响应码 SFNS（SubFunctionNotSupported）和 SFNSIAS（SubFunctionNotSupportedInActiveSession）（服务端在服务标识符受支持、但对于客户端请求的数据参数（如适用）子服务参数不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
           "state": "t",
           "hash": "8c3dc175",
           "file": "08.md"
@@ -816,7 +816,7 @@
         {
           "key": "8.7.3.3#12",
           "en": "f) Server sends no response message because the service identifier and SubFunction parameter are supported of the client's request with indication for no response message.",
-          "zh": "f) 客户端请求的服务标识符和 SubFunction 参数均受支持，且请求指示不需要响应消息，因此服务器不发送响应消息。",
+          "zh": "f) 客户端请求的服务标识符和子服务参数均受支持，且请求指示不需要响应消息，因此服务端不发送响应消息。",
           "state": "t",
           "hash": "1c5fa72d",
           "file": "08.md"
@@ -824,7 +824,7 @@
         {
           "key": "8.7.3.3#13",
           "en": "If a negative response code RCRRP (requestCorrectlyReceivedResponsePending) is used, a final response shall be given independent of the suppressPosRspMsgIndicationBit value.",
-          "zh": "如果使用了否定响应码 RCRRP（requestCorrectlyReceivedResponsePending），则无论 suppressPosRspMsgIndicationBit 取何值，都应给出最终响应。",
+          "zh": "如果使用了负响应码 RCRRP（requestCorrectlyReceivedResponsePending），则无论 suppressPosRspMsgIndicationBit 取何值，都应给出最终响应。",
           "state": "t",
           "hash": "de468808",
           "file": "08.md"
@@ -832,7 +832,7 @@
         {
           "key": "8.7.3.3#14",
           "en": "g) Same effect as in b) (i.e. a negative response message is sent) because the suppressPosRspMsgIndicationBit is ignored for any negative response. This is also true in case the request message is functionally addressed.",
-          "zh": "g) 与 b) 效果相同（即发送否定响应消息），因为对任何否定响应都忽略 suppressPosRspMsgIndicationBit。请求消息为功能寻址时同样如此。",
+          "zh": "g) 与 b) 效果相同（即发送负响应消息），因为对任何负响应都忽略 suppressPosRspMsgIndicationBit。请求消息为功能寻址时同样如此。",
           "state": "t",
           "hash": "997788ca",
           "file": "08.md"
@@ -840,7 +840,7 @@
         {
           "key": "8.7.3.3#15",
           "en": "h) Same effect as in c) (i.e. no response message is sent) because the negative response code ROOR (requestOutOfRange, which is identified by the server because the service identifier and SubFunction parameter are supported but a required data-parameter is not supported of the client's request) is always suppressed in case of a functionally addressed request message. The suppressPosRspMsgIndicationBit does not matter in such case.",
-          "zh": "h) 与 c) 效果相同（即不发送响应消息），因为对于功能寻址请求消息，否定响应码 ROOR（requestOutOfRange，服务器在服务标识符和 SubFunction 参数均受支持、但客户端请求所需的某个数据参数不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
+          "zh": "h) 与 c) 效果相同（即不发送响应消息），因为对于功能寻址请求消息，负响应码 ROOR（requestOutOfRange，服务端在服务标识符和子服务参数均受支持、但客户端请求所需的某个数据参数不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
           "state": "t",
           "hash": "8173e831",
           "file": "08.md"
@@ -848,7 +848,7 @@
         {
           "key": "8.7.3.3#16",
           "en": "i) Same effect as in d) (i.e. no response message is sent) because the negative response codes SNS (serviceNotSupported) and SNSIAS (serviceNotSupportedInActiveSession), which are identified by the server because the service identifier is not supported of the client's request, are always suppressed in case of a functionally addressed request message. The suppressPosRspMsgIndicationBit does not matter in such case.",
-          "zh": "i) 与 d) 效果相同（即不发送响应消息），因为对于功能寻址请求消息，否定响应码 SNS（serviceNotSupported）和 SNSIAS（serviceNotSupportedInActiveSession）（服务器在客户端请求的服务标识符不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
+          "zh": "i) 与 d) 效果相同（即不发送响应消息），因为对于功能寻址请求消息，负响应码 SNS（serviceNotSupported）和 SNSIAS（serviceNotSupportedInActiveSession）（服务端在客户端请求的服务标识符不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
           "state": "t",
           "hash": "1a99eccc",
           "file": "08.md"
@@ -856,7 +856,7 @@
         {
           "key": "8.7.3.3#17",
           "en": "j) Same effect as in e) (i.e. no response message is sent) because the negative response codes SFNS (SubFunctionNotSupported) and SFNSIAS (SubFunctionNotSupportedInActiveSession), which are identified by the server because the service identifier is supported and the SubFunction parameter is not supported of the client's request, are always suppressed in case of a functionally addressed request message. The suppressPosRspMsgIndicationBit does not matter in such case.",
-          "zh": "j) 与 e) 效果相同（即不发送响应消息），因为对于功能寻址请求消息，否定响应码 SFNS（SubFunctionNotSupported）和 SFNSIAS（SubFunctionNotSupportedInActiveSession）（服务器在服务标识符受支持、但客户端请求的 SubFunction 参数不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
+          "zh": "j) 与 e) 效果相同（即不发送响应消息），因为对于功能寻址请求消息，负响应码 SFNS（SubFunctionNotSupported）和 SFNSIAS（SubFunctionNotSupportedInActiveSession）（服务端在服务标识符受支持、但客户端请求的子服务参数不受支持时识别出该情况）总是被抑制。此时 suppressPosRspMsgIndicationBit 的取值无关紧要。",
           "state": "t",
           "hash": "e7723e00",
           "file": "08.md"
@@ -867,7 +867,7 @@
       "id": "8.7.4",
       "num": "8.7.4",
       "title": "Request message without SubFunction parameter and server response behaviour",
-      "titleZh": "不带 SubFunction 参数的请求消息及服务器响应行为",
+      "titleZh": "不带子服务参数的请求消息及服务端响应行为",
       "page": 37,
       "kind": "clause",
       "parent": "8.7",
@@ -881,7 +881,7 @@
       "id": "8.7.4.1",
       "num": "8.7.4.1",
       "title": "General server response behaviour for request messages without SubFunction parameter",
-      "titleZh": "不带 SubFunction 参数的请求消息的服务器一般响应行为",
+      "titleZh": "不带子服务参数的请求消息的服务端一般响应行为",
       "page": 37,
       "kind": "clause",
       "parent": "8.7.4",
@@ -892,7 +892,7 @@
         {
           "key": "8.7.4.1#1",
           "en": "There is no general server response behaviour available for request messages without SubFunction parameter. A request message in the context of this subclause is defined as a service request message adhering to the formatting requirements defined in this document.",
-          "zh": "对于不带 SubFunction 参数的请求消息，没有可用的服务器一般响应行为。本条款中的请求消息，定义为符合本文件格式要求的服务请求消息。",
+          "zh": "对于不带子服务参数的请求消息，没有可用的服务端一般响应行为。本条款中的请求消息，定义为符合本文件格式要求的服务请求消息。",
           "state": "t",
           "hash": "30335b6a",
           "file": "08.md"
@@ -914,7 +914,7 @@
         {
           "key": "8.7.4.2#1",
           "en": "The server response behaviour specified in this subclause is referenced in the service description of each service, which does not support a SubFunction parameter but a data-parameter in the physically addressed request message received from the client.",
-          "zh": "本条款规定的服务器响应行为，在每项不支持 SubFunction 参数、但支持数据参数的服务的服务描述中被引用，适用于从客户端收到的物理寻址请求消息。",
+          "zh": "本条款规定的服务端响应行为，在每项不支持子服务参数、但支持数据参数的服务的服务描述中被引用，适用于从客户端收到的物理寻址请求消息。",
           "state": "t",
           "hash": "fde9e3e8",
           "file": "08.md"
@@ -936,7 +936,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-6\">Table 6 — Physically addressed request message without SubFunction parameter and server response behaviour</p>",
-            "<table><tr><td rowspan=3 colspan=1>服务器情形 #</td><td rowspan=1 colspan=1>客户端请求</td><td rowspan=1 colspan=2>服务器能力</td><td rowspan=1 colspan=2>服务器响应</td><td rowspan=3 colspan=1>服务器响应说明</td></tr><tr><td rowspan=2 colspan=1>寻址方式</td><td rowspan=1 colspan=1>SI</td><td rowspan=1 colspan=1>DataParam</td><td rowspan=2 colspan=1>消息</td><td rowspan=2 colspan=1>NRC</td></tr><tr><td rowspan=1 colspan=2>是否支持</td></tr><tr><td rowspan=1 colspan=1>a)</td><td rowspan=5 colspan=1>物理</td><td rowspan=4 colspan=1>是</td><td rowspan=1 colspan=1>ALL</td><td rowspan=2 colspan=1>PosRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器发送肯定响应</td></tr><tr><td rowspan=1 colspan=1>b)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器发送肯定响应</td></tr><tr><td rowspan=1 colspan=1>c)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=3 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>处理请求消息的数据参数时出错，服务器发送否定响应</td></tr><tr><td rowspan=1 colspan=1>d)</td><td rowspan=1 colspan=1>NONE</td><td rowspan=1 colspan=1>NRC=ROOR</td><td rowspan=1 colspan=1>以 NRC 31₁₆ 否定响应</td></tr><tr><td rowspan=1 colspan=1>e)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SNS 或 SNSIAS</td><td rowspan=1 colspan=1>以 NRC 11₁₆ 或 NRC 7F₁₆ 否定响应</td></tr></table>"
+            "<table><tr><td rowspan=3 colspan=1>服务端情形 #</td><td rowspan=1 colspan=1>客户端请求</td><td rowspan=1 colspan=2>服务端能力</td><td rowspan=1 colspan=2>服务端响应</td><td rowspan=3 colspan=1>服务端响应说明</td></tr><tr><td rowspan=2 colspan=1>寻址方式</td><td rowspan=1 colspan=1>SI</td><td rowspan=1 colspan=1>DataParam</td><td rowspan=2 colspan=1>消息</td><td rowspan=2 colspan=1>NRC</td></tr><tr><td rowspan=1 colspan=2>是否支持</td></tr><tr><td rowspan=1 colspan=1>a)</td><td rowspan=5 colspan=1>物理</td><td rowspan=4 colspan=1>是</td><td rowspan=1 colspan=1>ALL</td><td rowspan=2 colspan=1>PosRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端发送正响应</td></tr><tr><td rowspan=1 colspan=1>b)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端发送正响应</td></tr><tr><td rowspan=1 colspan=1>c)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=3 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>处理请求消息的数据参数时出错，服务端发送负响应</td></tr><tr><td rowspan=1 colspan=1>d)</td><td rowspan=1 colspan=1>NONE</td><td rowspan=1 colspan=1>NRC=ROOR</td><td rowspan=1 colspan=1>以 NRC 31₁₆ 负响应</td></tr><tr><td rowspan=1 colspan=1>e)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>NRC=SNS 或 SNSIAS</td><td rowspan=1 colspan=1>以 NRC 11₁₆ 或 NRC 7F₁₆ 负响应</td></tr></table>"
           ],
           "state": "t",
           "hash": "101341cd",
@@ -945,7 +945,7 @@
         {
           "key": "8.7.4.2#5",
           "en": "Description of server response cases on physically addressed client request messages without SubFunction (data-parameter follows service identifier):",
-          "zh": "物理寻址、不带 SubFunction（服务标识符之后紧跟数据参数）的客户端请求消息的服务器响应情形说明：",
+          "zh": "物理寻址、不带子服务（服务标识符之后紧跟数据参数）的客户端请求消息的服务端响应情形说明：",
           "state": "t",
           "hash": "31bd4ae9",
           "file": "08.md"
@@ -953,7 +953,7 @@
         {
           "key": "8.7.4.2#6",
           "en": "a) Server sends a positive response message because the service identifier and all data-parameters are supported of the client's request message.",
-          "zh": "a) 客户端请求消息的服务标识符和全部数据参数均受支持，因此服务器发送肯定响应消息。",
+          "zh": "a) 客户端请求消息的服务标识符和全部数据参数均受支持，因此服务端发送正响应消息。",
           "state": "t",
           "hash": "e09b383b",
           "file": "08.md"
@@ -961,7 +961,7 @@
         {
           "key": "8.7.4.2#7",
           "en": "b) Server sends a positive response message because the service identifier and at least one dataparameter is supported of the client's request message.",
-          "zh": "b) 客户端请求消息的服务标识符及至少一个数据参数受支持，因此服务器发送肯定响应消息。",
+          "zh": "b) 客户端请求消息的服务标识符及至少一个数据参数受支持，因此服务端发送正响应消息。",
           "state": "t",
           "hash": "95e8a54e",
           "file": "08.md"
@@ -969,7 +969,7 @@
         {
           "key": "8.7.4.2#8",
           "en": "c) Server sends a negative response message (e.g. IMLOIF: incorrectMessageLengthOrIncorrectFormat) because the service identifier is supported and at least one data-parameter is supported of the client's request message, but some other error occurred (e.g. wrong length of the request message) during processing of the service.",
-          "zh": "c) 客户端请求消息的服务标识符及至少一个数据参数受支持，但在处理该服务期间出现其他错误（例如请求消息长度错误），因此服务器发送否定响应消息（例如 IMLOIF：incorrectMessageLengthOrIncorrectFormat）。",
+          "zh": "c) 客户端请求消息的服务标识符及至少一个数据参数受支持，但在处理该服务期间出现其他错误（例如请求消息长度错误），因此服务端发送负响应消息（例如 IMLOIF：incorrectMessageLengthOrIncorrectFormat）。",
           "state": "t",
           "hash": "8a441ab2",
           "file": "08.md"
@@ -977,7 +977,7 @@
         {
           "key": "8.7.4.2#9",
           "en": "d) Server sends a negative response message with the negative response code ROOR (requestOutOfRange) because the service identifier is supported and none of the requested dataparameters are supported of the client's request message.",
-          "zh": "d) 服务标识符受支持，但客户端请求消息中所请求的数据参数均不受支持，因此服务器发送带否定响应码 ROOR（requestOutOfRange）的否定响应消息。",
+          "zh": "d) 服务标识符受支持，但客户端请求消息中所请求的数据参数均不受支持，因此服务端发送带负响应码 ROOR（requestOutOfRange）的负响应消息。",
           "state": "t",
           "hash": "895b394e",
           "file": "08.md"
@@ -985,7 +985,7 @@
         {
           "key": "8.7.4.2#10",
           "en": "e) Server sends a negative response message with the negative response code SNS (serviceNotSupported) or SNSIAS (serviceNotSupportedInActiveSession) because the service identifier is not supported of the client's request message.",
-          "zh": "e) 客户端请求消息的服务标识符不受支持，因此服务器发送带否定响应码 SNS（serviceNotSupported）或 SNSIAS（serviceNotSupportedInActiveSession）的否定响应消息。",
+          "zh": "e) 客户端请求消息的服务标识符不受支持，因此服务端发送带负响应码 SNS（serviceNotSupported）或 SNSIAS（serviceNotSupportedInActiveSession）的负响应消息。",
           "state": "t",
           "hash": "91a778d1",
           "file": "08.md"
@@ -1007,7 +1007,7 @@
         {
           "key": "8.7.4.3#1",
           "en": "The server response behaviour specified in this subclause is referenced in the service description of each service, which does not support a SubFunction parameter but a data-parameter in the functionally addressed request message received from the client.",
-          "zh": "本条款规定的服务器响应行为，在每项不支持 SubFunction 参数、但支持数据参数的服务的服务描述中被引用，适用于从客户端收到的功能寻址请求消息。",
+          "zh": "本条款规定的服务端响应行为，在每项不支持子服务参数、但支持数据参数的服务的服务描述中被引用，适用于从客户端收到的功能寻址请求消息。",
           "state": "t",
           "hash": "902f403d",
           "file": "08.md"
@@ -1029,7 +1029,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-7\">Table 7 — Functionally addressed request message without SubFunction parameter and server response behaviour</p>",
-            "<table><tr><td rowspan=3 colspan=1>服务器情形 #</td><td rowspan=1 colspan=1>客户端请求</td><td rowspan=1 colspan=2>服务器能力</td><td rowspan=1 colspan=2>服务器响应</td><td rowspan=3 colspan=1>服务器响应说明</td></tr><tr><td rowspan=2 colspan=1>寻址方式</td><td rowspan=1 colspan=1>SI</td><td rowspan=1 colspan=1>DataParam</td><td rowspan=2 colspan=1>消息</td><td rowspan=2 colspan=1>NRC</td></tr><tr><td rowspan=1 colspan=2>是否支持</td></tr><tr><td rowspan=1 colspan=1>a)</td><td rowspan=5 colspan=1>功能</td><td rowspan=4 colspan=1>是</td><td rowspan=1 colspan=1>ALL</td><td rowspan=2 colspan=1>PosRsp</td><td rowspan=1 colspan=1>---</td><td rowspan=1 colspan=1>服务器发送肯定响应</td></tr><tr><td rowspan=1 colspan=1>b)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器发送肯定响应</td></tr><tr><td rowspan=1 colspan=1>c)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>处理请求消息的数据参数时出错，服务器发送否定响应</td></tr><tr><td rowspan=1 colspan=1>d)</td><td rowspan=1 colspan=1>NONE</td><td rowspan=2 colspan=1>NoRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务器不发送响应</td></tr><tr><td rowspan=1 colspan=1>e)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>---</td><td rowspan=1 colspan=1>服务器不发送响应</td></tr></table>"
+            "<table><tr><td rowspan=3 colspan=1>服务端情形 #</td><td rowspan=1 colspan=1>客户端请求</td><td rowspan=1 colspan=2>服务端能力</td><td rowspan=1 colspan=2>服务端响应</td><td rowspan=3 colspan=1>服务端响应说明</td></tr><tr><td rowspan=2 colspan=1>寻址方式</td><td rowspan=1 colspan=1>SI</td><td rowspan=1 colspan=1>DataParam</td><td rowspan=2 colspan=1>消息</td><td rowspan=2 colspan=1>NRC</td></tr><tr><td rowspan=1 colspan=2>是否支持</td></tr><tr><td rowspan=1 colspan=1>a)</td><td rowspan=5 colspan=1>功能</td><td rowspan=4 colspan=1>是</td><td rowspan=1 colspan=1>ALL</td><td rowspan=2 colspan=1>PosRsp</td><td rowspan=1 colspan=1>---</td><td rowspan=1 colspan=1>服务端发送正响应</td></tr><tr><td rowspan=1 colspan=1>b)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端发送正响应</td></tr><tr><td rowspan=1 colspan=1>c)</td><td rowspan=1 colspan=1>At least 1</td><td rowspan=1 colspan=1>NegRsp</td><td rowspan=1 colspan=1>NRC=XX₁₆</td><td rowspan=1 colspan=1>处理请求消息的数据参数时出错，服务端发送负响应</td></tr><tr><td rowspan=1 colspan=1>d)</td><td rowspan=1 colspan=1>NONE</td><td rowspan=2 colspan=1>NoRsp</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>服务端不发送响应</td></tr><tr><td rowspan=1 colspan=1>e)</td><td rowspan=1 colspan=1>否</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>---</td><td rowspan=1 colspan=1>服务端不发送响应</td></tr></table>"
           ],
           "state": "t",
           "hash": "9fb260b3",
@@ -1038,7 +1038,7 @@
         {
           "key": "8.7.4.3#5",
           "en": "Description of server response cases on functionally addressed client request messages without SubFunction (data-parameter follows service identifier):",
-          "zh": "功能寻址、不带 SubFunction（服务标识符之后紧跟数据参数）的客户端请求消息的服务器响应情形说明：",
+          "zh": "功能寻址、不带子服务（服务标识符之后紧跟数据参数）的客户端请求消息的服务端响应情形说明：",
           "state": "t",
           "hash": "68705cbd",
           "file": "08.md"
@@ -1046,7 +1046,7 @@
         {
           "key": "8.7.4.3#6",
           "en": "a) Server sends a positive response message because the service identifier and all data-parameters are supported of the client's request message.",
-          "zh": "a) 客户端请求消息的服务标识符和全部数据参数均受支持，因此服务器发送肯定响应消息。",
+          "zh": "a) 客户端请求消息的服务标识符和全部数据参数均受支持，因此服务端发送正响应消息。",
           "state": "t",
           "hash": "e09b383b",
           "file": "08.md"
@@ -1054,7 +1054,7 @@
         {
           "key": "8.7.4.3#7",
           "en": "b) Server sends a positive response message because the service identifier and at least one dataparameter is supported of the client's request message.",
-          "zh": "b) 客户端请求消息的服务标识符及至少一个数据参数受支持，因此服务器发送肯定响应消息。",
+          "zh": "b) 客户端请求消息的服务标识符及至少一个数据参数受支持，因此服务端发送正响应消息。",
           "state": "t",
           "hash": "95e8a54e",
           "file": "08.md"
@@ -1062,7 +1062,7 @@
         {
           "key": "8.7.4.3#8",
           "en": "c) Server sends a negative response message (e.g. IMLOIF: incorrectMessageLengthOrIncorrectFormat) because the service identifier is supported and at least one, more than one, or all data-parameters are supported of the client's request message, but some other error occurred (e.g. wrong length of the request message) during processing of the service.",
-          "zh": "c) 客户端请求消息的服务标识符受支持，且一个、多个或全部数据参数受支持，但在处理该服务期间出现其他错误（例如请求消息长度错误），因此服务器发送否定响应消息（例如 IMLOIF：incorrectMessageLengthOrIncorrectFormat）。",
+          "zh": "c) 客户端请求消息的服务标识符受支持，且一个、多个或全部数据参数受支持，但在处理该服务期间出现其他错误（例如请求消息长度错误），因此服务端发送负响应消息（例如 IMLOIF：incorrectMessageLengthOrIncorrectFormat）。",
           "state": "t",
           "hash": "12e39be5",
           "file": "08.md"
@@ -1070,7 +1070,7 @@
         {
           "key": "8.7.4.3#9",
           "en": "d) Server sends no response message because the negative response code ROOR (requestOutOfRange; which would occur because the service identifier is supported, but none of the requested dataparameters is supported of the client's request) is always suppressed in case of a functionally addressed request.",
-          "zh": "d) 服务器不发送响应消息。原因是：对于功能寻址请求，否定响应码 ROOR（requestOutOfRange；在服务标识符受支持、但客户端请求中所请求的数据参数均不受支持时会出现）总是被抑制。",
+          "zh": "d) 服务端不发送响应消息。原因是：对于功能寻址请求，负响应码 ROOR（requestOutOfRange；在服务标识符受支持、但客户端请求中所请求的数据参数均不受支持时会出现）总是被抑制。",
           "state": "t",
           "hash": "206f5140",
           "file": "08.md"
@@ -1078,7 +1078,7 @@
         {
           "key": "8.7.4.3#10",
           "en": "e) Server sends no response message because the negative response codes SNS (serviceNotSupported) and SNSIAS (serviceNotSupportedInActiveSession), which are identified by the server because the service identifier is not supported of the client's request, are always suppressed in case of a functionally addressed request.",
-          "zh": "e) 服务器不发送响应消息。原因是：对于功能寻址请求，否定响应码 SNS（serviceNotSupported）和 SNSIAS（serviceNotSupportedInActiveSession）（服务器在客户端请求的服务标识符不受支持时识别出该情况）总是被抑制。",
+          "zh": "e) 服务端不发送响应消息。原因是：对于功能寻址请求，负响应码 SNS（serviceNotSupported）和 SNSIAS（serviceNotSupportedInActiveSession）（服务端在客户端请求的服务标识符不受支持时识别出该情况）总是被抑制。",
           "state": "t",
           "hash": "2acdce6d",
           "file": "08.md"
@@ -1089,7 +1089,7 @@
       "id": "8.7.5",
       "num": "8.7.5",
       "title": "Pseudo code example of server response behaviour",
-      "titleZh": "服务器响应行为的伪代码示例",
+      "titleZh": "服务端响应行为的伪代码示例",
       "page": 39,
       "kind": "clause",
       "parent": "8.7",
@@ -1100,7 +1100,7 @@
         {
           "key": "8.7.5#1",
           "en": "The following is a server pseudo code example to describe the logical steps a server shall perform when receiving a request from the client.",
-          "zh": "下面是一个服务器伪代码示例，说明服务器收到客户端请求时应执行的逻辑步骤。",
+          "zh": "下面是一个服务端伪代码示例，说明服务端收到客户端请求时应执行的逻辑步骤。",
           "state": "t",
           "hash": "bb01b66e",
           "file": "08.md"
@@ -1190,7 +1190,7 @@
         {
           "key": "8.7.5#5",
           "en": "When functional addressing is used for the request message, and the negative response message with NRC=RCRRP (requestCorrectlyReceivedResponsePending) needs to be sent, then the final negative response message using NRC=SNS (serviceNotSupported), NRC=SNSIAS (serviceNotSupportedIn-ActiveSession), NRC=SFNS (SubFunctionNotSupported), NRC=SFNSIAS (SubFunctionNotSupportedIn-ActiveSession) or NRC=ROOR (requestOutOfRange) shall also be sent if it is the result of the PDU analysis of the received request message.",
-          "zh": "当请求消息使用功能寻址、且需要发送带 NRC=RCRRP（requestCorrectlyReceivedResponsePending）的否定响应消息时，如果对所收请求消息的 PDU 分析结果为 NRC=SNS（serviceNotSupported）、NRC=SNSIAS（serviceNotSupportedInActiveSession）、NRC=SFNS（SubFunctionNotSupported）、NRC=SFNSIAS（SubFunctionNotSupportedInActiveSession）或 NRC=ROOR（requestOutOfRange），则也应发送使用该 NRC 的最终否定响应消息。",
+          "zh": "当请求消息使用功能寻址、且需要发送带 NRC=RCRRP（requestCorrectlyReceivedResponsePending）的负响应消息时，如果对所收请求消息的 PDU 分析结果为 NRC=SNS（serviceNotSupported）、NRC=SNSIAS（serviceNotSupportedInActiveSession）、NRC=SFNS（SubFunctionNotSupported）、NRC=SFNSIAS（SubFunctionNotSupportedInActiveSession）或 NRC=ROOR（requestOutOfRange），则也应发送使用该 NRC 的最终负响应消息。",
           "state": "t",
           "hash": "45187805",
           "file": "08.md"
@@ -1212,7 +1212,7 @@
         {
           "key": "8.7.6#1",
           "en": "A common server implementation has only one diagnostic protocol instance available in the server. One diagnostic protocol instance can only handle one request at a time. The rule is that any received message (regardless of addressing mode physical or functional) occupies this resource until the request message is processed (with final response sent or application call without response).",
-          "zh": "常见的服务器实现中只有一个可用的诊断协议实例，一个诊断协议实例一次只能处理一个请求。规则是：任何收到的消息（无论是物理寻址还是功能寻址）都会占用该资源，直到该请求消息处理完毕（已发送最终响应，或已完成不带响应的应用调用）。",
+          "zh": "常见的服务端实现中只有一个可用的诊断协议实例，一个诊断协议实例一次只能处理一个请求。规则是：任何收到的消息（无论是物理寻址还是功能寻址）都会占用该资源，直到该请求消息处理完毕（已发送最终响应，或已完成不带响应的应用调用）。",
           "state": "t",
           "hash": "1e7a3c78",
           "file": "08.md"
@@ -1228,7 +1228,7 @@
         {
           "key": "8.7.6#3",
           "en": "The keep-alive logic is used by a client to keep a previously enabled session active in one or multiple servers. Keep-Alive-Logic is defined as the functionally addressed valid TesterPresent message with SPRMIB=true and shall be processed by bypass logic. It is up to the server to make sure that this specific message cannot \"block\" the server’s application layer and that an immediately following addressed message can be processed.",
-          "zh": "保活逻辑供客户端用于在一个或多个服务器中维持先前已启用的会话。保活逻辑定义为功能寻址、SPRMIB = true 的有效 TesterPresent 消息，应由旁路逻辑处理。服务器应自行确保这一特定消息不会“阻塞”服务器的应用层，并确保紧随其后的寻址消息能够得到处理。",
+          "zh": "保活逻辑供客户端用于在一个或多个服务端中维持先前已启用的会话。保活逻辑定义为功能寻址、SPRMIB = true 的有效 TesterPresent 消息，应由旁路逻辑处理。服务端应自行确保这一特定消息不会“阻塞”服务端的应用层，并确保紧随其后的寻址消息能够得到处理。",
           "state": "t",
           "hash": "22681739",
           "file": "08.md"
@@ -1236,7 +1236,7 @@
         {
           "key": "8.7.6#4",
           "en": "— If a server supports services in the range of 00₁₆ to 0F₁₆ receives diagnostic requests in the range of 00₁₆ to 0F₁₆ then any active service outside the range of 00₁₆ to 0F₁₆ shall be aborted, the default session shall be started, and the diagnostic service in the range of 00₁₆ to 0F₁₆ shall be processed. This requirement does not apply if the programming session is active.",
-          "zh": "— 如果支持 00₁₆ 至 0F₁₆ 范围内服务的服务器收到该范围内的诊断请求，则应中止当前活动的、00₁₆ 至 0F₁₆ 范围以外的任何服务，启动默认会话，并处理 00₁₆ 至 0F₁₆ 范围内的诊断服务。编程会话处于活动状态时，此要求不适用。",
+          "zh": "— 如果支持 00₁₆ 至 0F₁₆ 范围内服务的服务端收到该范围内的诊断请求，则应中止当前活动的、00₁₆ 至 0F₁₆ 范围以外的任何服务，启动默认会话，并处理 00₁₆ 至 0F₁₆ 范围内的诊断服务。编程会话处于活动状态时，此要求不适用。",
           "state": "t",
           "hash": "91c4851d",
           "file": "08.md"

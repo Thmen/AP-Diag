@@ -48,7 +48,7 @@
             "<p class=\"caption\" id=\"tbl-424\">Table 424 — Routine functional unit</p>",
             "| 服务 | 描述 |",
             "| --- | --- |",
-            "| RoutineControl | 客户端请求启动、停止服务器中的例程，或请求例程结果。 |"
+            "| RoutineControl | 客户端请求启动、停止服务端中的例程，或请求例程结果。 |"
           ],
           "state": "t",
           "hash": "48b70de7",
@@ -57,7 +57,7 @@
         {
           "key": "14.1#4",
           "en": "This functional unit specifies the services of remote activation of routines, as they shall be implemented in servers and client. The following subclause describes two different methods of implementation (methods \"A\" and \"B\"). There may be other methods of implementation possible. Methods \"A\" and \"B\" shall be used as a guideline for implementation of routine services.",
-          "zh": "本功能单元规定远程激活例程的服务，这些服务应在服务器和客户端中实现。下面的子条款描述两种不同的实现方法（方法“A”和方法“B”）。也可能存在其他实现方法。方法“A”和“B”应作为例程服务实现的指南。",
+          "zh": "本功能单元规定远程激活例程的服务，这些服务应在服务端和客户端中实现。下面的子条款描述两种不同的实现方法（方法“A”和方法“B”）。也可能存在其他实现方法。方法“A”和“B”应作为例程服务实现的指南。",
           "state": "t",
           "hash": "81da69a0",
           "file": "14.md"
@@ -89,7 +89,7 @@
         {
           "key": "14.1#8",
           "en": "— This method is based on the assumption that after a routine has been started by the client in the server's memory the client shall be responsible to stop the routine.",
-          "zh": "— 本方法基于以下假设：客户端在服务器存储器中启动例程后，应由客户端负责停止该例程。",
+          "zh": "— 本方法基于以下假设：客户端在服务端存储器中启动例程后，应由客户端负责停止该例程。",
           "state": "t",
           "hash": "bc4c8028",
           "file": "14.md"
@@ -97,7 +97,7 @@
         {
           "key": "14.1#9",
           "en": "— The server routine shall be started in the server's memory some time between the completion of the routine control request message that starts the routine and the completion of the first response message (if \"positive\" based on the server's conditions).",
-          "zh": "— 服务器例程应在启动该例程的 RoutineControl 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务器存储器中启动（若根据服务器条件为“肯定”）。",
+          "zh": "— 服务端例程应在启动该例程的 RoutineControl 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务端存储器中启动（若基于服务端条件判定为“positive”）。",
           "state": "t",
           "hash": "9890a05b",
           "file": "14.md"
@@ -105,7 +105,7 @@
         {
           "key": "14.1#10",
           "en": "— The server routine shall be stopped in the server's memory some time after the completion of the StopRoutine request message and the completion of the first response message (if \"positive\" based on the server's conditions).",
-          "zh": "— 服务器例程应在 StopRoutine 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务器存储器中停止（若根据服务器条件为“肯定”）。",
+          "zh": "— 服务端例程应在 StopRoutine 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务端存储器中停止（若基于服务端条件判定为“positive”）。",
           "state": "t",
           "hash": "2d007f40",
           "file": "14.md"
@@ -129,7 +129,7 @@
         {
           "key": "14.1#13",
           "en": "— This method is based on the assumption that after a routine has been started by the client in the server's memory that the server shall be responsible to stop the routine.",
-          "zh": "— 本方法基于以下假设：客户端在服务器存储器中启动例程后，应由服务器负责停止该例程。",
+          "zh": "— 本方法基于以下假设：客户端在服务端存储器中启动例程后，应由服务端负责停止该例程。",
           "state": "t",
           "hash": "b54629a3",
           "file": "14.md"
@@ -137,7 +137,7 @@
         {
           "key": "14.1#14",
           "en": "— The server routine shall be started in the server's memory some time between the completion of the routine control request message that starts the routine and the completion of the first response message (if \"positive\" based on the server's conditions).",
-          "zh": "— 服务器例程应在启动该例程的 RoutineControl 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务器存储器中启动（若根据服务器条件为“肯定”）。",
+          "zh": "— 服务端例程应在启动该例程的 RoutineControl 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务端存储器中启动（若基于服务端条件判定为“positive”）。",
           "state": "t",
           "hash": "9890a05b",
           "file": "14.md"
@@ -145,7 +145,7 @@
         {
           "key": "14.1#15",
           "en": "— The server routine shall be stopped any time as programmed or previously initialized in the server's memory.",
-          "zh": "— 服务器例程应在服务器存储器中按预先编程或预先初始化的任意时刻停止。",
+          "zh": "— 服务端例程应在服务端存储器中按预先编程或预先初始化的任意时刻停止。",
           "state": "t",
           "hash": "5ccf5779",
           "file": "14.md"
@@ -181,7 +181,7 @@
         {
           "key": "14.2.1#1",
           "en": "The routine control service is used by the client to execute a defined sequence of steps and obtain any relevant results. There is a lot of flexibility with this service, but typical usage may include functionality such as erasing memory, resetting or learning adaptive data, running a self-test, overriding the normal server control strategy, and controlling a server value to change over time including predefined sequences (e.g. close convertible roof) to name a few. In general, when used to control outputs this service is used for more complex type control whereas inputOutputControlByIdentifier is used for relatively simple (e.g. static) output control.",
-          "zh": "客户端使用 RoutineControl 服务执行一个已定义的步骤序列，并获取任何相关结果。本服务具有很大的灵活性，典型用途可包括擦除存储器、复位或学习自适应数据、运行自检、改写服务器的正常控制策略，以及控制服务器某个值随时间变化（包括预定义序列，例如关闭敞篷车顶）等功能。一般而言，当用于控制输出时，本服务用于较复杂类型的控制，而 inputOutputControlByIdentifier 用于相对简单（例如静态）的输出控制。",
+          "zh": "客户端使用 RoutineControl 服务执行一个已定义的步骤序列，并获取任何相关结果。本服务具有很大的灵活性，典型用途可包括擦除存储器、复位或学习自适应数据、运行自检、改写服务端的正常控制策略，以及控制服务端某个值随时间变化（包括预定义序列，例如关闭敞篷车顶）等功能。一般而言，当用于控制输出时，本服务用于较复杂类型的控制，而 inputOutputControlByIdentifier 用于相对简单（例如静态）的输出控制。",
           "state": "t",
           "hash": "87429cbc",
           "file": "14.md"
@@ -251,7 +251,7 @@
         {
           "key": "14.2.1.1#7",
           "en": "IMPORTANT — The server and the client shall meet the request and response message behaviour as specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.",
-          "zh": "重要——服务器和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
+          "zh": "重要——服务端和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
           "state": "t",
           "hash": "5fae3725",
           "file": "14.md"
@@ -273,7 +273,7 @@
         {
           "key": "14.2.1.2#1",
           "en": "The routine shall be started in the server's memory some time between the completion of the StartRoutine request message and the completion of the first response message if the response message is positive or negative, indicating that the request is already performed or in progress to be performed.",
-          "zh": "例程应在 StartRoutine 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务器存储器中启动；此处的响应消息无论为肯定还是否定，均表明该请求已执行或正在执行中。",
+          "zh": "例程应在 StartRoutine 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务端存储器中启动；此处的响应消息无论为正还是负，均表明该请求已执行或正在执行中。",
           "state": "t",
           "hash": "39ef1304",
           "file": "14.md"
@@ -281,7 +281,7 @@
         {
           "key": "14.2.1.2#2",
           "en": "The routines could either be tests that run instead of normal operating code or could be routines that are enabled and executed with the normal operating code running. In particular in the first case, it might be necessary to switch the server in a specific diagnostic session using the DiagnosticSessionControl service or to unlock the server using the security access service prior to using the StartRoutine service.",
-          "zh": "例程既可以是代替正常运行代码而运行的测试，也可以是在正常运行代码运行的同时被启用并执行的例程。特别是在前一种情况下，可能需要在使用 StartRoutine 服务之前，先使用 DiagnosticSessionControl 服务将服务器切换到特定诊断会话，或使用 SecurityAccess 服务解锁服务器。",
+          "zh": "例程既可以是代替正常运行代码而运行的测试，也可以是在正常运行代码运行的同时被启用并执行的例程。特别是在前一种情况下，可能需要在使用 StartRoutine 服务之前，先使用 DiagnosticSessionControl 服务将服务端切换到特定诊断会话，或使用 SecurityAccess 服务解锁服务端。",
           "state": "t",
           "hash": "6ad7e7d6",
           "file": "14.md"
@@ -303,7 +303,7 @@
         {
           "key": "14.2.1.3#1",
           "en": "The server routine shall be stopped in the server's memory some time after the completion of the StopRoutine request message and the completion of the first response message if the response message is positive or negative, indicating that the request to stop the routine is already performed or in progress to be performed.",
-          "zh": "服务器例程应在 StopRoutine 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务器存储器中停止；此处的响应消息无论为肯定还是否定，均表明停止例程的请求已执行或正在执行中。",
+          "zh": "服务端例程应在 StopRoutine 请求消息完成之后、第一条响应消息完成之前的某一时刻，在服务端存储器中停止；此处的响应消息无论为正还是负，均表明停止例程的请求已执行或正在执行中。",
           "state": "t",
           "hash": "4a599c18",
           "file": "14.md"
@@ -311,7 +311,7 @@
         {
           "key": "14.2.1.3#2",
           "en": "The server routine shall be stopped any time as programmed or previously initialized in the server's memory.",
-          "zh": "服务器例程应在服务器存储器中按预先编程或预先初始化的任意时刻停止。",
+          "zh": "服务端例程应在服务端存储器中按预先编程或预先初始化的任意时刻停止。",
           "state": "t",
           "hash": "7bef4b6a",
           "file": "14.md"
@@ -333,7 +333,7 @@
         {
           "key": "14.2.1.4#1",
           "en": "This SubFunction is used by the client to request results (e.g. exit status information) referenced by a routineIdentifier and generated by the routine which was executed in the server's memory.",
-          "zh": "客户端使用该 SubFunction 请求由 routineIdentifier 引用、由在服务器存储器中执行过的例程所生成的结果（例如退出状态信息）。",
+          "zh": "客户端使用该子服务请求由 routineIdentifier 引用、由在服务端存储器中执行过的例程所生成的结果（例如退出状态信息）。",
           "state": "t",
           "hash": "7fd9143f",
           "file": "14.md"
@@ -341,7 +341,7 @@
         {
           "key": "14.2.1.4#2",
           "en": "Based on the routine results, which may have been received in the positive response message of the stopRoutine SubFunction parameter (e.g. normal/abnormal Exit With Results) the requestRoutineResults SubFunction shall be used.",
-          "zh": "根据可能已在 stopRoutine SubFunction 参数的肯定响应消息中收到的例程结果（例如正常/异常的带结果退出），应使用 requestRoutineResults SubFunction。",
+          "zh": "根据可能已在 stopRoutine 子服务参数的正响应消息中收到的例程结果（例如正常/异常的带结果退出），应使用 requestRoutineResults 子服务。",
           "state": "t",
           "hash": "9facec5b",
           "file": "14.md"
@@ -349,7 +349,7 @@
         {
           "key": "14.2.1.4#3",
           "en": "An example of routineResults could be data collected by the server, which could not be transmitted during routine execution because of server performance limitations.",
-          "zh": "routineResults 的一个示例是：服务器收集的数据，由于服务器性能限制而无法在例程执行期间传输。",
+          "zh": "routineResults 的一个示例是：服务端收集的数据，由于服务端性能限制而无法在例程执行期间传输。",
           "state": "t",
           "hash": "300bd981",
           "file": "14.md"
@@ -411,7 +411,7 @@
       "id": "14.2.2.2",
       "num": "14.2.2.2",
       "title": "Request message SubFunction parameter $Level (LEV_) definition",
-      "titleZh": "请求消息 SubFunction 参数 $Level（LEV_）定义",
+      "titleZh": "请求消息子服务参数 $Level（LEV_）定义",
       "page": 325,
       "kind": "clause",
       "parent": "14.2.2",
@@ -422,7 +422,7 @@
         {
           "key": "14.2.2.2#1",
           "en": "The SubFunction parameters are used by this service to select the control of the routine. Explanations and usage of the possible levels are detailed in <a class=\"xref\" data-ref=\"table:426\">Table 426</a> (suppressPosRspMsgIndicationBit (bit 7) not shown).",
-          "zh": "本服务使用 SubFunction 参数选择对例程的控制。各可能级别的说明与用法详见<a class=\"xref\" data-ref=\"table:426\">表 426</a>（未列出 suppressPosRspMsgIndicationBit（位 7））。",
+          "zh": "本服务使用子服务参数选择对例程的控制。各可能级别的说明与用法详见<a class=\"xref\" data-ref=\"table:426\">表 426</a>（未列出 suppressPosRspMsgIndicationBit（位 7））。",
           "state": "t",
           "hash": "44df30b7",
           "file": "14.md"
@@ -435,7 +435,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-426\">Table 426 — Request message SubFunction definition</p>",
-            "<table><tr><td rowspan=1 colspan=1>位 6–0</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>本文件保留该值，供将来定义。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1><b>startRoutine</b><br>该参数规定服务器应启动由 routineIdentifier 指定的例程。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>STR</td></tr><tr><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1><b>stopRoutine</b><br>该参数规定服务器应停止由 routineIdentifier 指定的例程。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>STPR</td></tr><tr><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1><b>requestRoutineResults</b><br>该参数规定服务器应返回由 routineIdentifier 指定的例程的结果值。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>RRR</td></tr><tr><td rowspan=1 colspan=1>04₁₆ 至 7F₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>本文件保留该取值，供将来定义。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>位 6–0</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>本文件保留该值，供将来定义。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1><b>startRoutine</b><br>该参数规定服务端应启动由 routineIdentifier 指定的例程。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>STR</td></tr><tr><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1><b>stopRoutine</b><br>该参数规定服务端应停止由 routineIdentifier 指定的例程。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>STPR</td></tr><tr><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1><b>requestRoutineResults</b><br>该参数规定服务端应返回由 routineIdentifier 指定的例程的结果值。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>RRR</td></tr><tr><td rowspan=1 colspan=1>04₁₆ 至 7F₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>本文件保留该取值，供将来定义。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr></table>"
           ],
           "state": "t",
           "hash": "cc150c5d",
@@ -472,7 +472,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-427\">Table 427 — Request message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>routineIdentifier</b><br>该参数应标识服务器本地的一个例程，且应在<a class=\"xref\" data-ref=\"table:F.1\">表 F.1</a> 所规定的已定义 dataIdentifier 范围之外。</td></tr><tr><td><b>routineControlOptionRecord</b></td></tr><tr><td>该参数记录包含以下之一：<br>— 例程进入选项参数，可选地规定例程的启动条件（例如 timeToRun、startUpVariables 等）；或<br>— 例程退出选项参数，可选地规定例程的停止条件（例如 timeToExpireBeforeRoutineStops、variables 等）；或<br>— 请求例程结果选项参数。</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>routineIdentifier</b><br>该参数应标识服务端本地的一个例程，且应在<a class=\"xref\" data-ref=\"table:F.1\">表 F.1</a> 所规定的已定义 dataIdentifier 范围之外。</td></tr><tr><td><b>routineControlOptionRecord</b></td></tr><tr><td>该参数记录包含以下之一：<br>— 例程进入选项参数，可选地规定例程的启动条件（例如 timeToRun、startUpVariables 等）；或<br>— 例程退出选项参数，可选地规定例程的停止条件（例如 timeToExpireBeforeRoutineStops、variables 等）；或<br>— 请求例程结果选项参数。</td></tr></table>"
           ],
           "state": "t",
           "hash": "2db85ba9",
@@ -484,7 +484,7 @@
       "id": "14.2.3",
       "num": "14.2.3",
       "title": "Positive response message",
-      "titleZh": "肯定响应消息",
+      "titleZh": "正响应消息",
       "page": 326,
       "kind": "clause",
       "parent": "14.2",
@@ -498,7 +498,7 @@
       "id": "14.2.3.1",
       "num": "14.2.3.1",
       "title": "Positive response message definition",
-      "titleZh": "肯定响应消息定义",
+      "titleZh": "正响应消息定义",
       "page": 326,
       "kind": "clause",
       "parent": "14.2.3",
@@ -509,7 +509,7 @@
         {
           "key": "14.2.3.1#1",
           "en": "<a class=\"xref\" data-ref=\"table:428\">Table 428</a> specifies the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:428\">表 428</a> 规定了肯定响应消息。",
+          "zh": "<a class=\"xref\" data-ref=\"table:428\">表 428</a> 规定了正响应消息。",
           "state": "t",
           "hash": "8e7d9767",
           "file": "14.md"
@@ -534,7 +534,7 @@
       "id": "14.2.3.2",
       "num": "14.2.3.2",
       "title": "Positive response message data-parameter definition",
-      "titleZh": "肯定响应消息数据参数定义",
+      "titleZh": "正响应消息数据参数定义",
       "page": 326,
       "kind": "clause",
       "parent": "14.2.3",
@@ -545,7 +545,7 @@
         {
           "key": "14.2.3.2#1",
           "en": "<a class=\"xref\" data-ref=\"table:429\">Table 429</a> specifies the data-parameters of the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:429\">表 429</a> 规定了肯定响应消息的数据参数。",
+          "zh": "<a class=\"xref\" data-ref=\"table:429\">表 429</a> 规定了正响应消息的数据参数。",
           "state": "t",
           "hash": "ef4154df",
           "file": "14.md"
@@ -559,7 +559,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-429\">Table 429 — Response message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>routineControlType</b></td></tr><tr><td>该参数是请求消息中 SubFunction 参数位 6–0 的回显。</td></tr><tr><td><b>routineIdentifier</b></td></tr><tr><td>该参数是请求消息中 routineIdentifier 的回显。</td></tr><tr><td><b>routineInfo</b></td></tr><tr><td>RoutineInfo 字节的编码由车辆制造商规定，它为车辆制造商提供一种机制，使通用外部测试设备能够根据该返回值处理所有已实现的例程（例如是否需要 stopRoutine 或 requestRoutineResults）。</td></tr><tr><td><b>routineStatusRecord</b></td></tr><tr><td>该参数记录用于向客户端提供以下之一：<br>— 例程启动后服务器状态的附加信息；或<br>— 例程停止后服务器状态的附加信息（例如总运行时间、例程停止前生成的结果等）；或<br>— 先前已在服务器中停止的例程的结果（退出状态信息）。</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>routineControlType</b></td></tr><tr><td>该参数是请求消息中子服务参数位 6–0 的回显。</td></tr><tr><td><b>routineIdentifier</b></td></tr><tr><td>该参数是请求消息中 routineIdentifier 的回显。</td></tr><tr><td><b>routineInfo</b></td></tr><tr><td>RoutineInfo 字节的编码由车辆制造商规定，它为车辆制造商提供一种机制，使通用外部测试设备能够根据该返回值处理所有已实现的例程（例如是否需要 stopRoutine 或 requestRoutineResults）。</td></tr><tr><td><b>routineStatusRecord</b></td></tr><tr><td>该参数记录用于向客户端提供以下之一：<br>— 例程启动后服务端状态的附加信息；或<br>— 例程停止后服务端状态的附加信息（例如总运行时间、例程停止前生成的结果等）；或<br>— 先前已在服务端中停止的例程的结果（退出状态信息）。</td></tr></table>"
           ],
           "state": "t",
           "hash": "7cbf41d4",
@@ -571,7 +571,7 @@
       "id": "14.2.4",
       "num": "14.2.4",
       "title": "Supported negative response codes (NRC_)",
-      "titleZh": "支持的否定响应码（NRC_）",
+      "titleZh": "支持的负响应码（NRC_）",
       "page": 327,
       "kind": "clause",
       "parent": "14.2",
@@ -582,7 +582,7 @@
         {
           "key": "14.2.4#1",
           "en": "The following negative response codes shall be implemented for this service. The circumstances under which each response code would occur are documented in <a class=\"xref\" data-ref=\"table:430\">Table 430</a>. The listed negative responses shall be used if the error scenario applies to the server.",
-          "zh": "本服务应实现以下否定响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:430\">表 430</a>。若错误场景适用于服务器，则应使用所列的否定响应。",
+          "zh": "本服务应实现以下负响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:430\">表 430</a>。若错误场景适用于服务端，则应使用所列的负响应。",
           "state": "t",
           "hash": "d6c3b5b2",
           "file": "14.md"
@@ -595,7 +595,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-430\">Table 430 — Supported negative response codes</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">NRC</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">12₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SubFunctionNotSupported</b><br>如果所请求的 SubFunction 普遍不受支持，或对所请求的 RoutineIdentifier 不受支持，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">SFNS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">13₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">IMLOIF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">22₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>conditionsNotCorrect</b><br>如果不满足 RoutineControl 请求的判定条件，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">CNC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">24₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestSequenceError</b><br>在以下情况应返回此 NRC：<br>— 收到 'startRoutine' SubFunction 时，该例程当前处于活动状态且不能重新启动（给定例程在活动时能否重新启动由车辆制造商决定）；<br>— 收到 'stopRoutine' SubFunction 时，该例程当前未处于活动状态；<br>— 收到 'requestRoutineResults' SubFunction 时，例程结果不可用（例如所请求的 routineIdentifier 从未被启动过）。</td><td colspan=\"1\" rowspan=\"1\">RSE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">31₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestOutOfRange</b><br>在以下情况应返回此 NRC：<br>— 服务器不支持所请求的 routineIdentifier；<br>— 用户可选的 routineControlOptionRecord 对所请求的 routineIdentifier 包含无效数据。</td><td colspan=\"1\" rowspan=\"1\">ROOR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>securityAccessDenied</b><br>如果客户端发送的请求带有有效的受保护 routineIdentifier，而服务器的安保功能当前处于激活状态，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">SAD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">72₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>GeneralProgrammingFailure</b><br>如果服务器在执行访问服务器内部存储器的例程时检测到错误，应返回此 NRC。例如，例程擦除或编程永久存储器件（例如闪存）中的某个存储器位置，而对该存储器位置的访问失败。</td><td colspan=\"1\" rowspan=\"1\">GPF</td></tr></table>"
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">NRC</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">12₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SubFunctionNotSupported</b><br>如果所请求的子服务普遍不受支持，或对所请求的 RoutineIdentifier 不受支持，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">SFNS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">13₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">IMLOIF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">22₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>conditionsNotCorrect</b><br>如果不满足 RoutineControl 请求的判定条件，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">CNC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">24₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestSequenceError</b><br>在以下情况应返回此 NRC：<br>— 收到 'startRoutine' 子服务时，该例程当前处于活动状态且不能重新启动（给定例程在活动时能否重新启动由车辆制造商决定）；<br>— 收到 'stopRoutine' 子服务时，该例程当前未处于活动状态；<br>— 收到 'requestRoutineResults' 子服务时，例程结果不可用（例如所请求的 routineIdentifier 从未被启动过）。</td><td colspan=\"1\" rowspan=\"1\">RSE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">31₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestOutOfRange</b><br>在以下情况应返回此 NRC：<br>— 服务端不支持所请求的 routineIdentifier；<br>— 用户可选的 routineControlOptionRecord 对所请求的 routineIdentifier 包含无效数据。</td><td colspan=\"1\" rowspan=\"1\">ROOR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>securityAccessDenied</b><br>如果客户端发送的请求带有有效的受保护 routineIdentifier，而服务端的安全功能当前处于激活状态，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">SAD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">72₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>GeneralProgrammingFailure</b><br>如果服务端在执行访问服务端内部存储器的例程时检测到错误，应返回此 NRC。例如，例程擦除或编程永久存储器件（例如闪存）中的某个存储器位置，而对该存储器位置的访问失败。</td><td colspan=\"1\" rowspan=\"1\">GPF</td></tr></table>"
           ],
           "state": "t",
           "hash": "a58074fb",
@@ -655,7 +655,7 @@
         {
           "key": "14.2.5.1#1",
           "en": "This subclause specifies the test conditions to start a routine in the server to continuously test (as fast as possible) all input and output signals on signal intermittence. Then, a technician can \"wiggle\" all wiring harness connectors of the system under test. After the doing this, the routine in the server is stopped. The routineIdentifier references this routine by the routineIdentifier 0201₁₆.",
-          "zh": "本子条款规定以下测试条件：在服务器中启动一个例程，持续（尽可能快地）测试所有输入和输出信号是否存在信号间歇。随后，技术人员可以“晃动”被测系统的所有线束连接器。完成后，停止服务器中的该例程。该例程由 routineIdentifier 0201₁₆ 引用。",
+          "zh": "本子条款规定以下测试条件：在服务端中启动一个例程，持续（尽可能快地）测试所有输入和输出信号是否存在信号间歇。随后，技术人员可以“晃动”被测系统的所有线束连接器。完成后，停止服务端中的该例程。该例程由 routineIdentifier 0201₁₆ 引用。",
           "state": "t",
           "hash": "92365900",
           "file": "14.md"
@@ -672,7 +672,7 @@
         {
           "key": "14.2.5.1#4",
           "en": "The client requests to have a response message by setting the suppressPosRspMsgIndicationBit (bit 7 of the SubFunction parameter) to \"FALSE\" ('0').",
-          "zh": "客户端将 suppressPosRspMsgIndicationBit（SubFunction 参数的位 7）设为“FALSE”（'0'），以请求响应消息。",
+          "zh": "客户端将 suppressPosRspMsgIndicationBit（子服务参数的位 7）设为“FALSE”（'0'），以请求响应消息。",
           "state": "t",
           "hash": "c2846a07",
           "file": "14.md"
@@ -693,7 +693,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-431\">Table 431 — routine control request message flow - example #1</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>LEV_STR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>LEV_STR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr></table>"
           ],
           "state": "t",
           "hash": "25754adc",
@@ -702,7 +702,7 @@
         {
           "key": "14.2.5.1#7",
           "en": "<a class=\"xref\" data-ref=\"table:432\">Table 432</a> specifies the positive response message flow - example #1.",
-          "zh": "<a class=\"xref\" data-ref=\"table:432\">表 432</a> 规定了肯定响应消息流示例 #1。",
+          "zh": "<a class=\"xref\" data-ref=\"table:432\">表 432</a> 规定了正响应消息流示例 #1。",
           "state": "t",
           "hash": "a3bfc0e1",
           "file": "14.md"
@@ -715,7 +715,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-432\">Table 432 — positive response message flow - example #1</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = startRoutine</td><td>01₁₆</td><td>STR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>32₁₆</td><td>RRS_</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = startRoutine</td><td>01₁₆</td><td>STR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>32₁₆</td><td>RRS_</td></tr></table>"
           ],
           "state": "t",
           "hash": "29852712",
@@ -738,7 +738,7 @@
         {
           "key": "14.2.5.2#1",
           "en": "This subclause specifies the test conditions to start a routine in the server to continuously test (as fast as possible) all input and output signals on signal intermittence. Then, a technician can \"wiggle\" all wiring harness connectors of the system under test. After the doing this, the routine in the server is stopped. The routineIdentifier references this routine by the routineIdentifier 0201₁₆.",
-          "zh": "本子条款规定以下测试条件：在服务器中启动一个例程，持续（尽可能快地）测试所有输入和输出信号是否存在信号间歇。随后，技术人员可以“晃动”被测系统的所有线束连接器。完成后，停止服务器中的该例程。该例程由 routineIdentifier 0201₁₆ 引用。",
+          "zh": "本子条款规定以下测试条件：在服务端中启动一个例程，持续（尽可能快地）测试所有输入和输出信号是否存在信号间歇。随后，技术人员可以“晃动”被测系统的所有线束连接器。完成后，停止服务端中的该例程。该例程由 routineIdentifier 0201₁₆ 引用。",
           "state": "t",
           "hash": "92365900",
           "file": "14.md"
@@ -754,7 +754,7 @@
         {
           "key": "14.2.5.2#3",
           "en": "The client requests to have a response message by setting the suppressPosRspMsgIndicationBit (bit 7 of the SubFunction parameter) to \"FALSE\" ('0').",
-          "zh": "客户端将 suppressPosRspMsgIndicationBit（SubFunction 参数的位 7）设为“FALSE”（'0'），以请求响应消息。",
+          "zh": "客户端将 suppressPosRspMsgIndicationBit（子服务参数的位 7）设为“FALSE”（'0'），以请求响应消息。",
           "state": "t",
           "hash": "c2846a07",
           "file": "14.md"
@@ -776,7 +776,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-433\">Table 433 — routine control request message flow - example #2</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = stopRoutine，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1>SPR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = stopRoutine，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1>SPR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr></table>"
           ],
           "state": "t",
           "hash": "9e754b6b",
@@ -785,7 +785,7 @@
         {
           "key": "14.2.5.2#7",
           "en": "<a class=\"xref\" data-ref=\"table:434\">Table 434</a> specifies the routine control positive response message flow - example #2.",
-          "zh": "<a class=\"xref\" data-ref=\"table:434\">表 434</a> 规定了 RoutineControl 肯定响应消息流示例 #2。",
+          "zh": "<a class=\"xref\" data-ref=\"table:434\">表 434</a> 规定了 RoutineControl 正响应消息流示例 #2。",
           "state": "t",
           "hash": "5bd247b9",
           "file": "14.md"
@@ -798,7 +798,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-434\">Table 434 — routine control positive response message flow - example #2</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">StopRoutine 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = stopRoutine</td><td>02₁₆</td><td>SPR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>30₁₆</td><td>RRS_</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">StopRoutine 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = stopRoutine</td><td>02₁₆</td><td>SPR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>30₁₆</td><td>RRS_</td></tr></table>"
           ],
           "state": "t",
           "hash": "e0a3babd",
@@ -821,7 +821,7 @@
         {
           "key": "14.2.5.3#1",
           "en": "This subclause specifies the test conditions to start a routine in the server to continuously test (as fast as possible) all input and output signals on signal intermittence. Then, a technician can \"wiggle\" all wiring harness connectors of the system under test. After the doing this, the routine in the server is stopped. The routineIdentifier references this routine by the routineIdentifier 0201₁₆.",
-          "zh": "本子条款规定以下测试条件：在服务器中启动一个例程，持续（尽可能快地）测试所有输入和输出信号是否存在信号间歇。随后，技术人员可以“晃动”被测系统的所有线束连接器。完成后，停止服务器中的该例程。该例程由 routineIdentifier 0201₁₆ 引用。",
+          "zh": "本子条款规定以下测试条件：在服务端中启动一个例程，持续（尽可能快地）测试所有输入和输出信号是否存在信号间歇。随后，技术人员可以“晃动”被测系统的所有线束连接器。完成后，停止服务端中的该例程。该例程由 routineIdentifier 0201₁₆ 引用。",
           "state": "t",
           "hash": "92365900",
           "file": "14.md"
@@ -837,7 +837,7 @@
         {
           "key": "14.2.5.3#3",
           "en": "The client requests to have a response message bysetting the suppressPosRspMsgIndicationBit (bit 7 of the SubFunction parameter) to \"FALSE\" ('0').",
-          "zh": "客户端将 suppressPosRspMsgIndicationBit（SubFunction 参数的位 7）设为“FALSE”（'0'），以请求响应消息。",
+          "zh": "客户端将 suppressPosRspMsgIndicationBit（子服务参数的位 7）设为“FALSE”（'0'），以请求响应消息。",
           "state": "t",
           "hash": "be3dffd2",
           "file": "14.md"
@@ -858,7 +858,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-435\">Table 435 — RequestRoutineResults request message flow – example #3</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = requestRoutineResults，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1>RRR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = requestRoutineResults，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1>RRR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr></table>"
           ],
           "state": "t",
           "hash": "2a0be05a",
@@ -868,7 +868,7 @@
         {
           "key": "14.2.5.3#7",
           "en": "Table 436 specifies the RequestRoutineResults positive response message flow – example #3.",
-          "zh": "<a class=\"xref\" data-ref=\"table:436\">表 436</a> 规定了 RequestRoutineResults 肯定响应消息流示例 #3。",
+          "zh": "<a class=\"xref\" data-ref=\"table:436\">表 436</a> 规定了 RequestRoutineResults 正响应消息流示例 #3。",
           "state": "t",
           "hash": "72428691",
           "file": "14.md"
@@ -881,7 +881,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-436\">Table 436 — RequestRoutineResults positive response message flow - example #3</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = requestRoutineResults</td><td>03₁₆</td><td>RRR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>30₁₆</td><td>RRS_</td></tr><tr><td>#6</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2 ] = inputSignal#1</td><td>33₁₆</td><td>RRS_</td></tr><tr><td>:</td><td colspan=\"2\">:</td><td>:</td><td>:</td></tr><tr><td>#n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ] = inputSignal#m</td><td>8F₁₆</td><td>RRS_</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = requestRoutineResults</td><td>03₁₆</td><td>RRR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>30₁₆</td><td>RRS_</td></tr><tr><td>#6</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2 ] = inputSignal#1</td><td>33₁₆</td><td>RRS_</td></tr><tr><td>:</td><td colspan=\"2\">:</td><td>:</td><td>:</td></tr><tr><td>#n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ] = inputSignal#m</td><td>8F₁₆</td><td>RRS_</td></tr></table>"
           ],
           "state": "t",
           "hash": "785aa1db",
@@ -920,7 +920,7 @@
         {
           "key": "14.2.5.4#3",
           "en": "The client requests to have a response message by setting the suppressPosRspMsgIndicationBit (bit 7 of the SubFunction parameter) to \"FALSE\" ('0').",
-          "zh": "客户端将 suppressPosRspMsgIndicationBit（SubFunction 参数的位 7）设为“FALSE”（'0'），以请求响应消息。",
+          "zh": "客户端将 suppressPosRspMsgIndicationBit（子服务参数的位 7）设为“FALSE”（'0'），以请求响应消息。",
           "state": "t",
           "hash": "c2846a07",
           "file": "14.md"
@@ -941,7 +941,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-437\">Table 437 — routine control request message flow - example #4</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>STR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>02₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr><tr><td rowspan=1 colspan=1>#5<br>#6</td><td rowspan=1 colspan=2>routineControlOption#1 [ 所选挡位 ] = 车辆制造商专用<br>routineControlOption#2 [ 测试条件 ]</td><td rowspan=1 colspan=1>06₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RCO_<br>RCO_</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>STR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>02₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr><tr><td rowspan=1 colspan=1>#5<br>#6</td><td rowspan=1 colspan=2>routineControlOption#1 [ 所选挡位 ] = 车辆制造商专用<br>routineControlOption#2 [ 测试条件 ]</td><td rowspan=1 colspan=1>06₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RCO_<br>RCO_</td></tr></table>"
           ],
           "state": "t",
           "hash": "81ae9e2b",
@@ -950,7 +950,7 @@
         {
           "key": "14.2.5.4#6",
           "en": "<a class=\"xref\" data-ref=\"table:438\">Table 438</a> specifies the routine control positive response message flow - example #4.",
-          "zh": "<a class=\"xref\" data-ref=\"table:438\">表 438</a> 规定了 RoutineControl 肯定响应消息流示例 #4。",
+          "zh": "<a class=\"xref\" data-ref=\"table:438\">表 438</a> 规定了 RoutineControl 正响应消息流示例 #4。",
           "state": "t",
           "hash": "15d36494",
           "file": "14.md"
@@ -964,7 +964,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-438\">Table 438 — routine control positive response message flow - example #4</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = startRoutine</td><td>01₁₆</td><td>STR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>02₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>32₁₆</td><td>RRS_</td></tr><tr><td>#6</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2 ] = 响应时间</td><td>33₁₆</td><td>RRS_</td></tr><tr><td>:</td><td colspan=\"2\">:</td><td>:</td><td>:</td></tr><tr><td>#n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ] = inputSignal#m</td><td>8F₁₆</td><td>RRS_</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = startRoutine</td><td>01₁₆</td><td>STR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>02₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>32₁₆</td><td>RRS_</td></tr><tr><td>#6</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2 ] = 响应时间</td><td>33₁₆</td><td>RRS_</td></tr><tr><td>:</td><td colspan=\"2\">:</td><td>:</td><td>:</td></tr><tr><td>#n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ] = inputSignal#m</td><td>8F₁₆</td><td>RRS_</td></tr></table>"
           ],
           "state": "t",
           "hash": "d1bcfd9b",

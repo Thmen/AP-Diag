@@ -24,7 +24,7 @@
         {
           "key": "front:introduction#2",
           "en": "To achieve this, ISO 14229 is based on the Open Systems Interconnection (OSI) Basic Reference Model in accordance with ISO/IEC 7498-1 and ISO/IEC 10731, which structures communication systems into seven layers. When mapped on this model, the services used by a diagnostic tester (client) and an Electronic Control Unit (ECU, server) are broken into the following layers in accordance with Table 1:",
-          "zh": "为此，ISO 14229 以符合 ISO/IEC 7498-1 和 ISO/IEC 10731 的开放系统互连（OSI）基本参考模型为基础，该模型将通信系统划分为七层。映射到该模型后，诊断测试设备（客户端）与电子控制单元（ECU，服务器）所使用的服务按<a class=\"xref\" data-ref=\"table:1\">表 1</a> 划分为以下各层：",
+          "zh": "为此，ISO 14229 以符合 ISO/IEC 7498-1 和 ISO/IEC 10731 的开放系统互连（OSI）基本参考模型为基础，该模型将通信系统划分为七层。映射到该模型后，诊断仪（客户端）与电子控制单元（ECU，服务端）所使用的服务按<a class=\"xref\" data-ref=\"table:1\">表 1</a> 划分为以下各层：",
           "state": "t",
           "hash": "9be473d3",
           "file": "00-front-1-6.md"

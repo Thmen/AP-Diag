@@ -5,7 +5,7 @@
 表 H.1 给出了 addressAndLengthFormatIdentifier 高半字节与低半字节取值组合的示例。宜考虑以下事项：
 
 @@ H#3 d62dc37f
-对于“可管理的 memorySize”或“memoryAddress 范围”被标为“不适用”的取值，不允许使用，服务器宜通过否定响应消息予以拒绝。
+对于“可管理的 memorySize”或“memoryAddress 范围”被标为“不适用”的取值，不允许使用，服务端宜通过负响应消息予以拒绝。
 
 @@ H#4 fc2612e2
 — “可管理的 memorySize”和“memoryAddress 范围”均适用的取值，允许用于该参数

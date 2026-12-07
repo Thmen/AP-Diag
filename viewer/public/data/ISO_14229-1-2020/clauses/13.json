@@ -47,7 +47,7 @@
             "<p class=\"caption\" id=\"tbl-398\">Table 398 — InputOutput Control functional unit</p>",
             "| 服务 | 描述 |",
             "| --- | --- |",
-            "| InputOutputControlByIdentifier | 客户端请求控制服务器专用的输入/输出。 |"
+            "| InputOutputControlByIdentifier | 客户端请求控制服务端专用的输入/输出。 |"
           ],
           "state": "t",
           "hash": "4cf005fd",
@@ -84,7 +84,7 @@
         {
           "key": "13.2.1#1",
           "en": "The InputOutputControlByIdentifier service is used by the client to substitute a value for an input signal, internal server function and/or force control to a value for an output (actuator) of an electronic system. In general, this service is used for relatively simple (e.g. static) input substitution/output control whereas routine control is used if more complex input substitution/output control is necessary.",
-          "zh": "客户端使用 InputOutputControlByIdentifier 服务替代电子系统输入信号、服务器内部功能的值，和/或将电子系统输出（执行器）强制控制为某个值。一般而言，本服务用于相对简单的（例如静态的）输入替代/输出控制；如果需要更复杂的输入替代/输出控制，则使用 routineControl。",
+          "zh": "客户端使用 InputOutputControlByIdentifier 服务替代电子系统输入信号、服务端内部功能的值，和/或将电子系统输出（执行器）强制控制为某个值。一般而言，本服务用于相对简单的（例如静态的）输入替代/输出控制；如果需要更复杂的输入替代/输出控制，则使用 routineControl。",
           "state": "t",
           "hash": "9eb8bb3f",
           "file": "13.md"
@@ -92,7 +92,7 @@
         {
           "key": "13.2.1#2",
           "en": "The client request message contains a data identifier to reference the input signal, internal server function, and/or output signal(s) (actuator(s)) (in case of a device control access it might reference a group of signals) of the server. The controlOptionRecord parameter shall include all information required by the server's input signal(s), internal function(s) and/or output signal(s). The vehicle manufacturer may require that the request message contain a controlEnableMask if the data identifier to be controlled references more than one parameter (i.e. the data identifier is packeted or bitmapped). If the vehicle manafuacturer chooses to support the EnableMask concept, the controlEnableMask parameter is mandatory on all types of InputOutputControlByIdentifier requests for this service. If inputOutputControlByIdentifier is requested on a data identifier that references a measured output value or feedback value, the server shall be responsible for substituting the correct target value within the server control strategy so that the normal server control strategy will attempt to reach the desired state from the client request message.",
-          "zh": "客户端请求消息包含一个 dataIdentifier，用于引用服务器的输入信号、内部服务器功能和/或输出信号（执行器）（在设备控制访问的情况下，它可能引用一组信号）。controlOptionRecord 参数应包含服务器的输入信号、内部功能和/或输出信号所需的全部信息。如果要控制的 dataIdentifier 引用不止一个参数（即该 dataIdentifier 是打包的或按位映射的），车辆制造商可以要求请求消息包含 controlEnableMask。如果车辆制造商选择支持 EnableMask 概念，则对于本服务所有类型的 InputOutputControlByIdentifier 请求，controlEnableMask 参数都是必选的。如果对引用测量输出值或反馈值的 dataIdentifier 请求 inputOutputControlByIdentifier，服务器应负责在服务器控制策略内替代正确的目标值，使正常的服务器控制策略尝试达到客户端请求消息所要求的状态。",
+          "zh": "客户端请求消息包含一个 dataIdentifier，用于引用服务端的输入信号、内部服务端功能和/或输出信号（执行器）（在设备控制访问的情况下，它可能引用一组信号）。controlOptionRecord 参数应包含服务端的输入信号、内部功能和/或输出信号所需的全部信息。如果要控制的 dataIdentifier 引用不止一个参数（即该 dataIdentifier 是打包的或按位映射的），车辆制造商可以要求请求消息包含 controlEnableMask。如果车辆制造商选择支持 EnableMask 概念，则对于本服务所有类型的 InputOutputControlByIdentifier 请求，controlEnableMask 参数都是必选的。如果对引用测量输出值或反馈值的 dataIdentifier 请求 inputOutputControlByIdentifier，服务端应负责在服务端控制策略内替代正确的目标值，使正常的服务端控制策略尝试达到客户端请求消息所要求的状态。",
           "state": "t",
           "hash": "358ba964",
           "file": "13.md"
@@ -100,7 +100,7 @@
         {
           "key": "13.2.1#3",
           "en": "The server shall send a positive response message if the request control was successfully started or has reached its desired state. The server shall send a positive response message to a request message with an inputOutputControlParameter of returnControlToECU even if the data identifier is currently not under tester control. In addition, when receiving a returnControlToECU request, a server shall always provide the client the capability of setting the controlMask (if supported) bits all to '1' in order to return control of a packeted or bit-mapped data identifier completely back to the ECU. The format and length of the controlState bytes following the inputOutputControlParameter within the controlOptionRecord parameter of the request message shall exactly match the length and format of the data record of the data identifier being requested. This way it shall be ensured that the actual output or input state can be retrieved by using the service ReadDatabyIdentifier with the same DID.",
-          "zh": "如果所请求的控制已成功启动或已达到所要求的状态，服务器应发送肯定响应消息。对于 inputOutputControlParameter 为 returnControlToECU 的请求消息，即使该 dataIdentifier 当前不处于测试设备控制之下，服务器也应发送肯定响应消息。此外，在收到 returnControlToECU 请求时，服务器应始终为客户端提供将 controlMask（若支持）各位全部置为“1”的能力，以便把打包或按位映射的 dataIdentifier 的控制权完全交还给 ECU。请求消息 controlOptionRecord 参数中、inputOutputControlParameter 之后的 controlState 字节的格式和长度，应与所请求 dataIdentifier 的 dataRecord 的长度和格式完全一致。这样即可确保能够使用同一 DID 通过 ReadDataByIdentifier 服务检索实际的输出或输入状态。",
+          "zh": "如果所请求的控制已成功启动或已达到所要求的状态，服务端应发送正响应消息。对于 inputOutputControlParameter 为 returnControlToECU 的请求消息，即使该 dataIdentifier 当前不处于诊断仪控制之下，服务端也应发送正响应消息。此外，在收到 returnControlToECU 请求时，服务端应始终为客户端提供将 controlMask（若支持）各位全部置为“1”的能力，以便把打包或按位映射的 dataIdentifier 的控制权完全交还给 ECU。请求消息 controlOptionRecord 参数中、inputOutputControlParameter 之后的 controlState 字节的格式和长度，应与所请求 dataIdentifier 的 dataRecord 的长度和格式完全一致。这样即可确保能够使用同一 DID 通过 ReadDataByIdentifier 服务检索实际的输出或输入状态。",
           "state": "t",
           "hash": "7e3f196c",
           "file": "13.md"
@@ -108,7 +108,7 @@
         {
           "key": "13.2.1#4",
           "en": "When utilizing the inputOutputControlByIdentifier service to perform input substitution or output control, there are two fundamental requirements placed on the ECU accepting the request. The first is to disconnect the appropriate data object(s) referenced by the parameter(s) within the data identifier from all upstream control strategies that would otherwise update the data object value. The second is to substitute a value into the appropriate data object(s) that will be used for all downstream activities of the control strategy. For example, a tester request to directly force the headlamps on would need to prevent the headlamp switch position from affecting the headlamp output and substitute the desired state of \"On\" into the data object(s) used by the functions which ultimately decide the headlamp state desired output.",
-          "zh": "使用 inputOutputControlByIdentifier 服务执行输入替代或输出控制时，对接受该请求的 ECU 有两项基本要求。第一，将该 dataIdentifier 内参数所引用的相应数据对象，与所有原本会更新该数据对象值的上游控制策略断开。第二，向相应数据对象中替代一个值，供控制策略的所有下游活动使用。例如，测试设备请求直接强制打开前照灯时，需要阻止前照灯开关位置影响前照灯输出，并将所要求的状态“On”替代到最终决定前照灯期望输出状态的那些功能所使用的数据对象中。",
+          "zh": "使用 inputOutputControlByIdentifier 服务执行输入替代或输出控制时，对接受该请求的 ECU 有两项基本要求。第一，将该 dataIdentifier 内参数所引用的相应数据对象，与所有原本会更新该数据对象值的上游控制策略断开。第二，向相应数据对象中替代一个值，供控制策略的所有下游活动使用。例如，诊断仪请求直接强制打开前照灯时，需要阻止前照灯开关位置影响前照灯输出，并将所要求的状态“On”替代到最终决定前照灯期望输出状态的那些功能所使用的数据对象中。",
           "state": "t",
           "hash": "962a6185",
           "file": "13.md"
@@ -117,7 +117,7 @@
         {
           "key": "13.2.1#6",
           "en": "The service allows the control of a single data identifier and its corresponding parameter(s) in a single request message. Doing so, the server will respond with a single response message including the data identifier of the request message plus controlStatus information.",
-          "zh": "本服务允许在单条请求消息中控制单个 dataIdentifier 及其相应参数。这样，服务器将以单条响应消息作答，其中包含请求消息中的 dataIdentifier 以及 controlStatus 信息。",
+          "zh": "本服务允许在单条请求消息中控制单个 dataIdentifier 及其相应参数。这样，服务端将以单条响应消息作答，其中包含请求消息中的 dataIdentifier 以及 controlStatus 信息。",
           "state": "t",
           "hash": "882aab0a",
           "file": "13.md"
@@ -125,7 +125,7 @@
         {
           "key": "13.2.1#7",
           "en": "IMPORTANT — The server and the client shall meet the request and response message behaviour as specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.",
-          "zh": "重要——服务器和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
+          "zh": "重要——服务端和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
           "state": "t",
           "hash": "5fae3725",
           "file": "13.md"
@@ -186,7 +186,7 @@
       "id": "13.2.2.2",
       "num": "13.2.2.2",
       "title": "Request message SubFunction parameter $Level (LEV_) definition",
-      "titleZh": "请求消息 SubFunction 参数 $Level（LEV_）定义",
+      "titleZh": "请求消息子服务参数 $Level（LEV_）定义",
       "page": 310,
       "kind": "clause",
       "parent": "13.2.2",
@@ -197,7 +197,7 @@
         {
           "key": "13.2.2.2#1",
           "en": "This service does not use a SubFunction parameter.",
-          "zh": "本服务不使用 SubFunction 参数。",
+          "zh": "本服务不使用子服务参数。",
           "state": "t",
           "hash": "417e104d",
           "file": "13.md"
@@ -232,7 +232,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-400\">Table 400 — Request message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>dataIdentifier</b></td></tr><tr><td>该参数标识服务器本地的输入信号、内部参数和/或输出信号。该参数适用的取值范围见<a class=\"xref\" data-ref=\"node:C.1\">C.1</a> 中定义的 dataIdentifier 表。</td></tr><tr><td><b>controlOptionRecord</b></td></tr><tr><td>controlOptionRecord 由一个或多个字节组成（inputOutputControlParameter 以及 controlState#1 至 controlState#m）。controlOptionRecord 参数的细节应按<a class=\"xref\" data-ref=\"table:E.1\">表 E.1</a> 的定义实现。</td></tr><tr><td><b>controlEnableMaskRecord</b><br>controlEnableMaskRecord 由一个或多个字节组成（controlMask#1 至 controlMask#r）。</td></tr><tr><td>只有当要控制的 dataIdentifier 由不止一个参数组成时（即按定义该 dataIdentifier 是按位映射的或打包的），才应支持 controlEnableMaskRecord。dataIdentifier 内定义的每个单独参数，在 controlEnableMaskRecord 中都应有一个对应的位。当要控制的 dataIdentifier 只由单个参数组成时，不应支持 controlEnableMaskRecord。<br>注：dataIdentifier 中的每个参数可以是任意位数。</td></tr><tr><td>controlEnableMaskRecord 中每一位的值应决定 dataIdentifier 中相应参数是否受该请求影响。controlEnableMaskRecord 中的位值“0”应表示相应参数不受本请求影响，位值“1”应表示相应参数受本请求影响。ControlMask#1 的最高有效位应对应 ControlState 中从 ControlState#1 最高有效位开始的第一个参数，ControlMask#1 的次高有效位应对应……中的第二个参数（转换文本截断，详见 PDF）</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>dataIdentifier</b></td></tr><tr><td>该参数标识服务端本地的输入信号、内部参数和/或输出信号。该参数适用的取值范围见<a class=\"xref\" data-ref=\"node:C.1\">C.1</a> 中定义的 dataIdentifier 表。</td></tr><tr><td><b>controlOptionRecord</b></td></tr><tr><td>controlOptionRecord 由一个或多个字节组成（inputOutputControlParameter 以及 controlState#1 至 controlState#m）。controlOptionRecord 参数的细节应按<a class=\"xref\" data-ref=\"table:E.1\">表 E.1</a> 的定义实现。</td></tr><tr><td><b>controlEnableMaskRecord</b><br>controlEnableMaskRecord 由一个或多个字节组成（controlMask#1 至 controlMask#r）。</td></tr><tr><td>只有当要控制的 dataIdentifier 由不止一个参数组成时（即按定义该 dataIdentifier 是按位映射的或打包的），才应支持 controlEnableMaskRecord。dataIdentifier 内定义的每个单独参数，在 controlEnableMaskRecord 中都应有一个对应的位。当要控制的 dataIdentifier 只由单个参数组成时，不应支持 controlEnableMaskRecord。<br>注：dataIdentifier 中的每个参数可以是任意位数。</td></tr><tr><td>controlEnableMaskRecord 中每一位的值应决定 dataIdentifier 中相应参数是否受该请求影响。controlEnableMaskRecord 中的位值“0”应表示相应参数不受本请求影响，位值“1”应表示相应参数受本请求影响。ControlMask#1 的最高有效位应对应 ControlState 中从 ControlState#1 最高有效位开始的第一个参数，ControlMask#1 的次高有效位应对应……中的第二个参数（转换文本截断，详见 PDF）</td></tr></table>"
           ],
           "state": "t",
           "hash": "0fbcc19d",
@@ -244,7 +244,7 @@
       "id": "13.2.3",
       "num": "13.2.3",
       "title": "Positive response message",
-      "titleZh": "肯定响应消息",
+      "titleZh": "正响应消息",
       "page": 311,
       "kind": "clause",
       "parent": "13.2",
@@ -258,7 +258,7 @@
       "id": "13.2.3.1",
       "num": "13.2.3.1",
       "title": "Positive response message definition",
-      "titleZh": "肯定响应消息定义",
+      "titleZh": "正响应消息定义",
       "page": 311,
       "kind": "clause",
       "parent": "13.2.3",
@@ -269,7 +269,7 @@
         {
           "key": "13.2.3.1#1",
           "en": "<a class=\"xref\" data-ref=\"table:401\">Table 401</a> specifies Positive response message definition.",
-          "zh": "<a class=\"xref\" data-ref=\"table:401\">表 401</a> 规定了肯定响应消息定义。",
+          "zh": "<a class=\"xref\" data-ref=\"table:401\">表 401</a> 规定了正响应消息定义。",
           "state": "t",
           "hash": "642122f1",
           "file": "13.md"
@@ -294,7 +294,7 @@
       "id": "13.2.3.2",
       "num": "13.2.3.2",
       "title": "Positive response message data-parameter definition",
-      "titleZh": "肯定响应消息数据参数定义",
+      "titleZh": "正响应消息数据参数定义",
       "page": 311,
       "kind": "clause",
       "parent": "13.2.3",
@@ -331,7 +331,7 @@
       "id": "13.2.4",
       "num": "13.2.4",
       "title": "Supported negative response codes (NRC_)",
-      "titleZh": "支持的否定响应码（NRC_）",
+      "titleZh": "支持的负响应码（NRC_）",
       "page": 312,
       "kind": "clause",
       "parent": "13.2",
@@ -342,7 +342,7 @@
         {
           "key": "13.2.4#1",
           "en": "The following negative response codes shall be implemented for this service. The circumstances under which each response code would occur are documented in <a class=\"xref\" data-ref=\"table:403\">Table 403</a>. The listed negative responses shall be used if the error scenario applies to the server.",
-          "zh": "本服务应实现以下否定响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:403\">表 403</a>。若错误场景适用于服务器，则应使用所列的否定响应。",
+          "zh": "本服务应实现以下负响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:403\">表 403</a>。若错误场景适用于服务端，则应使用所列的负响应。",
           "state": "t",
           "hash": "2e7b07a3",
           "file": "13.md"
@@ -355,7 +355,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-403\">Table 403 — Supported negative response codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1><b>conditionsNotCorrect</b><br>如果不满足 InputOutputControl 请求的条件，应返回此 NRC。</td><td rowspan=1 colspan=1>CNC</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>在以下情况下应发送此 NRC：<br>— 设备不支持所请求的 dataIdentifier 值；<br>— inputOuptputControlParameter 中包含的值无效（见 inputOutputControlParameter 的定义）；<br>— controlOptionRecord 记录中一个或多个适用的 controlState 值无效；<br>— 设备不支持 ControlEnableMaskRecord 中启用控制的位组合。</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>33₁₆</td><td rowspan=1 colspan=1><b>securityAccessDenied</b><br>如果客户端以有效的受保护 dataIdentifier 发送请求，而服务器的安保功能当前处于激活状态，应返回此 NRC。</td><td rowspan=1 colspan=1>SAD</td></tr><tr><td rowspan=1 colspan=1>34₁₆</td><td rowspan=1 colspan=1><b>authenticationRequired</b><br>如果该 dataIdentifier 受保护，而客户端基于其认证状态的权限不足，应发送此 NRC。</td><td rowspan=1 colspan=1>AR</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1><b>conditionsNotCorrect</b><br>如果不满足 InputOutputControl 请求的条件，应返回此 NRC。</td><td rowspan=1 colspan=1>CNC</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>在以下情况下应发送此 NRC：<br>— 设备不支持所请求的 dataIdentifier 值；<br>— inputOuptputControlParameter 中包含的值无效（见 inputOutputControlParameter 的定义）；<br>— controlOptionRecord 记录中一个或多个适用的 controlState 值无效；<br>— 设备不支持 ControlEnableMaskRecord 中启用控制的位组合。</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>33₁₆</td><td rowspan=1 colspan=1><b>securityAccessDenied</b><br>如果客户端以有效的受保护 dataIdentifier 发送请求，而服务端的安全功能当前处于激活状态，应返回此 NRC。</td><td rowspan=1 colspan=1>SAD</td></tr><tr><td rowspan=1 colspan=1>34₁₆</td><td rowspan=1 colspan=1><b>authenticationRequired</b><br>如果该 dataIdentifier 受保护，而客户端基于其认证状态的权限不足，应发送此 NRC。</td><td rowspan=1 colspan=1>AR</td></tr></table>"
           ],
           "state": "t",
           "hash": "8ecc9eaf",
@@ -413,7 +413,7 @@
         {
           "key": "13.2.5.1#1",
           "en": "The example below shows how the InputOutputControlByIdentifier is used with an HVAC Control Module and assumes that physical communication is performed with a single server.",
-          "zh": "以下示例说明 InputOutputControlByIdentifier 如何用于 HVAC 控制模块，并假定与单个服务器进行物理通信。",
+          "zh": "以下示例说明 InputOutputControlByIdentifier 如何用于 HVAC 控制模块，并假定与单个服务端进行物理通信。",
           "state": "t",
           "hash": "9b3defde",
           "file": "13.md"
@@ -470,7 +470,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-404\">Table 404 — ReadDataByIdentifier request message flow example #1 - step #1</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDataByIdentifier 请求 SID</td><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1>RDBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>DID_B1<br>DID_B2</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDataByIdentifier 请求 SID</td><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1>RDBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>DID_B1<br>DID_B2</td></tr></table>"
           ],
           "state": "t",
           "hash": "1b053204",
@@ -484,7 +484,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-405\">Table 405 — ReadDataByIdentifier positive response message flow example #1 - step #1</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDataByIdentifier 响应 SID</td><td rowspan=1 colspan=1>62₁₆</td><td rowspan=1 colspan=1>RDBIPR</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>DID_B1<br>DID_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>dataRecord [ data#1 ] = 10 %</td><td rowspan=1 colspan=1>0A₁₆</td><td rowspan=1 colspan=1>DREC_DATA1</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDataByIdentifier 响应 SID</td><td rowspan=1 colspan=1>62₁₆</td><td rowspan=1 colspan=1>RDBIPR</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>DID_B1<br>DID_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>dataRecord [ data#1 ] = 10 %</td><td rowspan=1 colspan=1>0A₁₆</td><td rowspan=1 colspan=1>DREC_DATA1</td></tr></table>"
           ],
           "state": "t",
           "hash": "40d9bf5a",
@@ -512,7 +512,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-406\">Table 406 — InputOutputControlByIdentifier request message flow example #1 - step #2</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4<br>#5</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = shortTermAdjustment<br>controlOptionRecord [ controlState#1 ] = 60 %</td><td rowspan=1 colspan=1>03₁₆<br>3C₁₆</td><td rowspan=1 colspan=1>IOCP_STA<br>CS_1</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4<br>#5</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = shortTermAdjustment<br>controlOptionRecord [ controlState#1 ] = 60 %</td><td rowspan=1 colspan=1>03₁₆<br>3C₁₆</td><td rowspan=1 colspan=1>IOCP_STA<br>CS_1</td></tr></table>"
           ],
           "state": "t",
           "hash": "573f206b",
@@ -527,7 +527,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-407\">Table 407 — InputOutputControlByIdentifier positive response message flow example #1 - step #2</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 9B₁₆</td><td>9B₁₆</td><td>I0I_B1</td></tr><tr><td>#3</td><td colspan=\"2\">dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td>00₁₆</td><td>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = 12 %</td><td>0C₁₆</td><td>CS_1</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 9B₁₆</td><td>9B₁₆</td><td>I0I_B1</td></tr><tr><td>#3</td><td colspan=\"2\">dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td>00₁₆</td><td>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = 12 %</td><td>0C₁₆</td><td>CS_1</td></tr></table>"
           ],
           "state": "t",
           "hash": "1753d012",
@@ -536,7 +536,7 @@
         {
           "key": "13.2.5.2.2#4",
           "en": "NOTE The client has sent an inputOutputControlByIdentifier request message as specified above. The server has sent an immediate positive response message, which includes the controlState parameter \"Air Inlet Door Position\" with the value of 12 %. The air inlet door requires a certain amount of time to move to the requested value of 60 %.",
-          "zh": "注：客户端已按上述规定发送 inputOutputControlByIdentifier 请求消息。服务器已立即发送肯定响应消息，其中包含 controlState 参数“Air Inlet Door Position”（进气门位置），其值为 12 %。进气门需要一定时间才能移动到所请求的 60 %。",
+          "zh": "注：客户端已按上述规定发送 inputOutputControlByIdentifier 请求消息。服务端已立即发送正响应消息，其中包含 controlState 参数“Air Inlet Door Position”（进气门位置），其值为 12 %。进气门需要一定时间才能移动到所请求的 60 %。",
           "state": "t",
           "hash": "db7aa8ff",
           "file": "12.3.5_13-14.md"
@@ -571,7 +571,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-408\">Table 408 — ReadDataByIdentifier request message flow example #1 - step #3</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDataByIdentifier 请求 SID</td><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1>RDBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>DID_B1<br>DID_B2</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDataByIdentifier 请求 SID</td><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1>RDBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>DID_B1<br>DID_B2</td></tr></table>"
           ],
           "state": "t",
           "hash": "8fbcf84c",
@@ -585,7 +585,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-409\">Table 409 — ReadDataByIdentifier positive response message flow example #1 - step #3</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDataByIdentifier 响应 SID</td><td rowspan=1 colspan=1>62₁₆</td><td rowspan=1 colspan=1>RDBIPR</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>DID_B1<br>DID_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>dataRecord [ data#1 ] = 60 %</td><td rowspan=1 colspan=1>3C₁₆</td><td rowspan=1 colspan=1>DREC_DATA1</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDataByIdentifier 响应 SID</td><td rowspan=1 colspan=1>62₁₆</td><td rowspan=1 colspan=1>RDBIPR</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>DID_B1<br>DID_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>dataRecord [ data#1 ] = 60 %</td><td rowspan=1 colspan=1>3C₁₆</td><td rowspan=1 colspan=1>DREC_DATA1</td></tr></table>"
           ],
           "state": "t",
           "hash": "93574f34",
@@ -594,7 +594,7 @@
         {
           "key": "13.2.5.2.3#4",
           "en": "NOTE The client has sent a readDataByIdentifier request message as specified above while inputOutputControlByIdentifier is active. It will take a finite amount of time for the server control strategy to ultimately reach the desired value. The example above reflects when the server has finally reached the desired target value.",
-          "zh": "注：客户端在 inputOutputControlByIdentifier 处于活动状态期间，按上述规定发送了 readDataByIdentifier 请求消息。服务器控制策略最终达到期望值需要一段有限的时间。上例反映的是服务器最终已达到期望目标值时的情况。",
+          "zh": "注：客户端在 inputOutputControlByIdentifier 处于活动状态期间，按上述规定发送了 readDataByIdentifier 请求消息。服务端控制策略最终达到期望值需要一段有限的时间。上例反映的是服务端最终已达到期望目标值时的情况。",
           "state": "t",
           "hash": "0d391ab1",
           "file": "12.3.5_13-14.md"
@@ -621,7 +621,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-410\">Table 410 — InputOutputControlByIdentifier request message flow example #1 - step #4</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = returnControlToECU</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>RCTECU</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = returnControlToECU</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>RCTECU</td></tr></table>"
           ],
           "state": "t",
           "hash": "5c9fb603",
@@ -635,7 +635,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-411\">Table 411 — InputOutputControlByIdentifier positive response message flow example #1 - step #4</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 响应 SID</td><td rowspan=1 colspan=1>6F₁₆</td><td rowspan=1 colspan=1>IOCBIPR</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>controlStatusRecord [ inputOutputControlParameter ] = returnControlToECU</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>RCTECU</td></tr><tr><td rowspan=1 colspan=1>#5</td><td rowspan=1 colspan=2>controlStatusRecord [ controlState#1 ] = 58 %</td><td rowspan=1 colspan=1>3A₁₆</td><td rowspan=1 colspan=1>CS_1</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 响应 SID</td><td rowspan=1 colspan=1>6F₁₆</td><td rowspan=1 colspan=1>IOCBIPR</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>controlStatusRecord [ inputOutputControlParameter ] = returnControlToECU</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>RCTECU</td></tr><tr><td rowspan=1 colspan=1>#5</td><td rowspan=1 colspan=2>controlStatusRecord [ controlState#1 ] = 58 %</td><td rowspan=1 colspan=1>3A₁₆</td><td rowspan=1 colspan=1>CS_1</td></tr></table>"
           ],
           "state": "t",
           "hash": "c6154da6",
@@ -663,7 +663,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-412\">Table 412 — InputOutputControlByIdentifier request message flow example #1 - step #5</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = freezeCurrentState</td><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1>IOCP_FCS</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 9B₁₆<br>dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td rowspan=1 colspan=1>9B₁₆<br>00₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = freezeCurrentState</td><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1>IOCP_FCS</td></tr></table>"
           ],
           "state": "t",
           "hash": "56987ccd",
@@ -678,7 +678,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-413\">Table 413 — InputOutputControlByIdentifier positive response message flow example #1 - step #5</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 9B₁₆</td><td>9B₁₆</td><td>I0I_B1</td></tr><tr><td>#3</td><td colspan=\"2\">dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td>00₁₆</td><td>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = freezeCurrentState</td><td>02₁₆</td><td>IOCP_FCS</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = 50 %</td><td>32₁₆</td><td>CS_1</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 9B₁₆</td><td>9B₁₆</td><td>I0I_B1</td></tr><tr><td>#3</td><td colspan=\"2\">dataIdentifier [ byte#2 ] = 00₁₆（“Air Inlet Door Position”）</td><td>00₁₆</td><td>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = freezeCurrentState</td><td>02₁₆</td><td>IOCP_FCS</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = 50 %</td><td>32₁₆</td><td>CS_1</td></tr></table>"
           ],
           "state": "t",
           "hash": "4323b2c4",
@@ -790,7 +790,7 @@
             "<a class=\"xref\" data-ref=\"table:416\">表 416</a> 规定了 InputOutputControlByIdentifier 请求消息流示例 #2——情形 #1。",
             "",
             "<p class=\"caption\" id=\"tbl-416\">Table 416 — InputOutputControlByIdentifier request message flow example #2 – Case #1</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td rowspan=1 colspan=1>01₁₆<br>55₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4<br>#5<br>#6<br>#7<br>#8<br>#9</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = shortTermAdjustment<br>controlOptionRecord [ controlState#1 ] = IAC 阀针位置（7 个计数值）<br>controlOptionRecord [ controlState#2 ] = 转速（XX）<br>controlOptionRecord [ controlState#3 ] = 转速（XX）<br>controlOptionRecord [ controlState#4 ] = 踏板位置 A（Y）和踏板位置 B（Z）<br>controlOptionRecord [ controlState#5 ] = EGR 占空比（XX）</td><td rowspan=1 colspan=1>03₁₆<br>07₁₆<br>XX₁₆<br>XX₁₆<br>YZ₁₆<br>XX₁₆</td><td rowspan=1 colspan=1>IOCP_STA<br>CS_1<br>CS_2<br>CS_3<br>CS_4<br>CS_5</td></tr><tr><td rowspan=1 colspan=1>#10</td><td rowspan=1 colspan=2>controlEnableMask [ controlMask#1 ] = 仅控制 IAC 阀针位置</td><td rowspan=1 colspan=1>80₁₆</td><td rowspan=1 colspan=1>CM_1</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td rowspan=1 colspan=1>01₁₆<br>55₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4<br>#5<br>#6<br>#7<br>#8<br>#9</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = shortTermAdjustment<br>controlOptionRecord [ controlState#1 ] = IAC 阀针位置（7 个计数值）<br>controlOptionRecord [ controlState#2 ] = 转速（XX）<br>controlOptionRecord [ controlState#3 ] = 转速（XX）<br>controlOptionRecord [ controlState#4 ] = 踏板位置 A（Y）和踏板位置 B（Z）<br>controlOptionRecord [ controlState#5 ] = EGR 占空比（XX）</td><td rowspan=1 colspan=1>03₁₆<br>07₁₆<br>XX₁₆<br>XX₁₆<br>YZ₁₆<br>XX₁₆</td><td rowspan=1 colspan=1>IOCP_STA<br>CS_1<br>CS_2<br>CS_3<br>CS_4<br>CS_5</td></tr><tr><td rowspan=1 colspan=1>#10</td><td rowspan=1 colspan=2>controlEnableMask [ controlMask#1 ] = 仅控制 IAC 阀针位置</td><td rowspan=1 colspan=1>80₁₆</td><td rowspan=1 colspan=1>CM_1</td></tr></table>"
           ],
           "state": "t",
           "hash": "e73eb1c2",
@@ -805,7 +805,7 @@
           "zh": [
             "注：controlState#2 至 #5 中为转速、踏板位置 A、踏板位置 B 和 EGR 占空比传送的值无关紧要，因为 controlMask#1 参数指定只有 dataIdentifier 中的第一个参数受该请求影响。",
             "",
-            "<a class=\"xref\" data-ref=\"table:417\">表 417</a> 规定了 InputOutputControlByIdentifier 肯定响应消息流示例 #2——情形 #1。"
+            "<a class=\"xref\" data-ref=\"table:417\">表 417</a> 规定了 InputOutputControlByIdentifier 正响应消息流示例 #2——情形 #1。"
           ],
           "state": "t",
           "hash": "2789a4ba",
@@ -820,7 +820,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-417\">Table 417 — InputOutputControlByIdentifier positive response message flow example #2 – Case #1</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4<br>#5<br>#6<br>#7</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = shortTermAdjustment<br>controlStatusRecord [ controlState#1 ] = IAC 阀针位置（7 个计数值）<br>controlStatusRecord [ controlState#2 ] = 转速（750 U/min）<br>controlStatusRecord [ controlState#3 ] = 转速</td><td>03₁₆<br>07₁₆</td><td>IOCP_STA<br>CS_1</td></tr><tr><td colspan=\"5\">……（转换文本残缺，#6 起的字节值、助记符及其余行见 PDF）</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4<br>#5<br>#6<br>#7</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = shortTermAdjustment<br>controlStatusRecord [ controlState#1 ] = IAC 阀针位置（7 个计数值）<br>controlStatusRecord [ controlState#2 ] = 转速（750 U/min）<br>controlStatusRecord [ controlState#3 ] = 转速</td><td>03₁₆<br>07₁₆</td><td>IOCP_STA<br>CS_1</td></tr><tr><td colspan=\"5\">……（转换文本残缺，#6 起的字节值、助记符及其余行见 PDF）</td></tr></table>"
           ],
           "state": "t",
           "hash": "b82f3fa6",
@@ -864,7 +864,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-418\">Table 418 — InputOutputControlByIdentifier request message flow example #2 – Case #2</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务器</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 请求 SID</td><td>2F₁₆</td><td>IOCBI</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlOptionRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlOptionRecord [ controlState#1 ] = IAC 阀针位置（XX 个计数值）</td><td>XX₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlOptionRecord [ controlState#2 ] = 转速（03E8₁₆ = 1 000 U/min）</td><td>03₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlOptionRecord [ controlState#3 ] = 转速</td><td>E8₁₆</td><td>CS_3</td></tr><tr><td>#8</td><td colspan=\"2\">controlOptionRecord [ controlState#4 ] = 踏板位置 A（Y）和踏板位置 B（Z）</td><td>YZ₁₆</td><td>CS_4</td></tr><tr><td>#9</td><td colspan=\"2\">controlOptionRecord [ controlState#5 ] = EGR 占空比（XX）</td><td>XX₁₆</td><td>CS_5</td></tr><tr><td>#10</td><td colspan=\"2\">controlEnableMask [ controlMask#1 ] = 仅控制转速</td><td>40₁₆</td><td>CM_1</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 请求 SID</td><td>2F₁₆</td><td>IOCBI</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlOptionRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlOptionRecord [ controlState#1 ] = IAC 阀针位置（XX 个计数值）</td><td>XX₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlOptionRecord [ controlState#2 ] = 转速（03E8₁₆ = 1 000 U/min）</td><td>03₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlOptionRecord [ controlState#3 ] = 转速</td><td>E8₁₆</td><td>CS_3</td></tr><tr><td>#8</td><td colspan=\"2\">controlOptionRecord [ controlState#4 ] = 踏板位置 A（Y）和踏板位置 B（Z）</td><td>YZ₁₆</td><td>CS_4</td></tr><tr><td>#9</td><td colspan=\"2\">controlOptionRecord [ controlState#5 ] = EGR 占空比（XX）</td><td>XX₁₆</td><td>CS_5</td></tr><tr><td>#10</td><td colspan=\"2\">controlEnableMask [ controlMask#1 ] = 仅控制转速</td><td>40₁₆</td><td>CM_1</td></tr></table>"
           ],
           "state": "t",
           "hash": "ac269e95",
@@ -882,7 +882,7 @@
         {
           "key": "13.2.5.3.3#5",
           "en": "<a class=\"xref\" data-ref=\"table:419\">Table 419</a> specifies the InputOutputControlByIdentifier positive response message flow example #2 – Case #2.",
-          "zh": "<a class=\"xref\" data-ref=\"table:419\">表 419</a> 规定了 InputOutputControlByIdentifier 肯定响应消息流示例 #2——情形 #2。",
+          "zh": "<a class=\"xref\" data-ref=\"table:419\">表 419</a> 规定了 InputOutputControlByIdentifier 正响应消息流示例 #2——情形 #2。",
           "state": "t",
           "hash": "11f8d5ad",
           "file": "12.3.5_13-14.md"
@@ -895,7 +895,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-419\">Table 419 — InputOutputControlByIdentifier positive response message flow example #2 – Case #2</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = IAC 阀针位置（9 个计数值）</td><td>09₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlStatusRecord [ controlState#2 ] = 转速（950 U/min）</td><td>03₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlStatusRecord [ controlState#3 ] = 转速</td><td>B6₁₆</td><td>CS_3</td></tr><tr><td>#8</td><td colspan=\"2\">controlStatusRecord [ controlState#4 ] = 踏板位置 A（8 %），踏板位置 B（16 %）</td><td>12₁₆</td><td>CS_4</td></tr><tr><td>#9</td><td colspan=\"2\">controlStatusRecord [ controlState#5 ] = EGR 占空比（35 %）</td><td>59₁₆</td><td>CS_5</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = IAC 阀针位置（9 个计数值）</td><td>09₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlStatusRecord [ controlState#2 ] = 转速（950 U/min）</td><td>03₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlStatusRecord [ controlState#3 ] = 转速</td><td>B6₁₆</td><td>CS_3</td></tr><tr><td>#8</td><td colspan=\"2\">controlStatusRecord [ controlState#4 ] = 踏板位置 A（8 %），踏板位置 B（16 %）</td><td>12₁₆</td><td>CS_4</td></tr><tr><td>#9</td><td colspan=\"2\">controlStatusRecord [ controlState#5 ] = EGR 占空比（35 %）</td><td>59₁₆</td><td>CS_5</td></tr></table>"
           ],
           "state": "t",
           "hash": "7835e16a",
@@ -939,7 +939,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-420\">Table 420 — InputOutputControlByIdentifier request message flow example #2 – Case #3</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务器</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 请求 SID</td><td>2F₁₆</td><td>IOCBI</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlOptionRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlOptionRecord [ controlState#1 ] = IAC 阀针位置（XX）</td><td>XX₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlOptionRecord [ controlState#2 ] = 转速（XX）</td><td>XX₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlOptionRecord [ controlState#3 ] = 转速（XX）</td><td>XX₁₆</td><td>CS_3</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 请求 SID</td><td>2F₁₆</td><td>IOCBI</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlOptionRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlOptionRecord [ controlState#1 ] = IAC 阀针位置（XX）</td><td>XX₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlOptionRecord [ controlState#2 ] = 转速（XX）</td><td>XX₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlOptionRecord [ controlState#3 ] = 转速（XX）</td><td>XX₁₆</td><td>CS_3</td></tr></table>"
           ],
           "state": "t",
           "hash": "eefc305b",
@@ -948,7 +948,7 @@
         {
           "key": "13.2.5.3.4#3",
           "en": "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#8</td><td rowspan=1 colspan=2>controlOptionRecord [ controlState#4] = Pedal Position A(316 = 24 %), Pedal Position B (Z)</td><td rowspan=1 colspan=1>3Z16</td><td rowspan=1 colspan=1>CS_4</td></tr><tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=2>controlOptionRecord [ controlState#5 ] = EGR Duty Cycle(45 %)</td><td rowspan=1 colspan=1>72₁₆</td><td rowspan=1 colspan=1>CS_5</td></tr><tr><td rowspan=1 colspan=1>#10</td><td rowspan=1 colspan=2>controlEnableMask [ controlMask#1 ] = Control Pedal Position<br>A and EGR</td><td rowspan=1 colspan=1>28</td><td rowspan=1 colspan=1>CM_1</td></tr></table>",
-          "zh": "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#8</td><td rowspan=1 colspan=2>controlOptionRecord [ controlState#4 ] = 踏板位置 A（3₁₆ = 24 %），踏板位置 B（Z）</td><td rowspan=1 colspan=1>3Z₁₆</td><td rowspan=1 colspan=1>CS_4</td></tr><tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=2>controlOptionRecord [ controlState#5 ] = EGR 占空比（45 %）</td><td rowspan=1 colspan=1>72₁₆</td><td rowspan=1 colspan=1>CS_5</td></tr><tr><td rowspan=1 colspan=1>#10</td><td rowspan=1 colspan=2>controlEnableMask [ controlMask#1 ] = 控制踏板位置 A 和 EGR</td><td rowspan=1 colspan=1>28₁₆</td><td rowspan=1 colspan=1>CM_1</td></tr></table>",
+          "zh": "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#8</td><td rowspan=1 colspan=2>controlOptionRecord [ controlState#4 ] = 踏板位置 A（3₁₆ = 24 %），踏板位置 B（Z）</td><td rowspan=1 colspan=1>3Z₁₆</td><td rowspan=1 colspan=1>CS_4</td></tr><tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=2>controlOptionRecord [ controlState#5 ] = EGR 占空比（45 %）</td><td rowspan=1 colspan=1>72₁₆</td><td rowspan=1 colspan=1>CS_5</td></tr><tr><td rowspan=1 colspan=1>#10</td><td rowspan=1 colspan=2>controlEnableMask [ controlMask#1 ] = 控制踏板位置 A 和 EGR</td><td rowspan=1 colspan=1>28₁₆</td><td rowspan=1 colspan=1>CM_1</td></tr></table>",
           "state": "t",
           "hash": "e2820f06",
           "file": "12.3.5_13-14.md"
@@ -965,7 +965,7 @@
         {
           "key": "13.2.5.3.4#6",
           "en": "<a class=\"xref\" data-ref=\"table:421\">Table 421</a> specifies the InputOutputControlByIdentifier positive response message flow example #2 – Case #3.",
-          "zh": "<a class=\"xref\" data-ref=\"table:421\">表 421</a> 规定了 InputOutputControlByIdentifier 肯定响应消息流示例 #2——情形 #3。",
+          "zh": "<a class=\"xref\" data-ref=\"table:421\">表 421</a> 规定了 InputOutputControlByIdentifier 正响应消息流示例 #2——情形 #3。",
           "state": "t",
           "hash": "79361744",
           "file": "12.3.5_13-14.md"
@@ -978,7 +978,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-421\">Table 421 — InputOutputControlByIdentifier positive response message flow example #2 – Case #3</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = IAC 阀针位置（7 个计数值）</td><td>07₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlStatusRecord [ controlState#2 ] = 转速（850 U/min）</td><td>03₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlStatusRecord [ controlState#3 ] = 转速</td><td>52₁₆</td><td>CS_3</td></tr><tr><td>#8</td><td colspan=\"2\">controlStatusRecord [ controlState#4 ] = 踏板位置 A（24 %），踏板位置 B（16 %）</td><td>32₁₆</td><td>CS_4</td></tr><tr><td>#9</td><td colspan=\"2\">controlStatusRecord [ controlState#4 ] = EGR 占空比（41 %）</td><td>69₁₆</td><td>CS_5</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = shortTermAdjustment</td><td>03₁₆</td><td>IOCP_STA</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = IAC 阀针位置（7 个计数值）</td><td>07₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlStatusRecord [ controlState#2 ] = 转速（850 U/min）</td><td>03₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlStatusRecord [ controlState#3 ] = 转速</td><td>52₁₆</td><td>CS_3</td></tr><tr><td>#8</td><td colspan=\"2\">controlStatusRecord [ controlState#4 ] = 踏板位置 A（24 %），踏板位置 B（16 %）</td><td>32₁₆</td><td>CS_4</td></tr><tr><td>#9</td><td colspan=\"2\">controlStatusRecord [ controlState#4 ] = EGR 占空比（41 %）</td><td>69₁₆</td><td>CS_5</td></tr></table>"
           ],
           "state": "t",
           "hash": "8fee5882",
@@ -1023,7 +1023,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-422\">Table 422 — InputOutputControlByIdentifier request message flow example #2 – Case #4</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td rowspan=1 colspan=1>01₁₆<br>55₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = returnControlToECU</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>RCTECU</td></tr><tr><td rowspan=1 colspan=1>#5</td><td rowspan=1 colspan=2>controlEnableMask [ controlMask#1 ] = 全部基本参数</td><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1>CM_1</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>InputOutputControlByIdentifier 请求 SID</td><td rowspan=1 colspan=1>2F₁₆</td><td rowspan=1 colspan=1>IOCBI</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=2>dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td rowspan=1 colspan=1>01₁₆<br>55₁₆</td><td rowspan=1 colspan=1>I0I_B1<br>I0I_B2</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>controlOptionRecord [ inputOutputControlParameter ] = returnControlToECU</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>RCTECU</td></tr><tr><td rowspan=1 colspan=1>#5</td><td rowspan=1 colspan=2>controlEnableMask [ controlMask#1 ] = 全部基本参数</td><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1>CM_1</td></tr></table>"
           ],
           "state": "t",
           "hash": "691823d0",
@@ -1032,7 +1032,7 @@
         {
           "key": "13.2.5.3.5#4",
           "en": "Table 423 specifies the InputOutputControlByIdentifier positive response message flow example #2 – Case #4.",
-          "zh": "<a class=\"xref\" data-ref=\"table:423\">表 423</a> 规定了 InputOutputControlByIdentifier 肯定响应消息流示例 #2——情形 #4。",
+          "zh": "<a class=\"xref\" data-ref=\"table:423\">表 423</a> 规定了 InputOutputControlByIdentifier 正响应消息流示例 #2——情形 #4。",
           "state": "t",
           "hash": "25b7dd4e",
           "file": "12.3.5_13-14.md"
@@ -1045,7 +1045,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-423\">Table 423 — InputOutputControlByIdentifier positive response message flow example #2 – Case #4</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = returnControlToECU</td><td>00₁₆</td><td>RCTECU</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = IAC 阀针位置（9 个计数值）</td><td>09₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlStatusRecord [ controlState#2 ] = 转速（850 U/min）</td><td>03₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlStatusRecord [ controlState#3 ] = 转速</td><td>52₁₆</td><td>CS_3</td></tr><tr><td>#8</td><td colspan=\"2\">controlStatusRecord [ controlState#4 ] = 踏板位置 A（8 %），踏板位置 B（16 %）</td><td>12₁₆</td><td>CS_4</td></tr><tr><td>#9</td><td colspan=\"2\">controlStatusRecord [ controlState#5 ] = EGR 占空比（35 %）</td><td>59₁₆</td><td>CS_5</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">InputOutputControlByIdentifier 响应 SID</td><td>6F₁₆</td><td>IOCBIPR</td></tr><tr><td>#2<br>#3</td><td colspan=\"2\">dataIdentifier [ byte#1 ] = 01₁₆<br>dataIdentifier [ byte#2 ] = 55₁₆（IAC/RPM/PPA/PPB/EGR）</td><td>01₁₆<br>55₁₆</td><td>I0I_B1<br>I0I_B2</td></tr><tr><td>#4</td><td colspan=\"2\">controlStatusRecord [ inputOutputControlParameter ] = returnControlToECU</td><td>00₁₆</td><td>RCTECU</td></tr><tr><td>#5</td><td colspan=\"2\">controlStatusRecord [ controlState#1 ] = IAC 阀针位置（9 个计数值）</td><td>09₁₆</td><td>CS_1</td></tr><tr><td>#6</td><td colspan=\"2\">controlStatusRecord [ controlState#2 ] = 转速（850 U/min）</td><td>03₁₆</td><td>CS_2</td></tr><tr><td>#7</td><td colspan=\"2\">controlStatusRecord [ controlState#3 ] = 转速</td><td>52₁₆</td><td>CS_3</td></tr><tr><td>#8</td><td colspan=\"2\">controlStatusRecord [ controlState#4 ] = 踏板位置 A（8 %），踏板位置 B（16 %）</td><td>12₁₆</td><td>CS_4</td></tr><tr><td>#9</td><td colspan=\"2\">controlStatusRecord [ controlState#5 ] = EGR 占空比（35 %）</td><td>59₁₆</td><td>CS_5</td></tr></table>"
           ],
           "state": "t",
           "hash": "102081bf",

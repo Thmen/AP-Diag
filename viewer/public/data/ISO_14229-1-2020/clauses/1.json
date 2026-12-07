@@ -16,7 +16,7 @@
         {
           "key": "1#1",
           "en": "This document specifies data link independent requirements of diagnostic services, which allow a diagnostic tester (client) to control diagnostic functions in an on-vehicle electronic control unit (ECU, server) such as an electronic fuel injection, automatic gearbox, anti-lock braking system, etc. connected to a serial data link embedded in a road vehicle.",
-          "zh": "本文件规定了与数据链路无关的诊断服务要求。诊断测试设备（客户端）借助这些服务，可以控制连接在道路车辆内嵌串行数据链路上的车载电子控制单元（ECU，服务器）中的诊断功能，例如电子燃油喷射、自动变速器、防抱死制动系统等。",
+          "zh": "本文件规定了与数据链路无关的诊断服务要求。诊断仪（客户端）借助这些服务，可以控制连接在道路车辆内嵌串行数据链路上的车载电子控制单元（ECU，服务端）中的诊断功能，例如电子燃油喷射、自动变速器、防抱死制动系统等。",
           "state": "t",
           "hash": "8c8d1821",
           "file": "00-front-1-6.md"
@@ -24,7 +24,7 @@
         {
           "key": "1#2",
           "en": "It specifies generic services, which allow the diagnostic tester (client) to stop or to resume nondiagnostic message transmission on the data link.",
-          "zh": "本文件规定了若干通用服务，使诊断测试设备（客户端）能够停止或恢复数据链路上的非诊断消息传输。",
+          "zh": "本文件规定了若干通用服务，使诊断仪（客户端）能够停止或恢复数据链路上的非诊断消息传输。",
           "state": "t",
           "hash": "37528adb",
           "file": "00-front-1-6.md"
@@ -32,7 +32,7 @@
         {
           "key": "1#3",
           "en": "This document does not apply to non-diagnostic message transmission on the vehicle's communication data link between two electronic control units. However, this document does not restrict an in-vehicle on-board tester (client) implementation in an ECU in order to utilize the diagnostic services on the vehicle's communication data link to perform bidirectional diagnostic data exchange.",
-          "zh": "本文件不适用于两个电子控制单元之间在车辆通信数据链路上的非诊断消息传输。但本文件并不限制在某个 ECU 中实现车载测试设备（客户端），以利用车辆通信数据链路上的诊断服务进行双向诊断数据交换。",
+          "zh": "本文件不适用于两个电子控制单元之间在车辆通信数据链路上的非诊断消息传输。但本文件并不限制在某个 ECU 中实现车载诊断仪（客户端），以利用车辆通信数据链路上的诊断服务进行双向诊断数据交换。",
           "state": "t",
           "hash": "211150e6",
           "file": "00-front-1-6.md"

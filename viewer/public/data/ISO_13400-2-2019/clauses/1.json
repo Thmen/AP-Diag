@@ -16,7 +16,7 @@
         {
           "key": "1#1",
           "en": "This document specifies the requirements for secured and unsecured diagnostic communication between client DoIP entity and server(s) installed in the vehicle using Internet protocol (IP) as well as the transmission control protocol (TCP) and user datagram protocol (UDP). This includes the definition of vehicle gateway requirements (e.g. for integration into an existing computer network) and test equipment (client DoIP entity) requirements (e.g. to detect and establish communication with a vehicle).",
-          "zh": "本文件规定了客户端 DoIP 实体与车辆内所装服务器之间，使用互联网协议（IP）以及传输控制协议（TCP）和用户数据报协议（UDP）进行安全与非安全诊断通信的要求。其中包括车辆网关要求（例如集成到现有计算机网络）和测试设备（客户端 DoIP 实体）要求（例如检测车辆并与之建立通信）的定义。",
+          "zh": "本文件规定了客户端 DoIP 实体与车辆内所装服务端之间，使用互联网协议（IP）以及传输控制协议（TCP）和用户数据报协议（UDP）进行安全与非安全诊断通信的要求。其中包括车辆网关要求（例如集成到现有计算机网络）和测试设备（客户端 DoIP 实体）要求（例如检测车辆并与之建立通信）的定义。",
           "state": "t",
           "hash": "f3ce4f83",
           "file": "01.md"
@@ -48,7 +48,7 @@
         {
           "key": "1#5",
           "en": "— vehicle announcement and vehicle discovery;",
-          "zh": "— 车辆公告与车辆发现；",
+          "zh": "— 车辆声明与车辆发现；",
           "state": "t",
           "hash": "9136828b",
           "file": "01.md"

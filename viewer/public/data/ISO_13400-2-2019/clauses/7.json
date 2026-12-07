@@ -188,7 +188,7 @@
       "id": "7.4",
       "num": "7.4",
       "title": "APP vehicle identification and announcement request message",
-      "titleZh": "APP 车辆识别与公告请求消息",
+      "titleZh": "APP 车辆识别与声明请求消息",
       "page": 27,
       "kind": "clause",
       "parent": "7",
@@ -199,7 +199,7 @@
         {
           "key": "7.4#1",
           "en": "The vehicle identification request and vehicle announcement messages specify the requirements to identify a vehicle or its DoIP entities in a network. In order for the client DoIP entity to communicate with a DoIP entity, it needs to know its IP address and in which vehicle it is installed. The client DoIP",
-          "zh": "车辆识别请求消息与车辆公告消息规定了在网络中识别车辆或其 DoIP 实体的要求。为使客户端 DoIP 实体能够与某个 DoIP 实体通信，它需要知道该实体的 IP 地址以及该实体安装在哪台车辆上。当客户端 DoIP",
+          "zh": "车辆识别请求消息与车辆声明消息规定了在网络中识别车辆或其 DoIP 实体的要求。为使客户端 DoIP 实体能够与某个 DoIP 实体通信，它需要知道该实体的 IP 地址以及该实体安装在哪台车辆上。当客户端 DoIP",
           "state": "t",
           "hash": "1405a0ae",
           "file": "07.md"
@@ -264,7 +264,7 @@
         {
           "key": "7.4#10",
           "en": "Figure 11 depicts the common vehicle announcement and identification sequence of DoIP entities (gateway/node DoIP entity and client DoIP entity) announcing their presence or being identified using the specified requests and responses.",
-          "zh": "<a class=\"xref\" data-ref=\"figure:11\">图 11</a> 描述 DoIP 实体（网关/节点 DoIP 实体与客户端 DoIP 实体）通过规定的请求与响应公告自身存在或被识别的通用车辆公告与识别序列。",
+          "zh": "<a class=\"xref\" data-ref=\"figure:11\">图 11</a> 描述 DoIP 实体（网关/节点 DoIP 实体与客户端 DoIP 实体）通过规定的请求与响应宣告自身存在或被识别的通用车辆声明与识别序列。",
           "state": "t",
           "hash": "a1d94df9",
           "file": "07.md"
@@ -367,7 +367,7 @@
         {
           "key": "7.4#23",
           "en": "<table><tr><td>REQ</td><td>8.DoIP-049 APP - DoIP entity vehicle announcement/identification response</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the vehicle announcement/identification response message as specified in Table 5.</td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-049 APP——DoIP 实体车辆公告/识别响应</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定的车辆公告/识别响应消息。</td></tr></table>",
+          "zh": "<table><tr><td>REQ</td><td>8.DoIP-049 APP——DoIP 实体车辆声明/识别响应</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定的车辆声明/识别响应消息。</td></tr></table>",
           "state": "t",
           "hash": "5941292b",
           "file": "07.md"
@@ -399,8 +399,8 @@
             "<table><tr><td>REQ</td><td>8.DoIP-050 APP - DoIP entity vehicle announcement message</td></tr><tr><td colspan=\"2\">Each DoIP entity shall send the vehicle announcement message as specified in Table 5 A_DoIP_Announce_Num times with A_DoIP_Announce_Interval seconds inter-message time between each transmission starting immediately after configuration of a valid IP address.</td></tr></table>"
           ],
           "zh": [
-            "注 1：指示是否需要进一步动作的信息，可用于表示某些车内同步过程尚未完成，和/或为使所有 DoIP 节点能在网络上公告自身存在还需要额外步骤（例如安全措施）。",
-            "<table><tr><td>REQ</td><td>8.DoIP-050 APP——DoIP 实体车辆公告消息</td></tr><tr><td colspan=\"2\">在配置了有效 IP 地址之后，每个 DoIP 实体应立即开始按<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定发送车辆公告消息 A_DoIP_Announce_Num 次，每次发送之间间隔 A_DoIP_Announce_Interval 秒。</td></tr></table>"
+            "注 1：指示是否需要进一步动作的信息，可用于表示某些车内同步过程尚未完成，和/或为使所有 DoIP 节点能在网络上宣告自身存在还需要额外步骤（例如安全措施）。",
+            "<table><tr><td>REQ</td><td>8.DoIP-050 APP——DoIP 实体车辆声明消息</td></tr><tr><td colspan=\"2\">在配置了有效 IP 地址之后，每个 DoIP 实体应立即开始按<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定发送车辆声明消息 A_DoIP_Announce_Num 次，每次发送之间间隔 A_DoIP_Announce_Interval 秒。</td></tr></table>"
           ],
           "state": "t",
           "hash": "0e3fb875",
@@ -444,9 +444,9 @@
             "| When a vehicle announcement/identification response message with a further action code of 10₁₆ (see Table 6) is received from a DoIP entity, the client DoIP entity shall send a routing activation request message (see Table 46) with the activation type set to E0₁₆ (see Table 47) to that DoIP entity, which determines the specific action from the VM-specific field in the routing activation response message (see Table 48). |"
           ],
           "zh": [
-            "| REQ | 8.DoIP-144 APP——进一步动作代码为 10₁₆ 的 DoIP 实体车辆公告/识别响应消息 |",
+            "| REQ | 8.DoIP-144 APP——进一步动作代码为 10₁₆ 的 DoIP 实体车辆声明/识别响应消息 |",
             "| --- | --- |",
-            "| 当收到来自某 DoIP 实体、进一步动作代码为 10₁₆ 的车辆公告/识别响应消息（见<a class=\"xref\" data-ref=\"table:6\">表 6</a>）时，客户端 DoIP 实体应向该 DoIP 实体发送路由激活请求消息（见<a class=\"xref\" data-ref=\"table:46\">表 46</a>），激活类型设为 E0₁₆（见<a class=\"xref\" data-ref=\"table:47\">表 47</a>），由该消息确定路由激活响应消息（见<a class=\"xref\" data-ref=\"table:48\">表 48</a>）中 VM 专用字段所指示的具体动作。 |"
+            "| 当收到来自某 DoIP 实体、进一步动作代码为 10₁₆ 的车辆声明/识别响应消息（见<a class=\"xref\" data-ref=\"table:6\">表 6</a>）时，客户端 DoIP 实体应向该 DoIP 实体发送路由激活请求消息（见<a class=\"xref\" data-ref=\"table:46\">表 46</a>），激活类型设为 E0₁₆（见<a class=\"xref\" data-ref=\"table:47\">表 47</a>），由该消息确定路由激活响应消息（见<a class=\"xref\" data-ref=\"table:48\">表 48</a>）中 VM 专用字段所指示的具体动作。 |"
           ],
           "state": "t",
           "hash": "07e09829",
@@ -478,7 +478,7 @@
         {
           "key": "7.4#34",
           "en": "<table><tr><td>REQ</td><td>8.DoIP-125 APP - DoIP entity vehicle announcement UDP target IPv4 address</td></tr><tr><td colspan=\"2\">In the case of a vehicle announcement (not the vehicle identification response), the UDP message shall always be sent with the target IPv4 address set to the limited broadcast address.</td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-125 APP——DoIP 实体车辆公告的 UDP 目标 IPv4 地址</td></tr><tr><td colspan=\"2\">在车辆公告（而非车辆识别响应）的情形下，UDP 消息的目标 IPv4 地址应始终设为受限广播地址。</td></tr></table>",
+          "zh": "<table><tr><td>REQ</td><td>8.DoIP-125 APP——DoIP 实体车辆声明的 UDP 目标 IPv4 地址</td></tr><tr><td colspan=\"2\">在车辆声明（而非车辆识别响应）的情形下，UDP 消息的目标 IPv4 地址应始终设为受限广播地址。</td></tr></table>",
           "state": "t",
           "hash": "e5dd6067",
           "file": "07.md"
@@ -486,7 +486,7 @@
         {
           "key": "7.4#35",
           "en": "<table><tr><td>REQ</td><td>8.DoIP-155 APP - DoIP entity vehicle announcement UDP target IPv6 address</td></tr><tr><td colspan=\"2\">In the case of a vehicle announcement (not the vehicle identification response), the UDP message shall always be sent with the target IPv6 address set to the link-local scope multicast address (FF02₁₆::1) as described in IETF RFC 2375.</td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-155 APP——DoIP 实体车辆公告的 UDP 目标 IPv6 地址</td></tr><tr><td colspan=\"2\">在车辆公告（而非车辆识别响应）的情形下，UDP 消息的目标 IPv6 地址应始终设为 IETF RFC 2375 所述的链路本地范围组播地址（FF02₁₆::1）。</td></tr></table>",
+          "zh": "<table><tr><td>REQ</td><td>8.DoIP-155 APP——DoIP 实体车辆声明的 UDP 目标 IPv6 地址</td></tr><tr><td colspan=\"2\">在车辆声明（而非车辆识别响应）的情形下，UDP 消息的目标 IPv6 地址应始终设为 IETF RFC 2375 所述的链路本地范围组播地址（FF02₁₆::1）。</td></tr></table>",
           "state": "t",
           "hash": "5bc71b43",
           "file": "07.md"
@@ -510,7 +510,7 @@
         {
           "key": "7.4#38",
           "en": "Figure 13 shows the generation of vehicle identification response messages, depending on the payload type of the vehicle identification request.",
-          "zh": "<a class=\"xref\" data-ref=\"figure:13\">图 13</a> 给出车辆识别响应消息的生成方式，它取决于车辆识别请求的载荷类型。",
+          "zh": "<a class=\"xref\" data-ref=\"figure:13\">图 13</a> 给出车辆识别响应消息的生成方式，它取决于车辆识别请求的负载类型。",
           "state": "t",
           "hash": "d944f2a6",
           "file": "07.md"
@@ -534,7 +534,7 @@
         {
           "key": "7.4#42",
           "en": "NOTE 3 The additional delay before responding to a vehicle identification request is necessary in order to avoid UDP packet bursts on the network if many DoIP entities are connected to the same network. In such a case, the random delay of the vehicle identification announcement response allows for UDP packets that were dropped due to high network utilization to reach the client DoIP entity on subsequent vehicle identification request broadcasts.",
-          "zh": "注 3：对车辆识别请求作响应前引入附加延迟是必要的，可避免在多个 DoIP 实体连接到同一网络时网络上出现 UDP 报文突发。此时，车辆识别公告响应的随机延迟可使因网络利用率过高而丢弃的 UDP 报文，在后续车辆识别请求广播中得到送达客户端 DoIP 实体的机会。",
+          "zh": "注 3：对车辆识别请求作响应前引入附加延迟是必要的，可避免在多个 DoIP 实体连接到同一网络时网络上出现 UDP 报文突发。此时，车辆识别声明响应的随机延迟可使因网络利用率过高而丢弃的 UDP 报文，在后续车辆识别请求广播中得到送达客户端 DoIP 实体的机会。",
           "state": "t",
           "hash": "7276d932",
           "file": "07.md"
@@ -572,7 +572,7 @@
         {
           "key": "7.5#1",
           "en": "This payload type serves the purpose of retrieving the diagnostic power mode of a vehicle. This information may be used by client DoIP entity, for example to verify whether the vehicle is in diagnostic power mode, which allows reliable diagnostics to be performed on the vehicle's components.",
-          "zh": "该载荷类型用于获取车辆的诊断电源模式。客户端 DoIP 实体可利用此信息，例如验证车辆是否处于诊断电源模式，从而可对车辆各部件执行可靠的诊断。",
+          "zh": "该负载类型用于获取车辆的诊断电源模式。客户端 DoIP 实体可利用此信息，例如验证车辆是否处于诊断电源模式，从而可对车辆各部件执行可靠的诊断。",
           "state": "t",
           "hash": "754c3547",
           "file": "07.md"
@@ -646,7 +646,7 @@
         {
           "key": "7.6#1",
           "en": "This payload type serves the purpose of identifying certain operating conditions of the responding DoIP entity. This allows, for example a client DoIP entity to detect existing diagnostic communication sessions as well as the capabilities of a DoIP entity.",
-          "zh": "该载荷类型用于识别作出响应的 DoIP 实体的某些运行状况。由此，例如客户端 DoIP 实体可检测既有的诊断通信会话以及 DoIP 实体的能力。",
+          "zh": "该负载类型用于识别作出响应的 DoIP 实体的某些运行状况。由此，例如客户端 DoIP 实体可检测既有的诊断通信会话以及 DoIP 实体的能力。",
           "state": "t",
           "hash": "4ff84212",
           "file": "07.md"
@@ -720,7 +720,7 @@
         {
           "key": "7.7#1",
           "en": "Table 12 specifies the DoIP-specific communication parameters including timeout values and payload type-specific performance requirements. In addition, the diagnostic protocol session layer timings are mapped onto the DoIP messages.",
-          "zh": "<a class=\"xref\" data-ref=\"table:12\">表 12</a> 规定 DoIP 专用通信参数，包括超时值以及载荷类型专用的性能要求。此外，诊断协议会话层的定时被映射到 DoIP 消息上。",
+          "zh": "<a class=\"xref\" data-ref=\"table:12\">表 12</a> 规定 DoIP 专用通信参数，包括超时值以及负载类型专用的性能要求。此外，诊断协议会话层的定时被映射到 DoIP 消息上。",
           "state": "t",
           "hash": "159a1b6c",
           "file": "07.md"
@@ -734,7 +734,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-12\">Table 12 — DoIP timing and communication parameters</p>",
-            "<table><tr><td rowspan=1 colspan=1>定时参数</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>参数值</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Ctrl</td><td rowspan=1 colspan=1>该超时规定客户端 DoIP 实体等待先前所发 UDP 消息之响应的最长时间。其中包括等待并收集对先前广播的多条响应的最长时间（仅 UDP）。</td><td rowspan=1 colspan=1>超时：2 s</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Wait</td><td rowspan=1 colspan=1>该定时参数规定 DoIP 实体等待直至响应车辆识别请求的初始时间，以及 DoIP 实体在配置了有效 IP 地址之后等待直至发送车辆公告消息的时间。该定时参数的取值应在最小值与最大值之间随机确定。</td><td rowspan=1 colspan=1>随机时间：0 至 500 ms</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Interval</td><td rowspan=1 colspan=1>该定时参数规定在配置了有效 IP 地址之后，DoIP 实体所发送的各条车辆公告消息之间的时间。</td><td rowspan=1 colspan=1>延迟时间：500 ms</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Num</td><td rowspan=1 colspan=1>该参数规定在配置了有效 IP 地址之后，DoIP 实体所发送的车辆公告消息条数。</td><td rowspan=1 colspan=1>重复：3 次</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Diagnostic_Message</td><td rowspan=1 colspan=1>这是从收到 DoIP 诊断消息最后一个字节到发送确认 ACK 或 NACK 之间的时间。超时到期后，应认为该请求或响应已丢失，且该请求可以重发。</td><td rowspan=1 colspan=1>ECU 性能响应时间：50 ms 超时：2 s</td></tr><tr><td rowspan=1 colspan=1>T_TCP_General_Inactivity</td><td rowspan=1 colspan=1>该超时规定 TCP_DATA 套接字在由 DoIP 实体关闭之前的最长不活动时间（未接收或发送数据）。</td><td rowspan=1 colspan=1>超时：5 min</td></tr><tr><td rowspan=1 colspan=1>T_TCP_Initial_Inactivity</td><td rowspan=1 colspan=1>该超时规定 TCP_DATA 套接字建立之后紧接着的最长不活动时间。在指定时间内未进行路由激活，TCP_DATA 套接字即由 DoIP 实体关闭。</td><td rowspan=1 colspan=1>超时：2 s</td></tr><tr><td rowspan=1 colspan=1>T TCP Alive Check</td><td rowspan=1 colspan=1>该超时规定 DoIP 实体在 TCP_DATA 套接字上写入存活检查请求之后等待存活检查响应的最长时间。因此，若底层 TCP 栈无法送达存活检查请求消息，该定时器即到期。</td><td rowspan=1 colspan=1>超时：500 ms</td></tr><tr><td rowspan=1 colspan=1>A_Processing_Time</td><td rowspan=1 colspan=1>该超时定义为：从客户端 DoIP 实体发送无需响应消息、但可能需要一些时间处理的 DoIP 消息起算的时间。因此，客户端 DoIP 实体在向同一 DoIP 实体发送另一请求之前，应至少等待 A_Processing_Time。</td><td rowspan=1 colspan=1>超时：2 s</td></tr><tr><td rowspan=1 colspan=1>A_Vehicle_Discovery_Timer</td><td rowspan=1 colspan=1>这是车外一侧按车辆计时的定时器。该定时器规定车辆完成所有 DoIP 实体之间 VIN/GID 同步所能花费的时间。仅当客户端 DoIP 实体收到包含 VIN/GID 同步状态代码“不完整”（10₁₆）且带有有效 VIN 或 GID 的车辆公告/车辆识别响应消息时，才可启动车辆发现定时器。</td><td rowspan=1 colspan=1>超时：5 s</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>定时参数</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>参数值</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Ctrl</td><td rowspan=1 colspan=1>该超时规定客户端 DoIP 实体等待先前所发 UDP 消息之响应的最长时间。其中包括等待并收集对先前广播的多条响应的最长时间（仅 UDP）。</td><td rowspan=1 colspan=1>超时：2 s</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Wait</td><td rowspan=1 colspan=1>该定时参数规定 DoIP 实体等待直至响应车辆识别请求的初始时间，以及 DoIP 实体在配置了有效 IP 地址之后等待直至发送车辆声明消息的时间。该定时参数的取值应在最小值与最大值之间随机确定。</td><td rowspan=1 colspan=1>随机时间：0 至 500 ms</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Interval</td><td rowspan=1 colspan=1>该定时参数规定在配置了有效 IP 地址之后，DoIP 实体所发送的各条车辆声明消息之间的时间。</td><td rowspan=1 colspan=1>延迟时间：500 ms</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Num</td><td rowspan=1 colspan=1>该参数规定在配置了有效 IP 地址之后，DoIP 实体所发送的车辆声明消息条数。</td><td rowspan=1 colspan=1>重复：3 次</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Diagnostic_Message</td><td rowspan=1 colspan=1>这是从收到 DoIP 诊断消息最后一个字节到发送确认 ACK 或 NACK 之间的时间。超时到期后，应认为该请求或响应已丢失，且该请求可以重发。</td><td rowspan=1 colspan=1>ECU 性能响应时间：50 ms 超时：2 s</td></tr><tr><td rowspan=1 colspan=1>T_TCP_General_Inactivity</td><td rowspan=1 colspan=1>该超时规定 TCP_DATA 套接字在由 DoIP 实体关闭之前的最长不活跃时间（未接收或发送数据）。</td><td rowspan=1 colspan=1>超时：5 min</td></tr><tr><td rowspan=1 colspan=1>T_TCP_Initial_Inactivity</td><td rowspan=1 colspan=1>该超时规定 TCP_DATA 套接字建立之后紧接着的最长不活跃时间。在指定时间内未进行路由激活，TCP_DATA 套接字即由 DoIP 实体关闭。</td><td rowspan=1 colspan=1>超时：2 s</td></tr><tr><td rowspan=1 colspan=1>T TCP Alive Check</td><td rowspan=1 colspan=1>该超时规定 DoIP 实体在 TCP_DATA 套接字上写入存活检查请求之后等待存活检查响应的最长时间。因此，若底层 TCP 栈无法送达存活检查请求消息，该定时器即到期。</td><td rowspan=1 colspan=1>超时：500 ms</td></tr><tr><td rowspan=1 colspan=1>A_Processing_Time</td><td rowspan=1 colspan=1>该超时定义为：从客户端 DoIP 实体发送无需响应消息、但可能需要一些时间处理的 DoIP 消息起算的时间。因此，客户端 DoIP 实体在向同一 DoIP 实体发送另一请求之前，应至少等待 A_Processing_Time。</td><td rowspan=1 colspan=1>超时：2 s</td></tr><tr><td rowspan=1 colspan=1>A_Vehicle_Discovery_Timer</td><td rowspan=1 colspan=1>这是车外一侧按车辆计时的定时器。该定时器规定车辆完成所有 DoIP 实体之间 VIN/GID 同步所能花费的时间。仅当客户端 DoIP 实体收到包含 VIN/GID 同步状态代码“不完整”（10₁₆）且带有有效 VIN 或 GID 的车辆声明/车辆识别响应消息时，才可启动车辆发现定时器。</td><td rowspan=1 colspan=1>超时：5 s</td></tr></table>"
           ],
           "state": "t",
           "hash": "d0330485",
@@ -757,7 +757,7 @@
         {
           "key": "7.8#1",
           "en": "Logical addresses are for diagnostic messages. A physical logical address uniquely represents a diagnostic application layer entity within any DoIP entity or on any server of the in-vehicle networks connected via DoIP gateways. The vehicle discovery process (see <a class=\"xref\" data-ref=\"node:6.2\">6.2</a>) allows the client DoIP entity to map physical logical addresses to IP addresses. Functional logical addresses are used to address messages to groups of, or all of, the diagnostic application layer entities within a vehicle. As DoIP does not support multicast, for functional adressing in vehicles with multiple DoIP entities the client DoIP entity shall send unicast (point to point) IP packets to each DoIP entity, which is part of the functional address, in order to reach all servers addressed by the functional logical address. There is no mechanism to address multiple DoIP entities via a single IP address. For a DoIP gateway the reception of a functionally addressed diagnostic message implies a multi- or broadcast on the connected in-vehicle sub-networks.",
-          "zh": "逻辑地址用于诊断消息。物理逻辑地址唯一表示任一 DoIP 实体内部、或经由 DoIP 网关连接的车内网络任一服务器上的一个诊断应用层实体。车辆发现过程（见<a class=\"xref\" data-ref=\"node:6.2\">6.2</a>）使客户端 DoIP 实体能够将物理逻辑地址映射到 IP 地址。功能逻辑地址用于将消息寻址到车辆内成组或全部诊断应用层实体。由于 DoIP 不支持组播，在具有多个 DoIP 实体的车辆中进行功能寻址时，客户端 DoIP 实体应向每个属于该功能地址的 DoIP 实体发送单播（点对点）IP 报文，以到达该功能逻辑地址所寻址的所有服务器。不存在通过单一 IP 地址寻址多个 DoIP 实体的机制。对于 DoIP 网关而言，收到功能寻址的诊断消息意味着在其所连接的车内子网上进行多播或广播。",
+          "zh": "逻辑地址用于诊断消息。物理逻辑地址唯一表示任一 DoIP 实体内部、或经由 DoIP 网关连接的车内网络任一服务端上的一个诊断应用层实体。车辆发现过程（见<a class=\"xref\" data-ref=\"node:6.2\">6.2</a>）使客户端 DoIP 实体能够将物理逻辑地址映射到 IP 地址。功能逻辑地址用于将消息寻址到车辆内成组或全部诊断应用层实体。由于 DoIP 不支持组播，在具有多个 DoIP 实体的车辆中进行功能寻址时，客户端 DoIP 实体应向每个属于该功能地址的 DoIP 实体发送单播（点对点）IP 报文，以到达该功能逻辑地址所寻址的所有服务端。不存在通过单一 IP 地址寻址多个 DoIP 实体的机制。对于 DoIP 网关而言，收到功能寻址的诊断消息意味着在其所连接的车内子网上进行多播或广播。",
           "state": "t",
           "hash": "d6a37c1e",
           "file": "07.md"
@@ -774,7 +774,7 @@
         {
           "key": "7.8#4",
           "en": "The addressing scheme in Table 13 does not standardize individual addresses for individual servers. Thus, if a client DoIP entity wants to determine the associated functionality of a responding server DoIP entity, this needs to be carried out via other methods, for example on the application layer.",
-          "zh": "<a class=\"xref\" data-ref=\"table:13\">表 13</a> 中的寻址方案并不规定各个服务器的具体地址。因此，若客户端 DoIP 实体希望确定作出响应的服务器 DoIP 实体所关联的功能，需通过其他方法完成，例如在应用层上完成。",
+          "zh": "<a class=\"xref\" data-ref=\"table:13\">表 13</a> 中的寻址方案并不规定各个服务端的具体地址。因此，若客户端 DoIP 实体希望确定作出响应的服务端 DoIP 实体所关联的功能，需通过其他方法完成，例如在应用层上完成。",
           "state": "t",
           "hash": "02526724",
           "file": "07.md"
@@ -832,7 +832,7 @@
         {
           "key": "7.10#1",
           "en": "REQ 8.DoIP-097 APP – DoIP GW routing diagnostic messages from client DoIP entity to server DoIP entity Each DoIP gateway shall route user data from diagnostic messages (see Table 21) received through the TCP\\_DATA socket to the corresponding server DoIP entitiy on the vehicle network according to the address information contained in the diagnostic message, using the server-specific vehicle network transport protocol",
-          "zh": "REQ 8.DoIP-097 APP——DoIP 网关将客户端 DoIP 实体的诊断消息路由至服务器 DoIP 实体 每个 DoIP 网关都应依据诊断消息（见<a class=\"xref\" data-ref=\"table:21\">表 21</a>）中所含的地址信息，使用服务器专用的车辆网络传输协议，将通过 TCP_DATA 套接字收到的诊断消息用户数据路由至车辆网络上相应的服务器 DoIP 实体。",
+          "zh": "REQ 8.DoIP-097 APP——DoIP 网关将客户端 DoIP 实体的诊断消息路由至服务端 DoIP 实体 每个 DoIP 网关都应依据诊断消息（见<a class=\"xref\" data-ref=\"table:21\">表 21</a>）中所含的地址信息，使用服务端专用的车辆网络传输协议，将通过 TCP_DATA 套接字收到的诊断消息用户数据路由至车辆网络上相应的服务端 DoIP 实体。",
           "state": "t",
           "hash": "e3f758f9",
           "file": "07.md"
@@ -840,7 +840,7 @@
         {
           "key": "7.10#2",
           "en": "Each DoIP gateway shall route the user data from the transport protocol transfer from servers on the vehicle network to the TCP\\_DATA socket using diagnostic messages (see Table 21) and the server-associated address information (source and target addresses).",
-          "zh": "每个 DoIP 网关都应使用诊断消息（见<a class=\"xref\" data-ref=\"table:21\">表 21</a>）以及服务器相关的地址信息（源地址与目标地址），将车辆网络上各服务器传输协议传输的用户数据路由至 TCP_DATA 套接字。",
+          "zh": "每个 DoIP 网关都应使用诊断消息（见<a class=\"xref\" data-ref=\"table:21\">表 21</a>）以及服务端相关的地址信息（源地址与目标地址），将车辆网络上各服务端传输协议传输的用户数据路由至 TCP_DATA 套接字。",
           "state": "t",
           "hash": "2d53510b",
           "file": "07.md"

@@ -3,7 +3,7 @@
 本目录是 `viewer` 阅读器为 ISO 14229-1:2020 维护的中文翻译记忆库，`build` 把译文写进数据集 `viewer/public/data/ISO_14229-1-2020/` 的中文字段（与英文同记录）。
 **禁止机翻**：逐段人工翻译，准确表述英文原文信息；不增删技术内容。
 
-> 每份规范一个记忆库：`viewer/i18n/<规范 id>/`（另一位是 `ISO_13400-2-2019` DoIP）。块键（如 `10.2#3`）在不同规范间会重复且含义不同，不要跨目录复用条目。本文件的约定对两份规范都适用，命令行加 `--spec <规范 id>` 指向目标规范。
+> 每份规范一个记忆库：`viewer/i18n/<规范 id>/`（另一位是 `ISO_13400-2-2019` DoIP）。块键（如 `10.2#3`）在不同规范间会重复且含义不同，不要跨目录复用条目。工作流、条目格式与审阅流程对两份规范通用，命令行加 `--spec <规范 id>` 指向目标规范；**术语以各目录的指南为准**（DoIP 另有其专属约定，如 `generic DoIP header` 作“通用 DoIP 报文头”、`payload` 作“负载”）。
 
 ## 工作流
 
@@ -43,30 +43,32 @@ uv run --project scripts scripts/build_iso_viewer_i18n.py build
 
 | 英文 | 中文 |
 |------|------|
-| server / client / tester | 服务器 / 客户端 / 测试设备 |
-| request / positive response / negative response | 请求 / 肯定响应 / 否定响应 |
-| negative response code (NRC) | 否定响应码（NRC） |
+| server / client / tester | 服务端 / 客户端 / 诊断仪 |
+| test equipment | 测试设备（与 `tester` 区分；`external test equipment` 作“外部测试设备”） |
+| request / positive response / negative response | 请求 / 正响应 / 负响应 |
+| positive / negative confirmation (service primitive) | 正确认 / 负确认 |
+| negative response code (NRC) | 负响应码（NRC） |
 | service identifier (SID) | 服务标识符（SID） |
-| SubFunction / data-parameter | SubFunction（保留英文）/ 数据参数 |
+| SubFunction / data-parameter | 子服务 / 数据参数（`SubFunction = xxx` 这类参数名、`SubFunctionNotSupported` 等 NRC 名、取值名保留英文） |
 | diagnostic session / default session | 诊断会话 / 默认会话 |
 | physical / functional addressing | 物理寻址 / 功能寻址 |
-| security / safety | 安保 / 安全 |
+| security / safety | 安全 / 安全（safety）——两者均译“安全”。`safety` 侧的既有搭配保留：安全系统、失效安全反应、安全气囊、安全危害、安全裕量；`safety` 与 `security` 同句并列时加括注区分，如“安全（security）、排放或安全（safety）原因” |
 | functional unit | 功能单元 |
 | message flow example | 消息流示例 |
 | record / routine / data identifier | 记录 / 例程 / 数据标识符 |
 | boot software / programming | 引导软件 / 编程 |
-| non-volatile memory | 非易失性存储器 |
+| non-volatile memory | 非易失性存储器（NVM）；`non-volatile server memory` 作“服务端非易失性存储器” |
 | vehicle manufacturer / system supplier | 车辆制造商 / 系统供应商 |
 | shall / should / may / can | 应 / 宜 / 可 / 能（按 ISO 助动词语义） |
 | NOTE / EXAMPLE / IMPORTANT — | 注： / 示例： / 重要—— |
-| Message direction / Message type / client → server | 消息方向 / 消息类型 / 客户端 → 服务器 |
+| Message direction / Message type / client → server | 消息方向 / 消息类型 / 客户端 → 服务端 |
 | A_Data byte / Parameter Name / Byte value / Mnemonic | A_Data 字节 / 参数名 / 字节值 / 助记符 |
 | Description (all values are in hexadecimal) | 描述（所有值均为十六进制） |
 | security level | 安全等级 |
 | scaling | 缩放 |
 | operation cycle | 操作周期 |
 
-- 保留英文：服务名（DiagnosticSessionControl）、SubFunction 名、参数名（camelCase）、Mnemonic、NRC 名、DTC 状态位名、DID 名、标准编号。
+- 保留英文：服务名（DiagnosticSessionControl）、SubFunction 名（`SubFunction = xxx` 的取值、`SubFunctionNotSupported` 等 NRC 名）、参数名（camelCase）、Mnemonic、NRC 名、DTC 状态位名、DID 名、标准编号。
 - 十六进制保持 `XX₁₆` 写法（原文已规范化）。
 - 交叉引用自然书写为“表 23”“图 7”“附录 A”“见 8.7”“（3.18）”，构建时自动加链接。
 - 列表保持原样式（`—`、`a)`、`1)`）；粗体 `**…**` 保留。

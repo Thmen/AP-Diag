@@ -24,7 +24,7 @@
         {
           "key": "front:introduction#2",
           "en": "With the introduction of new in-vehicle network communication technologies, the interface between the vehicle's servers and the client DoIP entity has been adapted several times to address the specific characteristics of each new network communication technology requiring optimized data link layer definitions and transport protocol developments in order to make the new in-vehicle networks usable for diagnostic communication.",
-          "zh": "随着新的车内网络通信技术引入，车辆服务器与客户端 DoIP 实体之间的接口已多次调整，以适应每种新网络通信技术的具体特性；这些技术需要优化的数据链路层定义和传输协议开发，才能使新的车内网络可用于诊断通信。",
+          "zh": "随着新的车内网络通信技术引入，车辆服务端与客户端 DoIP 实体之间的接口已多次调整，以适应每种新网络通信技术的具体特性；这些技术需要优化的数据链路层定义和传输协议开发，才能使新的车内网络可用于诊断通信。",
           "state": "t",
           "hash": "f26e2ba8",
           "file": "00-front-introduction.md"
@@ -32,7 +32,7 @@
         {
           "key": "front:introduction#3",
           "en": "With increasing memory size of servers, the demand to update this increasing amount of software and an increasing number of functions provided by these control units, technology of the connecting network and buses has been driven to a level of complexity and speed similar to computer networks. Various applications (x-by-wire, infotainment) require high band-width and real-time networks (like FlexRay, MOST), which cannot be adapted to provide the direct interface to a vehicle. This requires gateways to route and convert messages between the in-vehicle networks and the vehicle interface to client DoIP entity.",
-          "zh": "随着服务器存储容量不断增大、对更新日益增多的软件和这些控制单元所提供的更多功能的需求上升，连接网络与总线的技术在复杂度和速度上已被推向与计算机网络相当的水平。各类应用（线控、信息娱乐）要求高带宽和实时网络（如 FlexRay、MOST），而这些网络无法改造成直接提供车辆接口。因此需要通过网关在车内网络与面向客户端 DoIP 实体的车辆接口之间路由并转换消息。",
+          "zh": "随着服务端存储容量不断增大、对更新日益增多的软件和这些控制单元所提供的更多功能的需求上升，连接网络与总线的技术在复杂度和速度上已被推向与计算机网络相当的水平。各类应用（线控、信息娱乐）要求高带宽和实时网络（如 FlexRay、MOST），而这些网络无法改造成直接提供车辆接口。因此需要通过网关在车内网络与面向客户端 DoIP 实体的车辆接口之间路由并转换消息。",
           "state": "t",
           "hash": "28106587",
           "file": "00-front-introduction.md"

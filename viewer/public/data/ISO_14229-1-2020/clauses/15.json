@@ -43,7 +43,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-439\">Table 439 — Upload Download functional unit</p>",
-            "<table><tr><td rowspan=1 colspan=1>服务</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>RequestDownload</td><td rowspan=1 colspan=1>客户端请求协商一次从客户端到服务器的数据传输。</td></tr><tr><td rowspan=1 colspan=1>RequestUpload</td><td rowspan=1 colspan=1>客户端请求协商一次从服务器到客户端的数据传输。</td></tr><tr><td rowspan=1 colspan=1>TransferData</td><td rowspan=1 colspan=1>客户端向服务器发送数据（下载），或向服务器请求数据（上传）。</td></tr><tr><td rowspan=1 colspan=1>RequestTransferExit</td><td rowspan=1 colspan=1>客户端请求终止数据传输。</td></tr><tr><td rowspan=1 colspan=1>RequestFileTransfer</td><td rowspan=1 colspan=1>客户端请求协商一次服务器与客户端之间的文件传输。</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>服务</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>RequestDownload</td><td rowspan=1 colspan=1>客户端请求协商一次从客户端到服务端的数据传输。</td></tr><tr><td rowspan=1 colspan=1>RequestUpload</td><td rowspan=1 colspan=1>客户端请求协商一次从服务端到客户端的数据传输。</td></tr><tr><td rowspan=1 colspan=1>TransferData</td><td rowspan=1 colspan=1>客户端向服务端发送数据（下载），或向服务端请求数据（上传）。</td></tr><tr><td rowspan=1 colspan=1>RequestTransferExit</td><td rowspan=1 colspan=1>客户端请求终止数据传输。</td></tr><tr><td rowspan=1 colspan=1>RequestFileTransfer</td><td rowspan=1 colspan=1>客户端请求协商一次服务端与客户端之间的文件传输。</td></tr></table>"
           ],
           "state": "t",
           "hash": "6138ee17",
@@ -86,7 +86,7 @@
         {
           "key": "15.2.1#1",
           "en": "The requestDownload service is used by the client to initiate a data transfer from the client to the server (download).",
-          "zh": "客户端使用 requestDownload 服务发起一次从客户端到服务器的数据传输（下载）。",
+          "zh": "客户端使用 requestDownload 服务发起一次从客户端到服务端的数据传输（下载）。",
           "state": "t",
           "hash": "9c8ac6d7",
           "file": "15.md"
@@ -94,7 +94,7 @@
         {
           "key": "15.2.1#2",
           "en": "After the server has received the requestDownload request message, the server shall take all necessary actions to receive data before it sends a positive response message.",
-          "zh": "服务器收到 requestDownload 请求消息后，应在发送肯定响应消息之前采取接收数据所需的一切措施。",
+          "zh": "服务端收到 requestDownload 请求消息后，应在发送正响应消息之前采取接收数据所需的一切措施。",
           "state": "t",
           "hash": "9df40200",
           "file": "15.md"
@@ -102,7 +102,7 @@
         {
           "key": "15.2.1#3",
           "en": "IMPORTANT — The server and the client shall meet the request and response message behaviour as specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.",
-          "zh": "重要——服务器和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
+          "zh": "重要——服务端和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
           "state": "t",
           "hash": "5fae3725",
           "file": "15.md"
@@ -169,7 +169,7 @@
       "id": "15.2.2.2",
       "num": "15.2.2.2",
       "title": "Request message SubFunction parameter $Level (LEV_) definition",
-      "titleZh": "请求消息 SubFunction 参数 $Level（LEV_）定义",
+      "titleZh": "请求消息子服务参数 $Level（LEV_）定义",
       "page": 334,
       "kind": "clause",
       "parent": "15.2.2",
@@ -180,7 +180,7 @@
         {
           "key": "15.2.2.2#1",
           "en": "This service does not use a SubFunction parameter.",
-          "zh": "本服务不使用 SubFunction 参数。",
+          "zh": "本服务不使用子服务参数。",
           "state": "t",
           "hash": "417e104d",
           "file": "15.md"
@@ -215,7 +215,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-441\">Table 441 — Request message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>dataFormatIdentifier</b></td></tr><tr><td>该数据参数为单字节值，两个半字节分别编码。高半字节指定“compressionMethod”（压缩方法），低半字节指定“encryptingMethod”（加密方法）。值 00₁₆ 表示既不使用 compressionMethod，也不使用 encryptingMethod。00₁₆ 以外的值由车辆制造商专用定义。</td></tr><tr><td><b>addressAndLengthFormatIdentifier</b></td></tr><tr><td>该参数为单字节值，两个半字节分别编码（示例取值见<a class=\"xref\" data-ref=\"table:H.1\">表 H.1</a>）：<br>— 位 7–4：memorySize 参数的长度（字节数）</td></tr><tr><td>— 位 3–0：memoryAddress 参数的长度（字节数）</td></tr><tr><td><b>memoryAddress</b><br>参数 memoryAddress 是服务器存储器中待写入数据的起始地址。该地址所用的字节数由</td></tr><tr><td>addressAndLengthFormatIdentifier 的低半字节（位 3–0）定义。memoryAddress 参数中的 byte#m 始终是服务器中被引用地址的最低有效字节。地址的最高有效字节可用作存储器标识符。</td></tr><tr><td>使用存储器标识符的一个示例是：采用 16 位寻址且存储器地址重叠的双处理器服务器（某一给定地址对任一处理器都有效，但对应不同的物理存储器件；或同时使用内部和外部闪存）。这种情况下，可将 memoryAddress 参数中原本未使用的某个字节指定为存储器标识符，用于选择所需的存储器件。该功能的使用应按车辆制造商/系统供应商的定义。</td></tr><tr><td><b>memorySize</b><br>服务器应使用该参数，将存储器大小与 TransferData 服务期间</td></tr><tr><td></td></tr><tr><td>传输的数据总量进行比较。这提高了编程的安保性。该大小所用的字节数由 addressAndLengthFormatIdentifier 的高半字节（位 7–4）定义。如果使用数据压缩，则存储器大小表示的是……（转换文本截断，详见 PDF）</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>dataFormatIdentifier</b></td></tr><tr><td>该数据参数为单字节值，两个半字节分别编码。高半字节指定“compressionMethod”（压缩方法），低半字节指定“encryptingMethod”（加密方法）。值 00₁₆ 表示既不使用 compressionMethod，也不使用 encryptingMethod。00₁₆ 以外的值由车辆制造商专用定义。</td></tr><tr><td><b>addressAndLengthFormatIdentifier</b></td></tr><tr><td>该参数为单字节值，两个半字节分别编码（示例取值见<a class=\"xref\" data-ref=\"table:H.1\">表 H.1</a>）：<br>— 位 7–4：memorySize 参数的长度（字节数）</td></tr><tr><td>— 位 3–0：memoryAddress 参数的长度（字节数）</td></tr><tr><td><b>memoryAddress</b><br>参数 memoryAddress 是服务端存储器中待写入数据的起始地址。该地址所用的字节数由</td></tr><tr><td>addressAndLengthFormatIdentifier 的低半字节（位 3–0）定义。memoryAddress 参数中的 byte#m 始终是服务端中被引用地址的最低有效字节。地址的最高有效字节可用作存储器标识符。</td></tr><tr><td>使用存储器标识符的一个示例是：采用 16 位寻址且存储器地址重叠的双处理器服务端（某一给定地址对任一处理器都有效，但对应不同的物理存储器件；或同时使用内部和外部闪存）。这种情况下，可将 memoryAddress 参数中原本未使用的某个字节指定为存储器标识符，用于选择所需的存储器件。该功能的使用应按车辆制造商/系统供应商的定义。</td></tr><tr><td><b>memorySize</b><br>服务端应使用该参数，将存储器大小与 TransferData 服务期间</td></tr><tr><td></td></tr><tr><td>传输的数据总量进行比较。这提高了编程的安全性。该大小所用的字节数由 addressAndLengthFormatIdentifier 的高半字节（位 7–4）定义。如果使用数据压缩，则存储器大小表示的是……（转换文本截断，详见 PDF）</td></tr></table>"
           ],
           "state": "t",
           "hash": "f4d7e0fc",
@@ -227,7 +227,7 @@
       "id": "15.2.3",
       "num": "15.2.3",
       "title": "Positive response message",
-      "titleZh": "肯定响应消息",
+      "titleZh": "正响应消息",
       "page": 335,
       "kind": "clause",
       "parent": "15.2",
@@ -247,7 +247,7 @@
       "id": "15.2.3.1",
       "num": "15.2.3.1",
       "title": "Positive response message definition",
-      "titleZh": "肯定响应消息定义",
+      "titleZh": "正响应消息定义",
       "page": 335,
       "kind": "clause",
       "parent": "15.2.3",
@@ -258,7 +258,7 @@
         {
           "key": "15.2.3.1#1",
           "en": "<a class=\"xref\" data-ref=\"table:442\">Table 442</a> specifies the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:442\">表 442</a> 规定了肯定响应消息。",
+          "zh": "<a class=\"xref\" data-ref=\"table:442\">表 442</a> 规定了正响应消息。",
           "state": "t",
           "hash": "9e4ce645",
           "file": "15.md"
@@ -283,7 +283,7 @@
       "id": "15.2.3.2",
       "num": "15.2.3.2",
       "title": "Positive response message data-parameter definition",
-      "titleZh": "肯定响应消息数据参数定义",
+      "titleZh": "正响应消息数据参数定义",
       "page": 335,
       "kind": "clause",
       "parent": "15.2.3",
@@ -294,7 +294,7 @@
         {
           "key": "15.2.3.2#1",
           "en": "<a class=\"xref\" data-ref=\"table:443\">Table 443</a> specifies the data-parameters of the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:443\">表 443</a> 规定了肯定响应消息的数据参数。",
+          "zh": "<a class=\"xref\" data-ref=\"table:443\">表 443</a> 规定了正响应消息的数据参数。",
           "state": "t",
           "hash": "1a66387d",
           "file": "15.md"
@@ -307,7 +307,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-443\">Table 443 — Response message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>lengthFormatIdentifier</b></td></tr><tr><td>该参数为单字节值，两个半字节分别编码：</td></tr><tr><td>— 位 7–4：maxNumberOfBlockLength 参数的长度（字节数）。</td></tr><tr><td>— 位 3–0：本文件保留，应设为 '0'。</td></tr><tr><td>该参数的格式与请求消息中 addressAndLengthFormatIdentifier 参数的格式兼容，但低半字节应设为 '0'。</td></tr><tr><td><b>maxNumberOfBlockLength</b><br>requestDownload 肯定响应消息使用该参数告知客户端：客户端发出的每条 TransferData 请求消息中应包含多少数据</td></tr><tr><td>字节（maxNumberOfBlockLength）。该长度反映完整的消息长度，包括 TransferData 请求消息中的服务标识符和数据参数。该参数使客户端能够在开始向服务器传输数据之前，适配服务器的接收缓冲区大小。服务器须接受长度等于其所报告 maxNumberOfBlockLength 的 transferData 请求。服务器接受哪些小于……（转换文本截断，详见 PDF）</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>lengthFormatIdentifier</b></td></tr><tr><td>该参数为单字节值，两个半字节分别编码：</td></tr><tr><td>— 位 7–4：maxNumberOfBlockLength 参数的长度（字节数）。</td></tr><tr><td>— 位 3–0：本文件保留，应设为 '0'。</td></tr><tr><td>该参数的格式与请求消息中 addressAndLengthFormatIdentifier 参数的格式兼容，但低半字节应设为 '0'。</td></tr><tr><td><b>maxNumberOfBlockLength</b><br>requestDownload 正响应消息使用该参数告知客户端：客户端发出的每条 TransferData 请求消息中应包含多少数据</td></tr><tr><td>字节（maxNumberOfBlockLength）。该长度反映完整的消息长度，包括 TransferData 请求消息中的服务标识符和数据参数。该参数使客户端能够在开始向服务端传输数据之前，适配服务端的接收缓冲区大小。服务端须接受长度等于其所报告 maxNumberOfBlockLength 的 transferData 请求。服务端接受哪些小于……（转换文本截断，详见 PDF）</td></tr></table>"
           ],
           "state": "t",
           "hash": "967ad82e",
@@ -319,7 +319,7 @@
       "id": "15.2.4",
       "num": "15.2.4",
       "title": "Supported negative response codes (NRC_)",
-      "titleZh": "支持的否定响应码（NRC_）",
+      "titleZh": "支持的负响应码（NRC_）",
       "page": 336,
       "kind": "clause",
       "parent": "15.2",
@@ -330,7 +330,7 @@
         {
           "key": "15.2.4#1",
           "en": "The following negative response codes shall be implemented for this service. The circumstances under which each response code would occur are documented in Table 444. The listed negative responses shall be used if the error scenario applies to the server.",
-          "zh": "本服务应实现以下否定响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:444\">表 444</a>。若错误场景适用于服务器，则应使用所列的否定响应。",
+          "zh": "本服务应实现以下负响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:444\">表 444</a>。若错误场景适用于服务端，则应使用所列的负响应。",
           "state": "t",
           "hash": "3acd806e",
           "file": "15.md"
@@ -343,7 +343,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-444\">Table 444 — Supported negative response codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1><b>conditionsNotCorrect</b><br>如果服务器在接收软件或标定模块下载的过程中收到本服务的请求，应返回此 NRC。在模块下载期间，服务器与客户端之间的数据大小不一致时，可能出现这种情况。</td><td rowspan=1 colspan=1>CNC</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>出现以下情况时应返回此 NRC：<br>— 指定的 dataFormatIdentifier 无效；<br>— 指定的 addressAndLengthFormatIdentifier 无效；<br>— 指定的 memoryAddress/memorySize 无效。</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>33₁₆</td><td rowspan=1 colspan=1><b>securityAccessDenied</b><br>如果收到本服务的请求时服务器处于安保锁定状态（针对支持 SecurityAccess 服务的服务器），应返回此 NRC。</td><td rowspan=1 colspan=1>SAD</td></tr><tr><td rowspan=1 colspan=1>34₁₆</td><td rowspan=1 colspan=1><b>authenticationRequired</b><br>如果该 dataIdentifier 受保护，而客户端基于其认证状态的权限不足，应发送此 NRC。</td><td rowspan=1 colspan=1>AR</td></tr><tr><td rowspan=1 colspan=1>70₁₆</td><td rowspan=1 colspan=1><b>uploadDownloadNotAccepted</b><br>此 NRC 表示由于某些故障条件，向服务器存储器下载的尝试无法完成。</td><td rowspan=1 colspan=1>UDNA</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1><b>conditionsNotCorrect</b><br>如果服务端在接收软件或标定模块下载的过程中收到本服务的请求，应返回此 NRC。在模块下载期间，服务端与客户端之间的数据大小不一致时，可能出现这种情况。</td><td rowspan=1 colspan=1>CNC</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>出现以下情况时应返回此 NRC：<br>— 指定的 dataFormatIdentifier 无效；<br>— 指定的 addressAndLengthFormatIdentifier 无效；<br>— 指定的 memoryAddress/memorySize 无效。</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>33₁₆</td><td rowspan=1 colspan=1><b>securityAccessDenied</b><br>如果收到本服务的请求时服务端处于安全锁定状态（针对支持 SecurityAccess 服务的服务端），应返回此 NRC。</td><td rowspan=1 colspan=1>SAD</td></tr><tr><td rowspan=1 colspan=1>34₁₆</td><td rowspan=1 colspan=1><b>authenticationRequired</b><br>如果该 dataIdentifier 受保护，而客户端基于其认证状态的权限不足，应发送此 NRC。</td><td rowspan=1 colspan=1>AR</td></tr><tr><td rowspan=1 colspan=1>70₁₆</td><td rowspan=1 colspan=1><b>uploadDownloadNotAccepted</b><br>此 NRC 表示由于某些故障条件，向服务端存储器下载的尝试无法完成。</td><td rowspan=1 colspan=1>UDNA</td></tr></table>"
           ],
           "state": "t",
           "hash": "f1b0e203",
@@ -428,7 +428,7 @@
         {
           "key": "15.3.1#1",
           "en": "The RequestUpload service is used by the client to initiate a data transfer from the server to the client (upload).",
-          "zh": "客户端使用 RequestUpload 服务发起一次从服务器到客户端的数据传输（上传）。",
+          "zh": "客户端使用 RequestUpload 服务发起一次从服务端到客户端的数据传输（上传）。",
           "state": "t",
           "hash": "c62ff506",
           "file": "15.md"
@@ -437,7 +437,7 @@
         {
           "key": "15.3.1#3",
           "en": "After the server has received the requestUpload request message the server shall take all necessary actions to send data before it sends a positive response message.",
-          "zh": "服务器收到 requestUpload 请求消息后，应在发送肯定响应消息之前采取发送数据所需的一切措施。",
+          "zh": "服务端收到 requestUpload 请求消息后，应在发送正响应消息之前采取发送数据所需的一切措施。",
           "state": "t",
           "hash": "d7605b10",
           "file": "15.md"
@@ -445,7 +445,7 @@
         {
           "key": "15.3.1#4",
           "en": "IMPORTANT — The server and the client shall meet the request and response message behaviour as specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.",
-          "zh": "重要——服务器和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
+          "zh": "重要——服务端和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
           "state": "t",
           "hash": "5fae3725",
           "file": "15.md"
@@ -512,7 +512,7 @@
       "id": "15.3.2.2",
       "num": "15.3.2.2",
       "title": "Request message SubFunction parameter $Level (LEV_) definition",
-      "titleZh": "请求消息 SubFunction 参数 $Level（LEV_）定义",
+      "titleZh": "请求消息子服务参数 $Level（LEV_）定义",
       "page": 338,
       "kind": "clause",
       "parent": "15.3.2",
@@ -523,7 +523,7 @@
         {
           "key": "15.3.2.2#1",
           "en": "This service does not use a SubFunction parameter.",
-          "zh": "本服务不使用 SubFunction 参数。",
+          "zh": "本服务不使用子服务参数。",
           "state": "t",
           "hash": "417e104d",
           "file": "15.md"
@@ -558,7 +558,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-446\">Table 446 — Request message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>dataFormatIdentifier</b><br>该数据参数为单字节值，两个半字节分别编码。高半字节指定</td></tr><tr><td>“compressionMethod”（压缩方法），低半字节指定“encryptingMethod”（加密方法）。值 00₁₆ 表示既不使用 compressionMethod，也不使用 encryptingMethod。00₁₆ 以外的值由车辆制造商专用定义。</td></tr><tr><td><b>addressAndLengthFormatIdentifier</b></td></tr><tr><td>该参数为单字节值，两个半字节分别编码（示例取值见<a class=\"xref\" data-ref=\"table:H.1\">表 H.1</a>）：<br>— 位 7–4：memorySize 参数的长度（字节数）</td></tr><tr><td>— 位 3–0：memoryAddress 参数的长度（字节数）</td></tr><tr><td><b>memoryAddress</b><br>参数 memoryAddress 是服务器存储器中待读取数据的起始地址。</td></tr><tr><td>该地址所用的字节数由 addressAndLengthFormatIdentifier 的低半字节（位 3–0）定义。memoryAddress 参数中的 byte#m 始终是服务器中被引用地址的最低有效字节。地址的最高有效字节可用作存储器标识符。</td></tr><tr><td>使用存储器标识符的一个示例是：采用 16 位寻址且存储器地址重叠的双处理器服务器（某一给定地址对任一处理器都有效，但对应不同的物理存储器件；或同时使用内部和外部闪存）。这种情况下，可将 memoryAddress 参数中原本未使用的某个字节指定为存储器标识符，用于选择所需的存储器件。该功能的使用应按车辆制造商/系统供应商的定义。</td></tr><tr><td><b>memorySize</b><br>服务器应使用该参数，将存储器大小与 TransferData 服务期间传输的数据总量进行比较。这提高了编程的安保性。该大小所用的字节数……（转换文本截断，详见 PDF）</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>dataFormatIdentifier</b><br>该数据参数为单字节值，两个半字节分别编码。高半字节指定</td></tr><tr><td>“compressionMethod”（压缩方法），低半字节指定“encryptingMethod”（加密方法）。值 00₁₆ 表示既不使用 compressionMethod，也不使用 encryptingMethod。00₁₆ 以外的值由车辆制造商专用定义。</td></tr><tr><td><b>addressAndLengthFormatIdentifier</b></td></tr><tr><td>该参数为单字节值，两个半字节分别编码（示例取值见<a class=\"xref\" data-ref=\"table:H.1\">表 H.1</a>）：<br>— 位 7–4：memorySize 参数的长度（字节数）</td></tr><tr><td>— 位 3–0：memoryAddress 参数的长度（字节数）</td></tr><tr><td><b>memoryAddress</b><br>参数 memoryAddress 是服务端存储器中待读取数据的起始地址。</td></tr><tr><td>该地址所用的字节数由 addressAndLengthFormatIdentifier 的低半字节（位 3–0）定义。memoryAddress 参数中的 byte#m 始终是服务端中被引用地址的最低有效字节。地址的最高有效字节可用作存储器标识符。</td></tr><tr><td>使用存储器标识符的一个示例是：采用 16 位寻址且存储器地址重叠的双处理器服务端（某一给定地址对任一处理器都有效，但对应不同的物理存储器件；或同时使用内部和外部闪存）。这种情况下，可将 memoryAddress 参数中原本未使用的某个字节指定为存储器标识符，用于选择所需的存储器件。该功能的使用应按车辆制造商/系统供应商的定义。</td></tr><tr><td><b>memorySize</b><br>服务端应使用该参数，将存储器大小与 TransferData 服务期间传输的数据总量进行比较。这提高了编程的安全性。该大小所用的字节数……（转换文本截断，详见 PDF）</td></tr></table>"
           ],
           "state": "t",
           "hash": "793820e9",
@@ -570,7 +570,7 @@
       "id": "15.3.3",
       "num": "15.3.3",
       "title": "Positive response message",
-      "titleZh": "肯定响应消息",
+      "titleZh": "正响应消息",
       "page": 339,
       "kind": "clause",
       "parent": "15.3",
@@ -590,7 +590,7 @@
       "id": "15.3.3.1",
       "num": "15.3.3.1",
       "title": "Positive response message definition",
-      "titleZh": "肯定响应消息定义",
+      "titleZh": "正响应消息定义",
       "page": 339,
       "kind": "clause",
       "parent": "15.3.3",
@@ -601,7 +601,7 @@
         {
           "key": "15.3.3.1#1",
           "en": "<a class=\"xref\" data-ref=\"table:447\">Table 447</a> specifies the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:447\">表 447</a> 规定了肯定响应消息。",
+          "zh": "<a class=\"xref\" data-ref=\"table:447\">表 447</a> 规定了正响应消息。",
           "state": "t",
           "hash": "eb6b812f",
           "file": "15.md"
@@ -626,7 +626,7 @@
       "id": "15.3.3.2",
       "num": "15.3.3.2",
       "title": "Positive response message data-parameter definition",
-      "titleZh": "肯定响应消息数据参数定义",
+      "titleZh": "正响应消息数据参数定义",
       "page": 339,
       "kind": "clause",
       "parent": "15.3.3",
@@ -637,7 +637,7 @@
         {
           "key": "15.3.3.2#1",
           "en": "<a class=\"xref\" data-ref=\"table:448\">Table 448</a> specifies the data-parameters of the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:448\">表 448</a> 规定了肯定响应消息的数据参数。",
+          "zh": "<a class=\"xref\" data-ref=\"table:448\">表 448</a> 规定了正响应消息的数据参数。",
           "state": "t",
           "hash": "ca4b6f94",
           "file": "15.md"
@@ -650,7 +650,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-448\">Table 448 — Response message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>lengthFormatIdentifier</b></td></tr><tr><td>该参数为单字节值，两个半字节分别编码：<br>— 位 7 至 4：maxNumberOfBlockLength 参数的长度（字节数）；</td></tr><tr><td></td></tr><tr><td>— 位 3 至 0：本文件保留，应设为 0₁₆；<br>该参数的格式与 addressAndLengthFormatIdentifier 参数的格式兼容……（转换文本截断，详见 PDF）</td></tr><tr><td><b>maxNumberOfBlockLength</b><br>requestUpload 肯定响应消息使用该参数告知客户端：服务器发出的每条 TransferData 肯定响应消息中将包含多少数据字节。该长度反映</td></tr><tr><td>完整的消息长度，包括 TransferData 肯定响应消息中的服务标识符和数据参数。该参数使客户端能够在服务器开始向客户端传输数据之前，适配服务器的发送缓冲区大小。客户端须接受长度</td></tr><tr><td>等于所报告 maxNumberOfBlockLength 的 transferData 响应。服务器发送哪些小于 maxNumberOfBlockLength 的 transferData 响应长度（如有），由服务器自行决定。</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>lengthFormatIdentifier</b></td></tr><tr><td>该参数为单字节值，两个半字节分别编码：<br>— 位 7 至 4：maxNumberOfBlockLength 参数的长度（字节数）；</td></tr><tr><td></td></tr><tr><td>— 位 3 至 0：本文件保留，应设为 0₁₆；<br>该参数的格式与 addressAndLengthFormatIdentifier 参数的格式兼容……（转换文本截断，详见 PDF）</td></tr><tr><td><b>maxNumberOfBlockLength</b><br>requestUpload 正响应消息使用该参数告知客户端：服务端发出的每条 TransferData 正响应消息中将包含多少数据字节。该长度反映</td></tr><tr><td>完整的消息长度，包括 TransferData 正响应消息中的服务标识符和数据参数。该参数使客户端能够在服务端开始向客户端传输数据之前，适配服务端的发送缓冲区大小。客户端须接受长度</td></tr><tr><td>等于所报告 maxNumberOfBlockLength 的 transferData 响应。服务端发送哪些小于 maxNumberOfBlockLength 的 transferData 响应长度（如有），由服务端自行决定。</td></tr></table>"
           ],
           "state": "t",
           "hash": "4313009f",
@@ -662,7 +662,7 @@
       "id": "15.3.4",
       "num": "15.3.4",
       "title": "Supported negative response codes (NRC_)",
-      "titleZh": "支持的否定响应码（NRC_）",
+      "titleZh": "支持的负响应码（NRC_）",
       "page": 340,
       "kind": "clause",
       "parent": "15.3",
@@ -673,7 +673,7 @@
         {
           "key": "15.3.4#1",
           "en": "The following negative response codes shall be implemented for this service. The circumstances under which each response code would occur are documented in <a class=\"xref\" data-ref=\"table:449\">Table 449</a>. The listed negative responses shall be used if the error scenario applies to the server.",
-          "zh": "本服务应实现以下否定响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:449\">表 449</a>。若错误场景适用于服务器，则应使用所列的否定响应。",
+          "zh": "本服务应实现以下负响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:449\">表 449</a>。若错误场景适用于服务端，则应使用所列的负响应。",
           "state": "t",
           "hash": "793836b7",
           "file": "15.md"
@@ -686,7 +686,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-449\">Table 449 — Supported negative response codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1><b>conditionsNotCorrect</b><br>如果不满足 requestUpload 的条件，应返回此 NRC。当某个 requestUpload 已处于活动状态但尚未完成时，服务器又收到本服务的请求，就可能出现这种情况。</td><td rowspan=1 colspan=1>CNC</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>出现以下情况时应返回此 NRC：<br>— 指定的 dataFormatIdentifier 无效；<br>— 指定的 addressAndLengthFormatIdentifier 无效；<br>— 指定的 memoryAddress/memorySize 无效。</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>33₁₆</td><td rowspan=1 colspan=1><b>securityAccessDenied</b><br>如果收到本服务的请求时服务器处于安保锁定状态（针对支持 SecurityAccess 服务的服务器），应返回此 NRC。</td><td rowspan=1 colspan=1>SAD</td></tr><tr><td rowspan=1 colspan=1>34₁₆</td><td rowspan=1 colspan=1><b>authenticationRequired</b><br>如果该 dataIdentifier 受保护，而客户端基于其认证状态的权限不足，应发送此 NRC。</td><td rowspan=1 colspan=1>AR</td></tr><tr><td rowspan=1 colspan=1>70₁₆</td><td rowspan=1 colspan=1><b>uploadDownloadNotAccepted</b><br>此 NRC 表示由于某些故障条件，从服务器存储器上传的尝试无法完成。</td><td rowspan=1 colspan=1>UDNA</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1><b>conditionsNotCorrect</b><br>如果不满足 requestUpload 的条件，应返回此 NRC。当某个 requestUpload 已处于活动状态但尚未完成时，服务端又收到本服务的请求，就可能出现这种情况。</td><td rowspan=1 colspan=1>CNC</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>出现以下情况时应返回此 NRC：<br>— 指定的 dataFormatIdentifier 无效；<br>— 指定的 addressAndLengthFormatIdentifier 无效；<br>— 指定的 memoryAddress/memorySize 无效。</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>33₁₆</td><td rowspan=1 colspan=1><b>securityAccessDenied</b><br>如果收到本服务的请求时服务端处于安全锁定状态（针对支持 SecurityAccess 服务的服务端），应返回此 NRC。</td><td rowspan=1 colspan=1>SAD</td></tr><tr><td rowspan=1 colspan=1>34₁₆</td><td rowspan=1 colspan=1><b>authenticationRequired</b><br>如果该 dataIdentifier 受保护，而客户端基于其认证状态的权限不足，应发送此 NRC。</td><td rowspan=1 colspan=1>AR</td></tr><tr><td rowspan=1 colspan=1>70₁₆</td><td rowspan=1 colspan=1><b>uploadDownloadNotAccepted</b><br>此 NRC 表示由于某些故障条件，从服务端存储器上传的尝试无法完成。</td><td rowspan=1 colspan=1>UDNA</td></tr></table>"
           ],
           "state": "t",
           "hash": "664ea698",
@@ -771,7 +771,7 @@
         {
           "key": "15.4.1#1",
           "en": "The TransferData service is used by the client to transfer data either from the client to the server (download) or from the server to the client (upload).",
-          "zh": "客户端使用 TransferData 服务传输数据：从客户端到服务器（下载），或从服务器到客户端（上传）。",
+          "zh": "客户端使用 TransferData 服务传输数据：从客户端到服务端（下载），或从服务端到客户端（上传）。",
           "state": "t",
           "hash": "3c6e5d85",
           "file": "15.md"
@@ -787,7 +787,7 @@
         {
           "key": "15.4.1#3",
           "en": "The TransferData service request includes a blockSequenceCounter to allow for an improved error handling in case a TransferData service fails during a sequence of multiple TransferData requests. The blockSequenceCounter of the server shall be initialized to one when receiving a RequestDownload (34₁₆) , RequestUpload (35₁₆) or RequestFileTransfer (38₁₆) request message. This means that the first TransferData (36₁₆) request message following the RequestDownload (34₁₆) , RequestUpload (35₁₆) or RequestFileTransfer (38₁₆) request message starts with a blockSequenceCounter of one.",
-          "zh": "TransferData 服务请求包含 blockSequenceCounter，以便在由多个 TransferData 请求组成的序列中某次 TransferData 服务失败时，改进错误处理。服务器在收到 RequestDownload（34₁₆）、RequestUpload（35₁₆）或 RequestFileTransfer（38₁₆）请求消息时，应将其 blockSequenceCounter 初始化为 1。这意味着紧随 RequestDownload（34₁₆）、RequestUpload（35₁₆）或 RequestFileTransfer（38₁₆）请求消息之后的第一条 TransferData（36₁₆）请求消息，其 blockSequenceCounter 从 1 开始。",
+          "zh": "TransferData 服务请求包含 blockSequenceCounter，以便在由多个 TransferData 请求组成的序列中某次 TransferData 服务失败时，改进错误处理。服务端在收到 RequestDownload（34₁₆）、RequestUpload（35₁₆）或 RequestFileTransfer（38₁₆）请求消息时，应将其 blockSequenceCounter 初始化为 1。这意味着紧随 RequestDownload（34₁₆）、RequestUpload（35₁₆）或 RequestFileTransfer（38₁₆）请求消息之后的第一条 TransferData（36₁₆）请求消息，其 blockSequenceCounter 从 1 开始。",
           "state": "t",
           "hash": "7595b088",
           "file": "15.md"
@@ -795,7 +795,7 @@
         {
           "key": "15.4.1#4",
           "en": "IMPORTANT — The server and the client shall meet the request and response message behaviour as specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.",
-          "zh": "重要——服务器和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
+          "zh": "重要——服务端和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
           "state": "t",
           "hash": "5fae3725",
           "file": "15.md"
@@ -862,7 +862,7 @@
       "id": "15.4.2.2",
       "num": "15.4.2.2",
       "title": "Request message SubFunction parameter $Level (LEV_) definition",
-      "titleZh": "请求消息 SubFunction 参数 $Level（LEV_）定义",
+      "titleZh": "请求消息子服务参数 $Level（LEV_）定义",
       "page": 342,
       "kind": "clause",
       "parent": "15.4.2",
@@ -873,7 +873,7 @@
         {
           "key": "15.4.2.2#1",
           "en": "This service does not use a SubFunction parameter.",
-          "zh": "本服务不使用 SubFunction 参数。",
+          "zh": "本服务不使用子服务参数。",
           "state": "t",
           "hash": "417e104d",
           "file": "15.md"
@@ -909,7 +909,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-451\">Table 451 — Request message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>blockSequenceCounter</b><br>blockSequenceCounter 参数值从紧随 RequestDownload（34₁₆）、RequestUpload（35₁₆）或 RequestFileTransfer（38₁₆）服务之后的第一个 TransferData 请求开始，取值为 01₁₆。此后每个 TransferData 请求，其值加 1。当值达到 FF₁₆ 时，blockSequenceCounter 回绕，并在下一条 TransferData 请求消息中从 00₁₆ 开始。</td></tr><tr><td>示例用例：</td></tr><tr><td>— 如果用于下载数据的 TransferData 请求已被服务器正确接收并处理，但肯定响应消息未到达客户端，则客户端会判定应用层超时，并重复发送同一请求（包括相同的 blockSequenceCounter）。服务器会收到重复的 TransferData 请求，并可根据其中的 blockSequenceCounter 判定该 TransferData 请求是重复的。服务器会立即发送肯定响应消息，而不再次将数据写入其存储器。</td></tr><tr><td>— 如果用于下载数据的 TransferData 请求未被服务器正确接收，则服务器不会发送肯定响应消息。客户端会判定应用层超时，并重复发送同一请求（包括相同的 blockSequenceCounter）。服务器会收到重复的 TransferData 请求，并可根据其中的 blockSequenceCounter 判定这是一个新的 TransferData。服务器会处理该服务并发送肯定响应消息。</td></tr><tr><td>— 如果用于上传数据的 TransferData 请求已被服务器正确接收并处理，但肯定响应消息未到达客户端，则客户端会判定应用层超时，并重复发送同一请求（包括相同的 blockSequenceCounter）。服务器会收到重复的 TransferData 请求，并可根据其中的 blockSequenceCounter 判定该 TransferData 请求是重复的。服务器会立即发送肯定响应消息，再次访问其存储器中先前提供的数据。</td></tr><tr><td>— 如果用于上传数据的 TransferData 请求未被服务器正确接收，则服务器不会发送肯定响应消息。客户端会判定应用层超时，并重复发送同一请求（包括相同的 blockSequenceCounter）。服务器会收到重复的 TransferData 请求，并可根据其中的 blockSequenceCounter 判定这是一个新的 TransferData。服务器会处理该服务并发送肯定响应消息。</td></tr><tr><td><b>transferRequestParameterRecord</b><br>该参数记录包含服务器为支持数据传输所需的参数。这些参数的格式和长度由车辆制造商专用定义。</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>blockSequenceCounter</b><br>blockSequenceCounter 参数值从紧随 RequestDownload（34₁₆）、RequestUpload（35₁₆）或 RequestFileTransfer（38₁₆）服务之后的第一个 TransferData 请求开始，取值为 01₁₆。此后每个 TransferData 请求，其值加 1。当值达到 FF₁₆ 时，blockSequenceCounter 回绕，并在下一条 TransferData 请求消息中从 00₁₆ 开始。</td></tr><tr><td>示例用例：</td></tr><tr><td>— 如果用于下载数据的 TransferData 请求已被服务端正确接收并处理，但正响应消息未到达客户端，则客户端会判定应用层超时，并重复发送同一请求（包括相同的 blockSequenceCounter）。服务端会收到重复的 TransferData 请求，并可根据其中的 blockSequenceCounter 判定该 TransferData 请求是重复的。服务端会立即发送正响应消息，而不再次将数据写入其存储器。</td></tr><tr><td>— 如果用于下载数据的 TransferData 请求未被服务端正确接收，则服务端不会发送正响应消息。客户端会判定应用层超时，并重复发送同一请求（包括相同的 blockSequenceCounter）。服务端会收到重复的 TransferData 请求，并可根据其中的 blockSequenceCounter 判定这是一个新的 TransferData。服务端会处理该服务并发送正响应消息。</td></tr><tr><td>— 如果用于上传数据的 TransferData 请求已被服务端正确接收并处理，但正响应消息未到达客户端，则客户端会判定应用层超时，并重复发送同一请求（包括相同的 blockSequenceCounter）。服务端会收到重复的 TransferData 请求，并可根据其中的 blockSequenceCounter 判定该 TransferData 请求是重复的。服务端会立即发送正响应消息，再次访问其存储器中先前提供的数据。</td></tr><tr><td>— 如果用于上传数据的 TransferData 请求未被服务端正确接收，则服务端不会发送正响应消息。客户端会判定应用层超时，并重复发送同一请求（包括相同的 blockSequenceCounter）。服务端会收到重复的 TransferData 请求，并可根据其中的 blockSequenceCounter 判定这是一个新的 TransferData。服务端会处理该服务并发送正响应消息。</td></tr><tr><td><b>transferRequestParameterRecord</b><br>该参数记录包含服务端为支持数据传输所需的参数。这些参数的格式和长度由车辆制造商专用定义。</td></tr></table>"
           ],
           "state": "t",
           "hash": "84c3fbdb",
@@ -921,7 +921,7 @@
       "id": "15.4.3",
       "num": "15.4.3",
       "title": "Positive response message",
-      "titleZh": "肯定响应消息",
+      "titleZh": "正响应消息",
       "page": 343,
       "kind": "clause",
       "parent": "15.4",
@@ -941,7 +941,7 @@
       "id": "15.4.3.1",
       "num": "15.4.3.1",
       "title": "Positive response message definition",
-      "titleZh": "肯定响应消息定义",
+      "titleZh": "正响应消息定义",
       "page": 343,
       "kind": "clause",
       "parent": "15.4.3",
@@ -952,7 +952,7 @@
         {
           "key": "15.4.3.1#1",
           "en": "<a class=\"xref\" data-ref=\"table:452\">Table 452</a> specifies the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:452\">表 452</a> 规定了肯定响应消息。",
+          "zh": "<a class=\"xref\" data-ref=\"table:452\">表 452</a> 规定了正响应消息。",
           "state": "t",
           "hash": "2c6ce5e2",
           "file": "15.md"
@@ -977,7 +977,7 @@
       "id": "15.4.3.2",
       "num": "15.4.3.2",
       "title": "Positive response message data-parameter definition",
-      "titleZh": "肯定响应消息数据参数定义",
+      "titleZh": "正响应消息数据参数定义",
       "page": 344,
       "kind": "clause",
       "parent": "15.4.3",
@@ -988,7 +988,7 @@
         {
           "key": "15.4.3.2#1",
           "en": "<a class=\"xref\" data-ref=\"table:453\">Table 453</a> specifies the data-parameters of the positive reponse message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:453\">表 453</a> 规定了肯定响应消息的数据参数。",
+          "zh": "<a class=\"xref\" data-ref=\"table:453\">表 453</a> 规定了正响应消息的数据参数。",
           "state": "t",
           "hash": "fa48ec4c",
           "file": "15.md"
@@ -1001,7 +1001,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-453\">Table 453 — Response message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>blockSequenceCounter</b><br>该参数是请求消息中 blockSequenceCounter 参数的回显。</td></tr><tr><td><b>transferResponseParameterRecord</b></td></tr><tr><td>该参数应包含客户端为支持数据传输所需的参数。这些参数的格式和长度由车辆制造商专用定义。</td></tr><tr><td>示例：对于下载，transferResponseParameterRecord 参数可以包含服务器计算的校验和。对于上传，transferResponseParameterRecord 参数包含上传的数据。对于下载，transferResponseParameterRecord 参数不宜重复 transferRequestParameterRecord 的内容。</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>blockSequenceCounter</b><br>该参数是请求消息中 blockSequenceCounter 参数的回显。</td></tr><tr><td><b>transferResponseParameterRecord</b></td></tr><tr><td>该参数应包含客户端为支持数据传输所需的参数。这些参数的格式和长度由车辆制造商专用定义。</td></tr><tr><td>示例：对于下载，transferResponseParameterRecord 参数可以包含服务端计算的校验和。对于上传，transferResponseParameterRecord 参数包含上传的数据。对于下载，transferResponseParameterRecord 参数不宜重复 transferRequestParameterRecord 的内容。</td></tr></table>"
           ],
           "state": "t",
           "hash": "24c630d1",
@@ -1013,7 +1013,7 @@
       "id": "15.4.4",
       "num": "15.4.4",
       "title": "Supported negative response codes (NRC_)",
-      "titleZh": "支持的否定响应码（NRC_）",
+      "titleZh": "支持的负响应码（NRC_）",
       "page": 344,
       "kind": "clause",
       "parent": "15.4",
@@ -1024,7 +1024,7 @@
         {
           "key": "15.4.4#1",
           "en": "The following negative response codes shall be implemented for this service. The circumstances under which each response code would occur are documented in <a class=\"xref\" data-ref=\"table:454\">Table 454</a>. The listed negative responses shall be used if the error scenario applies to the server.",
-          "zh": "本服务应实现以下否定响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:454\">表 454</a>。若错误场景适用于服务器，则应使用所列的否定响应。",
+          "zh": "本服务应实现以下负响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:454\">表 454</a>。若错误场景适用于服务端，则应使用所列的负响应。",
           "state": "t",
           "hash": "d5385ce3",
           "file": "15.md"
@@ -1037,7 +1037,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-454\">Table 454 — Supported negative response codes</p>",
-            "<table><tr><td>NRC</td><td>描述</td><td>助记符</td></tr><tr><td>13₁₆</td><td><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误（例如消息长度不符合 requestDownload 服务肯定响应中所返回 maxNumberOfBlockLength 参数的要求），应发送此 NRC。</td><td>IMLOIF</td></tr><tr><td>24₁₆</td><td><b>requestSequenceError</b><br>出现以下情况时，服务器应使用此响应码：<br>— 收到本服务的请求时，RequestDownload、RequestUpload 或 RequestFileTransfer 服务未处于活动状态；<br>— RequestDownload、RequestUpload 或 RequestFileTransfer 服务处于活动状态，但服务器已收到由活动的 RequestDownload、RequestUpload 或 RequestFileTransfer 服务中 memorySize 参数所确定的全部数据。<br>blockSequenceCounter 与前一条 TransferData 请求消息相同的 TransferData 请求消息被重复发送时，应……（转换文本截断，详见 PDF）</td><td>RSE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">31₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestOutOfRange</b><br>出现以下情况时应返回此 NRC：<br>— transferRequestParameterRecord 包含附加控制参数（例如附加地址信息），且该控制信息无效；<br>— transferRequestParameterRecord 与 requestDownload、requestUpload 或 RequestFileTransfer 服务的参数 maxNumberOfBlockLength 不一致；<br>— transferRequestParameterRecord 与服务器的存储器对齐约束不一致。</td><td colspan=\"1\" rowspan=\"1\">ROOR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">71₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>transferDataSuspended</b><br>如果下载模块的长度不符合 requestDownload 服务请求消息中所发送 memorySize 参数的要求，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">TDS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">72₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>generalProgrammingFailure</b><br>如果服务器在下载数据期间擦除或编程永久存储器件（例如闪存）中的某个存储位置时检测到错误，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">GPF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">73₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>wrongBlockSequenceCounter</b><br>如果服务器检测到 blockSequenceCounter 的顺序错误，应返回此 NRC。<br>服务器应接受 blockSequenceCounter 与前一条 TransferData 请求消息相同的重复 TransferData 请求消息。</td><td colspan=\"1\" rowspan=\"1\">WBSC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">92₁₆ / 93₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>voltageTooHigh/voltageTooLow</b><br>如果在服务器主电源引脚测得的电压超出向服务器永久存储器（例如闪存）下载数据的可接受范围，应视情况发送此返回码。</td><td colspan=\"1\" rowspan=\"1\">VTH/VTL</td></tr></table>"
+            "<table><tr><td>NRC</td><td>描述</td><td>助记符</td></tr><tr><td>13₁₆</td><td><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误（例如消息长度不符合 requestDownload 服务正响应中所返回 maxNumberOfBlockLength 参数的要求），应发送此 NRC。</td><td>IMLOIF</td></tr><tr><td>24₁₆</td><td><b>requestSequenceError</b><br>出现以下情况时，服务端应使用此响应码：<br>— 收到本服务的请求时，RequestDownload、RequestUpload 或 RequestFileTransfer 服务未处于活动状态；<br>— RequestDownload、RequestUpload 或 RequestFileTransfer 服务处于活动状态，但服务端已收到由活动的 RequestDownload、RequestUpload 或 RequestFileTransfer 服务中 memorySize 参数所确定的全部数据。<br>blockSequenceCounter 与前一条 TransferData 请求消息相同的 TransferData 请求消息被重复发送时，应……（转换文本截断，详见 PDF）</td><td>RSE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">31₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestOutOfRange</b><br>出现以下情况时应返回此 NRC：<br>— transferRequestParameterRecord 包含附加控制参数（例如附加地址信息），且该控制信息无效；<br>— transferRequestParameterRecord 与 requestDownload、requestUpload 或 RequestFileTransfer 服务的参数 maxNumberOfBlockLength 不一致；<br>— transferRequestParameterRecord 与服务端的存储器对齐约束不一致。</td><td colspan=\"1\" rowspan=\"1\">ROOR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">71₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>transferDataSuspended</b><br>如果下载模块的长度不符合 requestDownload 服务请求消息中所发送 memorySize 参数的要求，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">TDS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">72₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>generalProgrammingFailure</b><br>如果服务端在下载数据期间擦除或编程永久存储器件（例如闪存）中的某个存储位置时检测到错误，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">GPF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">73₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>wrongBlockSequenceCounter</b><br>如果服务端检测到 blockSequenceCounter 的顺序错误，应返回此 NRC。<br>服务端应接受 blockSequenceCounter 与前一条 TransferData 请求消息相同的重复 TransferData 请求消息。</td><td colspan=\"1\" rowspan=\"1\">WBSC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">92₁₆ / 93₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>voltageTooHigh/voltageTooLow</b><br>如果在服务端主电源引脚测得的电压超出向服务端永久存储器（例如闪存）下载数据的可接受范围，应视情况发送此返回码。</td><td colspan=\"1\" rowspan=\"1\">VTH/VTL</td></tr></table>"
           ],
           "state": "t",
           "hash": "199feda2",
@@ -1120,7 +1120,7 @@
         {
           "key": "15.5.1#1",
           "en": "This service is used by the client to terminate a data transfer between client and server (upload or download).",
-          "zh": "客户端使用本服务终止客户端与服务器之间的数据传输（上传或下载）。",
+          "zh": "客户端使用本服务终止客户端与服务端之间的数据传输（上传或下载）。",
           "state": "t",
           "hash": "6ee4d90d",
           "file": "15.md"
@@ -1128,7 +1128,7 @@
         {
           "key": "15.5.1#2",
           "en": "IMPORTANT — The server and the client shall meet the request and response message behaviour as specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.",
-          "zh": "重要——服务器和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
+          "zh": "重要——服务端和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
           "state": "t",
           "hash": "5fae3725",
           "file": "15.md"
@@ -1195,7 +1195,7 @@
       "id": "15.5.2.2",
       "num": "15.5.2.2",
       "title": "Request message SubFunction parameter $Level (LEV_) definition",
-      "titleZh": "请求消息 SubFunction 参数 $Level（LEV_）定义",
+      "titleZh": "请求消息子服务参数 $Level（LEV_）定义",
       "page": 347,
       "kind": "clause",
       "parent": "15.5.2",
@@ -1206,7 +1206,7 @@
         {
           "key": "15.5.2.2#1",
           "en": "This service does not use a SubFunction parameter.",
-          "zh": "本服务不使用 SubFunction 参数。",
+          "zh": "本服务不使用子服务参数。",
           "state": "t",
           "hash": "417e104d",
           "file": "15.md"
@@ -1241,7 +1241,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-456\">Table 456 — Request message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>transferRequestParameterRecord</b></td></tr><tr><td>该参数记录包含服务器为支持数据传输所需的参数。</td></tr><tr><td>这些参数的格式和长度由车辆制造商专用定义。</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>transferRequestParameterRecord</b></td></tr><tr><td>该参数记录包含服务端为支持数据传输所需的参数。</td></tr><tr><td>这些参数的格式和长度由车辆制造商专用定义。</td></tr></table>"
           ],
           "state": "t",
           "hash": "43dc146f",
@@ -1253,7 +1253,7 @@
       "id": "15.5.3",
       "num": "15.5.3",
       "title": "Positive response message",
-      "titleZh": "肯定响应消息",
+      "titleZh": "正响应消息",
       "page": 347,
       "kind": "clause",
       "parent": "15.5",
@@ -1273,7 +1273,7 @@
       "id": "15.5.3.1",
       "num": "15.5.3.1",
       "title": "Positive response message definition",
-      "titleZh": "肯定响应消息定义",
+      "titleZh": "正响应消息定义",
       "page": 347,
       "kind": "clause",
       "parent": "15.5.3",
@@ -1284,7 +1284,7 @@
         {
           "key": "15.5.3.1#1",
           "en": "<a class=\"xref\" data-ref=\"table:457\">Table 457</a> specifies the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:457\">表 457</a> 规定了肯定响应消息。",
+          "zh": "<a class=\"xref\" data-ref=\"table:457\">表 457</a> 规定了正响应消息。",
           "state": "t",
           "hash": "dc95516f",
           "file": "15.md"
@@ -1309,7 +1309,7 @@
       "id": "15.5.3.2",
       "num": "15.5.3.2",
       "title": "Positive response message data-parameter definition",
-      "titleZh": "肯定响应消息数据参数定义",
+      "titleZh": "正响应消息数据参数定义",
       "page": 347,
       "kind": "clause",
       "parent": "15.5.3",
@@ -1320,7 +1320,7 @@
         {
           "key": "15.5.3.2#1",
           "en": "Table 458 specifies the data-parameters of the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:458\">表 458</a> 规定了肯定响应消息的数据参数。",
+          "zh": "<a class=\"xref\" data-ref=\"table:458\">表 458</a> 规定了正响应消息的数据参数。",
           "state": "t",
           "hash": "6c48fc50",
           "file": "15.md"
@@ -1346,7 +1346,7 @@
       "id": "15.5.4",
       "num": "15.5.4",
       "title": "Supported negative response codes (NRC_)",
-      "titleZh": "支持的否定响应码（NRC_）",
+      "titleZh": "支持的负响应码（NRC_）",
       "page": 348,
       "kind": "clause",
       "parent": "15.5",
@@ -1357,7 +1357,7 @@
         {
           "key": "15.5.4#1",
           "en": "The following negative response codes shall be implemented for this service. The circumstances under which each negative response code would occur are documented in <a class=\"xref\" data-ref=\"table:459\">Table 459</a>. The listed negative responses shall be used if the error scenario applies to the server.",
-          "zh": "本服务应实现以下否定响应码。各否定响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:459\">表 459</a>。若错误场景适用于服务器，则应使用所列的否定响应。",
+          "zh": "本服务应实现以下负响应码。各负响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:459\">表 459</a>。若错误场景适用于服务端，则应使用所列的负响应。",
           "state": "t",
           "hash": "08737e4a",
           "file": "15.md"
@@ -1370,7 +1370,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-459\">Table 459 — Supported negative response codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应返回此 NRC。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>24₁₆</td><td rowspan=1 colspan=1><b>requestSequenceError</b><br>出现以下情况时应返回此 NRC：<br>— 收到本服务的请求时，编程过程尚未完成；<br>— RequestDownload、RequestUpload 或 RequestFileTransfer 服务未处于活动状态。</td><td rowspan=1 colspan=1>RSE</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>如果 transferRequestParameterRecord 包含无效数据，应返回此 NRC。</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>72₁₆</td><td rowspan=1 colspan=1><b>generalProgrammingFailure</b><br>如果服务器在结束客户端与服务器之间的数据传输时（例如通过完整性检查）检测到错误，应返回此 NRC。</td><td rowspan=1 colspan=1>GPF</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应返回此 NRC。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>24₁₆</td><td rowspan=1 colspan=1><b>requestSequenceError</b><br>出现以下情况时应返回此 NRC：<br>— 收到本服务的请求时，编程过程尚未完成；<br>— RequestDownload、RequestUpload 或 RequestFileTransfer 服务未处于活动状态。</td><td rowspan=1 colspan=1>RSE</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>如果 transferRequestParameterRecord 包含无效数据，应返回此 NRC。</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>72₁₆</td><td rowspan=1 colspan=1><b>generalProgrammingFailure</b><br>如果服务端在结束客户端与服务端之间的数据传输时（例如通过完整性检查）检测到错误，应返回此 NRC。</td><td rowspan=1 colspan=1>GPF</td></tr></table>"
           ],
           "state": "t",
           "hash": "8c2268f5",
@@ -1418,7 +1418,7 @@
       "id": "15.5.5.1",
       "num": "15.5.5.1",
       "title": "Download data to a server",
-      "titleZh": "向服务器下载数据",
+      "titleZh": "向服务端下载数据",
       "page": 349,
       "kind": "clause",
       "parent": "15.5.5",
@@ -1449,7 +1449,7 @@
         {
           "key": "15.5.5.1.1#1",
           "en": "This subclause specifies the conditions to transfer data (download) from the client to the server.",
-          "zh": "本子条款规定了从客户端向服务器传输数据（下载）的条件。",
+          "zh": "本子条款规定了从客户端向服务端传输数据（下载）的条件。",
           "state": "t",
           "hash": "43045ac5",
           "file": "15-16.md"
@@ -1465,7 +1465,7 @@
         {
           "key": "15.5.5.1.1#3",
           "en": "In the 1st step the client and the server execute a RequestDownload service. With this service the following information is exchanged as parameters in the request and positive response message between client and the server.",
-          "zh": "第 1 步，客户端与服务器执行 RequestDownload 服务。通过该服务，客户端与服务器之间以请求消息和肯定响应消息中参数的形式交换以下信息。",
+          "zh": "第 1 步，客户端与服务端执行 RequestDownload 服务。通过该服务，客户端与服务端之间以请求消息和正响应消息中参数的形式交换以下信息。",
           "state": "t",
           "hash": "e96f88f3",
           "file": "15-16.md"
@@ -1486,7 +1486,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-460\">Table 460 — Definition of transferRequestParameter values</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">数据参数名</td><td colspan=\"1\" rowspan=\"1\">数据参数值</td><td colspan=\"1\" rowspan=\"1\">数据参数描述</td></tr><tr><td colspan=\"1\" rowspan=\"1\">memoryAddress（3 字节）</td><td colspan=\"1\" rowspan=\"1\">602000₁₆</td><td colspan=\"1\" rowspan=\"1\">下载数据的目标 memoryAddress（起始地址）</td></tr><tr><td colspan=\"1\" rowspan=\"1\">dataFormatIdentifier</td><td colspan=\"1\" rowspan=\"1\">11₁₆</td><td colspan=\"1\" rowspan=\"1\">dataFormatIdentifier：<br>— compressionMethod：1X₁₆<br>— encryptingMethod：X1₁₆</td></tr><tr><td colspan=\"1\" rowspan=\"1\">MemorySize（3 字节）</td><td colspan=\"1\" rowspan=\"1\">00FFFF₁₆</td><td colspan=\"1\" rowspan=\"1\">MemorySize（65 535 字节）<br>服务器应使用该参数值，与执行 requestTransferExit 服务期间实际传输的字节数进行比较。</td></tr></table>"
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">数据参数名</td><td colspan=\"1\" rowspan=\"1\">数据参数值</td><td colspan=\"1\" rowspan=\"1\">数据参数描述</td></tr><tr><td colspan=\"1\" rowspan=\"1\">memoryAddress（3 字节）</td><td colspan=\"1\" rowspan=\"1\">602000₁₆</td><td colspan=\"1\" rowspan=\"1\">下载数据的目标 memoryAddress（起始地址）</td></tr><tr><td colspan=\"1\" rowspan=\"1\">dataFormatIdentifier</td><td colspan=\"1\" rowspan=\"1\">11₁₆</td><td colspan=\"1\" rowspan=\"1\">dataFormatIdentifier：<br>— compressionMethod：1X₁₆<br>— encryptingMethod：X1₁₆</td></tr><tr><td colspan=\"1\" rowspan=\"1\">MemorySize（3 字节）</td><td colspan=\"1\" rowspan=\"1\">00FFFF₁₆</td><td colspan=\"1\" rowspan=\"1\">MemorySize（65 535 字节）<br>服务端应使用该参数值，与执行 requestTransferExit 服务期间实际传输的字节数进行比较。</td></tr></table>"
           ],
           "state": "t",
           "hash": "0a2d986e",
@@ -1509,7 +1509,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-461\">Table 461 — Definition of transferResponseParameter value</p>",
-            "<table><tr><td rowspan=1 colspan=1>数据参数名</td><td rowspan=1 colspan=1>数据参数值</td><td rowspan=1 colspan=1>数据参数描述</td></tr><tr><td rowspan=1 colspan=1>maximumNumberOfBlockLength</td><td rowspan=1 colspan=1>0081₁₆</td><td rowspan=1 colspan=1>maximumNumberOfBlockLength：<br>（serviceId + BlockSequenceCounter（1 字节）+ 127 个服务器数据字节 = 129 个数据字节）</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>数据参数名</td><td rowspan=1 colspan=1>数据参数值</td><td rowspan=1 colspan=1>数据参数描述</td></tr><tr><td rowspan=1 colspan=1>maximumNumberOfBlockLength</td><td rowspan=1 colspan=1>0081₁₆</td><td rowspan=1 colspan=1>maximumNumberOfBlockLength：<br>（serviceId + BlockSequenceCounter（1 字节）+ 127 个服务端数据字节 = 129 个数据字节）</td></tr></table>"
           ],
           "state": "t",
           "hash": "65483e44",
@@ -1523,8 +1523,8 @@
             "Test conditions: ignition = on, engine = off, vehicle speed = 0 [kph]."
           ],
           "zh": [
-            "第 2 步，客户端向服务器传输 65 535 字节数据，写入从存储器地址 602000₁₆ 开始的闪存。  ",
-            "第 3 步，客户端以 requestTransferExit 服务终止向服务器的数据传输。  ",
+            "第 2 步，客户端向服务端传输 65 535 字节数据，写入从存储器地址 602000₁₆ 开始的闪存。  ",
+            "第 3 步，客户端以 requestTransferExit 服务终止向服务端的数据传输。  ",
             "测试条件：点火开关 = 接通，发动机 = 关闭，车速 = 0 [kph]。"
           ],
           "state": "t",
@@ -1534,7 +1534,7 @@
         {
           "key": "15.5.5.1.1#10",
           "en": "It is assumed, that for this example the server supports a three byte memoryAddress and a three byte MemorySize. If the MemorySize contains the uncompressed size, the number of TransferData services with 127 data bytes can not be calculated because the compression method and its compression ratio is not standardized. If the MemorySize contains the compressed size, the total number of TransferData services with 127 data bytes would be 516, followed by a single TransferData request with three bytes. Therefore, it is assumed that the last TransferData request message contains a blockSequenceCounter equal to 05₁₆",
-          "zh": "本示例假定服务器支持三字节的 memoryAddress 和三字节的 MemorySize。如果 MemorySize 包含的是未压缩大小，则由于压缩方法及其压缩比未标准化，无法计算携带 127 个数据字节的 TransferData 服务的次数。如果 MemorySize 包含的是压缩后大小，则携带 127 个数据字节的 TransferData 服务共 516 次，随后再发送一次携带三个字节的 TransferData 请求。因此，假定最后一条 TransferData 请求消息中的 blockSequenceCounter 等于 05₁₆。",
+          "zh": "本示例假定服务端支持三字节的 memoryAddress 和三字节的 MemorySize。如果 MemorySize 包含的是未压缩大小，则由于压缩方法及其压缩比未标准化，无法计算携带 127 个数据字节的 TransferData 服务的次数。如果 MemorySize 包含的是压缩后大小，则携带 127 个数据字节的 TransferData 服务共 516 次，随后再发送一次携带三个字节的 TransferData 请求。因此，假定最后一条 TransferData 请求消息中的 blockSequenceCounter 等于 05₁₆。",
           "state": "t",
           "hash": "970def83",
           "file": "15-16.md"
@@ -1569,7 +1569,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-462\">Table 462 — RequestDownload request message flow example</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务器</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RequestDownload 请求 SID</td><td>34₁₆</td><td>RD</td></tr><tr><td>#2</td><td colspan=\"2\">dataFormatIdentifier</td><td>11₁₆</td><td>DFI</td></tr><tr><td>#3</td><td colspan=\"2\">addressAndLengthFormatIdentifier</td><td>33₁₆</td><td>ALFID</td></tr><tr><td>#4</td><td colspan=\"2\">memoryAddress [ byte#1 ] (MSB)</td><td>60₁₆</td><td>MA_B1</td></tr><tr><td>#5</td><td colspan=\"2\">memoryAddress [ byte#2 ]</td><td>20₁₆</td><td>MA_B2</td></tr><tr><td>#6</td><td colspan=\"2\">memoryAddress [ byte#3 ] (LSB)</td><td>00₁₆</td><td>MA_B3</td></tr><tr><td>#7</td><td colspan=\"2\">MemorySize [ byte#1 ] (MSB)</td><td>00₁₆</td><td>UCMS_B1</td></tr><tr><td>#8</td><td colspan=\"2\">MemorySize [ byte#2 ]</td><td>FF₁₆</td><td>UCMS_B2</td></tr><tr><td>#9</td><td colspan=\"2\">MemorySize [ byte#3 ] (LSB)</td><td>FF₁₆</td><td>UCMS_B3</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RequestDownload 请求 SID</td><td>34₁₆</td><td>RD</td></tr><tr><td>#2</td><td colspan=\"2\">dataFormatIdentifier</td><td>11₁₆</td><td>DFI</td></tr><tr><td>#3</td><td colspan=\"2\">addressAndLengthFormatIdentifier</td><td>33₁₆</td><td>ALFID</td></tr><tr><td>#4</td><td colspan=\"2\">memoryAddress [ byte#1 ] (MSB)</td><td>60₁₆</td><td>MA_B1</td></tr><tr><td>#5</td><td colspan=\"2\">memoryAddress [ byte#2 ]</td><td>20₁₆</td><td>MA_B2</td></tr><tr><td>#6</td><td colspan=\"2\">memoryAddress [ byte#3 ] (LSB)</td><td>00₁₆</td><td>MA_B3</td></tr><tr><td>#7</td><td colspan=\"2\">MemorySize [ byte#1 ] (MSB)</td><td>00₁₆</td><td>UCMS_B1</td></tr><tr><td>#8</td><td colspan=\"2\">MemorySize [ byte#2 ]</td><td>FF₁₆</td><td>UCMS_B2</td></tr><tr><td>#9</td><td colspan=\"2\">MemorySize [ byte#3 ] (LSB)</td><td>FF₁₆</td><td>UCMS_B3</td></tr></table>"
           ],
           "state": "t",
           "hash": "b3376d6a",
@@ -1578,7 +1578,7 @@
         {
           "key": "15.5.5.1.2#3",
           "en": "<a class=\"xref\" data-ref=\"table:463\">Table 463</a> specifies RequestDownload positive response message flow example.",
-          "zh": "<a class=\"xref\" data-ref=\"table:463\">表 463</a> 规定了 RequestDownload 肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:463\">表 463</a> 规定了 RequestDownload 正响应消息流示例。",
           "state": "t",
           "hash": "6736e135",
           "file": "15-16.md"
@@ -1592,7 +1592,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-463\">Table 463 — RequestDownload positive response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestDownload 响应 SID</td><td rowspan=1 colspan=1>74₁₆</td><td rowspan=1 colspan=1>RDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>LengthFormatIdentifier</td><td rowspan=1 colspan=1>20₁₆</td><td rowspan=1 colspan=1>LFID</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>maxNumberOfBlockLength [ byte#1 ] (MSB)<br>maxNumberOfBlockLength [ byte#2 ] (LSB)</td><td rowspan=1 colspan=1>00₁₆<br>81₁₆</td><td rowspan=1 colspan=1>MNROB_B1<br>MNROB_B1</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestDownload 响应 SID</td><td rowspan=1 colspan=1>74₁₆</td><td rowspan=1 colspan=1>RDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>LengthFormatIdentifier</td><td rowspan=1 colspan=1>20₁₆</td><td rowspan=1 colspan=1>LFID</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>maxNumberOfBlockLength [ byte#1 ] (MSB)<br>maxNumberOfBlockLength [ byte#2 ] (LSB)</td><td rowspan=1 colspan=1>00₁₆<br>81₁₆</td><td rowspan=1 colspan=1>MNROB_B1<br>MNROB_B1</td></tr></table>"
           ],
           "state": "t",
           "hash": "e53e8c96",
@@ -1623,7 +1623,7 @@
             "<a class=\"xref\" data-ref=\"table:464\">表 464</a> 规定了 TransferData 请求消息流示例。",
             "",
             "<p class=\"caption\" id=\"tbl-464\">Table 464 — TransferData request message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 请求 SID</td><td rowspan=1 colspan=1>36₁₆</td><td rowspan=1 colspan=1>TD</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>BSC</td></tr><tr><td rowspan=1 colspan=1>#3<br>:<br>#129</td><td rowspan=1 colspan=2>transferRequestParameterRecord [ transferRequestParameter#1 ] = dataByte#3<br>:<br>transferRequestParameterRecord [ transferRequestParameter#127 ] = dataByte#129</td><td rowspan=1 colspan=1>XX₁₆<br>:<br>XX₁₆</td><td rowspan=1 colspan=1>TRTP_1<br>:<br>TRTP_127</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 请求 SID</td><td rowspan=1 colspan=1>36₁₆</td><td rowspan=1 colspan=1>TD</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>BSC</td></tr><tr><td rowspan=1 colspan=1>#3<br>:<br>#129</td><td rowspan=1 colspan=2>transferRequestParameterRecord [ transferRequestParameter#1 ] = dataByte#3<br>:<br>transferRequestParameterRecord [ transferRequestParameter#127 ] = dataByte#129</td><td rowspan=1 colspan=1>XX₁₆<br>:<br>XX₁₆</td><td rowspan=1 colspan=1>TRTP_1<br>:<br>TRTP_127</td></tr></table>"
           ],
           "state": "t",
           "hash": "f32b12b0",
@@ -1632,7 +1632,7 @@
         {
           "key": "15.5.5.1.3#2",
           "en": "<a class=\"xref\" data-ref=\"table:465\">Table 465</a> specifies TransferData positive response message flow example.",
-          "zh": "<a class=\"xref\" data-ref=\"table:465\">表 465</a> 规定了 TransferData 肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:465\">表 465</a> 规定了 TransferData 正响应消息流示例。",
           "state": "t",
           "hash": "834f9596",
           "file": "15-16.md"
@@ -1645,7 +1645,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-465\">Table 465 — TransferData positive response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 响应 SID</td><td rowspan=1 colspan=1>76₁₆</td><td rowspan=1 colspan=1>TDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>BSC</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 响应 SID</td><td rowspan=1 colspan=1>76₁₆</td><td rowspan=1 colspan=1>TDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>BSC</td></tr></table>"
           ],
           "state": "t",
           "hash": "433b0dfc",
@@ -1667,7 +1667,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-466\">Table 466 — TransferData request message flow example</p>",
-            "<table><tr><td colspan=\"2\" rowspan=\"1\">消息方向</td><td colspan=\"3\" rowspan=\"1\">客户端 → 服务器</td></tr><tr><td colspan=\"2\" rowspan=\"1\">消息类型</td><td colspan=\"3\" rowspan=\"1\">请求</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data 字节</td><td colspan=\"2\" rowspan=\"1\">描述（所有值均为十六进制）</td><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"2\" rowspan=\"1\">TransferData 请求 SID</td><td colspan=\"1\" rowspan=\"1\">36₁₆</td><td colspan=\"1\" rowspan=\"1\">TD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"2\" rowspan=\"1\">blockSequenceCounter</td><td colspan=\"1\" rowspan=\"1\">05₁₆</td><td colspan=\"1\" rowspan=\"1\">BSC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3<br>:<br>#n+2</td><td colspan=\"2\" rowspan=\"1\">transferRequestParameterRecord [ transferRequestParameter#1 ] = dataByte#3<br>:<br>transferRequestParameterRecord [ transferRequestParameter#n-2 ] = dataByte#n</td><td colspan=\"1\" rowspan=\"1\">XX₁₆<br>:<br>XX₁₆</td><td colspan=\"1\" rowspan=\"1\">TRTP_1<br>:<br>TRTP_n-2</td></tr></table>"
+            "<table><tr><td colspan=\"2\" rowspan=\"1\">消息方向</td><td colspan=\"3\" rowspan=\"1\">客户端 → 服务端</td></tr><tr><td colspan=\"2\" rowspan=\"1\">消息类型</td><td colspan=\"3\" rowspan=\"1\">请求</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data 字节</td><td colspan=\"2\" rowspan=\"1\">描述（所有值均为十六进制）</td><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"2\" rowspan=\"1\">TransferData 请求 SID</td><td colspan=\"1\" rowspan=\"1\">36₁₆</td><td colspan=\"1\" rowspan=\"1\">TD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"2\" rowspan=\"1\">blockSequenceCounter</td><td colspan=\"1\" rowspan=\"1\">05₁₆</td><td colspan=\"1\" rowspan=\"1\">BSC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3<br>:<br>#n+2</td><td colspan=\"2\" rowspan=\"1\">transferRequestParameterRecord [ transferRequestParameter#1 ] = dataByte#3<br>:<br>transferRequestParameterRecord [ transferRequestParameter#n-2 ] = dataByte#n</td><td colspan=\"1\" rowspan=\"1\">XX₁₆<br>:<br>XX₁₆</td><td colspan=\"1\" rowspan=\"1\">TRTP_1<br>:<br>TRTP_n-2</td></tr></table>"
           ],
           "state": "t",
           "hash": "47736e2c",
@@ -1677,7 +1677,7 @@
         {
           "key": "15.5.5.1.3#7",
           "en": "<a class=\"xref\" data-ref=\"table:467\">Table 467</a> specifies TransferData positive response message flow example.",
-          "zh": "<a class=\"xref\" data-ref=\"table:467\">表 467</a> 规定了 TransferData 肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:467\">表 467</a> 规定了 TransferData 正响应消息流示例。",
           "state": "t",
           "hash": "b4fe5318",
           "file": "15-16.md"
@@ -1690,7 +1690,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-467\">Table 467 — TransferData positive response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 响应 SID</td><td rowspan=1 colspan=1>76₁₆</td><td rowspan=1 colspan=1>TDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>05₁₆</td><td rowspan=1 colspan=1>BSC</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 响应 SID</td><td rowspan=1 colspan=1>76₁₆</td><td rowspan=1 colspan=1>TDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>05₁₆</td><td rowspan=1 colspan=1>BSC</td></tr></table>"
           ],
           "state": "t",
           "hash": "501cf990",
@@ -1726,7 +1726,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-468\">Table 468 — RequestTransferExit request message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestTransferExit 请求 SID</td><td rowspan=1 colspan=1>37₁₆</td><td rowspan=1 colspan=1>RTE</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestTransferExit 请求 SID</td><td rowspan=1 colspan=1>37₁₆</td><td rowspan=1 colspan=1>RTE</td></tr></table>"
           ],
           "state": "t",
           "hash": "794cfd22",
@@ -1735,7 +1735,7 @@
         {
           "key": "15.5.5.1.4#3",
           "en": "<a class=\"xref\" data-ref=\"table:469\">Table 469</a> specifies RequestTransferExit positive response message flow example.",
-          "zh": "<a class=\"xref\" data-ref=\"table:469\">表 469</a> 规定了 RequestTransferExit 肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:469\">表 469</a> 规定了 RequestTransferExit 正响应消息流示例。",
           "state": "t",
           "hash": "dfc6975b",
           "file": "15-16.md"
@@ -1748,7 +1748,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-469\">Table 469 — RequestTransferExit positive response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestTransferExit 响应 SID</td><td rowspan=1 colspan=1>77₁₆</td><td rowspan=1 colspan=1>RTEPR</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestTransferExit 响应 SID</td><td rowspan=1 colspan=1>77₁₆</td><td rowspan=1 colspan=1>RTEPR</td></tr></table>"
           ],
           "state": "t",
           "hash": "d924e504",
@@ -1760,7 +1760,7 @@
       "id": "15.5.5.2",
       "num": "15.5.5.2",
       "title": "Upload data from a server",
-      "titleZh": "从服务器上传数据",
+      "titleZh": "从服务端上传数据",
       "page": 352,
       "kind": "clause",
       "parent": "15.5.5",
@@ -1774,7 +1774,7 @@
             "This subclause specifies the conditions to transfer data (upload) from a server to the client.   ",
             "The example consists of three steps."
           ],
-          "zh": ["本子条款规定了从服务器向客户端传输数据（上传）的条件。  ", "本示例包括三个步骤。"],
+          "zh": ["本子条款规定了从服务端向客户端传输数据（上传）的条件。  ", "本示例包括三个步骤。"],
           "state": "t",
           "hash": "2fe80cc1",
           "file": "15-16.md"
@@ -1782,7 +1782,7 @@
         {
           "key": "15.5.5.2#2",
           "en": "In the 1st step the client and the server execute a requestUpload service. With this service, the following information (see Table 470) is exchanged, as parameters in the request and positive response message between client and the server.",
-          "zh": "第 1 步，客户端与服务器执行 requestUpload 服务。通过该服务，客户端与服务器之间以请求消息和肯定响应消息中参数的形式交换以下信息（见<a class=\"xref\" data-ref=\"table:470\">表 470</a>）。",
+          "zh": "第 1 步，客户端与服务端执行 requestUpload 服务。通过该服务，客户端与服务端之间以请求消息和正响应消息中参数的形式交换以下信息（见<a class=\"xref\" data-ref=\"table:470\">表 470</a>）。",
           "state": "t",
           "hash": "9c731156",
           "file": "15-16.md"
@@ -1796,7 +1796,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-470\">Table 470 — Definition of transferRequestParameter values</p>",
-            "<table><tr><td rowspan=1 colspan=1>数据参数名</td><td rowspan=1 colspan=1>数据值</td><td rowspan=1 colspan=1>数据参数描述</td></tr><tr><td rowspan=1 colspan=1>memoryAddress（3 字节）</td><td rowspan=1 colspan=1>201000₁₆</td><td rowspan=1 colspan=1>上传数据的来源 memoryAddress（起始地址）</td></tr><tr><td rowspan=1 colspan=1>dataFormatIdentifier</td><td rowspan=1 colspan=1>11₁₆</td><td rowspan=1 colspan=1>dataFormatIdentifier<br>— compressionMethod：1X₁₆<br>— encryptingMethod：X1₁₆</td></tr><tr><td rowspan=1 colspan=1>MemorySize（3 字节）</td><td rowspan=1 colspan=1>0001FF₁₆</td><td rowspan=1 colspan=1>MemorySize（511 字节）<br>该参数值应指示需传输多少数据字节，服务器应使用该参数值，与执行 requestTransferExit 服务期间实际传输的字节数进行比较。</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>数据参数名</td><td rowspan=1 colspan=1>数据值</td><td rowspan=1 colspan=1>数据参数描述</td></tr><tr><td rowspan=1 colspan=1>memoryAddress（3 字节）</td><td rowspan=1 colspan=1>201000₁₆</td><td rowspan=1 colspan=1>上传数据的来源 memoryAddress（起始地址）</td></tr><tr><td rowspan=1 colspan=1>dataFormatIdentifier</td><td rowspan=1 colspan=1>11₁₆</td><td rowspan=1 colspan=1>dataFormatIdentifier<br>— compressionMethod：1X₁₆<br>— encryptingMethod：X1₁₆</td></tr><tr><td rowspan=1 colspan=1>MemorySize（3 字节）</td><td rowspan=1 colspan=1>0001FF₁₆</td><td rowspan=1 colspan=1>MemorySize（511 字节）<br>该参数值应指示需传输多少数据字节，服务端应使用该参数值，与执行 requestTransferExit 服务期间实际传输的字节数进行比较。</td></tr></table>"
           ],
           "state": "t",
           "hash": "eb88f1be",
@@ -1818,7 +1818,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-471\">Table 471 — Definition of transferResponseParameter value</p>",
-            "<table><tr><td rowspan=1 colspan=1>数据参数名</td><td rowspan=1 colspan=1>数据值</td><td rowspan=1 colspan=1>数据参数描述</td></tr><tr><td rowspan=1 colspan=1>maximumNumberOfBlockLength</td><td rowspan=1 colspan=1>0081₁₆</td><td rowspan=1 colspan=1>maximumNumberOfBlockLength：<br>（serviceId + BlockSequenceCounter（1 字节）+ 127 个服务器数据字节 = 129 个数据字节）</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>数据参数名</td><td rowspan=1 colspan=1>数据值</td><td rowspan=1 colspan=1>数据参数描述</td></tr><tr><td rowspan=1 colspan=1>maximumNumberOfBlockLength</td><td rowspan=1 colspan=1>0081₁₆</td><td rowspan=1 colspan=1>maximumNumberOfBlockLength：<br>（serviceId + BlockSequenceCounter（1 字节）+ 127 个服务端数据字节 = 129 个数据字节）</td></tr></table>"
           ],
           "state": "t",
           "hash": "91362950",
@@ -1832,8 +1832,8 @@
             "Test conditions: ignition = on, engine = off, vehicle speed = 0 [kph]"
           ],
           "zh": [
-            "第 2 步，服务器从其外部 RAM 中自存储器地址 201000₁₆ 起传输 511 个数据字节（4 次 transferData 服务，每次 129 个数据字节（127 个服务器数据字节 + 1 个 ServiceId 数据字节 + 1 个 blockSequenceCounter 字节），以及 1 次 transferData 服务，含 5 个数据字节（3 个服务器数据字节 + 1 个 serviceId 数据字节 + 1 个 blockSequenceCounter 字节））。  ",
-            "第 3 步，客户端以 requestTransferExit 服务终止与服务器之间的数据传输。  ",
+            "第 2 步，服务端从其外部 RAM 中自存储器地址 201000₁₆ 起传输 511 个数据字节（4 次 transferData 服务，每次 129 个数据字节（127 个服务端数据字节 + 1 个 ServiceId 数据字节 + 1 个 blockSequenceCounter 字节），以及 1 次 transferData 服务，含 5 个数据字节（3 个服务端数据字节 + 1 个 serviceId 数据字节 + 1 个 blockSequenceCounter 字节））。  ",
+            "第 3 步，客户端以 requestTransferExit 服务终止与服务端之间的数据传输。  ",
             "测试条件：点火开关 = 接通，发动机 = 关闭，车速 = 0 [kph]"
           ],
           "state": "t",
@@ -1843,7 +1843,7 @@
         {
           "key": "15.5.5.2#8",
           "en": "It is assumed, that for this example the server supports a three byte memoryAddress and a three byte MemorySize. Furthermore it is assumed that the server supports a blockSequenceCounter in the TransferData (36₁₆) service.",
-          "zh": "本示例假定服务器支持三字节的 memoryAddress 和三字节的 MemorySize。此外，还假定服务器在 TransferData（36₁₆）服务中支持 blockSequenceCounter。",
+          "zh": "本示例假定服务端支持三字节的 memoryAddress 和三字节的 MemorySize。此外，还假定服务端在 TransferData（36₁₆）服务中支持 blockSequenceCounter。",
           "state": "t",
           "hash": "060330c8",
           "file": "15-16.md"
@@ -1878,7 +1878,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-472\">Table 472 — RequestUpload request message flow example</p>",
-            "<table><tr><td colspan=\"2\" rowspan=\"1\">消息方向</td><td colspan=\"3\" rowspan=\"1\">客户端 → 服务器</td></tr><tr><td colspan=\"2\" rowspan=\"1\">消息类型</td><td colspan=\"3\" rowspan=\"1\">请求</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data 字节</td><td colspan=\"2\" rowspan=\"1\">描述（所有值均为十六进制）</td><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"2\" rowspan=\"1\">RequestUpload 请求 SID</td><td colspan=\"1\" rowspan=\"1\">35₁₆</td><td colspan=\"1\" rowspan=\"1\">RU</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"2\" rowspan=\"1\">dataFormatIdentifier</td><td colspan=\"1\" rowspan=\"1\">11₁₆</td><td colspan=\"1\" rowspan=\"1\">DFI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3</td><td colspan=\"2\" rowspan=\"1\">addressAndLengthFormatIdentifier</td><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\">ALFID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"2\" rowspan=\"1\">memoryAddress [ byte#1 ] (MSB)</td><td colspan=\"1\" rowspan=\"1\">20₁₆</td><td colspan=\"1\" rowspan=\"1\">MA_B1</td></tr><tr><td>#5</td><td colspan=\"2\">memoryAddress [ byte#2 ]</td><td>10₁₆</td><td>MA_B2</td></tr><tr><td>#6</td><td colspan=\"2\">memoryAddress [ byte#3 ] (LSB)</td><td>00₁₆</td><td>MA_B3</td></tr><tr><td>#7</td><td colspan=\"2\">MemorySize [ byte#1 ] (MSB)</td><td>00₁₆</td><td>UCMS_B1</td></tr><tr><td>#8</td><td colspan=\"2\">MemorySize [ byte#2 ]</td><td>01₁₆</td><td>UCMS_B2</td></tr><tr><td>#9</td><td colspan=\"2\">MemorySize [ byte#3 ] (LSB)</td><td>FF₁₆</td><td>UCMS_B3</td></tr></table>"
+            "<table><tr><td colspan=\"2\" rowspan=\"1\">消息方向</td><td colspan=\"3\" rowspan=\"1\">客户端 → 服务端</td></tr><tr><td colspan=\"2\" rowspan=\"1\">消息类型</td><td colspan=\"3\" rowspan=\"1\">请求</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data 字节</td><td colspan=\"2\" rowspan=\"1\">描述（所有值均为十六进制）</td><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"2\" rowspan=\"1\">RequestUpload 请求 SID</td><td colspan=\"1\" rowspan=\"1\">35₁₆</td><td colspan=\"1\" rowspan=\"1\">RU</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"2\" rowspan=\"1\">dataFormatIdentifier</td><td colspan=\"1\" rowspan=\"1\">11₁₆</td><td colspan=\"1\" rowspan=\"1\">DFI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3</td><td colspan=\"2\" rowspan=\"1\">addressAndLengthFormatIdentifier</td><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\">ALFID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"2\" rowspan=\"1\">memoryAddress [ byte#1 ] (MSB)</td><td colspan=\"1\" rowspan=\"1\">20₁₆</td><td colspan=\"1\" rowspan=\"1\">MA_B1</td></tr><tr><td>#5</td><td colspan=\"2\">memoryAddress [ byte#2 ]</td><td>10₁₆</td><td>MA_B2</td></tr><tr><td>#6</td><td colspan=\"2\">memoryAddress [ byte#3 ] (LSB)</td><td>00₁₆</td><td>MA_B3</td></tr><tr><td>#7</td><td colspan=\"2\">MemorySize [ byte#1 ] (MSB)</td><td>00₁₆</td><td>UCMS_B1</td></tr><tr><td>#8</td><td colspan=\"2\">MemorySize [ byte#2 ]</td><td>01₁₆</td><td>UCMS_B2</td></tr><tr><td>#9</td><td colspan=\"2\">MemorySize [ byte#3 ] (LSB)</td><td>FF₁₆</td><td>UCMS_B3</td></tr></table>"
           ],
           "state": "t",
           "hash": "9f3c4b5b",
@@ -1888,7 +1888,7 @@
         {
           "key": "15.5.5.2.1#4",
           "en": "<a class=\"xref\" data-ref=\"table:473\">Table 473</a> specifies RequestUpload positive response message flow example.",
-          "zh": "<a class=\"xref\" data-ref=\"table:473\">表 473</a> 规定了 RequestUpload 肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:473\">表 473</a> 规定了 RequestUpload 正响应消息流示例。",
           "state": "t",
           "hash": "533c610c",
           "file": "15-16.md"
@@ -1901,7 +1901,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-473\">Table 473 — RequestUpload positive response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestUpload 响应 SID</td><td rowspan=1 colspan=1>75₁₆</td><td rowspan=1 colspan=1>RUPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>lengthFormatIdentifier</td><td rowspan=1 colspan=1>20₁₆</td><td rowspan=1 colspan=1>LFID</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>maxNumberOfBlockLength [ byte#1 ] (MSB)<br>maxNumberOfBlockLength [ byte#2 ] (LSB)</td><td rowspan=1 colspan=1>00₁₆<br>81₁₆</td><td rowspan=1 colspan=1>MNROB_B1<br>MNROB_B1</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestUpload 响应 SID</td><td rowspan=1 colspan=1>75₁₆</td><td rowspan=1 colspan=1>RUPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>lengthFormatIdentifier</td><td rowspan=1 colspan=1>20₁₆</td><td rowspan=1 colspan=1>LFID</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>maxNumberOfBlockLength [ byte#1 ] (MSB)<br>maxNumberOfBlockLength [ byte#2 ] (LSB)</td><td rowspan=1 colspan=1>00₁₆<br>81₁₆</td><td rowspan=1 colspan=1>MNROB_B1<br>MNROB_B1</td></tr></table>"
           ],
           "state": "t",
           "hash": "3e6c2012",
@@ -1937,7 +1937,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-474\">Table 474 — TransferData request message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 请求 SID</td><td rowspan=1 colspan=1>36₁₆</td><td rowspan=1 colspan=1>TD</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>BSC</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 请求 SID</td><td rowspan=1 colspan=1>36₁₆</td><td rowspan=1 colspan=1>TD</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>BSC</td></tr></table>"
           ],
           "state": "t",
           "hash": "88bbe4d1",
@@ -1946,7 +1946,7 @@
         {
           "key": "15.5.5.2.2#3",
           "en": "<a class=\"xref\" data-ref=\"table:475\">Table 475</a> specifies TransferData positive response message flow example.",
-          "zh": "<a class=\"xref\" data-ref=\"table:475\">表 475</a> 规定了 TransferData 肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:475\">表 475</a> 规定了 TransferData 正响应消息流示例。",
           "state": "t",
           "hash": "da0b6b49",
           "file": "15-16.md"
@@ -1960,7 +1960,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-475\">Table 475 — TransferData positive response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 响应 SID</td><td rowspan=1 colspan=1>76₁₆</td><td rowspan=1 colspan=1>TDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>BSC</td></tr><tr><td rowspan=1 colspan=1>#3<br>:<br>#129</td><td rowspan=1 colspan=2>transferResponseParameterRecord [ transferResponseParameter#1 ] = dataByte3<br>:<br>transferResponseParameterRecord [ transferResponseParameter#127 ] = dataByte129</td><td rowspan=1 colspan=1>XX₁₆<br>:<br>XX₁₆</td><td rowspan=1 colspan=1>TREP_1<br>:<br>TREP_127</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 响应 SID</td><td rowspan=1 colspan=1>76₁₆</td><td rowspan=1 colspan=1>TDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>BSC</td></tr><tr><td rowspan=1 colspan=1>#3<br>:<br>#129</td><td rowspan=1 colspan=2>transferResponseParameterRecord [ transferResponseParameter#1 ] = dataByte3<br>:<br>transferResponseParameterRecord [ transferResponseParameter#127 ] = dataByte129</td><td rowspan=1 colspan=1>XX₁₆<br>:<br>XX₁₆</td><td rowspan=1 colspan=1>TREP_1<br>:<br>TREP_127</td></tr></table>"
           ],
           "state": "t",
           "hash": "35e46110",
@@ -1982,7 +1982,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-476\">Table 476 — TransferData request message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 请求 SID</td><td rowspan=1 colspan=1>36₁₆</td><td rowspan=1 colspan=1>TD</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>05₁₆</td><td rowspan=1 colspan=1>BSC</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 请求 SID</td><td rowspan=1 colspan=1>36₁₆</td><td rowspan=1 colspan=1>TD</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>05₁₆</td><td rowspan=1 colspan=1>BSC</td></tr></table>"
           ],
           "state": "t",
           "hash": "c3e95b17",
@@ -1991,7 +1991,7 @@
         {
           "key": "15.5.5.2.2#8",
           "en": "<a class=\"xref\" data-ref=\"table:477\">Table 477</a> specifies TransferData positive response message flow example.",
-          "zh": "<a class=\"xref\" data-ref=\"table:477\">表 477</a> 规定了 TransferData 肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:477\">表 477</a> 规定了 TransferData 正响应消息流示例。",
           "state": "t",
           "hash": "9790f9bd",
           "file": "15-16.md"
@@ -2004,7 +2004,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-477\">Table 477 — TransferData positive response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 响应 SID</td><td rowspan=1 colspan=1>76₁₆</td><td rowspan=1 colspan=1>TDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>05₁₆</td><td rowspan=1 colspan=1>BSC</td></tr><tr><td rowspan=1 colspan=1>#3<br>:<br>#5</td><td rowspan=1 colspan=2>transferResponseParameterRecord [ transferResponseParameter#1 ] = dataByte3<br>:<br>transferResponseParameterRecord [ transferResponseParameter#3 ] = dataByte5</td><td rowspan=1 colspan=1>XX₁₆<br>:<br>XX₁₆</td><td rowspan=1 colspan=1>TREP_1<br>:<br>TREP_3</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>TransferData 响应 SID</td><td rowspan=1 colspan=1>76₁₆</td><td rowspan=1 colspan=1>TDPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>blockSequenceCounter</td><td rowspan=1 colspan=1>05₁₆</td><td rowspan=1 colspan=1>BSC</td></tr><tr><td rowspan=1 colspan=1>#3<br>:<br>#5</td><td rowspan=1 colspan=2>transferResponseParameterRecord [ transferResponseParameter#1 ] = dataByte3<br>:<br>transferResponseParameterRecord [ transferResponseParameter#3 ] = dataByte5</td><td rowspan=1 colspan=1>XX₁₆<br>:<br>XX₁₆</td><td rowspan=1 colspan=1>TREP_1<br>:<br>TREP_3</td></tr></table>"
           ],
           "state": "t",
           "hash": "03bbda25",
@@ -2040,7 +2040,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-478\">Table 478 — RequestTransferExit request message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务器</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestTransferExit 请求 SID</td><td rowspan=1 colspan=1>37₁₆</td><td rowspan=1 colspan=1>RTE</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestTransferExit 请求 SID</td><td rowspan=1 colspan=1>37₁₆</td><td rowspan=1 colspan=1>RTE</td></tr></table>"
           ],
           "state": "t",
           "hash": "fb5ccff3",
@@ -2050,7 +2050,7 @@
         {
           "key": "15.5.5.2.3#4",
           "en": "<a class=\"xref\" data-ref=\"table:479\">Table 479</a> specifies RequestTransferExit positive response message flow example.",
-          "zh": "<a class=\"xref\" data-ref=\"table:479\">表 479</a> 规定了 RequestTransferExit 肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:479\">表 479</a> 规定了 RequestTransferExit 正响应消息流示例。",
           "state": "t",
           "hash": "a47eca20",
           "file": "15-16.md"
@@ -2063,7 +2063,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-479\">Table 479 — RequestTransferExit positive response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestTransferExit 响应 SID</td><td rowspan=1 colspan=1>77₁₆</td><td rowspan=1 colspan=1>RTEPR</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RequestTransferExit 响应 SID</td><td rowspan=1 colspan=1>77₁₆</td><td rowspan=1 colspan=1>RTEPR</td></tr></table>"
           ],
           "state": "t",
           "hash": "4910b44e",
@@ -2106,7 +2106,7 @@
         {
           "key": "15.6.1#1",
           "en": "The requestFileTransfer service is used by the client to initiate a file data transfer from either the client to the server or from the server to the client (download or upload). Additionally, this service has capabilities to retrieve information about the file system.",
-          "zh": "客户端使用 requestFileTransfer 服务发起一次文件数据传输，方向可以是从客户端到服务器，也可以是从服务器到客户端（下载或上传）。此外，本服务还具备检索文件系统相关信息的能力。",
+          "zh": "客户端使用 requestFileTransfer 服务发起一次文件数据传输，方向可以是从客户端到服务端，也可以是从服务端到客户端（下载或上传）。此外，本服务还具备检索文件系统相关信息的能力。",
           "state": "t",
           "hash": "688aaa52",
           "file": "15-16.md"
@@ -2114,7 +2114,7 @@
         {
           "key": "15.6.1#2",
           "en": "This service is intended as an alternative solution to the RequestDownload and RequestUpload service supporting data upload and download functionality if a server implements a file system for data storage. When configuring a download or upload process to or from a file system, the RequestFileTransfer service shall be used replacing the RequestDownload or RequestUpload. The actual data transfer and termination of the data transfer are implemented by using the TransferData and RequestTransferExit as used with the RequestDownload or RequestUpload service. This service also includes functionality for deleting files or directories on the server's file system. For this use case the TransferData and RequestTransferExit service are not applicable.",
-          "zh": "如果服务器实现了用于数据存储的文件系统，则本服务旨在作为 RequestDownload 和 RequestUpload 服务的替代方案，以支持数据上传和下载功能。配置向文件系统下载或从文件系统上传的过程时，应使用 RequestFileTransfer 服务取代 RequestDownload 或 RequestUpload。实际的数据传输及其终止，与配合 RequestDownload 或 RequestUpload 服务时一样，通过 TransferData 和 RequestTransferExit 实现。本服务还包括删除服务器文件系统中文件或目录的功能；对于该用例，TransferData 和 RequestTransferExit 服务不适用。",
+          "zh": "如果服务端实现了用于数据存储的文件系统，则本服务旨在作为 RequestDownload 和 RequestUpload 服务的替代方案，以支持数据上传和下载功能。配置向文件系统下载或从文件系统上传的过程时，应使用 RequestFileTransfer 服务取代 RequestDownload 或 RequestUpload。实际的数据传输及其终止，与配合 RequestDownload 或 RequestUpload 服务时一样，通过 TransferData 和 RequestTransferExit 实现。本服务还包括删除服务端文件系统中文件或目录的功能；对于该用例，TransferData 和 RequestTransferExit 服务不适用。",
           "state": "t",
           "hash": "cd843faf",
           "file": "15-16.md"
@@ -2122,7 +2122,7 @@
         {
           "key": "15.6.1#3",
           "en": "After the server has received the RequestFileTransfer request message the server shall take all necessary actions to receive or transmit data before it sends a positive response message.",
-          "zh": "服务器收到 RequestFileTransfer 请求消息后，应在发送肯定响应消息之前采取接收或发送数据所需的一切措施。",
+          "zh": "服务端收到 RequestFileTransfer 请求消息后，应在发送正响应消息之前采取接收或发送数据所需的一切措施。",
           "state": "t",
           "hash": "f5686bfa",
           "file": "15-16.md"
@@ -2130,7 +2130,7 @@
         {
           "key": "15.6.1#4",
           "en": "IMPORTANT — The server and the client shall meet the request and response message behaviour as specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.",
-          "zh": "重要——服务器和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
+          "zh": "重要——服务端和客户端应满足 8.7 所规定的请求消息与响应消息行为。",
           "state": "t",
           "hash": "5fae3725",
           "file": "15-16.md"
@@ -2197,7 +2197,7 @@
       "id": "15.6.2.2",
       "num": "15.6.2.2",
       "title": "Request message SubFunction parameter $Level (LEV_) definition",
-      "titleZh": "请求消息 SubFunction 参数 $Level（LEV_）定义",
+      "titleZh": "请求消息子服务参数 $Level（LEV_）定义",
       "page": 357,
       "kind": "clause",
       "parent": "15.6.2",
@@ -2208,7 +2208,7 @@
         {
           "key": "15.6.2.2#1",
           "en": "This service does not use a SubFunction parameter.",
-          "zh": "本服务不使用 SubFunction 参数。",
+          "zh": "本服务不使用子服务参数。",
           "state": "t",
           "hash": "417e104d",
           "file": "15-16.md"
@@ -2243,7 +2243,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-481\">Table 481 — Request message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>modeOfOperation</b><br>该数据参数指定要对 filePathAndName 参数所指示的文件或目录执行的操作类型。</td></tr><tr><td>该数据参数的取值应按<a class=\"xref\" data-ref=\"node:G\">附录 G</a> 的规定定义。</td></tr><tr><td><b>filePathAndNameLength</b><br>以字节为单位指定参数 filePath 的长度。</td></tr><tr><td><b>filePathAndName</b></td></tr><tr><td>指定服务器文件系统中的位置，即根据 modeOfOperation 参数待添加、删除、替换或读取的文件所在的位置。</td></tr><tr><td>此外，该参数还包含待添加、删除、替换或读取的文件的文件名，作为文件路径的一部分。</td></tr><tr><td>如果 modeOfOperation 参数等于 05₁₆（ReadDir），则该参数指示要读取的目录。该参数的每个字节应以 ASCII 格式编码。</td></tr><tr><td><b>dataFormatIdentifier</b><br>该数据参数为单字节值，两个半字节分别编码。高半字节指定</td></tr><tr><td>“compressionMethod”（压缩方法），低半字节指定“encryptingMethod”（加密方法）。值 00₁₆ 表示既不使用 compressionMethod，也不使用 encryptingMethod。00₁₆ 以外的值由车辆制造商专用定义。如果 modeOfOperation 参数等于 02₁₆（DeleteFile）或 05₁₆（ReadDir），则请求消息中不应包含该参数。</td></tr><tr><td><b>fileSizeParameterLength</b><br>以字节为单位指定 fileSizeUncompressed 和 fileSizeCompressed 两个参数的长度。如果 modeOfOperation 参数等于 02₁₆（DeleteFile）、04₁₆（ReadFile）或 05₁₆（ReadDir），则请求消息中不应包含该参数。</td></tr><tr><td></td></tr><tr><td><b>fileSizeUncompressed</b><br>以字节为单位指定未压缩文件的大小。</td></tr><tr><td>如果 modeOfOperation 参数等于 02₁₆（DeleteFile）、04₁₆（ReadFile）或 05₁₆（ReadDir），则请求消息中不应包含该参数。</td></tr><tr><td><b>fileSizeCompressed</b></td></tr><tr><td>以字节为单位指定压缩文件的大小。</td></tr><tr><td>如果传输的是未压缩文件，则该参数的所有字节应设为参数 fileSizeUncompressed 中所用的大小信息。<br>如果 modeOfOperation 参数等于 02₁₆（DeleteFile）、04₁₆（ReadFile）或 05₁₆（ReadDir），则请求消息中不应包含该参数。</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>modeOfOperation</b><br>该数据参数指定要对 filePathAndName 参数所指示的文件或目录执行的操作类型。</td></tr><tr><td>该数据参数的取值应按<a class=\"xref\" data-ref=\"node:G\">附录 G</a> 的规定定义。</td></tr><tr><td><b>filePathAndNameLength</b><br>以字节为单位指定参数 filePath 的长度。</td></tr><tr><td><b>filePathAndName</b></td></tr><tr><td>指定服务端文件系统中的位置，即根据 modeOfOperation 参数待添加、删除、替换或读取的文件所在的位置。</td></tr><tr><td>此外，该参数还包含待添加、删除、替换或读取的文件的文件名，作为文件路径的一部分。</td></tr><tr><td>如果 modeOfOperation 参数等于 05₁₆（ReadDir），则该参数指示要读取的目录。该参数的每个字节应以 ASCII 格式编码。</td></tr><tr><td><b>dataFormatIdentifier</b><br>该数据参数为单字节值，两个半字节分别编码。高半字节指定</td></tr><tr><td>“compressionMethod”（压缩方法），低半字节指定“encryptingMethod”（加密方法）。值 00₁₆ 表示既不使用 compressionMethod，也不使用 encryptingMethod。00₁₆ 以外的值由车辆制造商专用定义。如果 modeOfOperation 参数等于 02₁₆（DeleteFile）或 05₁₆（ReadDir），则请求消息中不应包含该参数。</td></tr><tr><td><b>fileSizeParameterLength</b><br>以字节为单位指定 fileSizeUncompressed 和 fileSizeCompressed 两个参数的长度。如果 modeOfOperation 参数等于 02₁₆（DeleteFile）、04₁₆（ReadFile）或 05₁₆（ReadDir），则请求消息中不应包含该参数。</td></tr><tr><td></td></tr><tr><td><b>fileSizeUncompressed</b><br>以字节为单位指定未压缩文件的大小。</td></tr><tr><td>如果 modeOfOperation 参数等于 02₁₆（DeleteFile）、04₁₆（ReadFile）或 05₁₆（ReadDir），则请求消息中不应包含该参数。</td></tr><tr><td><b>fileSizeCompressed</b></td></tr><tr><td>以字节为单位指定压缩文件的大小。</td></tr><tr><td>如果传输的是未压缩文件，则该参数的所有字节应设为参数 fileSizeUncompressed 中所用的大小信息。<br>如果 modeOfOperation 参数等于 02₁₆（DeleteFile）、04₁₆（ReadFile）或 05₁₆（ReadDir），则请求消息中不应包含该参数。</td></tr></table>"
           ],
           "state": "t",
           "hash": "c345f021",
@@ -2255,7 +2255,7 @@
       "id": "15.6.3",
       "num": "15.6.3",
       "title": "Positive response message",
-      "titleZh": "肯定响应消息",
+      "titleZh": "正响应消息",
       "page": 358,
       "kind": "clause",
       "parent": "15.6",
@@ -2275,7 +2275,7 @@
       "id": "15.6.3.1",
       "num": "15.6.3.1",
       "title": "Positive response message definition",
-      "titleZh": "肯定响应消息定义",
+      "titleZh": "正响应消息定义",
       "page": 358,
       "kind": "clause",
       "parent": "15.6.3",
@@ -2286,7 +2286,7 @@
         {
           "key": "15.6.3.1#1",
           "en": "<a class=\"xref\" data-ref=\"table:482\">Table 482</a> specifies the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:482\">表 482</a> 规定了肯定响应消息。",
+          "zh": "<a class=\"xref\" data-ref=\"table:482\">表 482</a> 规定了正响应消息。",
           "state": "t",
           "hash": "f0048ffa",
           "file": "15-16.md"
@@ -2311,7 +2311,7 @@
       "id": "15.6.3.2",
       "num": "15.6.3.2",
       "title": "Positive response message data-parameter definition",
-      "titleZh": "肯定响应消息数据参数定义",
+      "titleZh": "正响应消息数据参数定义",
       "page": 359,
       "kind": "clause",
       "parent": "15.6.3",
@@ -2322,7 +2322,7 @@
         {
           "key": "15.6.3.2#1",
           "en": "<a class=\"xref\" data-ref=\"table:483\">Table 483</a> specifies the data-parameters of the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:483\">表 483</a> 规定了肯定响应消息的数据参数。",
+          "zh": "<a class=\"xref\" data-ref=\"table:483\">表 483</a> 规定了正响应消息的数据参数。",
           "state": "t",
           "hash": "7954f257",
           "file": "15-16.md"
@@ -2335,7 +2335,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-483\">Table 483 — Response message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>modeOfOperation</b></td></tr><tr><td>该参数回显请求中的值。</td></tr><tr><td><b>lengthFormatIdentifier</b><br>指定 maxNumberOfBlockLength 参数的长度（字节数）。</td></tr><tr><td>如果 modeOfOperation 参数等于 02₁₆（DeleteFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>maxNumberOfBlockLength</b><br>requestFileTransfer 肯定响应消息使用该参数告知客户端：客户端发出的每条 TransferData 请求消息中应包含多少数据字节（maxNumberOfBlockLength），或者</td></tr><tr><td>在上传数据时，服务器将在 TransferData 肯定响应中包含多少数据字节。该长度反映完整的消息长度，包括 TransferData 请求消息或肯定响应消息中的服务标识符和数据参数。该参数既可使客户端在开始向服务器传输数据之前适配服务器的接收缓冲区大小，也可在上传数据时指示每条 TransferData 肯定响应中将包含多少数据字节。服务器须</td></tr><tr><td>接受长度等于其所报告 maxNumberOfBlockLength 的 transferData 请求。服务器接受哪些小于 maxNumberOfBlockLength 的 transferData 请求长度（如有），由服务器自行规定。<br>注：某一给定数据块中的最后一条 transferData 请求可能需要小于 maxNumberOfBlockLength。服务器不允许写入 transferData 消息中未包含的额外数据字节（即填充字节）（无论采用压缩格式还是未压缩格式），因为这会影响后续 transferData 请求数据的写入存储器地址。<br>如果 modeOfOperation 参数等于 02₁₆（DeleteFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>dataFormatIdentifier</b></td></tr><tr><td>该参数回显请求中的值。如果 modeOfOperation 参数等于 02₁₆（DeleteFile），则响应消息中不应包含该参数。</td></tr><tr><td>如果 modeOfOperation 参数等于 05₁₆（ReadDir），则该参数的值应等于 00₁₆。<br><b>fileSizeOrDirInfoParameterLength</b></td></tr><tr><td>以字节为单位指定 fileSizeUncompressedOrDirInfoLength 和 fileSizeCompressed 两个参数的长度。如果 modeOfOperation 参数等于 01₁₆（AddFile）、02₁₆（DeleteFile）、03₁₆（ReplaceFile）或 06₁₆</td></tr><tr><td>（ResumeFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>fileSizeUncompressedOrDirInfoLength</b><br>以字节为单位指定待上传的未压缩文件的大小，或待读取的目录信息的长度。</td></tr><tr><td>如果 modeOfOperation 参数等于 01₁₆（AddFile）、02₁₆（DeleteFile）、03₁₆（ReplaceFile）或 06₁₆</td></tr><tr><td>（ResumeFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>fileSizeCompressed</b><br>以字节为单位指定压缩文件的大小。</td></tr><tr><td>如果 modeOfOperation 参数等于 01₁₆（AddFile）、02₁₆（DeleteFile）、03₁₆（ReplaceFile）、05₁₆（ReadDir）</td></tr><tr><td>或 06₁₆（ResumeFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>filePosition</b><br>指定在初始下载被挂起后，测试设备恢复下载时在文件中的字节位置。</td></tr><tr><td>当 ECU 停止接收 TransferData 请求，且在返回 defaultSession 之前未收到 RequestTransferExit 请求时，下载即被挂起。</td></tr><tr><td>filePosition 相对于压缩后大小还是未压缩大小，取决于在发起传输的 ModeOfOperation = AddFile 或 ReplaceFile 期间，该文件最初是以压缩还是未压缩形式发送的。<br>如果 modeOfOperation 参数等于 01₁₆（AddFile）、02₁₆（DeleteFile）、03₁₆（ReplaceFile）、04₁₆（ReadFile）或 05₁₆（ReadDir），则请求中不应包含该参数。</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>modeOfOperation</b></td></tr><tr><td>该参数回显请求中的值。</td></tr><tr><td><b>lengthFormatIdentifier</b><br>指定 maxNumberOfBlockLength 参数的长度（字节数）。</td></tr><tr><td>如果 modeOfOperation 参数等于 02₁₆（DeleteFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>maxNumberOfBlockLength</b><br>requestFileTransfer 正响应消息使用该参数告知客户端：客户端发出的每条 TransferData 请求消息中应包含多少数据字节（maxNumberOfBlockLength），或者</td></tr><tr><td>在上传数据时，服务端将在 TransferData 正响应中包含多少数据字节。该长度反映完整的消息长度，包括 TransferData 请求消息或正响应消息中的服务标识符和数据参数。该参数既可使客户端在开始向服务端传输数据之前适配服务端的接收缓冲区大小，也可在上传数据时指示每条 TransferData 正响应中将包含多少数据字节。服务端须</td></tr><tr><td>接受长度等于其所报告 maxNumberOfBlockLength 的 transferData 请求。服务端接受哪些小于 maxNumberOfBlockLength 的 transferData 请求长度（如有），由服务端自行规定。<br>注：某一给定数据块中的最后一条 transferData 请求可能需要小于 maxNumberOfBlockLength。服务端不允许写入 transferData 消息中未包含的额外数据字节（即填充字节）（无论采用压缩格式还是未压缩格式），因为这会影响后续 transferData 请求数据的写入存储器地址。<br>如果 modeOfOperation 参数等于 02₁₆（DeleteFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>dataFormatIdentifier</b></td></tr><tr><td>该参数回显请求中的值。如果 modeOfOperation 参数等于 02₁₆（DeleteFile），则响应消息中不应包含该参数。</td></tr><tr><td>如果 modeOfOperation 参数等于 05₁₆（ReadDir），则该参数的值应等于 00₁₆。<br><b>fileSizeOrDirInfoParameterLength</b></td></tr><tr><td>以字节为单位指定 fileSizeUncompressedOrDirInfoLength 和 fileSizeCompressed 两个参数的长度。如果 modeOfOperation 参数等于 01₁₆（AddFile）、02₁₆（DeleteFile）、03₁₆（ReplaceFile）或 06₁₆</td></tr><tr><td>（ResumeFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>fileSizeUncompressedOrDirInfoLength</b><br>以字节为单位指定待上传的未压缩文件的大小，或待读取的目录信息的长度。</td></tr><tr><td>如果 modeOfOperation 参数等于 01₁₆（AddFile）、02₁₆（DeleteFile）、03₁₆（ReplaceFile）或 06₁₆</td></tr><tr><td>（ResumeFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>fileSizeCompressed</b><br>以字节为单位指定压缩文件的大小。</td></tr><tr><td>如果 modeOfOperation 参数等于 01₁₆（AddFile）、02₁₆（DeleteFile）、03₁₆（ReplaceFile）、05₁₆（ReadDir）</td></tr><tr><td>或 06₁₆（ResumeFile），则响应消息中不应包含该参数。</td></tr><tr><td><b>filePosition</b><br>指定在初始下载被挂起后，诊断仪恢复下载时在文件中的字节位置。</td></tr><tr><td>当 ECU 停止接收 TransferData 请求，且在返回 defaultSession 之前未收到 RequestTransferExit 请求时，下载即被挂起。</td></tr><tr><td>filePosition 相对于压缩后大小还是未压缩大小，取决于在发起传输的 ModeOfOperation = AddFile 或 ReplaceFile 期间，该文件最初是以压缩还是未压缩形式发送的。<br>如果 modeOfOperation 参数等于 01₁₆（AddFile）、02₁₆（DeleteFile）、03₁₆（ReplaceFile）、04₁₆（ReadFile）或 05₁₆（ReadDir），则请求中不应包含该参数。</td></tr></table>"
           ],
           "state": "t",
           "hash": "51143b46",
@@ -2347,7 +2347,7 @@
       "id": "15.6.4",
       "num": "15.6.4",
       "title": "Supported negative response codes (NRC_)",
-      "titleZh": "支持的否定响应码（NRC_）",
+      "titleZh": "支持的负响应码（NRC_）",
       "page": 360,
       "kind": "clause",
       "parent": "15.6",
@@ -2358,7 +2358,7 @@
         {
           "key": "15.6.4#1",
           "en": "The following negative response codes shall be implemented for this service. The circumstances under which each response code would occur are documented in <a class=\"xref\" data-ref=\"table:484\">Table 484</a>. The listed negative responses shall be used if the error scenario applies to the server.",
-          "zh": "本服务应实现以下否定响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:484\">表 484</a>。若错误场景适用于服务器，则应使用所列的否定响应。",
+          "zh": "本服务应实现以下负响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:484\">表 484</a>。若错误场景适用于服务端，则应使用所列的负响应。",
           "state": "t",
           "hash": "04f9264b",
           "file": "15-16.md"
@@ -2371,7 +2371,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-484\">Table 484 — Supported negative response codes</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">NRC</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">13₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">IMLOIF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">22₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>conditionsNotCorrect</b><br>如果服务器在下载或上传数据的过程中收到本服务的请求，或不满足执行本服务的其他条件，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">CNC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">24₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestSequenceError</b><br>如果 modeOfOperation 为 06₁₆（ResumeFile），而所请求的文件已完整传输、因而不处于可恢复状态，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">RSE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">31₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestOutOfRange</b><br>出现以下情况时应返回此 NRC：<br>— 指定的 dataFormatIdentifier 无效；<br>— 指定的 modeOfOperation 无效；<br>— 指定的 fileSizeParameterLength 无效；<br>— 指定的 filePathAndNameLength 无效；<br>— 指定的 fileSizeUncompressed 无效；<br>— 指定的 fileSizeCompressed 无效；<br>— 指定的 filePathAndName 无效。</td><td colspan=\"1\" rowspan=\"1\">ROOR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>securityAccessDenied</b></td><td colspan=\"1\" rowspan=\"1\">SAD</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">如果收到本服务的请求时服务器处于安保锁定状态（针对支持 SecurityAccess 服务的服务器），应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">34₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>authenticationRequired</b><br>如果该 dataIdentifier 受保护，而客户端基于其认证状态的权限不足，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">AR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">70₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>uploadDownloadNotAccepted</b><br>此 NRC 表示由于某些故障条件，向服务器存储器下载的尝试无法完成。</td><td colspan=\"1\" rowspan=\"1\">UDNA</td></tr></table>"
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">NRC</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">13₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">IMLOIF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">22₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>conditionsNotCorrect</b><br>如果服务端在下载或上传数据的过程中收到本服务的请求，或不满足执行本服务的其他条件，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">CNC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">24₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestSequenceError</b><br>如果 modeOfOperation 为 06₁₆（ResumeFile），而所请求的文件已完整传输、因而不处于可恢复状态，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">RSE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">31₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestOutOfRange</b><br>出现以下情况时应返回此 NRC：<br>— 指定的 dataFormatIdentifier 无效；<br>— 指定的 modeOfOperation 无效；<br>— 指定的 fileSizeParameterLength 无效；<br>— 指定的 filePathAndNameLength 无效；<br>— 指定的 fileSizeUncompressed 无效；<br>— 指定的 fileSizeCompressed 无效；<br>— 指定的 filePathAndName 无效。</td><td colspan=\"1\" rowspan=\"1\">ROOR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>securityAccessDenied</b></td><td colspan=\"1\" rowspan=\"1\">SAD</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">如果收到本服务的请求时服务端处于安全锁定状态（针对支持 SecurityAccess 服务的服务端），应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">34₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>authenticationRequired</b><br>如果该 dataIdentifier 受保护，而客户端基于其认证状态的权限不足，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">AR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">70₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>uploadDownloadNotAccepted</b><br>此 NRC 表示由于某些故障条件，向服务端存储器下载的尝试无法完成。</td><td colspan=\"1\" rowspan=\"1\">UDNA</td></tr></table>"
           ],
           "state": "t",
           "hash": "40665615",
@@ -2445,7 +2445,7 @@
         {
           "key": "15.6.5.1#2",
           "en": "NOTE This example is limited to the description of the requestFileTransfer request and the requestFileTransfer positive response. The usage of transferData and requestTransferExit in this context is identical with the usage of these services with requestDownload or requestUpload, thus the examples describing the download/upload sequence apply as well.",
-          "zh": "注：本示例仅限于描述 requestFileTransfer 请求和 requestFileTransfer 肯定响应。在此场景下，transferData 和 requestTransferExit 的用法与这些服务配合 requestDownload 或 requestUpload 使用时相同，因此描述下载/上传序列的示例同样适用。",
+          "zh": "注：本示例仅限于描述 requestFileTransfer 请求和 requestFileTransfer 正响应。在此场景下，transferData 和 requestTransferExit 的用法与这些服务配合 requestDownload 或 requestUpload 使用时相同，因此描述下载/上传序列的示例同样适用。",
           "state": "t",
           "hash": "61219bd5",
           "file": "remaining_10.9_12.3_15_17.md"
@@ -2503,7 +2503,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-486\">Table 486 — RequestFileTransfer request message example</p>",
-            "<table><tr><td colspan=2>消息方向</td><td colspan=3>服务器 → 客户端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>响应</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>RequestFileTransfer 请求 SID</td><td>38₁₆</td><td>RFT</td></tr><tr><td>#2</td><td colspan=2>modeOfOperation</td><td>01₁₆</td><td>MOOP</td></tr><tr><td>#3<br>#4</td><td colspan=2>filePathAndNameLength [<br>byte#1 (MSB)<br>byte#2] (LSB)</td><td>00₁₆<br>1E₁₆</td><td>FPL_B1<br>FPL_B2</td></tr><tr><td>#5<br>#6<br>#7<br>#8<br>#9<br>#10<br>#11<br>#12<br>#13<br>#14<br>#15<br>#16<br>#17<br>#18<br>#19<br>#20<br>#21<br>#22<br>#23<br>#24<br>#25<br>#26<br>#27<br>#28<br>#29<br>#30<br>#31<br>#32<br>#33<br>#34</td><td colspan=2>filePathAndName = [<br>byte#1 (MSB)<br>byte#2<br>byte#3<br>byte#4<br>byte#5<br>byte#6<br>byte#7<br>byte#8<br>byte#9<br>byte#10<br>byte#11<br>byte#12<br>byte#13<br>byte#14<br>byte#15<br>byte#16<br>byte#17<br>byte#18<br>byte#19<br>byte#20<br>byte#21<br>byte#22<br>byte#23<br>byte#24<br>byte#25<br>byte#26<br>byte#27<br>byte#28<br>byte#29<br>byte#30]</td><td>44₁₆<br>3A₁₆<br>5C₁₆<br>6D₁₆<br>61₁₆<br>70₁₆<br>64₁₆<br>61₁₆<br>74₁₆<br>61₁₆<br>5C₁₆<br>65₁₆<br>75₁₆<br>72₁₆<br>6F₁₆<br>70₁₆<br>65₁₆<br>5C₁₆<br>67₁₆<br>65₁₆<br>72₁₆<br>6D₁₆<br>61₁₆<br>6E₁₆<br>79₁₆<br>31₁₆<br>2E₁₆<br>79₁₆<br>78₁₆<br>7A₁₆</td><td>FP_B1<br>FP_B2<br>FP_B3<br>FP_B4<br>FP_B5<br>FP_B6<br>FP_B7<br>FP_B8<br>FP_B9<br>FP_B10<br>FP_B11<br>FP_B12<br>FP_B13<br>FP_B14<br>FP_B15<br>FP_B16<br>FP_B17<br>FP_B18<br>FP_B19<br>FP_B20<br>FP_B21<br>FP_B22<br>FP_B23<br>FP_B24<br>FP_B25<br>FP_B26<br>FP_B27<br>FP_B28<br>FP_B29<br>FP_B30</td></tr><tr><td>#35</td><td colspan=2>dataFormatIdentifier</td><td>11₁₆</td><td>DFI_</td></tr><tr><td>#36</td><td colspan=2>fileSizeParameterLength</td><td>02₁₆</td><td>FSL</td></tr><tr><td>#37<br>#38</td><td colspan=2>fileSizeUnCompressed= [<br>byte#1 (MSB)<br>byte#2 ]</td><td>C3₁₆<br>50₁₆</td><td>FSUC_B1<br>FSUC_Bk</td></tr><tr><td>#39<br>#40</td><td colspan=2>fileSizeCompressed= [<br>byte#1 (MSB)<br>byte#2 ]</td><td>75₁₆<br>30₁₆</td><td>FSC_B1<br>FSC_Bk</td></tr></table>"
+            "<table><tr><td colspan=2>消息方向</td><td colspan=3>服务端 → 客户端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>响应</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>RequestFileTransfer 请求 SID</td><td>38₁₆</td><td>RFT</td></tr><tr><td>#2</td><td colspan=2>modeOfOperation</td><td>01₁₆</td><td>MOOP</td></tr><tr><td>#3<br>#4</td><td colspan=2>filePathAndNameLength [<br>byte#1 (MSB)<br>byte#2] (LSB)</td><td>00₁₆<br>1E₁₆</td><td>FPL_B1<br>FPL_B2</td></tr><tr><td>#5<br>#6<br>#7<br>#8<br>#9<br>#10<br>#11<br>#12<br>#13<br>#14<br>#15<br>#16<br>#17<br>#18<br>#19<br>#20<br>#21<br>#22<br>#23<br>#24<br>#25<br>#26<br>#27<br>#28<br>#29<br>#30<br>#31<br>#32<br>#33<br>#34</td><td colspan=2>filePathAndName = [<br>byte#1 (MSB)<br>byte#2<br>byte#3<br>byte#4<br>byte#5<br>byte#6<br>byte#7<br>byte#8<br>byte#9<br>byte#10<br>byte#11<br>byte#12<br>byte#13<br>byte#14<br>byte#15<br>byte#16<br>byte#17<br>byte#18<br>byte#19<br>byte#20<br>byte#21<br>byte#22<br>byte#23<br>byte#24<br>byte#25<br>byte#26<br>byte#27<br>byte#28<br>byte#29<br>byte#30]</td><td>44₁₆<br>3A₁₆<br>5C₁₆<br>6D₁₆<br>61₁₆<br>70₁₆<br>64₁₆<br>61₁₆<br>74₁₆<br>61₁₆<br>5C₁₆<br>65₁₆<br>75₁₆<br>72₁₆<br>6F₁₆<br>70₁₆<br>65₁₆<br>5C₁₆<br>67₁₆<br>65₁₆<br>72₁₆<br>6D₁₆<br>61₁₆<br>6E₁₆<br>79₁₆<br>31₁₆<br>2E₁₆<br>79₁₆<br>78₁₆<br>7A₁₆</td><td>FP_B1<br>FP_B2<br>FP_B3<br>FP_B4<br>FP_B5<br>FP_B6<br>FP_B7<br>FP_B8<br>FP_B9<br>FP_B10<br>FP_B11<br>FP_B12<br>FP_B13<br>FP_B14<br>FP_B15<br>FP_B16<br>FP_B17<br>FP_B18<br>FP_B19<br>FP_B20<br>FP_B21<br>FP_B22<br>FP_B23<br>FP_B24<br>FP_B25<br>FP_B26<br>FP_B27<br>FP_B28<br>FP_B29<br>FP_B30</td></tr><tr><td>#35</td><td colspan=2>dataFormatIdentifier</td><td>11₁₆</td><td>DFI_</td></tr><tr><td>#36</td><td colspan=2>fileSizeParameterLength</td><td>02₁₆</td><td>FSL</td></tr><tr><td>#37<br>#38</td><td colspan=2>fileSizeUnCompressed= [<br>byte#1 (MSB)<br>byte#2 ]</td><td>C3₁₆<br>50₁₆</td><td>FSUC_B1<br>FSUC_Bk</td></tr><tr><td>#39<br>#40</td><td colspan=2>fileSizeCompressed= [<br>byte#1 (MSB)<br>byte#2 ]</td><td>75₁₆<br>30₁₆</td><td>FSC_B1<br>FSC_Bk</td></tr></table>"
           ],
           "state": "t",
           "hash": "2c3bb417",
@@ -2518,7 +2518,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-487\">Table 487 — RequestFileTransfer positive response request message example</p>",
-            "<table><tr><td colspan=2>消息方向</td><td colspan=3>服务器 → 客户端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>响应</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>RequestFileTransfer 响应 SID</td><td>78₁₆</td><td>RRFT</td></tr><tr><td>#2</td><td colspan=2>modeOfOperation</td><td>01₁₆</td><td>MOOP</td></tr><tr><td>#3</td><td colspan=2>lengthFormatIdentifier</td><td>02₁₆</td><td>LFID</td></tr><tr><td>#4<br>#5</td><td colspan=2>maxNumberOfBlockLength = [<br>byte#1 (MSB)<br>byte#m ]</td><td>C3₁₆<br>50₁₆</td><td>MNROB_<br>B1<br>B2</td></tr><tr><td>#6</td><td colspan=2>dataFormatIdentifier</td><td>11₁₆</td><td>DFI_</td></tr></table>"
+            "<table><tr><td colspan=2>消息方向</td><td colspan=3>服务端 → 客户端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>响应</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>RequestFileTransfer 响应 SID</td><td>78₁₆</td><td>RRFT</td></tr><tr><td>#2</td><td colspan=2>modeOfOperation</td><td>01₁₆</td><td>MOOP</td></tr><tr><td>#3</td><td colspan=2>lengthFormatIdentifier</td><td>02₁₆</td><td>LFID</td></tr><tr><td>#4<br>#5</td><td colspan=2>maxNumberOfBlockLength = [<br>byte#1 (MSB)<br>byte#m ]</td><td>C3₁₆<br>50₁₆</td><td>MNROB_<br>B1<br>B2</td></tr><tr><td>#6</td><td colspan=2>dataFormatIdentifier</td><td>11₁₆</td><td>DFI_</td></tr></table>"
           ],
           "state": "t",
           "hash": "a136d7b3",

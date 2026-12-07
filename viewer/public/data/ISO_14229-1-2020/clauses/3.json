@@ -57,7 +57,7 @@
         {
           "key": "3#7",
           "en": "area of the server (3.18) memory in which the boot software (3.2) is located",
-          "zh": "服务器（3.18）存储器中存放引导软件（3.2）的区域",
+          "zh": "服务端（3.18）存储器中存放引导软件（3.2）的区域",
           "state": "t",
           "hash": "4966ee79",
           "file": "00-front-1-6.md"
@@ -74,7 +74,7 @@
         {
           "key": "3#10",
           "en": "software which is executed in a special part of server (3.18) memory which is used primarily to boot the ECU (3.9) and perform server programming",
-          "zh": "在服务器（3.18）存储器的特殊区域中执行的软件，主要用于引导 ECU（3.9）并执行服务器编程",
+          "zh": "在服务端（3.18）存储器的特殊区域中执行的软件，主要用于引导 ECU（3.9）并执行服务端编程",
           "state": "t",
           "hash": "b49275f1",
           "file": "00-front-1-6.md"
@@ -82,7 +82,7 @@
         {
           "key": "3#11",
           "en": "Note 1 to entry: This area of memory is not erased during a normal programming sequence and executes when the server application is missing or otherwise deemed invalid to always ensure the capability to reprogram the server.",
-          "zh": "注 1：该存储区在正常编程过程中不被擦除；当服务器应用程序缺失或被判定无效时执行，以始终保证对服务器重新编程的能力。",
+          "zh": "注 1：该存储区在正常编程过程中不被擦除；当服务端应用程序缺失或被判定无效时执行，以始终保证对服务端重新编程的能力。",
           "state": "t",
           "hash": "0286b0dc",
           "file": "00-front-1-6.md"
@@ -107,7 +107,7 @@
         {
           "key": "3#15",
           "en": "function that is part of the tester (3.20) and that makes use of the diagnostic services (3.6)",
-          "zh": "作为测试设备（3.20）的一部分、使用诊断服务（3.6）的功能",
+          "zh": "作为诊断仪（3.20）的一部分、使用诊断服务（3.6）的功能",
           "state": "t",
           "hash": "04cb768a",
           "file": "00-front-1-6.md"
@@ -115,7 +115,7 @@
         {
           "key": "3#16",
           "en": "Note 1 to entry: A tester normally makes use of other functions such as data base management, specific interpretation, human-machine interface.",
-          "zh": "注 1：测试设备通常还会使用数据库管理、特定解析、人机界面等其他功能。",
+          "zh": "注 1：诊断仪通常还会使用数据库管理、特定解析、人机界面等其他功能。",
           "state": "t",
           "hash": "f4885621",
           "file": "00-front-1-6.md"
@@ -132,7 +132,7 @@
         {
           "key": "3#19",
           "en": "dedicated transmission path from client (3.3) to server (3.18) for diagnostic communication",
-          "zh": "从客户端（3.3）到服务器（3.18）、用于诊断通信的专用传输路径",
+          "zh": "从客户端（3.3）到服务端（3.18）、用于诊断通信的专用传输路径",
           "state": "t",
           "hash": "ae7c6d1b",
           "file": "00-front-1-6.md"
@@ -140,7 +140,7 @@
         {
           "key": "3#20",
           "en": "Note 1 to entry: Several simultaneously connected clients to one server can be differentiated by an individua tester (3.20) source address.",
-          "zh": "注 1：同时连接到同一服务器的多个客户端，可以通过各自的测试设备（3.20）源地址加以区分。",
+          "zh": "注 1：同时连接到同一服务端的多个客户端，可以通过各自的诊断仪（3.20）源地址加以区分。",
           "state": "t",
           "hash": "768f5acd",
           "file": "00-front-1-6.md"
@@ -157,7 +157,7 @@
         {
           "key": "3#23",
           "en": "data that is located in the memory of an electronic control unit (3.9) which may be inspected and/or possibly modified by the tester (3.20)",
-          "zh": "位于电子控制单元（3.9）存储器中、可由测试设备（3.20）查看和/或修改的数据",
+          "zh": "位于电子控制单元（3.9）存储器中、可由诊断仪（3.20）查看和/或修改的数据",
           "state": "t",
           "hash": "c144ed8a",
           "file": "00-front-1-6.md"
@@ -206,7 +206,7 @@
         {
           "key": "3#30",
           "en": "The server (3.18) is not obliged to keep internal copies of its data for diagnostic purposes, in which case the tester may only request the current value.",
-          "zh": "服务器（3.18）没有义务为诊断目的保存其数据的内部副本，此时测试设备只能请求当前值。",
+          "zh": "服务端（3.18）没有义务为诊断目的保存其数据的内部副本，此时诊断仪只能请求当前值。",
           "state": "t",
           "hash": "58e43a5d",
           "file": "00-front-1-6.md"
@@ -217,7 +217,7 @@
             "Note 3 to entry: Defining a repair shop or development testing session selects different server functionality (e.g.   ",
             "access to all memory locations may only be allowed in the development testing session)."
           ],
-          "zh": "注 3：定义维修站会话或开发测试会话，会选择不同的服务器功能（例如，可能只有在开发测试会话中才允许访问全部存储位置）。",
+          "zh": "注 3：定义维修站会话或开发测试会话，会选择不同的服务端功能（例如，可能只有在开发测试会话中才允许访问全部存储位置）。",
           "state": "t",
           "hash": "c39b43bf",
           "file": "00-front-1-6.md"
@@ -234,7 +234,7 @@
         {
           "key": "3#34",
           "en": "information exchange initiated by a client (3.3) in order to require diagnostic information from a server (3.18) or/and to modify its behaviour for diagnostic purpose",
-          "zh": "由客户端（3.3）发起的信息交换，用于向服务器（3.18）请求诊断信息和/或出于诊断目的修改其行为",
+          "zh": "由客户端（3.3）发起的信息交换，用于向服务端（3.18）请求诊断信息和/或出于诊断目的修改其行为",
           "state": "t",
           "hash": "ac7d7ef4",
           "file": "00-front-1-6.md"
@@ -251,7 +251,7 @@
         {
           "key": "3#37",
           "en": "state within the server (3.18) in which a specific set of diagnostic services (3.6) and functionality is enabled",
-          "zh": "服务器（3.18）内的一种状态，在该状态下启用一组特定的诊断服务（3.6）和功能",
+          "zh": "服务端（3.18）内的一种状态，在该状态下启用一组特定的诊断服务（3.6）和功能",
           "state": "t",
           "hash": "527f5c6c",
           "file": "00-front-1-6.md"
@@ -313,7 +313,7 @@
         {
           "key": "3#50",
           "en": "**local server**",
-          "zh": "**本地服务器**（local server）",
+          "zh": "**本地服务端**（local server）",
           "state": "t",
           "hash": "7996ec82",
           "file": "00-front-1-6.md"
@@ -321,7 +321,7 @@
         {
           "key": "3#51",
           "en": "server (3.18) that is connected to the same local network as the client (3.3) and is part of the same address space as the client",
-          "zh": "与客户端（3.3）连接在同一本地网络上、并与客户端处于同一地址空间的服务器（3.18）",
+          "zh": "与客户端（3.3）连接在同一本地网络上、并与客户端处于同一地址空间的服务端（3.18）",
           "state": "t",
           "hash": "ad4e0ac8",
           "file": "00-front-1-6.md"
@@ -380,7 +380,7 @@
         {
           "key": "3#61",
           "en": "remote server",
-          "zh": "**远程服务器**（remote server）",
+          "zh": "**远程服务端**（remote server）",
           "state": "t",
           "hash": "58712df3",
           "file": "00-front-1-6.md"
@@ -389,7 +389,7 @@
         {
           "key": "3#63",
           "en": "server (3.18) that is not directly connected to the main diagnostic network",
-          "zh": "不直接连接到主诊断网络的服务器（3.18）",
+          "zh": "不直接连接到主诊断网络的服务端（3.18）",
           "state": "t",
           "hash": "d62f70b0",
           "file": "00-front-1-6.md"
@@ -397,7 +397,7 @@
         {
           "key": "3#64",
           "en": "Note 1 to entry: A remote server is identified by means of a remote address. Remote addresses represent an own address space that is independent from the addresses on the main network.",
-          "zh": "注 1：远程服务器通过远程地址标识。远程地址构成独立于主网络地址的自有地址空间。",
+          "zh": "注 1：远程服务端通过远程地址标识。远程地址构成独立于主网络地址的自有地址空间。",
           "state": "t",
           "hash": "1e373a76",
           "file": "00-front-1-6.md"
@@ -405,7 +405,7 @@
         {
           "key": "3#65",
           "en": "Note 2 to entry: A remote server is reached via a local server (3.11) on the main network. Each local server on the main network can act as a gate to one independent set of remote servers. A pair of addresses therefore always identifies a remote server: one local address that identifies the gate to the remote network and one remote address identifying the remote server itself.",
-          "zh": "注 2：远程服务器经由主网络上的本地服务器（3.11）访问。主网络上的每个本地服务器都可作为通往一组独立远程服务器的网关。因此，一个远程服务器始终由一对地址标识：一个本地地址，标识通往远程网络的网关；一个远程地址，标识远程服务器本身。",
+          "zh": "注 2：远程服务端经由主网络上的本地服务端（3.11）访问。主网络上的每个本地服务端都可作为通往一组独立远程服务端的网关。因此，一个远程服务端始终由一对地址标识：一个本地地址，标识通往远程网络的网关；一个远程地址，标识远程服务端本身。",
           "state": "t",
           "hash": "9a049bd4",
           "file": "00-front-1-6.md"
@@ -464,7 +464,7 @@
         {
           "key": "3#75",
           "en": "**security**",
-          "zh": "**安保**（security）",
+          "zh": "**安全**（security）",
           "state": "t",
           "hash": "eea4ea0b",
           "file": "00-front-1-6.md"
@@ -481,7 +481,7 @@
         {
           "key": "3#78",
           "en": "**server**",
-          "zh": "**服务器**（server）",
+          "zh": "**服务端**（server）",
           "state": "t",
           "hash": "d3c7a723",
           "file": "00-front-1-6.md"
@@ -497,7 +497,7 @@
         {
           "key": "3#80",
           "en": "Note 1 to entry: This document differentiates between the server (i.e. the function) and the electronic control unit to ensure independence from implementation.",
-          "zh": "注 1：本文件区分服务器（即功能）与电子控制单元，以保证与具体实现无关。",
+          "zh": "注 1：本文件区分服务端（即功能）与电子控制单元，以保证与具体实现无关。",
           "state": "t",
           "hash": "6b238f89",
           "file": "00-front-1-6.md"
@@ -523,7 +523,7 @@
         {
           "key": "3#85",
           "en": "**tester**",
-          "zh": "**测试设备**（tester）",
+          "zh": "**诊断仪**（tester）",
           "state": "t",
           "hash": "74b2b329",
           "file": "00-front-1-6.md"
@@ -531,7 +531,7 @@
         {
           "key": "3#86",
           "en": "system that controls functions such as test, inspection, monitoring, or diagnosis of an on-vehicle electronic control unit (3.9) and can be dedicated to a specific type of operator (e.g. an off-board scan tool dedicated to garage mechanics, an off-board test tool dedicated to assembly plants, or an on-board tester)",
-          "zh": "控制车上电子控制单元（3.9）的测试、检查、监测或诊断等功能的系统，可专供某类操作人员使用（例如供修理厂技师使用的非车载诊断仪、供装配厂使用的非车载测试工具，或车载测试设备）",
+          "zh": "控制车上电子控制单元（3.9）的测试、检查、监测或诊断等功能的系统，可专供某类操作人员使用（例如供修理厂技师使用的非车载诊断仪、供装配厂使用的非车载测试工具，或车载诊断仪）",
           "state": "t",
           "hash": "ccc269e6",
           "file": "00-front-1-6.md"
@@ -539,7 +539,7 @@
         {
           "key": "3#87",
           "en": "Note 1 to entry: The tester is also referenced as the client (3.3).",
-          "zh": "注 1：测试设备也称为客户端（3.3）。",
+          "zh": "注 1：诊断仪也称为客户端（3.3）。",
           "state": "t",
           "hash": "d53119b5",
           "file": "00-front-1-6.md"

@@ -26,7 +26,7 @@ ISO（国际标准化组织）是由各国家标准机构（ISO 成员机构）�
 — 新增条款“安全子层定义”；
 
 @@ front:foreword#10 18dd249b
-— 删除了 ReadDTCInformation 服务中一些未使用的 SubFunction，例如 Mirror Memory；
+— 删除了 ReadDTCInformation 服务中一些未使用的子服务，例如 Mirror Memory；
 
 @@ front:foreword#11 9dcbe02e
 — 更新了 ReadDataByPeriodicIdentifier；以及

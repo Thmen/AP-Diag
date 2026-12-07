@@ -58,7 +58,7 @@
         {
           "key": "3#8",
           "en": "abstract vehicle internal power supply state, which affects the diagnostic capabilities of all servers on the in-vehicle networks and which identifies the state of all servers of all gateway sub-networks that allow diagnostic communication",
-          "zh": "车辆内部的抽象供电状态，它影响车内网络上所有服务器的诊断能力，并标识允许诊断通信的所有网关子网中所有服务器的状态",
+          "zh": "车辆内部的抽象供电状态，它影响车内网络上所有服务端的诊断能力，并标识允许诊断通信的所有网关子网中所有服务端的状态",
           "state": "t",
           "hash": "402296c4",
           "file": "03.md"
@@ -66,7 +66,7 @@
         {
           "key": "3#9",
           "en": "Note 1 to entry: The intent is to provide information to the client DoIP entity about whether diagnostics can be performed on the connected vehicle or whether the vehicle needs to be put into a different diagnostic power mode (i.e. technician interaction required). In this document, the following states are relevant: Not Ready (not all servers accessible via DoIP can communicate), Ready (all servers accessible via DoIP can communicate) and Not Supported (the Diagnostic Information Power Mode Information Request message is not supported).",
-          "zh": "条目注 1：其目的是向客户端 DoIP 实体提供信息，说明能否在已连接的车辆上执行诊断，或者车辆是否需要进入另一种诊断电源模式（即需要技术人员介入）。本文件涉及以下状态：未就绪（并非所有可通过 DoIP 访问的服务器都能通信）、就绪（所有可通过 DoIP 访问的服务器都能通信）和不支持（不支持诊断信息电源模式信息请求消息）。",
+          "zh": "条目注 1：其目的是向客户端 DoIP 实体提供信息，说明能否在已连接的车辆上执行诊断，或者车辆是否需要进入另一种诊断电源模式（即需要技术人员介入）。本文件涉及以下状态：未就绪（并非所有可通过 DoIP 访问的服务端都能通信）、就绪（所有可通过 DoIP 访问的服务端都能通信）和不支持（不支持诊断信息电源模式信息请求消息）。",
           "state": "t",
           "hash": "1f4cfe93",
           "file": "03.md"

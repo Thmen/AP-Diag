@@ -30,7 +30,7 @@
         {
           "key": "4.1#1",
           "en": "<d> payload length, given in bytes",
-          "zh": "<d> 载荷长度，以字节给出",
+          "zh": "<d> 负载长度，以字节给出",
           "state": "t",
           "hash": "06e7eeab",
           "file": "04.md"
@@ -54,7 +54,7 @@
         {
           "key": "4.1#4",
           "en": "<u>, <v> number of individual servers in a vehicle sub-network",
-          "zh": "<u>、<v> 车辆子网中各个服务器的数量",
+          "zh": "<u>、<v> 车辆子网中各个服务端的数量",
           "state": "t",
           "hash": "0a5e6f1c",
           "file": "04.md"

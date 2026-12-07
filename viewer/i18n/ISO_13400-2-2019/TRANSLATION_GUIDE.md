@@ -25,7 +25,8 @@ uv run --project scripts scripts/build_iso_viewer_i18n.py --spec ISO_13400-2-201
 | DoIP edge node | DoIP 边缘节点 | |
 | DoIP gateway / DoIP node | DoIP 网关 / DoIP 节点 | 节点类型（NT）取值里的 node 用“节点” |
 | client DoIP entity / server DoIP entity | 客户端 DoIP 实体 / 服务器 DoIP 实体 | 保留“实体” |
-| vehicle announcement | 车辆公告 | 不译“通告” |
+| vehicle announcement | 车辆声明 | 不用“公告”“通告”。例外：IETF RFC 3927 AutoIP 的 announce（9.1.2 表 15 的 `ANNOUNCE_WAIT` / `ANNOUNCE_NUM` / `ANNOUNCE_INTERVAL`）指本机 IP 地址公告，仍译“公告” |
+| announce their presence（动词） | 宣告自身存在 | 动词形式不用“声明”，避免与名词“车辆声明”混读 |
 | vehicle identification request / response | 车辆识别请求 / 车辆识别响应 | |
 | vehicle discovery | 车辆发现 | |
 | routing activation | 路由激活 | |
@@ -34,12 +35,12 @@ uv run --project scripts scripts/build_iso_viewer_i18n.py --spec ISO_13400-2-201
 | socket / socket handler | 套接字 / 套接字处理器 | |
 | connection table | 连接表 | |
 | initialize / registered / routing active / finalize | 初始化 / 已注册 / 路由激活 / 终结 | 连接状态用引号括起原文时保留方括号，如“已注册 [路由激活]” |
-| initial inactivity timer / general inactivity timer | 初始不活动定时器 / 通用不活动定时器 | |
+| initial inactivity timer / general inactivity timer | 初始不活跃定时器 / 通用不活跃定时器 | 与 `inactivity` 条一致 |
 | physical addressing / functional addressing | 物理寻址 / 功能寻址 | |
 | unicast / multicast / broadcast | 单播 / 组播 / 广播 | |
-| payload type / payload length | 载荷类型 / 载荷长度 | 不译“有效载荷” |
-| generic DoIP header | 通用 DoIP 头部 | |
-| NACK / ACK code | NACK / ACK 代码 | 代码名称保留英文缩写 |
+| payload type / payload length | 负载类型 / 负载长度 | 统一用“负载”，不译“载荷”“有效载荷” |
+| generic DoIP header | 通用 DoIP 报文头 | 也可简称“通用报文头”；不译“通用 DoIP 头部” |
+| NACK / ACK code | NACK / ACK 代码 | 代码名保留英文缩写，不译“负响应码/正响应码”；消息名仍作“否定确认 / 肯定确认”，避免与 UDS 的 NRC / 肯定响应混淆 |
 | diagnostic power mode | 诊断电源模式 | |
 | VIN/GID synchronization | VIN/GID 同步 | |
 | chain of trust / trust anchor | 信任链 / 信任锚 | |
@@ -49,7 +50,7 @@ uv run --project scripts scripts/build_iso_viewer_i18n.py --spec ISO_13400-2-201
 | wireline network | 有线网络 | |
 | link-local address | 链路本地地址 | |
 | prefix length / subnet mask | 前缀长度 / 子网掩码 | |
-| inactivity | 不活动 | |
+| inactivity | 不活跃 | 定时器同理：初始不活跃定时器 / 通用不活跃定时器 |
 | further action required | 进一步动作 | 表 6 列名与取值描述统一用此写法 |
 | support / mandatory / optional | 支持 / 强制 / 可选 | 表格“支持”列 |
 

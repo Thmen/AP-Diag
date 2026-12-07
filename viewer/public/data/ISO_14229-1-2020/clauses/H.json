@@ -32,7 +32,7 @@
         {
           "key": "H#3",
           "en": "Values, which are either marked as \"not applicable\" for the \"manageable memorySize\" or the \"memoryAddress range\", are not allowed to be used and should be rejected by the server via a negative response message.",
-          "zh": "对于“可管理的 memorySize”或“memoryAddress 范围”被标为“不适用”的取值，不允许使用，服务器宜通过否定响应消息予以拒绝。",
+          "zh": "对于“可管理的 memorySize”或“memoryAddress 范围”被标为“不适用”的取值，不允许使用，服务端宜通过负响应消息予以拒绝。",
           "state": "t",
           "hash": "d62dc37f",
           "file": "H.md"

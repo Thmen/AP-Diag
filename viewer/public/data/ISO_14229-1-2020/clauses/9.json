@@ -38,7 +38,7 @@
         {
           "key": "9.1#2",
           "en": "This subclause gives a brief outline of the functionality of the service. Each diagnostic service specification starts with a description of the actions performed by the client and the server(s), which are specific to each service. The description of each service includes a table, which lists the parameters of its primitives: request/indication, response/confirmation for positive or negative result. All have the same structure:",
-          "zh": "本条简要概述服务的功能。每项诊断服务的规范都以客户端和服务器所执行动作的描述开头，这些动作特定于各项服务。每项服务的描述包含一张表，列出其原语的参数：请求/指示、肯定或否定结果的响应/确认。这些表都具有相同的结构：",
+          "zh": "本条简要概述服务的功能。每项诊断服务的规范都以客户端和服务端所执行动作的描述开头，这些动作特定于各项服务。每项服务的描述包含一张表，列出其原语的参数：请求/指示、正或负结果的响应/确认。这些表都具有相同的结构：",
           "state": "t",
           "hash": "8b89192a",
           "file": "09.md"
@@ -68,7 +68,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-8\">Table 8 — A_PDU parameter conventions</p>",
-            "<table><tr><td rowspan=1 colspan=1>类型</td><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>Mandatory（必选）</td><td rowspan=1 colspan=1>该参数应出现在 A_PDU 中。</td></tr><tr><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>Conditional（条件）</td><td rowspan=1 colspan=1>该参数能否出现在 A_PDU 中，取决于特定判据（例如 A_PDU 中的 SubFunction/参数）。</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>Selection（选择）</td><td rowspan=1 colspan=1>表示该参数为必选（除非另有规定），且是从参数列表中选取的。</td></tr><tr><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>User option（用户可选）</td><td rowspan=1 colspan=1>该参数可以出现也可以不出现，取决于用户的动态使用。</td></tr><tr><td rowspan=1 colspan=3>标为“M”（必选）的“&lt;Service Name&gt; 请求 SID”并不意味着服务器应支持该服务。“M”仅表示在服务器支持该服务的情况下，该参数必须出现在请求 A_PDU 中。</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>类型</td><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>Mandatory（必选）</td><td rowspan=1 colspan=1>该参数应出现在 A_PDU 中。</td></tr><tr><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>Conditional（条件）</td><td rowspan=1 colspan=1>该参数能否出现在 A_PDU 中，取决于特定判据（例如 A_PDU 中的子服务/参数）。</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>Selection（选择）</td><td rowspan=1 colspan=1>表示该参数为必选（除非另有规定），且是从参数列表中选取的。</td></tr><tr><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>User option（用户可选）</td><td rowspan=1 colspan=1>该参数可以出现也可以不出现，取决于用户的动态使用。</td></tr><tr><td rowspan=1 colspan=3>标为“M”（必选）的“&lt;Service Name&gt; 请求 SID”并不意味着服务端应支持该服务。“M”仅表示在服务端支持该服务的情况下，该参数必须出现在请求 A_PDU 中。</td></tr></table>"
           ],
           "state": "t",
           "hash": "d25fb9f6",
@@ -105,7 +105,7 @@
         {
           "key": "9.2.1#1",
           "en": "This subclause includes one or multiple tables, which define the A\\_PDU (Application layer protocol data unit, see Clause 8) parameters for the service request/indication. There might be a separate table for each SubFunction parameter (Level)incasetherequestmessagesofthedifferentSubFunctionparameters(Level) differ in the structure of the A\\_Data parameters and cannot be specified clearly in single table.",
-          "zh": "本条包含一张或多张表，定义服务请求/指示的 A\\_PDU（应用层协议数据单元，见第 8 章）参数。如果不同 SubFunction 参数（\\$Level）的请求消息在 A\\_Data 参数结构上有所不同、无法在单张表中清楚规定，则每个 SubFunction 参数（\\$Level）可以有单独的表。",
+          "zh": "本条包含一张或多张表，定义服务请求/指示的 A\\_PDU（应用层协议数据单元，见第 8 章）参数。如果不同子服务参数（\\$Level）的请求消息在 A\\_Data 参数结构上有所不同、无法在单张表中清楚规定，则每个子服务参数（\\$Level）可以有单独的表。",
           "state": "t",
           "hash": "fa1b0845",
           "file": "09.md"
@@ -113,7 +113,7 @@
         {
           "key": "9.2.1#2",
           "en": "Table 9 specifies the request A\\_PDU definition with SubFunction",
-          "zh": "<a class=\"xref\" data-ref=\"table:9\">表 9</a> 规定了带 SubFunction 的请求 A\\_PDU 定义。",
+          "zh": "<a class=\"xref\" data-ref=\"table:9\">表 9</a> 规定了带子服务的请求 A\\_PDU 定义。",
           "state": "t",
           "hash": "1ed8f726",
           "file": "09.md"
@@ -135,7 +135,7 @@
         {
           "key": "9.2.1#4",
           "en": "<a class=\"xref\" data-ref=\"table:10\">Table 10</a> specifies the request A\\_PDU definition without SubFunction.",
-          "zh": "<a class=\"xref\" data-ref=\"table:10\">表 10</a> 规定了不带 SubFunction 的请求 A\\_PDU 定义。",
+          "zh": "<a class=\"xref\" data-ref=\"table:10\">表 10</a> 规定了不带子服务的请求 A\\_PDU 定义。",
           "state": "t",
           "hash": "2824149c",
           "file": "09.md"
@@ -175,7 +175,7 @@
       "id": "9.2.2",
       "num": "9.2.2",
       "title": "Request message SubFunction parameter $Level (LEV_) definition",
-      "titleZh": "请求消息 SubFunction 参数 $Level（LEV_）定义",
+      "titleZh": "请求消息子服务参数 $Level（LEV_）定义",
       "page": 43,
       "kind": "clause",
       "parent": "9.2",
@@ -186,7 +186,7 @@
         {
           "key": "9.2.2#1",
           "en": "This subclause specifies the SubFunction $Levels (LEV\\_) parameter(s) defined for the request/indication of the service <Service Name>.",
-          "zh": "本条规定为服务 <Service Name> 的请求/指示所定义的 SubFunction \\$Level（LEV\\_）参数。",
+          "zh": "本条规定为服务 <Service Name> 的请求/指示所定义的子服务 \\$Level（LEV\\_）参数。",
           "state": "t",
           "hash": "d74e3294",
           "file": "09.md"
@@ -194,7 +194,7 @@
         {
           "key": "9.2.2#2",
           "en": "This subclause does not contain any definition in case the described service does not use a SubFunction parameter value and does not utilize the suppressPosRspMsgIndicationBit (this implicitly indicates that a response is required).",
-          "zh": "如果所描述的服务既不使用 SubFunction 参数值，也不使用 suppressPosRspMsgIndicationBit（这隐含表示需要响应），则本条不包含任何定义。",
+          "zh": "如果所描述的服务既不使用子服务参数值，也不使用 suppressPosRspMsgIndicationBit（这隐含表示需要响应），则本条不包含任何定义。",
           "state": "t",
           "hash": "d4b9579f",
           "file": "09.md"
@@ -202,7 +202,7 @@
         {
           "key": "9.2.2#3",
           "en": "The SubFunction parameter byte is divided into two parts (on bit-level) as defined in <a class=\"xref\" data-ref=\"table:11\">Table 11</a>.",
-          "zh": "SubFunction 参数字节（按位）分为两部分，如<a class=\"xref\" data-ref=\"table:11\">表 11</a> 所定义。",
+          "zh": "子服务参数字节（按位）分为两部分，如<a class=\"xref\" data-ref=\"table:11\">表 11</a> 所定义。",
           "state": "t",
           "hash": "ca8ca10e",
           "file": "09.md"
@@ -215,7 +215,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-11\">Table 11 — SubFunction parameter structure</p>",
-            "<table><tr><td>位</td><td>描述</td></tr><tr><td>7</td><td>suppressPosRspMsgIndicationBit<br>该位指示服务器是否应抑制肯定响应消息。<br>'0' = FALSE，不抑制肯定响应消息（需要肯定响应消息）。<br>'1' = TRUE，抑制响应消息（不应发送肯定响应消息；被寻址的服务器不应发送肯定响应消息）。<br>无论 suppressPosRspMsgIndicationBit 取何值，服务器都按照<a class=\"xref\" data-ref=\"node:8.7\">8.7</a> 中规定的限制发送否定响应消息。<br>即使不需要肯定响应（即 SPRMIB = true），服务也应完整执行，以确保无论 SPRMIB 取何值，实现都保持一致。<br>对于服务器针对任一给定服务所支持的全部 SubFunction 参数值（即 SubFunction 结构的位 6–0），suppressPosRspMsgIndicationBit 的取值 '0' 和 '1' 均应得到支持。</td></tr><tr><td>6-0</td><td>SubFunction 参数值<br>SubFunction 参数的位 0–6 包含该服务的 SubFunction 参数值（00₁₆ 至 7F₁₆）。</td></tr></table>"
+            "<table><tr><td>位</td><td>描述</td></tr><tr><td>7</td><td>suppressPosRspMsgIndicationBit<br>该位指示服务端是否应抑制正响应消息。<br>'0' = FALSE，不抑制正响应消息（需要正响应消息）。<br>'1' = TRUE，抑制响应消息（不应发送正响应消息；被寻址的服务端不应发送正响应消息）。<br>无论 suppressPosRspMsgIndicationBit 取何值，服务端都按照<a class=\"xref\" data-ref=\"node:8.7\">8.7</a> 中规定的限制发送负响应消息。<br>即使不需要正响应（即 SPRMIB = true），服务也应完整执行，以确保无论 SPRMIB 取何值，实现都保持一致。<br>对于服务端针对任一给定服务所支持的全部子服务参数值（即子服务结构的位 6–0），suppressPosRspMsgIndicationBit 的取值 '0' 和 '1' 均应得到支持。</td></tr><tr><td>6-0</td><td>子服务参数值<br>子服务参数的位 0–6 包含该服务的子服务参数值（00₁₆ 至 7F₁₆）。</td></tr></table>"
           ],
           "state": "t",
           "hash": "d6e2e3e9",
@@ -225,7 +225,7 @@
         {
           "key": "9.2.2#6",
           "en": "The SubFunction parameter value is a 7 bit value (bits 6-0 of the SubFunction parameter byte) that can have multiple values to further specify the service behaviour.",
-          "zh": "SubFunction 参数值是一个 7 位值（SubFunction 参数字节的位 6–0），可以取多个值，以进一步规定服务行为。",
+          "zh": "子服务参数值是一个 7 位值（子服务参数字节的位 6–0），可以取多个值，以进一步规定服务行为。",
           "state": "t",
           "hash": "43fb0ed4",
           "file": "09.md"
@@ -233,7 +233,7 @@
         {
           "key": "9.2.2#7",
           "en": "Services supporting SubFunction parameter values in addition to the suppressPosRspMsgIndicationBit shall support the SubFunction parameter values as defined in the SubFunction parameter value table.",
-          "zh": "除 suppressPosRspMsgIndicationBit 之外还支持 SubFunction 参数值的服务，应支持 SubFunction 参数值表中所定义的 SubFunction 参数值。",
+          "zh": "除 suppressPosRspMsgIndicationBit 之外还支持子服务参数值的服务，应支持子服务参数值表中所定义的子服务参数值。",
           "state": "t",
           "hash": "7656df8a",
           "file": "09.md"
@@ -241,7 +241,7 @@
         {
           "key": "9.2.2#8",
           "en": "Each service contains a table that defines values for the SubFunction parameter values, taking only into account the bits 0-6.",
-          "zh": "每项服务都包含一张表，定义 SubFunction 参数的取值，只考虑位 0–6。",
+          "zh": "每项服务都包含一张表，定义子服务参数的取值，只考虑位 0–6。",
           "state": "t",
           "hash": "7da28a04",
           "file": "09.md"
@@ -249,7 +249,7 @@
         {
           "key": "9.2.2#9",
           "en": "NOTE If SPRMIB is TRUE for responses with a big amount of data, where paged-buffer-handling needs to be used, this can result in a situation where the transmission of the first batch of data could be started still within the response timing window, but the termination of the service execution is beyond the limits of the response timing window. If the response is suppressed in this case, there is no way to inform the client about the delay, but the server is still busy and not yet ready to receive another request.",
-          "zh": "注：对于数据量大、需要使用分页缓冲处理的响应，如果 SPRMIB 为 TRUE，则可能出现这样的情况：第一批数据的发送仍能在响应定时窗口内开始，但服务执行的结束超出了响应定时窗口的限制。此时如果抑制了响应，就无法将延迟告知客户端，而服务器仍处于忙碌状态，尚未准备好接收下一个请求。",
+          "zh": "注：对于数据量大、需要使用分页缓冲处理的响应，如果 SPRMIB 为 TRUE，则可能出现这样的情况：第一批数据的发送仍能在响应定时窗口内开始，但服务执行的结束超出了响应定时窗口的限制。此时如果抑制了响应，就无法将延迟告知客户端，而服务端仍处于忙碌状态，尚未准备好接收下一个请求。",
           "state": "t",
           "hash": "c5a2ecd8",
           "file": "09.md"
@@ -257,7 +257,7 @@
         {
           "key": "9.2.2#10",
           "en": "For the client it is recommended not to ask for a big amount of data and set SPRMIB in the same request (e.g. SID 19₁₆ SF 0A₁₆] , as this would defeat the purpose of SPRMIB. For the server implementation it is recommended to send NRC 78₁₆ (RCRRP) and subsequently also send the positive response, in case paged-buffer-handling is used while SPRMIB is TRUE.",
-          "zh": "对于客户端，建议不要在同一请求中既请求大量数据又设置 SPRMIB（例如 SID 19₁₆ SF 0A₁₆），因为这会违背 SPRMIB 的初衷。对于服务器实现，建议在 SPRMIB 为 TRUE 而又使用分页缓冲处理时，发送 NRC 78₁₆（RCRRP），随后也发送肯定响应。",
+          "zh": "对于客户端，建议不要在同一请求中既请求大量数据又设置 SPRMIB（例如 SID 19₁₆ SF 0A₁₆），因为这会违背 SPRMIB 的初衷。对于服务端实现，建议在 SPRMIB 为 TRUE 而又使用分页缓冲处理时，发送 NRC 78₁₆（RCRRP），随后也发送正响应。",
           "state": "t",
           "hash": "3e5e24fa",
           "file": "09.md"
@@ -265,7 +265,7 @@
         {
           "key": "9.2.2#11",
           "en": "<a class=\"xref\" data-ref=\"table:12\">Table 12</a> specifies the request message SubFunction parameter definition.",
-          "zh": "<a class=\"xref\" data-ref=\"table:12\">表 12</a> 规定了请求消息的 SubFunction 参数定义。",
+          "zh": "<a class=\"xref\" data-ref=\"table:12\">表 12</a> 规定了请求消息的子服务参数定义。",
           "state": "t",
           "hash": "b10a71bc",
           "file": "09.md"
@@ -278,7 +278,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-12\">Table 12 — Request message SubFunction parameter definition</p>",
-            "<table><tr><td rowspan=1 colspan=1>位 6 至 0</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>SubFunction#1<br>SubFunction 参数 #1 的描述</td><td rowspan=1 colspan=1>M/U</td><td rowspan=1 colspan=1>SUBFUNC1</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td></tr><tr><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>SubFunction#m<br>SubFunction 参数 #m 的描述</td><td rowspan=1 colspan=1>M/U</td><td rowspan=1 colspan=1>SUBFUNCm</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>位 6 至 0</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>SubFunction#1<br>子服务参数 #1 的描述</td><td rowspan=1 colspan=1>M/U</td><td rowspan=1 colspan=1>SUBFUNC1</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td></tr><tr><td rowspan=1 colspan=1>XX</td><td rowspan=1 colspan=1>SubFunction#m<br>子服务参数 #m 的描述</td><td rowspan=1 colspan=1>M/U</td><td rowspan=1 colspan=1>SUBFUNCm</td></tr></table>"
           ],
           "state": "t",
           "hash": "4aae05c3",
@@ -300,7 +300,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-13\">Table 13 — SubFunction parameter conventions</p>",
-            "<table><tr><td rowspan=1 colspan=1>类型</td><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>Mandatory（必选）</td><td rowspan=1 colspan=1>在服务器支持该服务的情况下，服务器应支持该 SubFunction 参数。</td></tr><tr><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>User option（用户可选）</td><td rowspan=1 colspan=1>服务器可以支持也可以不支持该 SubFunction 参数，取决于该服务的用法。</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>类型</td><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>Mandatory（必选）</td><td rowspan=1 colspan=1>在服务端支持该服务的情况下，服务端应支持该子服务参数。</td></tr><tr><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>User option（用户可选）</td><td rowspan=1 colspan=1>服务端可以支持也可以不支持该子服务参数，取决于该服务的用法。</td></tr></table>"
           ],
           "state": "t",
           "hash": "4ecc23cf",
@@ -309,7 +309,7 @@
         {
           "key": "9.2.2#15",
           "en": "The complete SubFunction parameter byte value is calculated based on the value of the suppressPosRspMsgIndicationBit and the SubFunction parameter value chosen.",
-          "zh": "完整的 SubFunction 参数字节值，根据 suppressPosRspMsgIndicationBit 的值和所选的 SubFunction 参数值计算得出。",
+          "zh": "完整的子服务参数字节值，根据 suppressPosRspMsgIndicationBit 的值和所选的子服务参数值计算得出。",
           "state": "t",
           "hash": "d7397b95",
           "file": "09.md"
@@ -317,7 +317,7 @@
         {
           "key": "9.2.2#16",
           "en": "Table 14 specifies the calculation of the SubFunction byte value.",
-          "zh": "<a class=\"xref\" data-ref=\"table:14\">表 14</a> 规定了 SubFunction 字节值的计算。",
+          "zh": "<a class=\"xref\" data-ref=\"table:14\">表 14</a> 规定了子服务字节值的计算。",
           "state": "t",
           "hash": "0337cbc1",
           "file": "09.md"
@@ -331,7 +331,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-14\">Table 14 — Calculation of the SubFunction byte value</p>",
-            "<table><tr><td rowspan=1 colspan=1>位 7</td><td rowspan=1 colspan=1>位 6</td><td rowspan=1 colspan=1>位 5</td><td rowspan=1 colspan=1>位 4</td><td rowspan=1 colspan=1>位 3</td><td rowspan=1 colspan=1>位 2</td><td rowspan=1 colspan=1>位 1</td><td rowspan=1 colspan=1>位 0</td></tr><tr><td rowspan=1 colspan=1>SuppressPosRspMsgIndicationBit</td><td rowspan=1 colspan=7>该服务 SubFunction 参数值表中所规定的 SubFunction 参数值。</td></tr><tr><td rowspan=1 colspan=8>所得的 SubFunction 参数字节值（位 7 至 0）</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>位 7</td><td rowspan=1 colspan=1>位 6</td><td rowspan=1 colspan=1>位 5</td><td rowspan=1 colspan=1>位 4</td><td rowspan=1 colspan=1>位 3</td><td rowspan=1 colspan=1>位 2</td><td rowspan=1 colspan=1>位 1</td><td rowspan=1 colspan=1>位 0</td></tr><tr><td rowspan=1 colspan=1>SuppressPosRspMsgIndicationBit</td><td rowspan=1 colspan=7>该服务子服务参数值表中所规定的子服务参数值。</td></tr><tr><td rowspan=1 colspan=8>所得的子服务参数字节值（位 7 至 0）</td></tr></table>"
           ],
           "state": "t",
           "hash": "ab8dcf57",
@@ -354,7 +354,7 @@
         {
           "key": "9.2.3#1",
           "en": "This subclause specifies the data-parameter(s) $DataParam (DP\\_) for the request/indication of the service <Service Name>. This subclause does not contain any definition in case the described service does not use any data-parameter. The data-parameter portion can contain multiple bytes. This subclause provides a generic description of each data-parameter. Detailed definitions can be found in the annexes of this document. The specific annex is dependent upon the service. The annexes also specifiy whether a data-parameter shall be supported or is user optional to be supported in case the server supports the service.",
-          "zh": "本条规定服务 <Service Name> 的请求/指示的数据参数 \\$DataParam（DP\\_）。如果所描述的服务不使用任何数据参数，则本条不包含任何定义。数据参数部分可以包含多个字节。本条给出每个数据参数的通用描述，详细定义见本文件各附录，具体附录取决于服务。附录还规定了在服务器支持该服务的情况下，某个数据参数是应支持的还是由用户选择是否支持的。",
+          "zh": "本条规定服务 <Service Name> 的请求/指示的数据参数 \\$DataParam（DP\\_）。如果所描述的服务不使用任何数据参数，则本条不包含任何定义。数据参数部分可以包含多个字节。本条给出每个数据参数的通用描述，详细定义见本文件各附录，具体附录取决于服务。附录还规定了在服务端支持该服务的情况下，某个数据参数是应支持的还是由用户选择是否支持的。",
           "state": "t",
           "hash": "c806ce16",
           "file": "09.md"
@@ -387,7 +387,7 @@
       "id": "9.3",
       "num": "9.3",
       "title": "Positive response message",
-      "titleZh": "肯定响应消息",
+      "titleZh": "正响应消息",
       "page": 45,
       "kind": "clause",
       "parent": "9",
@@ -401,7 +401,7 @@
       "id": "9.3.1",
       "num": "9.3.1",
       "title": "Positive response message definition",
-      "titleZh": "肯定响应消息定义",
+      "titleZh": "正响应消息定义",
       "page": 45,
       "kind": "clause",
       "parent": "9.3",
@@ -412,7 +412,7 @@
         {
           "key": "9.3.1#1",
           "en": "This subclause specifies the A\\_PDU parameters for the service response/confirmation (see <a class=\"xref\" data-ref=\"node:8.2\">8.2</a> for a detailed description of the application layer protocol data unit A\\_PDU). There might be a separate table for each SubFunction parameter LevelwhentheresponsemessagesofthedifferentSubFunctionparametersLevel differ in the structure of the A\\_Data parameters.",
-          "zh": "本条规定服务响应/确认的 A\\_PDU 参数（应用层协议数据单元 A\\_PDU 的详细描述见<a class=\"xref\" data-ref=\"node:8.2\">8.2</a>）。如果不同 SubFunction 参数 \\$Level 的响应消息在 A\\_Data 参数结构上有所不同，则每个 SubFunction 参数 \\$Level 可以有单独的表。",
+          "zh": "本条规定服务响应/确认的 A\\_PDU 参数（应用层协议数据单元 A\\_PDU 的详细描述见<a class=\"xref\" data-ref=\"node:8.2\">8.2</a>）。如果不同子服务参数 \\$Level 的响应消息在 A\\_Data 参数结构上有所不同，则每个子服务参数 \\$Level 可以有单独的表。",
           "state": "t",
           "hash": "436cce25",
           "file": "09.md"
@@ -420,7 +420,7 @@
         {
           "key": "9.3.1#2",
           "en": "The positive response message of a diagnostic service (if required) shall be sent after the execution of the diagnostic service. In case a diagnostic service requires a different handling (e.g. ECUReset service) then the appropriate description of when to send the positive response message can be found in the service description of the diagnostic service.",
-          "zh": "诊断服务的肯定响应消息（如果需要）应在诊断服务执行之后发送。如果某项诊断服务需要不同的处理（例如 ECUReset 服务），则何时发送肯定响应消息的相应说明见该诊断服务的服务描述。",
+          "zh": "诊断服务的正响应消息（如果需要）应在诊断服务执行之后发送。如果某项诊断服务需要不同的处理（例如 ECUReset 服务），则何时发送正响应消息的相应说明见该诊断服务的服务描述。",
           "state": "t",
           "hash": "aae4b579",
           "file": "09.md"
@@ -428,7 +428,7 @@
         {
           "key": "9.3.1#3",
           "en": "Table 16 specifies the positive response A\\_PDU.",
-          "zh": "<a class=\"xref\" data-ref=\"table:16\">表 16</a> 规定了肯定响应 A\\_PDU。",
+          "zh": "<a class=\"xref\" data-ref=\"table:16\">表 16</a> 规定了正响应 A\\_PDU。",
           "state": "t",
           "hash": "ac80c21b",
           "file": "09.md"
@@ -470,7 +470,7 @@
       "id": "9.3.2",
       "num": "9.3.2",
       "title": "Positive response message data-parameter definition",
-      "titleZh": "肯定响应消息数据参数定义",
+      "titleZh": "正响应消息数据参数定义",
       "page": 46,
       "kind": "clause",
       "parent": "9.3",
@@ -489,7 +489,7 @@
         {
           "key": "9.3.2#2",
           "en": "This subclause provides a generic description of each data-parameter. Detailed definitions can be found in the annexes of this document. The specific annex is dependent upon the service. The annexes also specifiy whether a data-parameter shall be supported or is user optional to be supported in case the server supports the service.",
-          "zh": "本条给出每个数据参数的通用描述，详细定义见本文件各附录，具体附录取决于服务。附录还规定了在服务器支持该服务的情况下，某个数据参数是应支持的还是由用户选择是否支持的。",
+          "zh": "本条给出每个数据参数的通用描述，详细定义见本文件各附录，具体附录取决于服务。附录还规定了在服务端支持该服务的情况下，某个数据参数是应支持的还是由用户选择是否支持的。",
           "state": "t",
           "hash": "c713f634",
           "file": "09.md"
@@ -510,7 +510,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-17\">Table 17 — Response data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td>data-parameter#1<br>data-parameter#1 的描述。如果请求支持 SubFunction 参数字节，则该参数是请求消息 SubFunction 参数字节中所含 7 位 SubFunction 参数值的回显，且位 7 置为零。SubFunction 参数字节中的 suppressPosRspMsgIndicationBit 不回显。</td></tr><tr><td>:</td></tr><tr><td>data-parameter#m</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td>data-parameter#1<br>data-parameter#1 的描述。如果请求支持子服务参数字节，则该参数是请求消息子服务参数字节中所含 7 位子服务参数值的回显，且位 7 置为零。子服务参数字节中的 suppressPosRspMsgIndicationBit 不回显。</td></tr><tr><td>:</td></tr><tr><td>data-parameter#m</td></tr></table>"
           ],
           "state": "t",
           "hash": "0ee0434a",
@@ -522,7 +522,7 @@
       "id": "9.4",
       "num": "9.4",
       "title": "Supported negative response codes (NRC_)",
-      "titleZh": "支持的否定响应码（NRC_）",
+      "titleZh": "支持的负响应码（NRC_）",
       "page": 46,
       "kind": "clause",
       "parent": "9",
@@ -533,7 +533,7 @@
         {
           "key": "9.4#1",
           "en": "This subclause specifies the negative response codes that shall be implemented for this service. The circumstances under which each response code would occur are documented in a table as given below. The definition of the negative response message can be found in <a class=\"xref\" data-ref=\"node:8.6\">8.6</a>. The server shall use the negative response A\\_PDU for the indication of an identified error condition.",
-          "zh": "本条规定本服务应实现的否定响应码。各响应码的出现条件记录于下面给出的表中。否定响应消息的定义见<a class=\"xref\" data-ref=\"node:8.6\">8.6</a>。服务器应使用否定响应 A\\_PDU 指示所识别出的错误条件。",
+          "zh": "本条规定本服务应实现的负响应码。各响应码的出现条件记录于下面给出的表中。负响应消息的定义见<a class=\"xref\" data-ref=\"node:8.6\">8.6</a>。服务端应使用负响应 A\\_PDU 指示所识别出的错误条件。",
           "state": "t",
           "hash": "5c7ca76b",
           "file": "09.md"
@@ -541,7 +541,7 @@
         {
           "key": "9.4#2",
           "en": "The negative response codes listed in <a class=\"xref\" data-ref=\"node:A.1\">A.1</a> shall be used in addition to the negative response codes specified in each service description if applicable. Details can be found in <a class=\"xref\" data-ref=\"node:A.1\">A.1</a>.",
-          "zh": "如适用，除各服务描述中规定的否定响应码外，还应使用 A.1 中列出的否定响应码。详见<a class=\"xref\" data-ref=\"node:A.1\">A.1</a>。",
+          "zh": "如适用，除各服务描述中规定的负响应码外，还应使用 A.1 中列出的负响应码。详见<a class=\"xref\" data-ref=\"node:A.1\">A.1</a>。",
           "state": "t",
           "hash": "c834bebe",
           "file": "09.md"
@@ -549,7 +549,7 @@
         {
           "key": "9.4#3",
           "en": "<a class=\"xref\" data-ref=\"table:18\">Table 18</a> specifies the supported negative response codes.",
-          "zh": "<a class=\"xref\" data-ref=\"table:18\">表 18</a> 规定了所支持的否定响应码。",
+          "zh": "<a class=\"xref\" data-ref=\"table:18\">表 18</a> 规定了所支持的负响应码。",
           "state": "t",
           "hash": "c2ed63ca",
           "file": "09.md"
@@ -607,7 +607,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-19\">Table 19 — Request message flow example</p>",
-            "<table><tr><td>消息方向</td><td colspan=\"3\">客户端 → 服务器</td></tr><tr><td>消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1 (A_PCI)</td><td colspan=\"2\">&lt;Service Name&gt; 请求 SID</td><td>XX₁₆</td><td>SIDRQ</td></tr><tr><td>#2</td><td colspan=\"2\">SubFunction/data-parameter#1</td><td>XX₁₆</td><td>LEV_/DP_</td></tr><tr><td>:</td><td colspan=\"2\"></td><td>XX₁₆</td><td>DP_</td></tr><tr><td>#n</td><td colspan=\"2\">data-parameter#m</td><td>XX₁₆</td><td>DP_</td></tr></table>"
+            "<table><tr><td>消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td>消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1 (A_PCI)</td><td colspan=\"2\">&lt;Service Name&gt; 请求 SID</td><td>XX₁₆</td><td>SIDRQ</td></tr><tr><td>#2</td><td colspan=\"2\">SubFunction/data-parameter#1</td><td>XX₁₆</td><td>LEV_/DP_</td></tr><tr><td>:</td><td colspan=\"2\"></td><td>XX₁₆</td><td>DP_</td></tr><tr><td>#n</td><td colspan=\"2\">data-parameter#m</td><td>XX₁₆</td><td>DP_</td></tr></table>"
           ],
           "state": "t",
           "hash": "ed6fe4c1",
@@ -616,7 +616,7 @@
         {
           "key": "9.5#4",
           "en": "Table 20 specifies the positive response message flow example.",
-          "zh": "<a class=\"xref\" data-ref=\"table:20\">表 20</a> 规定了肯定响应消息流示例。",
+          "zh": "<a class=\"xref\" data-ref=\"table:20\">表 20</a> 规定了正响应消息流示例。",
           "state": "t",
           "hash": "831cc49d",
           "file": "09.md"
@@ -629,7 +629,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-20\">Table 20 — Positive response message flow example</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务器 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1 (A_PCI)</td><td colspan=\"2\">&lt;Service Name&gt; 响应 SID</td><td>XX₁₆</td><td>SIDPR</td></tr><tr><td>#2</td><td colspan=\"2\">data-parameter#1</td><td>XX₁₆</td><td>DP_</td></tr><tr><td>:</td><td colspan=\"2\"></td><td>:</td><td></td></tr><tr><td>#n</td><td colspan=\"2\">data-parameter#n-1</td><td>XX₁₆</td><td>DP_</td></tr></table>"
+            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1 (A_PCI)</td><td colspan=\"2\">&lt;Service Name&gt; 响应 SID</td><td>XX₁₆</td><td>SIDPR</td></tr><tr><td>#2</td><td colspan=\"2\">data-parameter#1</td><td>XX₁₆</td><td>DP_</td></tr><tr><td>:</td><td colspan=\"2\"></td><td>:</td><td></td></tr><tr><td>#n</td><td colspan=\"2\">data-parameter#n-1</td><td>XX₁₆</td><td>DP_</td></tr></table>"
           ],
           "state": "t",
           "hash": "4a76aaca",
@@ -642,8 +642,8 @@
             "Table 21 shows a message flow example for a negative response message."
           ],
           "zh": [
-            "如适用于服务 <Service Name>，可以有多个示例（例如每个 SubFunction 参数 \\$Level 一个）。  ",
-            "<a class=\"xref\" data-ref=\"table:21\">表 21</a> 给出了否定响应消息的消息流示例。"
+            "如适用于服务 <Service Name>，可以有多个示例（例如每个子服务参数 \\$Level 一个）。  ",
+            "<a class=\"xref\" data-ref=\"table:21\">表 21</a> 给出了负响应消息的消息流示例。"
           ],
           "state": "t",
           "hash": "603f65ac",
@@ -658,7 +658,7 @@
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-21\">Table 21 — Negative response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务器 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1 (A_PCI.NR_SI)</td><td rowspan=1 colspan=2>否定响应 SID</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDRSIDNRQ</td></tr><tr><td rowspan=1 colspan=1>#2 (A_PCI.SI)</td><td rowspan=1 colspan=2>&lt;Service Name&gt; 请求 SID</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>responseCode</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1 (A_PCI.NR_SI)</td><td rowspan=1 colspan=2>负响应 SID</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDRSIDNRQ</td></tr><tr><td rowspan=1 colspan=1>#2 (A_PCI.SI)</td><td rowspan=1 colspan=2>&lt;Service Name&gt; 请求 SID</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>responseCode</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
           ],
           "state": "t",
           "hash": "ebf3379f",
