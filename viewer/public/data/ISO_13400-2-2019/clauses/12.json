@@ -123,12 +123,7 @@
           "hash": "3fa1aa08",
           "file": "12.md"
         },
-        {
-          "key": "12.2#3",
-          "en": ["**Table 43 (continued)**", "<div class=\"pg\" data-page=\"72\"></div>"],
-          "state": "s",
-          "hash": "6935cf9f"
-        },
+        {"page": 72},
         {
           "key": "12.2#4",
           "en": "<table><tr><td>REQ</td><td>3.DoIP-110 NL - IPv4 ARP</td></tr><tr><td colspan=\"2\">If IPv4 is used, each DoIP entity shall implement ARP as defined in IETF RFC 826.</td></tr></table>",
@@ -145,7 +140,12 @@
           "hash": "61567260",
           "file": "12.md"
         }
-      ]
+      ],
+      "contNotes": {
+        "3": [
+          [72, "Table 43 (continued)"]
+        ]
+      }
     },
     {
       "id": "12.3",
@@ -353,12 +353,7 @@
           "hash": "1a982231",
           "file": "12.md"
         },
-        {
-          "key": "12.5#12",
-          "en": ["**Table 48 (continued)**", "<div class=\"pg\" data-page=\"75\"></div>"],
-          "state": "s",
-          "hash": "fa5a2222"
-        },
+        {"page": 75},
         {
           "key": "12.5#13",
           "en": "<table><tr><td>REQ</td><td>3.DoIP-102 NL – DoIP entity routing activation response code values</td></tr><tr><td colspan=\"2\">Each DoIP entity shall perform the required action as specified in Table 49 after the transmission of the corresponding routing activation response.</td></tr></table>",
@@ -570,7 +565,18 @@
           "hash": "5b5ce0de",
           "file": "12.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "11": [
+          [0, "itemposlendescriptionvaluessupportcondit", 74],
+          [3, "routingactivationresponsecode41responseb", 75]
+        ]
+      },
+      "contNotes": {
+        "11": [
+          [75, "Table 48 (continued)"]
+        ]
+      }
     },
     {
       "id": "12.6",
@@ -780,7 +786,13 @@
           "hash": "7125b98e",
           "file": "12.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "6": [
+          [0, "req3doip154nldoipentitylogicalconnection", 78],
+          [2, "req3doip127nlhandlingofconnectiontablead", 79]
+        ]
+      }
     },
     {
       "id": "12.6.2",
@@ -919,7 +931,13 @@
           "hash": "f5402371",
           "file": "12.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "4": [
+          [0, "req3doip085nlinitialinactivitytimerwhens", 81],
+          [2, "req3doip086nlinitialinactivitytimerwhens", 82]
+        ]
+      }
     },
     {
       "id": "12.6.4",

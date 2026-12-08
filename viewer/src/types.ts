@@ -10,6 +10,14 @@ export interface SpecNode {
   /** Body blocks in source order (index = block k); page markers are `<div class="pg" data-page="N"></div>`. */
   blocks: string[];
   md: string;
+    /**
+     * Blocks whose table runs over a PDF page break: block index → `[rowIndex, rowKey, page]` runs, the
+     * page a row starts on (only where it differs from the row above). The index keeps the mapping
+     * valid in any language; the key disambiguates when the reader merged rows.
+     */
+    tablePages?: Record<string, [number, string, number][]>;
+  /** The PDF's own `Table N (continued)` marks: block index → [[page, label], …]. */
+  contNotes?: Record<string, [number, string][]>;
 }
 
 export interface Caption {

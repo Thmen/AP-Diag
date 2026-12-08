@@ -25,6 +25,7 @@ import argparse
 import html
 import re
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -43,11 +44,13 @@ from iso_markdown_clean import (  # text-level cleaning, shared with normalize_i
     build_glue_map,
     delatex,
     fix_glue,
+    fix_sentence_space,
     hexify,
     norm,
     strip_header_footer,
 )
-from iso_viewer_dataset import FORMAT, REPO, Dataset, dump, encode_blocks
+from iso_pdf_tables import rebuild_markdown
+from iso_viewer_dataset import FORMAT, PAGE_MARK_RE, REPO, Dataset, dump, encode_blocks
 
 DEFAULT_PDF = REPO / "autosar/dm/iso/ISO 14229-1-2020.pdf"
 # The viewer reads the derived file: raw is MinerU's output, revised is raw + normalize + repair.
@@ -213,7 +216,7 @@ def transform_body(md: str, nodes: dict[str, Node], captions: dict[str, dict], g
     # `$$ … $$` spans several lines, so the LaTeX pass runs on the whole block of text.
     md = delatex(md)
     # A table flattened into one line by MinerU has no line breaks left for the per-line pass below.
-    md = fix_glue(md, glue)
+    md = fix_sentence_space(fix_glue(md, glue))
     out = []
     for ln in md.split("\n"):
         raw = ln
@@ -248,49 +251,54 @@ def transform_body(md: str, nodes: dict[str, Node], captions: dict[str, dict], g
     return "\n".join(out)
 
 
-def add_continuation_notes(nodes: dict[str, Node], order: list[str], pages: list[str]) -> int:
-    """Mark a table that runs over a page break with the PDF's own `Table N (continued)` line.
+def add_continuation_notes(nodes: dict[str, Node], order: list[str], pages: list[str],
+                           rows_pages: dict[str, dict[str, list[list]]]) -> dict[str, dict[str, list[list]]]:
+    """The PDF's own `Table N (continued)` marks, as data: node → block → [[page, label], …].
 
-    MinerU drops that line, so a table that continues on the next page looks like a new, unrelated
-    table. The note is appended to the block the continuation starts in, which keeps the block count
-    (and therefore the translation keys) unchanged.
+    MinerU drops the line, so a table continuing on the next page looks like a new, unrelated table.
+    Keeping the mark as metadata instead of Markdown text leaves every block — and so every
+    translation key and fingerprint — exactly as it was, and lets the reader print the label in the
+    language being read. Ownership comes from the row→page runs rather than "the block that starts on
+    that page": several tables can share a page, and only the one whose rows straddle the break
+    continues onto it.
     """
-    added = 0
     cont = re.compile(r"^(Table|Figure)\s+([\w.]+)\s+\((?:continued|cont\.)\)\s*$")
+    labels: dict[int, str] = {}
     for i, page_text in enumerate(pages, 1):
-        marks = [cont.match(ln.strip()) for ln in page_text.splitlines()]
-        marks = [m for m in marks if m]
-        if not marks:
+        for m in (cont.match(ln.strip()) for ln in page_text.splitlines()):
+            if m:
+                labels[i] = f"{m.group(1)} {m.group(2)} (continued)"
+    out: dict[str, dict[str, list[list]]] = {}
+    for nid, blocks in rows_pages.items():
+        for k, runs in blocks.items():
+            # `runs` is [[rowIndex, rowKey, page], …]; every page after the first is a continuation.
+            for _i, _key, page in runs[1:]:
+                label = labels.get(page)
+                if not label:
+                    continue
+                notes = out.setdefault(nid, {}).setdefault(k, [])
+                if not any(p == page for p, _l in notes):
+                    notes.append([page, label])
+    # A mark whose table does not resume in the converted text (Table 43: the continuation page holds
+    # only the repeated caption) still belongs somewhere: the block that starts on that page.
+    placed = {p for d in out.values() for notes in d.values() for p, _l in notes}
+    for page, label in labels.items():
+        if page in placed:
             continue
-        for m in marks:
-            label = f"{m.group(1)} {m.group(2)} (continued)"
-            # Find the block that starts on this page and belongs to the same table.
-            owner = None
-            for nid in order:
-                n = nodes[nid]
-                if n.page > i:
+        for nid in order:
+            n = nodes[nid]
+            if n.page > page:
+                break
+            hit = None
+            for k, block in enumerate(re.split(r"\n\s*\n", n.md)):
+                pm = PAGE_MARK_RE.fullmatch(block.strip())
+                if pm and int(pm.group(1)) == page:
+                    hit = k
                     break
-                for k, block in enumerate(re.split(r"\n\s*\n", n.md)):
-                    pm = re.fullmatch(r'<div class="pg" data-page="(\d+)"></div>', block.strip())
-                    if pm and int(pm.group(1)) == i:
-                        owner = (nid, k)
-                        break
-                if owner:
-                    break
-            if not owner:
-                continue
-            nid, k = owner
-            blocks = re.split(r"\n\s*\n", nodes[nid].md)
-            if k >= len(blocks):
-                continue
-            # The note goes into the same block (single newline, no blank line), so the number of
-            # blocks — and therefore every translation key below it — stays exactly as it was.
-            if "(continued)" in blocks[k]:
-                continue
-            blocks[k] = f"**{label}**\n{blocks[k]}"
-            nodes[nid].md = "\n\n".join(blocks)
-            added += 1
-    return added
+            if hit is not None:
+                out.setdefault(nid, {}).setdefault(str(hit), []).append([page, label])
+                break
+    return out
 
 
 def _block_norm(block: str) -> str:
@@ -486,7 +494,7 @@ def read_bold_text(pdf, pages: list[str]) -> list[set[str]]:
     return out
 
 
-def bold_title_lines(md: str, bold: list[set[str]], page: int) -> tuple[str, int]:
+def bold_title_lines(md: str, bold: list[set[str]], page: int, end: int | None = None) -> tuple[str, int]:
     """Split `**name** prose` out of a table cell whose parameter name ran into its description.
 
     A cell qualifies only when the whole leading phrase is printed bold in the PDF — the parameter
@@ -496,7 +504,8 @@ def bold_title_lines(md: str, bold: list[set[str]], page: int) -> tuple[str, int
     fixed = 0
     candidates: set[str] = set()
     # A node can span several pages (an annex table often runs over four); take them all.
-    for p in range(max(1, page - 1), min(len(bold), page + 4) + 1):
+    last = end if end is not None else page + 4
+    for p in range(max(1, page - 1), min(len(bold), last) + 1):
         candidates |= bold[p - 1]
 
     def move_trailing_title(cell_match: re.Match, next_match: re.Match) -> tuple[str, str] | None:
@@ -532,7 +541,15 @@ def bold_title_lines(md: str, bold: list[set[str]], page: int) -> tuple[str, int
     def fix_cell(m: re.Match) -> str:
         nonlocal fixed
         attrs, inner = m.group(1), m.group(2)
-        if "<b>" in inner or "<br" in inner:
+        if "<b>" in inner:
+            return m.group(0)
+        if "<br" in inner:
+            # Glue already split the title onto its own line; bold that line when the PDF did.
+            head, br, tail = re.split(r"(<br\s*/?>)", inner, maxsplit=1)
+            head_text = html.unescape(re.sub(r"<[^>]+>", " ", head)).strip()
+            if norm(head_text) in candidates and re.search(r"[a-z][A-Z]|_", head_text) and tail.strip():
+                fixed += 1
+                return f"<td{attrs}><b>{html.escape(head_text)}</b>{br}{tail}"
             return m.group(0)
         text = html.unescape(re.sub(r"<[^>]+>", " ", inner))
         # Shape 1: the bold name ran straight into the sentence (`requestOutOfRangeThis NRC …`),
@@ -660,6 +677,112 @@ def add_page_markers(md: str, first: int, last: int, page_norm: list[str]) -> tu
             cur = page
         out.append(b)
     return "\n\n".join(out), located
+
+
+ROW_TR_RE = re.compile(r"<tr>[\s\S]*?</tr>")
+ROW_CELL_RE = re.compile(r"<t[dh][^>]*>([\s\S]*?)</t[dh]>")
+TABLE_RE = re.compile(r"<table>[\s\S]*?</table>")
+
+
+def page_key(text: str) -> str:
+    """Comparable form of a passage for row→page lookups (the viewer applies the same rule)."""
+    s = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    s = unicodedata.normalize("NFKC", s).lower()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def _row_probes(row: str) -> list[str]:
+    """Search keys for one table row, taken from its cells (a row is only as unique as its text)."""
+    cells = [page_key(c) for c in ROW_CELL_RE.findall(row)]
+    out: list[str] = []
+    for c in cells:
+        if len(c) >= 24:
+            out.append(c[:56])
+            # A cell wide enough to wrap over a page break also starts its next line on the next page.
+            if len(c) >= 90:
+                out.append(c[len(c) // 2 : len(c) // 2 + 48])
+    if not out:
+        joined = page_key(" ".join(ROW_CELL_RE.findall(row)))
+        if len(joined) >= 12:
+            out.append(joined[:40])
+    return out
+
+
+PIPE_ROW_RE = re.compile(r"^\|(.+)\|\s*$", re.M)
+PIPE_SEP_RE = re.compile(r"^\|[\s:|-]+\|\s*$")
+
+
+def _pipe_rows(block: str) -> list[str]:
+    """Data rows of the pipe tables in a block, as `a | b | c` text (MinerU uses them for some tables)."""
+    rows = []
+    for m in PIPE_ROW_RE.finditer(block):
+        line = m.group(0).strip()
+        if PIPE_SEP_RE.match(line):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if any(cells):
+            rows.append(" | ".join(cells))
+    return rows
+
+
+def _table_rows(md: str) -> list[str]:
+    """Rows of every table in the block: HTML `<tr>` first, then the pipe tables MinerU also emits.
+
+    Both forms are reduced to their cell text, so the row key the viewer computes from the rendered
+    row matches the one stored here whatever the source markup was.
+    """
+    rows = ROW_TR_RE.findall(md)
+    rows += _pipe_rows(md)
+    return rows
+
+
+def table_row_pages(md: str, start: int, limit: int, page_norm: list[str]) -> list[tuple[str, int]]:
+    """Where each new PDF page begins inside the tables of one block.
+
+    A block gets a single `<div class="pg">` marker, but Table A.1 is one block running p402–411, so
+    without this the reading position, the page badge and PDF-follow all stay on the first page of a
+    ten-page table. Each row is located by its own text, searching forward from the previous row and
+    never backwards, so a repeated value cannot drag the mapping up the table.
+
+    Returns `[(row key, page), …]`: the page a row starts on, only where that page differs from the row
+    above. The key is the row's normalized text — the reader also falls back to the row index, so a
+    translated table (whose text differs entirely) still lands on the right page.
+    """
+    runs: list[tuple[int, str, int]] = []
+    cur = start
+    for idx, row in enumerate(_table_rows(md)):
+        probes = _row_probes(row)
+        found = None
+        if probes:
+            for p in range(cur, min(limit, len(page_norm)) + 1):
+                page = page_norm[p - 1]
+                if any(x in page for x in probes):
+                    found = p
+                    break
+        if found:
+            cur = max(cur, found)
+        key = page_key(row)[:40]
+        if not runs or runs[-1][2] != cur:
+            runs.append((idx, key, cur))
+    # A single page means the table does not span a break: nothing to locate.
+    return runs if len({p for _i, _k, p in runs}) > 1 else []
+
+
+def block_row_pages(md: str, first: int, last: int, page_norm: list[str]) -> dict[str, list[list]]:
+    """Row→page runs of one node's spanning tables, keyed by block index (see `encode_blocks`)."""
+    out: dict[str, list[list]] = {}
+    cur = first
+    for k, block in enumerate(re.split(r"\n\s*\n", md)):
+        pm = PAGE_MARK_RE.fullmatch(block.strip())
+        if pm:
+            cur = int(pm.group(1))
+            continue
+        if "<table" not in block and not _pipe_rows(block):
+            continue
+        runs = table_row_pages(block, cur, max(cur, last), page_norm)
+        if runs:
+            out[str(k)] = [[i, key, page] for i, key, page in runs]
+    return out
 
 
 def _section_md(nodes: dict[str, Node], nid: str) -> str:
@@ -1156,7 +1279,8 @@ def main(argv=None) -> int:
     pages_fixed = correct_pages(nodes, captions, pages)
     bold = read_bold_text(reader, pages)
 
-    md_lines = md_path.read_text(encoding="utf-8").splitlines()
+    md_text, table_stats = rebuild_markdown(md_path.read_text(encoding="utf-8"), pages)
+    md_lines = md_text.splitlines()
     aligned = align_markdown(nodes, order, md_lines)
 
     glue = build_glue_map(pages)
@@ -1170,6 +1294,7 @@ def main(argv=None) -> int:
 
     page_norm = [norm(p) for p in pages]
     blocks_total = blocks_located = cells_repaired = bold_titles = 0
+    rows_pages: dict[str, dict[str, list[list]]] = {}
     for idx, nid in enumerate(order):
         n = nodes[nid]
         if not n.md:
@@ -1185,13 +1310,16 @@ def main(argv=None) -> int:
         # The bold parameter-name cells are a UDS-spec convention (data-parameter definition tables);
         # the DoIP document sets nothing that way, so the rule is only applied to the UDS profile.
         if doc["profile"] == "uds":
-            n.md, titled = bold_title_lines(n.md, bold, n.page)
+            n.md, titled = bold_title_lines(n.md, bold, n.page, last)
             bold_titles += titled
         n.md, located = add_page_markers(n.md, n.page, max(n.page, last), page_norm)
         blocks_located += located
         blocks_total += sum(1 for b in re.split(r"\n\s*\n", n.md) if b.strip() and not b.startswith('<div class="pg"'))
+        runs = block_row_pages(n.md, n.page, max(n.page, last), page_norm)
+        if runs:
+            rows_pages[nid] = runs
 
-    cont_notes = add_continuation_notes(nodes, order, pages)
+    cont_notes = add_continuation_notes(nodes, order, pages, rows_pages)
     harvest_body_captions(nodes, order, captions)
     for key, cap in captions.items():
         anchor = anchor_id(key)
@@ -1231,7 +1359,9 @@ def main(argv=None) -> int:
                 "blocksLocated": blocks_located,
                 "cellsRepaired": cells_repaired,
                 "boldTitles": bold_titles,
-                "continuationNotes": cont_notes,
+                "tablesRebuilt": table_stats.replaced,
+                "continuationNotes": sum(len(v) for d in cont_notes.values() for v in d.values()),
+                "rowPageMaps": len(rows_pages),
             },
         },
         "chapters": [],
@@ -1251,6 +1381,8 @@ def main(argv=None) -> int:
             "id": n.id, "num": n.num, "title": n.title, "page": n.page, "kind": n.kind,
             "parent": n.parent, "level": n.level, "children": n.children,
             "blocks": encode_blocks(n.id, n.md),
+            **({"tablePages": rows_pages[n.id]} if rows_pages.get(n.id) else {}),
+            **({"contNotes": cont_notes[n.id]} if cont_notes.get(n.id) else {}),
         })
     Dataset(index, chapters, pages).write(out)
     write_catalog()

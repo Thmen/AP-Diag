@@ -16,7 +16,7 @@
 @@ 12.3.3.1#8 9a8eaf5f
 <table><tr><td>A_Data 字节</td><td>参数名</td><td>Cvt</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>ReadDTCInformation 响应 SID</td><td>M</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [<br>reportDTCSnapshotIdentification ]</td><td>M</td><td>03₁₆</td><td>LEV_<br>RDTCSSI</td></tr><tr><td>#3<br>#4<br>#5</td><td>DTCRecord[]#1 = [<br>DTCHighByte#1<br>DTCMiddleByte#1<br>DTCLowByte#1 ]</td><td>C1<br>C1<br>C1</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>DTCASR_<br>DTCHB<br>DTCMB<br>DTCLB</td></tr><tr><td>#6</td><td>DTCSnapshotRecordNumber#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRN</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>#n-3<br>#n-2<br>#n-1</td><td>DTCRecord[]#m = [<br>DTCHighByte#m<br>DTCMiddleByte#m<br>DTCLowByte#m ]</td><td>C2<br>C2<br>C2</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>DTCASR_<br>DTCHB<br>DTCMB<br>DTCLB</td></tr><tr><td>#n</td><td>DTCSnapshotRecordNumber#m</td><td>C2</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRN</td></tr><tr><td colspan=5>C1：仅当至少有一条 DTCSnapshot 记录可供报告时，才存在 DTCRecord 和 DTCSnapshotRecordNumber 参数。<br>C2：仅当有多于一条 DTCSnapshot 记录可供报告时，才存在 DTCRecord 和 DTCSnapshotRecordNumber 参数。<br>（以上表注在转换文本中缺失，按 PDF 补出）</td></tr></table>
 
-@@ 12.3.3.1#11 95b274e9
+@@ 12.3.3.1#11 85ea9838
 <table><tr><td>A_Data 字节</td><td>参数名</td><td>Cvt</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>ReadDTCInformation 响应 SID</td><td>M</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [<br>reportDTCSnapshotRecordByDTCNumber ]</td><td>M</td><td>04₁₆</td><td>LEV_<br>RDTCSSBDTC</td></tr><tr><td>#3<br>#4<br>#5<br>#6</td><td>DTCAndStatusRecord[] = [<br>DTCHighByte<br>DTCMiddleByte<br>DTCLowByte<br>statusOfDTC ]</td><td>M<br>M<br>M<br>M</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>DTCASR_<br>DTCHB<br>DTCMB<br>DTCLB<br>SODTC</td></tr><tr><td>#7</td><td>DTCSnapshotRecordNumber#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRN</td></tr><tr><td>#8</td><td>DTCSnapshotRecordNumberOfIdentifiers#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#9<br>#10<br>#11<br>:<br>#11+(p-1)<br>:<br>#r-(m-1)-2<br>#r-(m-1)-1<br>#r-(m-1)<br>:<br>#r</td><td>DTCSnapshotRecord[]#1 = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>snapshotData#1 byte#1<br>:<br>snapshotData#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>snapshotData#w byte#1<br>:<br>snapshotData#w byte#m ]</td><td>C1<br>C1<br>C1<br>C1<br>C1<br>:<br>C2<br>C2<br>C2<br>C2<br>C2</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSSR_<br>DIDB11<br>DIDB12<br>SSD11<br>:<br>SSD1p<br>:<br>DIDB21<br>DIDB22<br>SSD21<br>:<br>SSD2m</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>#t</td><td>DTCSnapshotRecordNumber#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRN</td></tr><tr><td>#t+1</td><td>DTCSnapshotRecordNumberOfIdentifiers#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#t+2<br>#t+3<br>#t+5<br>:<br>#t+5+(p-1)<br>:<br>#n-(u-1)-2<br>#n-(u-1)-1<br>#n-(u-1)<br>:<br>#n</td><td>DTCSnapshotRecord[]#x = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>snapshotData#1 byte#1<br>:<br>snapshotData#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>snapshotData#w byte#1<br>:<br>snapshotData#w byte#u ]</td><td>C3<br>C3<br>C3<br>C3<br>C3<br>:<br>C4<br>C4<br>C4<br>C4<br>C4</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSSR_<br>DIDB11<br>DIDB12<br>SSD11<br>:<br>SSD1p<br>:<br>DIDB21<br>DIDB22<br>SSD21<br>:<br>SSD2u</td></tr><tr><td colspan=5>C1：仅当至少有一条 DTCSnapshot 记录可供报告时，才存在 DTCSnapshotRecordNumber 以及 DTCSnapshotRecord 参数中的第一个 dataIdentifier/snapshotData 组合。<br>C2/C4：单个 DTCSnapshotRecord 中允许存在多个 dataIdentifier/snapshotData 组合。例如，当单个 dataIdentifier 只引用数据的一个组成部分时，就可能出现这种情况。当 dataIdentifier 引用一个数据块时，可以使用单个 dataIdentifier/snapshotData 组合。<br>C3：仅当请求报告所有记录（请求中 DTCSnapshotRecordNumber 置为 FF₁₆）且有多于一条记录可供报告时，才存在 DTCSnapshotRecordNumber 以及 DTCSnapshotRecord 参数中的第一个 dataIdentifier/snapshotData 组合。</td></tr></table>
 
 @@ 12.3.3.1#16 1788de8f
@@ -33,7 +33,7 @@
 
 注：由实现者规定响应长度不得超过所用诊断通信所能承载的长度。（该注在转换文本中缺失，按 PDF 补出）
 
-@@ 12.3.3.1#30 a3e33102
+@@ 12.3.3.1#30 1b07008f
 <table><tr><td>A_Data 字节</td><td>参数名</td><td>Cvt</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>ReadDTCInformation 响应 SID</td><td>M</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [<br>reportUserDefMemoryDTCSnapshotRecordByDTCNumber ]</td><td>M</td><td>18₁₆</td><td>LEV_<br>RUDMDTCSSBDTC</td></tr><tr><td>#3</td><td>MemorySelection</td><td>M</td><td>00₁₆-FF₁₆</td><td>MEMYS</td></tr><tr><td>#4<br>#5<br>#6<br>#7</td><td>DTCAndStatusRecord[] = [<br>DTCHighByte<br>DTCMiddleByte<br>DTCLowByte<br>statusOfDTC ]</td><td>M<br>M<br>M<br>M</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>DTCASR_<br>DTCHB<br>DTCMB<br>DTCLB<br>SODTC</td></tr><tr><td>#8</td><td>UserDefDTCSnapshotRecordNumber#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>UDDTCSSRN</td></tr><tr><td>#9</td><td>DTCSnapshotRecordNumberOfIdentifiers#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#10<br>#11<br>#12<br>:<br>#12+(p-1)<br>:<br>#r-(m-1)-2<br>#r-(m-1)-1<br>#r-(m-1)<br>:<br>#r</td><td>DTCSnapshotRecord[]#1 = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>snapshotData#1 byte#1<br>:<br>snapshotData#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>snapshotData#w byte#1<br>:<br>snapshotData#w byte#m ]</td><td>C1<br>C1<br>C1<br>C1<br>C1<br>:<br>C2<br>C2<br>C2<br>C2<br>C2</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSSR_<br>DIDB11<br>DIDB12<br>SSD11<br>:<br>SSD1p<br>:<br>DIDB21<br>DIDB22<br>SSD21<br>:<br>SSD2m</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>#t</td><td>UserDefDTCSnapshotRecordNumber#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>UDDTCSSRN</td></tr><tr><td>#t+1</td><td>DTCSnapshotRecordNumberOfIdentifiers#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#t+2<br>#t+3<br>#t+5<br>:<br>#t+5+(p-1)<br>:<br>#n-(u-1)-2<br>#n-(u-1)-1<br>#n-(u-1)<br>:<br>#n</td><td>DTCSnapshotRecord[]#x = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>snapshotData#1 byte#1<br>:<br>snapshotData#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>snapshotData#w byte#1<br>:<br>snapshotData#w byte#u ]</td><td>C3<br>C3<br>C3<br>C3<br>C3<br>:<br>C4<br>C4<br>C4<br>C4<br>C4</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSSR_<br>DIDB11<br>DIDB12<br>SSD11<br>:<br>SSD1p<br>:<br>DIDB21<br>DIDB22<br>SSD21<br>:<br>SSD2u</td></tr><tr><td colspan=5>C1：仅当至少有一条 DTCSnapshot 记录可供报告时，才存在 UserDefDTCSnapshotRecordNumber 以及 DTCSnapshotRecord 参数中的第一个 dataIdentifier/snapshotData 组合。<br>C2/C4：单个 DTCSnapshotRecord 中允许存在多个 dataIdentifier/snapshotData 组合。例如，当单个 dataIdentifier 只引用数据的一个组成部分时，就可能出现这种情况。当 dataIdentifier 引用一个数据块时，可以使用单个 dataIdentifier/snapshotData 组合。<br>C3：仅当请求报告所有记录（请求中 UserDefDTCSnapshotRecordNumber 置为 FF₁₆）且有多于一条记录可供报告时，才存在 UserDefDTCSnapshotRecordNumber 以及 DTCSnapshotRecord 参数中的第一个 dataIdentifier/snapshotData 组合。<br>（C2/C4 后半部分及 C3 在转换文本中缺失，按 PDF 补出）</td></tr></table>
 
 @@ 12.3.3.1#32 ffcbaf8f
@@ -143,10 +143,10 @@
 @@ 17.4.2#1 11ad0f32
 见表 505 至表 507。
 
-@@ 17.4.2#3 b36edbcc
+@@ 17.4.2#3 2ca759e8
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>27,2174</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 10 03 55 55 55 55 55</td><td>DSC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>06 50 03 00 96 17 70 AA</td><td>DSC 消息-SF</td></tr><tr><td>0,0002</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>06 50 03 00 96 17 70 AA</td><td>DSC 消息-SF</td></tr></table>
 
-@@ 17.4.2#4 c6b03d6b
+@@ 17.4.2#4 9520a81f
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,0505</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 85 02 55 55 55 55 55</td><td>CDTCS 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 C5 02 AA AA AA AA AA</td><td>CDTCS 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>02 C5 02 AA AA AA AA AA</td><td>CDTCS 消息-SF</td></tr></table>
 
 @@ 17.4.2#5 ea20fba5
@@ -155,64 +155,64 @@
 @@ 17.4.3#1 d7001e4d
 见表 508 至表 523。
 
-@@ 17.4.3#2 969d54a3
+@@ 17.4.3#2 51505658
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,6964</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>02 10 02 55 55 55 55 55</td><td>DSC 消息-SF</td></tr><tr><td>0,0012</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>06 50 02 00 FA 0B B8 AA</td><td>DSC 消息-SF</td></tr><tr><td>1,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#4 008691c3
+@@ 17.4.3#4 82e3a820
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0000</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>02 27 01 55 55 55 55 55</td><td>SA 消息-SF</td></tr><tr><td>0,0008</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 67 01 21 74 AA AA AA</td><td>SA 消息-SF</td></tr><tr><td>0,9989</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#5 3def266d
+@@ 17.4.3#5 9ddde8e4
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9998</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>04 27 02 47 11 55 55 55</td><td>SA 消息-SF</td></tr><tr><td>0,0002</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0008</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 67 02 AA AA AA AA AA</td><td>SA 消息-SF</td></tr><tr><td>1,9992</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#6 54198bcb
+@@ 17.4.3#6 29475ed4
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9995</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>04 31 01 FF 00 55 55 55</td><td>RC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>1,0004</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>1,9995</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>0,0005</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>1,0002</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 71 01 FF 00 AA AA AA</td><td>RC 消息-SF</td></tr><tr><td>0,9998</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#7 2035c497
+@@ 17.4.3#7 f92a856e
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9989</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 09 34 00 33 00 19 68</td><td>RD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0010</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 00 01 FF 55 55 55 55</td><td>RD 消息-CF</td></tr><tr><td>0,0012</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 74 20 00 FF AA AA AA</td><td>RD 消息-SF</td></tr><tr><td>1,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#9 2dff669e
+@@ 17.4.3#9 e8cbfa6e
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9996</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 01 02 03 04 05</td><td>TD 消息-FF)</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息-CF</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息-CF</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 01 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>0,9630</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#10 c940d7b7
+@@ 17.4.3#10 d1a8b743
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9994</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 02 02 03 04 05</td><td>TD 消息（FF）</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息（CF）</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息（CF）</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息（CF）</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息（CF）</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息（CF）</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 02 AA AA AA AA AA</td><td>TD 消息</td></tr><tr><td>1,9633</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息</td></tr></table>
 
-@@ 17.4.3#11 b86028c3
+@@ 17.4.3#11 b82564ff
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9991</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>07 36 03 02 03 04 05 06</td><td>TD 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 03 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>0,9998</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#13 ba05ed59
+@@ 17.4.3#13 14385ced
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9999</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>01 37 55 55 55 55 55 55</td><td>RTE 消息-SF</td></tr><tr><td>0,0002</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0009</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>01 77 AA AA AA AA AA AA</td><td>RTE 消息-SF</td></tr><tr><td>1,9992</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#14 1550fc45
+@@ 17.4.3#14 38627ebb
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9995</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 09 34 00 33 00 1B 67</td><td>RD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0004</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0007</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 00 01 FF 55 55 55 55</td><td>RD 消息-CF</td></tr><tr><td>0,0012</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 74 20 00 FF AA AA AA</td><td>RD 消息-SF</td></tr><tr><td>1,9982</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#15 438daf50
+@@ 17.4.3#15 085e37d7
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0002</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 01 02 03 04 05</td><td>TD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息-CF</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息-CF</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 01 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>1,9626</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#17 58349baa
+@@ 17.4.3#17 e33a27d1
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9994</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 02 02 03 04 05</td><td>TD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息-CF</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息-CF</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 02 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>1,9633</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#18 e5d6628b
+@@ 17.4.3#18 304f947a
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9996</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>07 36 03 02 03 04 05 06</td><td>TD 消息-FF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 03 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>0,9993</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#19 680b877d
+@@ 17.4.3#19 35e497e5
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,0002</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>01 37 55 55 55 55 55 55</td><td>RTE 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>01 77 AA AA AA AA AA AA</td><td>RTE 消息-SF</td></tr><tr><td>1,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#21 a987d082
+@@ 17.4.3#21 dfbe0d5a
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>04 31 01 FF 01 55 55 55</td><td>RC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>0,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>1,9990</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>1,0019</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 71 01 FF 01 AA AA AA</td><td>RC 消息-SF</td></tr><tr><td>0,9982</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
-@@ 17.4.3#22 2a745a2f
+@@ 17.4.3#22 136f99c4
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,0004</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 14 2E F1 90 57 41 4C</td><td>WDBI 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 54 4F 4E 53 2D 57 45</td><td>WDBI 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 42 2E 43 4F 4D 20 20</td><td>WDBI 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 6E F1 90 AA AA AA AA</td><td>WDBI 消息-SF</td></tr><tr><td>1,9961</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>
 
 @@ 17.4.4#1 fd406329
 编程后步骤见表 524。
 
-@@ 17.4.4#2 22b47f78
+@@ 17.4.4#2 3a276a12
 <table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,3946</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 11 01 55 55 55 55 55</td><td>ER 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 51 01 AA AA AA AA AA</td><td>ER 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>02 51 01 AA AA AA AA AA</td><td>ER 消息-SF</td></tr></table>
 
 @@ 10.9.5.3#1 bbc28e71
 表 157 规定了 ResponseOnEvent 请求消息流示例 #2。
 
-@@ 10.9.5.3#3 3132543a
+@@ 10.9.5.3#3 0eff0f42
 <table><tr><td colspan=2>消息方向</td><td colspan=3>客户端 → 服务端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>请求</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>ResponseOnEvent 请求 SID</td><td>86₁₆</td><td>ROE</td></tr><tr><td>#2</td><td colspan=2>eventTypeRecord [ eventType ] = onDTCStatusChange，<br>storageState = doNotStoreEvent，<br>suppressPosRspMsgIndicationBit = FALSE</td><td>01₁₆</td><td>ET_ODTCSC</td></tr><tr><td>#3</td><td colspan=2>eventWindowTime = 无限</td><td>02₁₆</td><td>EWT</td></tr><tr><td>#4</td><td colspan=2>eventTypeRecord [ eventTypeParameter ] = testFailed 状态</td><td>01₁₆</td><td>ETP1</td></tr><tr><td>#5</td><td colspan=2>serviceToRespondToRecord [ serviceId ] = ReadDTCInformation</td><td>19₁₆</td><td>RDTCI</td></tr><tr><td>#6</td><td colspan=2>serviceToRespondToRecord [ SubFunction ] = reportNumberOfDTCByStatusMask</td><td>01₁₆</td><td>RNDTC</td></tr><tr><td>#7</td><td colspan=2>serviceToRespondToRecord [ DTCStatusMask ] = testFailed 状态</td><td>01₁₆</td><td>DTCSM</td></tr></table>
 
 @@ 10.9.5.3#4 30567440
@@ -227,13 +227,13 @@
 @@ 10.9.5.3#7 9a70e6fb
 表 159 规定了 ResponseOnEvent 请求消息流示例 #2 的启动。
 
-@@ 10.9.5.3#9 bab7aea0
+@@ 10.9.5.3#9 b703e4e7
 <table><tr><td colspan=2>消息方向</td><td colspan=3>客户端 → 服务端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>请求</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>ResponseOnEvent 请求 SID</td><td>86₁₆</td><td>ROE</td></tr><tr><td>#2</td><td colspan=2>eventTypeRecord [ eventType ] = startResponseOnEvent，<br>storageState = doNotStoreEvent，<br>suppressPosRspMsgIndicationBit = FALSE</td><td>05₁₆</td><td>ET_STRTROE</td></tr><tr><td>#3</td><td colspan=2>eventWindowTime（不予评估）</td><td>02₁₆</td><td>EWT</td></tr></table>
 
 @@ 10.9.5.3#10 42c46484
 表 160 规定了 ResponseOnEvent 正响应消息流示例 #2。
 
-@@ 10.9.5.3#11 6f0c5ac8
+@@ 10.9.5.3#11 3bc567d4
 <table><tr><td colspan=2>消息方向</td><td colspan=3>服务端 → 客户端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>响应</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>ResponseOnEvent 响应 SID</td><td>C6₁₆</td><td>ROEPR</td></tr><tr><td>#2</td><td colspan=2>eventType = onDTCStatusChange</td><td>05₁₆</td><td>ET_ODTCSC</td></tr><tr><td>#3</td><td colspan=2>numberOfIdentifiedEvents = 0</td><td>00₁₆</td><td>NOIE</td></tr><tr><td>#4</td><td colspan=2>eventWindowTime</td><td>02₁₆</td><td>EWT</td></tr></table>
 
 @@ 10.9.5.3#12 1edf48ca
@@ -259,7 +259,7 @@
 @@ 10.9.5.4#2 6030bdd4
 — 选择服务 22₁₆——ReadDataByIdentifier 作为 serviceToRespondTo，
 
-@@ 10.9.5.4#3 0da067ac
+@@ 10.9.5.4#3 08f585a9
 — dataIdentifier 0104₁₆ 包含待比较的测量值，位于数据字节 #11 和 #12（该测量值也可以通过服务 22₁₆ 读取），
 
 @@ 10.9.5.4#4 ba93908a
@@ -280,7 +280,7 @@
 @@ 10.9.5.4#9 5d6b41e6
 示例的定义：
 
-@@ 10.9.5.4#10 1abf457b
+@@ 10.9.5.4#10 9cd8710b
 — Byte#4 至 5：dataIdentifier 0104₁₆
 
 @@ 10.9.5.4#11 a9cb9a03
@@ -328,7 +328,7 @@
 @@ 10.9.5.4#26 071346ff
 表 162 规定了 ResponseOnEvent 请求消息示例 #3。
 
-@@ 10.9.5.4#27 6cb26096
+@@ 10.9.5.4#27 2098e95c
 <table><tr><td colspan=2>消息方向</td><td colspan=3>客户端 → 服务端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>请求</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>ResponseOnEvent 请求 SID</td><td>86₁₆</td><td>ROE</td></tr><tr><td>#2</td><td colspan=2>eventTypeRecord [ eventType ] = onComparisonOfValues，<br>storageState = doNotStoreEvent<br>suppressPosRspMsgIndicationBit = FALSE</td><td>07₁₆</td><td>ET_OCOV</td></tr><tr><td>#3</td><td colspan=2>eventWindowTime = 无限</td><td>02₁₆</td><td>EWT</td></tr><tr><td>#4</td><td colspan=2>eventTypeRecord [ eventTypeParameter#1 ] = recordDataIdentifier（高字节）</td><td>01₁₆</td><td>ETR_ETP1</td></tr><tr><td>#5</td><td colspan=2>eventTypeRecord [ eventTypeParameter#2 ] = recordDataIdentifier（低字节）</td><td>04₁₆</td><td>ETR_ETP2</td></tr><tr><td>#6</td><td colspan=2>eventTypeRecord [ eventTypeParameter#3 ] = Valueinfo#1</td><td>BC₁₆</td><td>ETR_ETP3</td></tr><tr><td>#7</td><td colspan=2>eventTypeRecord [ eventTypeParameter#4 ] = Valueinfo#2</td><td>58₁₆</td><td>ETR_ETP4</td></tr><tr><td>#8</td><td colspan=2>eventTypeRecord [ eventTypeParameter#5 ] = 运算符</td><td>01₁₆</td><td>ETR_ETP5</td></tr><tr><td>#9</td><td colspan=2>eventTypeRecord [ eventTypeParameter#6 ] = 比较参数（Byte#4）</td><td>00₁₆</td><td>ETR_ETP6</td></tr><tr><td>#10</td><td colspan=2>eventTypeRecord [ eventTypeParameter#7 ] = 比较参数（Byte#3）</td><td>00₁₆</td><td>ETR_ETP7</td></tr><tr><td>#11</td><td colspan=2>eventTypeRecord [ eventTypeParameter#8 ] = 比较参数（Byte#2）</td><td>14₁₆</td><td>ETR_ETP8</td></tr><tr><td>#12</td><td colspan=2>eventTypeRecord [ eventTypeParameter#9 ] = 比较参数（Byte#1）</td><td>7A₁₆</td><td>ETR_ETP9</td></tr><tr><td>#13</td><td colspan=2>eventTypeRecord [ eventTypeParameter#10 ] = 迟滞 [%]</td><td>0A₁₆</td><td>ETR_ETP10</td></tr><tr><td>#14</td><td colspan=2>serviceToRespondToRecord [ serviceID ] = ReadDataByIdentifier</td><td>22₁₆</td><td>RDBI</td></tr><tr><td>#15</td><td colspan=2>serviceToRespondToRecord [ serviceParameter#1 ] = dataIdentifier (MSB)</td><td>01₁₆</td><td>DID_B1</td></tr><tr><td>#16</td><td colspan=2>serviceToRespondToRecord [ serviceParameter#2 ] = dataIdentifier (LSB)</td><td>04₁₆</td><td>DID_B2</td></tr></table>
 
 @@ 10.9.5.4#28 f69a8437
@@ -340,7 +340,7 @@
 @@ 10.9.5.4#30 a57258b5
 表 163 规定了 ReadDataByIdentifier 正响应消息示例 #3。
 
-@@ 10.9.5.4#32 2d70fbfe
+@@ 10.9.5.4#32 4b344b46
 <table><tr><td colspan=2>消息方向</td><td colspan=3>服务端 → 客户端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>响应</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>ReadDataByIdentifier 响应 SID</td><td>62₁₆</td><td>RDBIPR</td></tr><tr><td>#2</td><td colspan=2>dataIdentifier [ byte#1 ] (MSB)</td><td>01₁₆</td><td>DID_B1</td></tr><tr><td>#3</td><td colspan=2>dataIdentifier [ byte#2 ] (LSB)</td><td>04₁₆</td><td>DID_B2</td></tr><tr><td>#4</td><td colspan=2>dataRecord [ data#1 ]</td><td>XX₁₆</td><td>DREC_DATA1</td></tr><tr><td>#5</td><td colspan=2>dataRecord [ data#2 ]</td><td>XX₁₆</td><td>DREC_DATA2</td></tr><tr><td>#6</td><td colspan=2>dataRecord [ data#3 ]</td><td>XX₁₆</td><td>DREC_DATA3</td></tr><tr><td>#7</td><td colspan=2>dataRecord [ data#4 ]</td><td>XX₁₆</td><td>DREC_DATA4</td></tr><tr><td>#8</td><td colspan=2>dataRecord [ data#5 ]</td><td>XX₁₆</td><td>DREC_DATA5</td></tr><tr><td>#9</td><td colspan=2>dataRecord [ data#6 ]</td><td>XX₁₆</td><td>DREC_DATA6</td></tr><tr><td>#10</td><td colspan=2>dataRecord [ data#7 ]</td><td>XX₁₆</td><td>DREC_DATA7</td></tr><tr><td>#11</td><td colspan=2>dataRecord [ data#8 ]</td><td>XX₁₆</td><td>DREC_DATA8</td></tr><tr><td>#12</td><td colspan=2>dataRecord [ data#9 ]</td><td>XX₁₆</td><td>DREC_DATA9</td></tr><tr><td>#13</td><td colspan=2>dataRecord [ data#10 ]</td><td>XX₁₆</td><td>DREC_DATA10</td></tr><tr><td>#14</td><td colspan=2>dataRecord [ data#11 ]<br>byte#11 的数据内容：14₁₆</td><td>14₁₆</td><td>DREC_DATA11</td></tr><tr><td>#15</td><td colspan=2>dataRecord [ data#12 ]<br>byte#12 的数据内容：7B₁₆</td><td>7B₁₆</td><td>DREC_DATA12</td></tr><tr><td>:</td><td colspan=2>:</td><td>:</td><td>:</td></tr></table>
 
 @@ 10.9.5.4#33 cdf83b26
@@ -349,13 +349,13 @@
 @@ 10.9.5.5#1 db2861f0
 本示例说明用于建立 ResponseOnEvent、请求最近一次测试失败 DTC 的请求消息。表 164 规定了 ResponseOnEvent 请求消息流示例 #4。
 
-@@ 10.9.5.5#2 fdb57ee8
+@@ 10.9.5.5#2 362b3863
 <table><tr><td colspan=2>消息方向</td><td colspan=3>客户端 → 服务端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>请求</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>ResponseOnEvent 请求 SID</td><td>86₁₆</td><td>ROE</td></tr><tr><td>#2</td><td colspan=2>eventTypeRecord [ eventType ] = reportMostRecentDtcOnStatusChange，<br>storageState = doNotStoreEvent，<br>suppressPosRspMsgIndicationBit = FALSE ]</td><td>08₁₆</td><td>RMRDOSC</td></tr><tr><td>#3</td><td colspan=2>eventWindowTime = 无限</td><td>02₁₆</td><td>EWT</td></tr><tr><td>#4</td><td colspan=2>eventTypeParameter #1 [reportType] = reportMostRecentTestFailedDTC</td><td>0D₁₆</td><td>ETP1</td></tr></table>
 
 @@ 10.9.5.5#4 7644ed5b
 在本示例中建立 response on event 之后，服务端开始监视 DTC 状态中 test failed（Bit0）的变化。如果 DTC 12A104₁₆ 变为 test failed，服务端即发送 response on event：在正响应消息中发送服务 19₁₆ 0D₁₆ 的结果以及该测试失败 DTC 的 DTCAndStatusRecord。表 165 规定了 ReadDTCInformation 正响应消息流示例 #4。
 
-@@ 10.9.5.5#5 1ae0151e
+@@ 10.9.5.5#5 38b0ed7a
 <table><tr><td colspan=2>消息方向</td><td colspan=3>服务端 → 客户端</td></tr><tr><td colspan=2>消息类型</td><td colspan=3>响应</td></tr><tr><td>A_Data 字节</td><td colspan=2>描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=2>ReadDTCInformation 响应 SID</td><td>59₁₆</td><td>RDTCI</td></tr><tr><td>#2</td><td colspan=2>reportMostRecentTestFailedDTC</td><td>0D₁₆</td><td>RMRTFDTC</td></tr><tr><td>#3</td><td colspan=2>DTCStatusAvailabilityMask</td><td>FF₁₆</td><td>DTCSAM</td></tr><tr><td>#4<br>#5<br>#6<br>#7</td><td colspan=2>DTCAndStatusRecord[] = [<br>DTCHighByte<br>DTCMiddleByte<br>DTCLowByte<br>statusOfDTC = testFailed ]</td><td>12₁₆<br>A1₁₆<br>04₁₆<br>01₁₆</td><td>DTCASR_<br>DTCHB<br>DTCMB<br>DTCLB<br>SODTC</td></tr></table>
 
 @@ 10.9.5.6#1 64a64182

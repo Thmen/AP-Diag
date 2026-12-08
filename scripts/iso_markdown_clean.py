@@ -361,9 +361,35 @@ def build_glue_map(pages: list[str]) -> dict[str, str]:
 
 
 def fix_glue(text: str, glue: dict[str, str]) -> str:
+    """Split a word only when the PDF line break produced that exact spelling.
+
+    A lower-case join (`theclient`) must not also split the camelCase identifier
+    `defaultSession`, which lower-cases to the same key.
+    """
+
+    def repl(m: re.Match) -> str:
+        word = m.group(0)
+        return glue.get(word, word)
+
     parts = re.split(r"(<[^>]+>|!\[[^\]]*\]\([^)]*\))", text)
     for i in range(0, len(parts), 2):
-        parts[i] = WORD_RE.sub(lambda m: glue.get(m.group(0)) or glue.get(m.group(0).lower()) or m.group(0), parts[i])
+        parts[i] = WORD_RE.sub(repl, parts[i])
+    return "".join(parts)
+
+
+# `server.The` — the space after the full stop was the line break MinerU dropped.
+# Limited to sentence starters so `A_Data.A_PCI` (a dotted identifier) is left alone.
+_SENTENCE_DOT = re.compile(
+    r"(?<=[a-z])\.(?=(?:The|This|These|Those|That|They|It|Its|In|If|For|When|Where|While|No|Each|All|Any|See|Refer|However|Therefore)\b)"
+)
+_EG_DOT = re.compile(r"(?<=\b(?:e\.g|i\.e))\.(?=[A-Za-z])")
+
+
+def fix_sentence_space(text: str) -> str:
+    """Put back the space MinerU drops between a full stop and the next sentence."""
+    parts = re.split(r"(<[^>]+>|!\[[^\]]*\]\([^)]*\))", text)
+    for i in range(0, len(parts), 2):
+        parts[i] = _EG_DOT.sub(". ", _SENTENCE_DOT.sub(". ", parts[i]))
     return "".join(parts)
 
 

@@ -35,7 +35,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from iso_markdown_clean import SUB16, delatex, hexify
+from iso_markdown_clean import SUB16, delatex, fix_sentence_space, hexify
 from iso_viewer_dataset import REPO
 
 # Each document has two Markdown files:
@@ -83,8 +83,7 @@ def probe(text: str) -> Counter:
 
 def clean_line(line: str) -> str:
     """The text-level transforms, in the order the build script applies them."""
-    out = delatex(line)
-    out = hexify(out)
+    out = fix_sentence_space(hexify(delatex(line)))
     # Inside an HTML table a `\\_` would show as a literal backslash; only Markdown prose needs it.
     if "<td" in out or "<table" in out:
         out = out.replace("\\_", "_")

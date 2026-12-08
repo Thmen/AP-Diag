@@ -276,10 +276,10 @@
         },
         {
           "key": "7.3.1#9",
-          "en": "\"[,parameter 1, ...]\" are parameters that depend on the specific service (e.g. parameter 1 can be the diagnostic session for the DiagnosticSessionControl service). The brackets indicate that this part of the parameter list may be empty.",
+          "en": "\"[,parameter 1, ...]\" are parameters that depend on the specific service (e.g. parameter 1 can be the diagnosticSession for the DiagnosticSessionControl service). The brackets indicate that this part of the parameter list may be empty.",
           "zh": "“[,parameter 1, ...]”是与具体服务相关的参数（例如，对 DiagnosticSessionControl 服务，parameter 1 可以是 diagnosticSession）。方括号表示参数列表的这一部分可以为空。",
           "state": "t",
-          "hash": "9a2e0d8b",
+          "hash": "9581507f",
           "file": "07.md"
         }
       ]

@@ -33,6 +33,15 @@ MARKDOWN = {spec: d / f"{spec}.revised.md" for spec, d in DOC_DIRS.items()}
 
 # (spec, description, old text, new text) — each replacement must occur exactly once.
 FIXES: list[tuple[str, str, str, str]] = [
+    (
+        "ISO_14229-1-2020",
+        "Table A.1: the 24₁₆ row lost its closing sentence",
+        # PDF p404 ends the requestSequenceError description with "…the server sends a negative response
+        # message with the negative response code 24₁₆ requestSequenceError." MinerU stopped at
+        # "…sends a negative response", so the sentence (and its full stop) vanished.
+        "<td>the wrong order. EXAMPLE A successful SecurityAccess service specifies a sequence of requestSeed and sendKey as SubFuction in the request messages. If the sequence is sent different by the client, the server sends a negative response</td></tr>",
+        "<td>the wrong order. EXAMPLE A successful SecurityAccess service specifies a sequence of requestSeed and sendKey as SubFuction in the request messages. If the sequence is sent different by the client, the server sends a negative response message with the negative response code 2416 requestSequenceError.</td></tr>",
+    ),
     # Table A.1 (annex A): the `26₁₆` row spans four table rows; MinerU dropped the `</tr><tr>` before
     # `27₁₆ to 30₁₆`, so that row swallowed the tail of 26's description ("… response codes of the
     # diagnostic services.") and lost its own `ISOSAEReserved` text. PDF p404 has both rows whole.

@@ -56,3 +56,5 @@
 | 46 | 10.9 表 160 | 原文 | eventType = onDTCStatusChange，值却为 05₁₆（对应 startResponseOnEvent） | 照原文翻译 | 不处理 |
 | 47 | 10.9.5.6，表 166、167 | 原文 | 示例 #5 的正文与表 166 写作“示例 #4”，表 167 写作“示例 #1” | 照原文翻译 | 不处理 |
 | 48 | 10.9 表 162、10.9.5.4 | 转换 | 公式乱码；10.9.5.4#13 “000101 1000₂” 与 “Bit#10 - Bit#14…” 挤在同一行 | 已按 PDF 重写公式；后者保留一行 | 待核 |
+| 49 | 附录 A 表 A.1 | 转换 | `24₁₆` 行说明缺尾句 `…sends a negative response message with the negative response code 24₁₆ requestSequenceError.`（MinerU 在 “sends a negative response” 处截断）；`26₁₆` 说明的后两段被切成单格残行，页面上像列错位 | 已按 PDF p404 补回尾句（`repair_iso_markdown.py`）；残行在渲染层并回描述列，列宽补齐 | 已确认 |
+| 50 | 附录 A 表 A.1 | 转换 | 该表跨 PDF p402–411，MinerU 输出为单个 `<table>`，块级只有一个页码，页码/页脚/PDF 跟随原先固定在 p402 | 构建时按行定位换页位置写入 `tablePages`，阅读器按当前行报页码与跟随 | 已确认 |

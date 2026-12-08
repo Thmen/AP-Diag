@@ -73,6 +73,7 @@ AP-DM/
 │   ├── iso_markdown_clean.py          # ISO Markdown 的文本级清洗（公式/下标/断词），normalize 与 build 共用
 │   ├── normalize_iso_markdown.py      # 就地清洗 ISO Markdown，并写 <stem>.normalize.md 噪声记录
 │   ├── repair_iso_markdown.py         # 补回 MinerU 整段丢失的正文（按 PDF 原文，幂等）
+│   ├── iso_pdf_tables.py              # 用 PDF 文本层重排 MinerU 表格（定义表/报文表/轨迹表）；build 也会调用
 │   ├── audit_iso_viewer.py            # viewer 数据集 ↔ PDF 比对审计（8 类检查）
 │   ├── restamp_i18n.py                # 仅噪声级变化的译文指纹重打
 │   ├── build_iso_viewer_index.py      # PDF 书签 + Markdown → 数据集；参数为文档 id（默认 14229，可传 ISO_13400-2-2019）
@@ -217,6 +218,7 @@ pnpm dev
 
 ```powershell
 # PDF 或 Markdown 变化后重建数据集（两份规范各自动合入 viewer/i18n/<id>/ 的中文译文）
+# 构建会用 PDF 文本层重排能对上的表格（也可先 uv run --project scripts scripts/iso_pdf_tables.py --apply 写回 revised.md）
 uv run --project scripts scripts/build_iso_viewer_index.py
 uv run --project scripts scripts/build_iso_viewer_index.py ISO_13400-2-2019
 cd viewer

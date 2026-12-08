@@ -273,14 +273,17 @@
           "key": "12.2.2.3#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-297\">Table 297 — Request message data-parameter definition</p>",
-            "<table><tr><td>Definition</td></tr><tr><td>groupOfDTC</td></tr><tr><td>This parameter contains a 3-Byte value indicating the group of DTCs (e.g. Powertrain, Body, Chassis) or the particular DTC to be cleared. The definition of values for each value/range of values is included in <a class=\"xref\" data-ref=\"node:D.1\">D.1</a>.</td></tr><tr><td>MemorySelection</td></tr><tr><td>This parameter shall be used to address the respective user defined DTC memory when retrieving DTCs.</td></tr></table>"
+            "<table><tr><td>Definition</td></tr><tr><td>groupOfDTC</td></tr><tr><td>This parameter contains a 3-Byte value indicating the group of DTCs (e.g. Powertrain, Body, Chassis) or the particular DTC to be cleared. The definition of values for each value/range of values is included in <a class=\"xref\" data-ref=\"node:D.1\">D.1</a>.</td></tr><tr><td>MemorySelection</td></tr><tr><td>This paramete<table>",
+            "<tr><td>A_Data byte</td><td>Parameter Name</td><td>Cvt</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>WriteDataByIdentifier Response SID</td><td>M</td><td>6E₁₆</td><td>WDBIPR</td></tr>",
+            "</table> colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>ClearDiagnosticInformation Positive Response SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>54₁₆</td><td rowspan=1 colspan=1>CDTCIPR</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-297\">Table 297 — Request message data-parameter definition</p>",
             "<table><tr><td>定义</td></tr><tr><td><b>groupOfDTC</b></td></tr><tr><td>该参数包含一个 3 字节值，指示要清除的 DTC 组（例如动力总成、车身、底盘）或特定 DTC。各值/取值范围的定义见<a class=\"xref\" data-ref=\"node:D.1\">D.1</a>。</td></tr><tr><td><b>MemorySelection</b></td></tr><tr><td>检索 DTC 时，该参数应用于寻址相应的用户定义 DTC 存储器。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "e9f653e6",
+          "hash": "5c32e792",
           "file": "12.2.md"
         }
       ]
@@ -310,29 +313,7 @@
       "level": 3,
       "children": [],
       "blocks": [
-        {"page": 237},
-        {
-          "key": "12.2.3.1#1",
-          "en": "Table 298 specifies the positive response message.",
-          "zh": "<a class=\"xref\" data-ref=\"table:298\">表 298</a> 规定了正响应消息。",
-          "state": "t",
-          "hash": "edad7d9e",
-          "file": "12.2.md"
-        },
-        {
-          "key": "12.2.3.1#2",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-298\">Table 298 — Positive response message definition</p>",
-            "<table><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>ClearDiagnosticInformation Positive Response SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>54₁₆</td><td rowspan=1 colspan=1>CDTCIPR</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-298\">Table 298 — Positive response message definition</p>",
-            "<table><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>ClearDiagnosticInformation 正响应 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>54₁₆</td><td rowspan=1 colspan=1>CDTCIPR</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "15197db3",
-          "file": "12.2.md"
-        }
+        {"key": "12.2.3.1#0", "en": "", "state": "s", "hash": "da39a3ee"}
       ]
     },
     {
@@ -368,40 +349,33 @@
       "level": 2,
       "children": [],
       "blocks": [
-        {"page": 237},
+        {
+          "key": "12.2.4#0",
+          "en": [
+            "The followi<table>",
+            "<tr><td>NRC</td><td>Description</td><td>Mnemonic</td></tr>",
+            "<tr><td>12₁₆</td><td><b>SubFunctionNotSupported</b><br>This NRC shall be sent if the requested SubFunction is either generally not supported or is not supported for the requested RoutineIdentifier.</td><td>SFNS</td></tr>",
+            "<tr><td>13₁₆</td><td><b>incorrectMessageLengthOrInvalidFormat</b><br>This NRC shall be sent if the length of the message is wrong.</td><td>IMLOIF</td></tr>",
+            "<tr><td>22₁₆</td><td><b>conditionsNotCorrect</b><br>This NRC shall be returned if the criteria for the request RoutineControl are not met.</td><td>CNC</td></tr>",
+            "<tr><td>24₁₆</td><td><b>requestSequenceError</b><br>This NRC shall be returned if: — the routine is currently active and can not be restarted when the 'startRoutine' SubFunction is received (it is up to the vehicle manufacturer whether a given routine can be restarted while active), — the routine is not currently active when the 'stopRoutine' SubFunction is received, — routine results are not available when the 'requestRoutineResults' SubFunction is received (e.g. the requested routineIdentifier has never been started).</td><td>RSE</td></tr>",
+            "<tr><td>31₁₆</td><td><b>requestOutOfRange</b><br>This NRC shall be returned if: — the server does not support the requested routineIdentifier, — the user optional routineControlOptionRecord contains invalid data for the requested routineIdentifier.</td><td>ROOR</td></tr>",
+            "<tr><td>33₁₆</td><td><b>securityAccessDenied</b><br>This NRC shall be sent if a client sends a request with a valid secure routineIdentifier and the server’s security feature is currently active.</td><td>SAD</td></tr>",
+            "<tr><td>72₁₆</td><td><b>GeneralProgrammingFailure</b><br>This NRC shall be returned if the server detects an error when performing a routine, which accesses server internal memory. An example is when the routine erases or programs a certain memory location in the permanent memory device (e.g. Flash Memory) and the access to that memory location fails.<br>The evaluation sequence is documented in <a class=\"xref\" data-ref=\"figure:30\">Figure 30</a>.</td><td>GPF</td></tr>",
+            "</table>eter is not supported.</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>72₁₆</td><td rowspan=1 colspan=1><b>generalProgrammingFailure</b><br>This NRC shall be returned if the server detects an error when writing to a memory location.</td><td rowspan=1 colspan=1>GPF</td></tr></table>"
+          ],
+          "state": "u",
+          "hash": "0e871ea3"
+        },
         {
           "key": "12.2.4#1",
-          "en": "The following negative response codes shall be implemented for this service. The circumstances under which each response code would occur are documented in <a class=\"xref\" data-ref=\"table:299\">Table 299</a>. The listed negative responses shall be used if the error scenario applies to the server.",
-          "zh": "本服务应实现以下负响应码。各响应码的出现条件记录于<a class=\"xref\" data-ref=\"table:299\">表 299</a>。若错误场景适用于服务端，则应使用所列的负响应。",
-          "state": "t",
-          "hash": "2ebf5e9a",
-          "file": "12.2.md"
-        },
-        {
-          "key": "12.2.4#2",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-299\">Table 299 — Supported negative response codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>This NRC shall be sent if the length of the message is wrong.</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1><b>conditionsNotCorrect</b><br>This NRC shall be used if internal conditions within the server prevent the clearing ofDTC related information stored in the server.</td><td rowspan=1 colspan=1>CNC</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>This NRC shall be returned if the specified groupOfDTC parameter is not supported.</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>72₁₆</td><td rowspan=1 colspan=1><b>generalProgrammingFailure</b><br>This NRC shall be returned if the server detects an error when writing to a memory location.</td><td rowspan=1 colspan=1>GPF</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-299\">Table 299 — Supported negative response codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>13₁₆</td><td rowspan=1 colspan=1><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td rowspan=1 colspan=1>IMLOIF</td></tr><tr><td rowspan=1 colspan=1>22₁₆</td><td rowspan=1 colspan=1><b>conditionsNotCorrect</b><br>如果服务端内部条件妨碍清除服务端中存储的 DTC 相关信息，应使用此 NRC。</td><td rowspan=1 colspan=1>CNC</td></tr><tr><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1><b>requestOutOfRange</b><br>如果不支持所指定的 groupOfDTC 参数，应返回此 NRC。</td><td rowspan=1 colspan=1>ROOR</td></tr><tr><td rowspan=1 colspan=1>72₁₆</td><td rowspan=1 colspan=1><b>generalProgrammingFailure</b><br>如果服务端在写入存储位置时检测到错误，应返回此 NRC。</td><td rowspan=1 colspan=1>GPF</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "853ecc8e",
-          "file": "12.2.md"
-        },
-        {
-          "key": "12.2.4#3",
           "en": "The evaluation sequence is documented in Figure 28.",
-          "zh": "评估顺序记录于<a class=\"xref\" data-ref=\"figure:28\">图 28</a>。",
-          "state": "t",
+          "state": "x",
           "hash": "5e099bc3",
           "file": "12.2.md"
         },
         {"page": 238},
         {
-          "key": "12.2.4#5",
+          "key": "12.2.4#3",
           "en": [
             "![](./images/c07_8db0b918b70f90e67098ecb5167a7f833309674263ca0e5ce8dd46aaae57b84e.jpg)  ",
             "<p class=\"caption\" id=\"fig-28\">Figure 28 — NRC handling for ClearDiagnosticInformation service</p>"
@@ -434,14 +408,32 @@
           "key": "12.2.5#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-300\">Table 300 — ClearDiagnosticInformation request message flow example #1</p>",
-            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">client → server</td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Request</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">ClearDiagnosticInformation Request SID</td><td> 14₁₆ </td><td>CDTCI</td></tr><tr><td>#2</td><td colspan=\"2\">groupOfDTC [ DTCHighByte ] (“Emissions-related systems&quot;)</td><td> FF₁₆ </td><td>DTCHB</td></tr><tr><td>#3</td><td colspan=\"2\">groupOfDTC [ DTCMiddleByte ]</td><td> FF₁₆ </td><td>DTCMB</td></tr><tr><td>#4</td><td colspan=\"2\">groupOfDTC [ DTCLowByte ]</td><td>33₁₆</td><td>DTCLB</td></tr></table>"
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">server #1 → client</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Response</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>ReadDTCInformation Response SID</td><td>59₁₆</td><td>RDTCIPR</td></tr>",
+            "<tr><td>#2</td><td>reportType = reportWWHOBDDTCByMaskRecord R</td><td>42₁₆</td><td>RWWHOBDDTCBM</td></tr>",
+            "<tr><td>#3</td><td>FunctionalGroupIdentifier (FunctionalGroupIdentifier=emissions=33₁₆)</td><td>33₁₆</td><td>FGID</td></tr>",
+            "<tr><td><table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">server → client</td></tr>",
+            "<tr><td cols<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">server → client</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Response</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>DynamicallyDefineDataIdentifier Response SID</td><td>6C₁₆</td><td>DDDIPR</td></tr>",
+            "<tr><td>#2</td><td>definitionMode = defineByMemoryAddress</td><td>02₁₆</td><td>DBMA</td></tr>",
+            "<tr><td>#3</td><td>dynamicallyDefinedDataIdentifier [ byte#1 ] (MSB)</td><td>F3₁₆</td><td>DDDDI_B1</td></tr>",
+            "<tr><td>#4</td><td>dynamicallyDefinedDataIdentifier [ byte#2 ] (LSB)</td><td>02₁₆</td><td>DDDDI_B2</td></tr>",
+            "</table></td><td>DTCAndSeverityRecord[ statusOfDTC#1 ]</td><td>2F₁₆</td><td>DTCASR_SODTC</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-300\">Table 300 — ClearDiagnosticInformation request message flow example #1</p>",
             "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ClearDiagnosticInformation 请求 SID</td><td>14₁₆</td><td>CDTCI</td></tr><tr><td>#2</td><td colspan=\"2\">groupOfDTC [ DTCHighByte ]（“排放相关系统”）</td><td>FF₁₆</td><td>DTCHB</td></tr><tr><td>#3</td><td colspan=\"2\">groupOfDTC [ DTCMiddleByte ]</td><td>FF₁₆</td><td>DTCMB</td></tr><tr><td>#4</td><td colspan=\"2\">groupOfDTC [ DTCLowByte ]</td><td>33₁₆</td><td>DTCLB</td></tr></table>"
           ],
           "state": "t",
-          "hash": "eddc4b73",
+          "hash": "af6e09fc",
           "file": "12.2.md"
         },
         {
@@ -1054,10 +1046,10 @@
         },
         {
           "key": "12.3.1.5#10",
-          "en": "The vehicle manufacturer shall define format and content of the DTCSnapshotRecord. The data reported in the DTCSnapshotRecord first of all contains a data identifier to identify the data that follows. This data identifier/data combination can be repeated within the DTCSnapshotRecord.The usage of one or multiple dataIdentifiers in the DTCSnapshotRecord allows for the storage of different types of DTCSnapshotRecords for a single DTC for different occurrences of the failure. A parameter which indicates the number of record DataIdentifiers contained within each DTCSnapshotRecord shall be provided with each DTCSnapshotRecord to assist data retrieval.",
+          "en": "The vehicle manufacturer shall define format and content of the DTCSnapshotRecord. The data reported in the DTCSnapshotRecord first of all contains a dataIdentifier to identify the data that follows. This dataIdentifier/data combination can be repeated within the DTCSnapshotRecord. The usage of one or multiple dataIdentifiers in the DTCSnapshotRecord allows for the storage of different types of DTCSnapshotRecords for a single DTC for different occurrences of the failure. A parameter which indicates the number of record DataIdentifiers contained within each DTCSnapshotRecord shall be provided with each DTCSnapshotRecord to assist data retrieval.",
           "zh": "车辆制造商应定义 DTCSnapshotRecord 的格式和内容。DTCSnapshotRecord 中报告的数据首先包含一个 dataIdentifier，用于标识其后的数据。该 dataIdentifier/数据组合可以在 DTCSnapshotRecord 内重复。在 DTCSnapshotRecord 中使用一个或多个 dataIdentifier，可以为单个 DTC 针对故障的不同发生存储不同类型的 DTCSnapshotRecord。每个 DTCSnapshotRecord 应附带一个指示其所含记录 DataIdentifier 数量的参数，以便于数据检索。",
           "state": "t",
-          "hash": "4832dcf2",
+          "hash": "aea4e226",
           "file": "12.3.1.md"
         },
         {
@@ -1141,10 +1133,10 @@
         },
         {
           "key": "12.3.1.6#7",
-          "en": "The vehicle manufacturer shall define format and content of the DTCStoredDataRecordNumber. The data reported in the DTCStoredDataRecord first of all contains a data identifier to identify the data that follows. This data identifier/data combination can be repeated within the DTCStoredDataRecord. The usage of one or multiple dataIdentifiers in the DTCStoredDataRecord allows for the storage of different types of DTCStoredDataRecords for a single DTC for different occurrences of the failure. A parameter which indicates the number of record DataIdentifiers contained within each DTCStoredDataRecord shall be provided with each DTCStoredDataRecord to assist data retrieval.",
+          "en": "The vehicle manufacturer shall define format and content of the DTCStoredDataRecordNumber. The data reported in the DTCStoredDataRecord first of all contains a dataIdentifier to identify the data that follows. This dataIdentifier/data combination can be repeated within the DTCStoredDataRecord. The usage of one or multiple dataIdentifiers in the DTCStoredDataRecord allows for the storage of different types of DTCStoredDataRecords for a single DTC for different occurrences of the failure. A parameter which indicates the number of record DataIdentifiers contained within each DTCStoredDataRecord shall be provided with each DTCStoredDataRecord to assist data retrieval.",
           "zh": "车辆制造商应定义 DTCStoredDataRecordNumber 的格式和内容。DTCStoredDataRecord 中报告的数据首先包含一个 dataIdentifier，用于标识其后的数据。该 dataIdentifier/数据组合可以在 DTCStoredDataRecord 内重复。在 DTCStoredDataRecord 中使用一个或多个 dataIdentifier，可以为单个 DTC 针对故障的不同发生存储不同类型的 DTCStoredDataRecord。每个 DTCStoredDataRecord 应附带一个指示其所含记录 DataIdentifier 数量的参数，以便于数据检索。",
           "state": "t",
-          "hash": "0ef54f2c",
+          "hash": "eae596ab",
           "file": "12.3.1.md"
         },
         {
@@ -1211,10 +1203,10 @@
         },
         {
           "key": "12.3.1.7#3",
-          "en": "The vehicle manufacturer shall define format and content of the DTCExtDataRecord. The structure of the data reported in the DTCExtDataRecord is defined by the DTCExtDataRecordNumber in a similar way to the definition of data within a record data identifier. Multiple DTCExtDataRecordNumbers and associated DTCExtDataRecords may be included in the response. The usage of one or multiple DTCExtDataRecordNumbers allows for the storage of different types of DTCExtDataRecords for a single DTC.",
+          "en": "The vehicle manufacturer shall define format and content of the DTCExtDataRecord. The structure of the data reported in the DTCExtDataRecord is defined by the DTCExtDataRecordNumber in a similar way to the definition of data within a record DataIdentifier. Multiple DTCExtDataRecordNumbers and associated DTCExtDataRecords may be included in the response. The usage of one or multiple DTCExtDataRecordNumbers allows for the storage of different types of DTCExtDataRecords for a single DTC.",
           "zh": "车辆制造商应定义 DTCExtDataRecord 的格式和内容。DTCExtDataRecord 中所报告数据的结构由 DTCExtDataRecordNumber 定义，方式类似于记录 DataIdentifier 内数据的定义。响应中可以包含多个 DTCExtDataRecordNumber 及其关联的 DTCExtDataRecord。使用一个或多个 DTCExtDataRecordNumber，可以为单个 DTC 存储不同类型的 DTCExtDataRecord。",
           "state": "t",
-          "hash": "9c812f0a",
+          "hash": "bb771e50",
           "file": "12.3.1.md"
         },
         {"page": 245},
@@ -1561,10 +1553,10 @@
         },
         {
           "key": "12.3.1.16#3",
-          "en": "The vehicle manufacturer shall define the format and content of the DTCExtDataRecord. The structure of the data reported in the DTCExtDataRecord is defined by the DTCExtDataRecordNumber in a similar way to the definition of data within a record data identifier.",
+          "en": "The vehicle manufacturer shall define the format and content of the DTCExtDataRecord. The structure of the data reported in the DTCExtDataRecord is defined by the DTCExtDataRecordNumber in a similar way to the definition of data within a record DataIdentifier.",
           "zh": "车辆制造商应定义 DTCExtDataRecord 的格式和内容。DTCExtDataRecord 中所报告数据的结构由 DTCExtDataRecordNumber 定义，方式类似于记录 DataIdentifier 内数据的定义。",
           "state": "t",
-          "hash": "56f2b394",
+          "hash": "259e2346",
           "file": "12.3.1.md"
         },
         {
@@ -1685,10 +1677,10 @@
         },
         {
           "key": "12.3.1.18#7",
-          "en": "The vehicle manufacturer shall define format and content of the DTCSnapshotRecord in the user defined memory (i.e. the content of the DTCSnapshotRecords can differ between different memories) records. The data reported in the DTCSnapshotRecord first of all contains a data identifier to identify the data that follows. This data identifier/data combination can be repeated within the",
+          "en": "The vehicle manufacturer shall define format and content of the DTCSnapshotRecord in the user defined memory (i.e. the content of the DTCSnapshotRecords can differ between different memories) records. The data reported in the DTCSnapshotRecord first of all contains a dataIdentifier to identify the data that follows. This dataIdentifier/data combination can be repeated within the",
           "zh": "车辆制造商应定义用户定义存储器中 DTCSnapshotRecord 记录的格式和内容（即不同存储器之间 DTCSnapshotRecord 的内容可以不同）。DTCSnapshotRecord 中报告的数据首先包含一个 dataIdentifier，用于标识其后的数据。该 dataIdentifier/数据组合可以在",
           "state": "t",
-          "hash": "138a419c",
+          "hash": "b67773e8",
           "file": "12.3.1.md"
         },
         {"page": 249},
@@ -1756,10 +1748,10 @@
         },
         {
           "key": "12.3.1.19#3",
-          "en": "The vehicle manufacturer shall define format and content of the UserDefDTCExtDataRecord. The structure of the data reported in the DTCExtDataRecord is defined by the DTCExtDataRecordNumber for that specific user defined memory in a similar way to the definition of data within a record data identifier. Multiple DTCExtDataRecordNumbers and associated DTCExtDataRecords may be included in the response. The usage of one or multiple DTCExtDataRecordNumbers allows for the storage of different types of DTCExtDataRecords for a single DTC.",
+          "en": "The vehicle manufacturer shall define format and content of the UserDefDTCExtDataRecord. The structure of the data reported in the DTCExtDataRecord is defined by the DTCExtDataRecordNumber for that specific user defined memory in a similar way to the definition of data within a record DataIdentifier. Multiple DTCExtDataRecordNumbers and associated DTCExtDataRecords may be included in the response. The usage of one or multiple DTCExtDataRecordNumbers allows for the storage of different types of DTCExtDataRecords for a single DTC.",
           "zh": "车辆制造商应定义 UserDefDTCExtDataRecord 的格式和内容。DTCExtDataRecord 中所报告数据的结构由该特定用户定义存储器的 DTCExtDataRecordNumber 定义，方式类似于记录 DataIdentifier 内数据的定义。响应中可以包含多个 DTCExtDataRecordNumber 及其关联的 DTCExtDataRecord。使用一个或多个 DTCExtDataRecordNumber，可以为单个 DTC 存储不同类型的 DTCExtDataRecord。",
           "state": "t",
-          "hash": "0fc43670",
+          "hash": "622f4540",
           "file": "12.3.1.md"
         },
         {
@@ -2313,13 +2305,24 @@
         {"page": 257},
         {
           "key": "12.3.2.2#4",
-          "en": "<table><tr><td colspan=\"1\" rowspan=\"1\">Bits 6 to 0</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0C₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportFirstConfirmedDTC</b><br>This parameter specifies that the server shall transmit to the client the first confirmed DTC to be detected by the server since the last clear of diagnostic information.The information reported via this SubFunction parameter shall be independent of the aging process of confirmed DTCs (e.g. if a DTC ages such that its status is allowed to be reset, the first confirmed DTC record shall continue to be preserved by the server, regardless of any other DTCs that become confirmed afterwards).</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RFCDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0D₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>reportMostRecentTestFailedDTC</b><br>This parameter specifies that the server shall transmit to the client the most recent failed DTC to be detected by the server since the last clear of diagnostic information. Note that the information reported via this SubFunction parameter shall be independent of whether or not the DTC was confirmed or aged.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RMRTFDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0E₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportMostRecentConfirmedDTC</b><br>This parameter specifies that the server shall transmit to the client the most recent confirmed DTC to be detected by the server since the last clear of diagnostic information.Note that the information reported via this SubFunction parameter shall be independent of the aging process of confirmed DTCs (e.g. if aDTC ages such that its status is allowed to be reset, the first confirmedDTC record shall continue to be preserved by the server assuming no other DTCs become confirmed afterwards).</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RMRCDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 14₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCFaultDetectionCounter</b><br>This parameter specifies that the server shall transmit to the client a list of current &quot;prefailed&quot; DTCs which have or have not yet been detected as &quot;pending&quot; or &quot;confirmed&quot;.The intention of the DTCFaultDetectionCounter is a simple method to identify a growing or intermittent problem which can not be identified/read by the statusOfDTC byte of a particular DTC. The internal implementation of the DTCFaultDetectionCounter shall be vehicle manufacturer specific (e.g. number of bytes, signed versus unsigned, etc.) but the reported value shall be a scaled 1 byte signed value so that +127 (7F₁₆) represents a test result of &quot;failed&quot; and any other non-zero positive value represents a test result of &quot;prefailed&quot;.However DTCs with DTCFaultDetectionCounter with the value +127shall not be reported according to below stated rule. TheDTCFaultDetectionCounter shall be incremented by a vehicle manufacturer specific amount each time the test logic runs and indicates a fail for that test run.A reported DTCFaultDetectionCounter value greater than zero and less than +127 (i.e. 01₁₆ to 7E₁₆) indicates that the DTC enable criteria was met and that a non completed test result prefailed at least in one condition or threshold.Only DTCs with DTCFaultDetectionCounters with a non-zero positive</td><td colspan=\"2\" rowspan=\"1\">U  RDTCFDC</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">value less than +127 (7F₁₆) shall be reported.The DTCFaultDetectionCounter shall be decremented by a vehicle manufacturer specific amount each time the test logic runs and indicates a pass for that test run. If the DTCFaultDetectionCounter is decremented to zero or below the DTC shall no longer be reported in the positive response message. The value of theDTCFaultDetectionCounter shall not be maintained between operation cycles.If a ClearDiagnosticInformation service request is received theDTCFaultDetectionCounter value shall be reset to zero for all DTCs.Additional reset conditions shall be defined by the vehicle manufacturer. Refer to <a class=\"xref\" data-ref=\"node:D.5\">D.5</a> for example implementation details.</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">15₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCWithPermanentStatus</b><br>This parameter specifies that the server shall transmit to the client a list of DTCs with &quot;permanent DTC&quot; status as described in 3.12.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCWPS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">16₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCExtDataRecordByRecordNumber</b><br>This parameter specifies that the server shall transmit to the client the DTCExtendedData records associated with a client definedDTCExtendedData record number less than F0₁₆.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCEDBR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">17₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportUserDefMemoryDTCByStatusMask</b><br>This parameter specifies that the server shall transmit to the client a list of DTCs out of the user defined DTC memory and corresponding statuses matching a client defined status mask.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RUDMDTCBSM</td></tr><tr><td colspan=\"1\" rowspan=\"1\">18₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportUserDefMemoryDTCSnapshotRecordByDTCNumber</b><br>This parameter specifies that the server shall transmit to the client the DTCSnapshot record(s) – out of the user defined DTC memoryassociated with a client defined DTC number and DTCSnapshot record number (FF₁₆ for all records).</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RUDMDTCSSBDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">19₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportUserDefMemoryDTCExtDataRecordByDTCNumber</b><br>This parameter specifies that the server shall transmit to the client the DTCExtendedData record(s) – out of the user defined DTC memory - associated with a client defined DTC number andDTCExtendedData record number (FF₁₆ for all records)</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RUDMDTCEDRBDN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1A₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCExtendedDataRecordIdentification</b><br>This parameter specifies that the server shall transmit to the client the DTCs which supports a DTCExtendedDataRecord.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCEDI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1B₁₆ to 41₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">42₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportWWHOBDDTCByMaskRecord</b><br>This parameter specifies that the server shall transmit to the client a list of WWH OBD DTCs and corresponding status and severity information matching a client defined status mask and severity mask record.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RWWHOBDDTCBMR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">43₁₆ to 54₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">55₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportWWHOBDDTCWithPermanentStatus</b><br>This parameter specifies that the server shall transmit to the client a list of WWH OBD DTCs with &quot;permanent DTC&quot; status as described in3.12.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RWWHOBDDTCWPS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">56₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCInformationByDTCReadinessGroupIdentifier</b><br>This parameter specifies that the server shall transmit to the client a list of OBD DTCs which matches the DTCReadiness Group Identifier.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCBRGI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">57₁₆ to 7F₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>",
+          "en": "<table><tr><td colspan=\"1\" rowspan=\"1\">Bits 6 to 0</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0C₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportFirstConfirmedDTC</b><br>This parameter specifies that the server shall transmit to the client the first confirmed DTC to be detected by the server since the last clear of diagnostic information. The information reported via this SubFunction parameter shall be independent of the aging process of confirmed DTCs (e.g. if a DTC ages such that its status is allowed to be reset, the first confirmed DTC record shall continue to be preserved by the server, regardless of any other DTCs that become confirmed afterwards).</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RFCDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0D₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>reportMostRecentTestFailedDTC</b><br>This parameter specifies that the server shall transmit to the client the most recent failed DTC to be detected by the server since the last clear of diagnostic information. Note that the information reported via this SubFunction parameter shall be independent of whether or not the DTC was confirmed or aged.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RMRTFDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0E₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportMostRecentConfirmedDTC</b><br>This parameter specifies that the server shall transmit to the client the most recent confirmed DTC to be detected by the server since the last clear of diagnostic information.Note that the information reported via this SubFunction parameter shall be independent of the aging process of confirmed DTCs (e.g. if aDTC ages such that its status is allowed to be reset, the first confirmedDTC record shall continue to be preserved by the server assuming no other DTCs become confirmed afterwards).</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RMRCDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 14₁₆ </td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCFaultDetectionCounter</b><br>This parameter specifies that the server shall transmit to the client a list of current &quot;prefailed&quot; DTCs which have or have not yet been detected as &quot;pending&quot; or &quot;confirmed&quot;.The intention of the DTCFaultDetectionCounter is a simple method to identify a growing or intermittent problem which can not be identified/read by the statusOfDTC byte of a particular DTC. The internal implementation of the DTCFaultDetectionCounter shall be vehicle manufacturer specific (e.g. number of bytes, signed versus unsigned, etc.) but the reported value shall be a scaled 1 byte signed value so that +127 (7F₁₆) represents a test result of &quot;failed&quot; and any other non-zero positive value represents a test result of &quot;prefailed&quot;.However DTCs with DTCFaultDetectionCounter with the value +127shall not be reported according to below stated rule. TheDTCFaultDetectionCounter shall be incremented by a vehicle manufacturer specific amount each time the test logic runs and indicates a fail for that test run.A reported DTCFaultDetectionCounter value greater than zero and less than +127 (i.e. 01₁₆ to 7E₁₆) indicates that the DTC enable criteria was met and that a non completed test result prefailed at least in one condition or threshold.Only DTCs with DTCFaultDetectionCounters with a non-zero positive</td><td colspan=\"2\" rowspan=\"1\">U  RDTCFDC</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">value less than +127 (7F₁₆) shall be reported. The DTCFaultDetectionCounter shall be decremented by a vehicle manufacturer specific amount each time the test logic runs and indicates a pass for that test run. If the DTCFaultDetectionCounter is decremented to zero or below the DTC shall no longer be reported in the positive response message. The value of theDTCFaultDetectionCounter shall not be maintained between operation cycles. If a ClearDiagnosticInformation service request is received theDTCFaultDetectionCounter value shall be reset to zero for all DTCs.Additional reset conditions shall be defined by the vehicle manufacturer. Refer to <a class=\"xref\" data-ref=\"node:D.5\">D.5</a> for example implementation details.</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">15₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCWithPermanentStatus</b><br>This parameter specifies that the server shall transmit to the client a list of DTCs with &quot;permanent DTC&quot; status as described in 3.12.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCWPS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">16₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCExtDataRecordByRecordNumber</b><br>This parameter specifies that the server shall transmit to the client the DTCExtendedData records associated with a client definedDTCExtendedData record number less than F0₁₆.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCEDBR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">17₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportUserDefMemoryDTCByStatusMask</b><br>This parameter specifies that the server shall transmit to the client a list of DTCs out of the user defined DTC memory and corresponding statuses matching a client defined status mask.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RUDMDTCBSM</td></tr><tr><td colspan=\"1\" rowspan=\"1\">18₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportUserDefMemoryDTCSnapshotRecordByDTCNumber</b><br>This parameter specifies that the server shall transmit to the client the DTCSnapshot record(s) – out of the user defined DTC memoryassociated with a client defined DTC number and DTCSnapshot record number (FF₁₆ for all records).</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RUDMDTCSSBDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">19₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportUserDefMemoryDTCExtDataRecordByDTCNumber</b><br>This parameter specifies that the server shall transmit to the client the DTCExtendedData record(s) – out of the user defined DTC memory - associated with a client defined DTC number andDTCExtendedData record number (FF₁₆ for all records)</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RUDMDTCEDRBDN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1A₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCExtendedDataRecordIdentification</b><br>This parameter specifies that the server shall transmit to the client the DTCs which supports a DTCExtendedDataRecord.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCEDI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1B₁₆ to 41₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">42₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportWWHOBDDTCByMaskRecord</b><br>This parameter specifies that the server shall transmit to the client a list of WWH OBD DTCs and corresponding status and severity information matching a client defined status mask and severity mask record.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RWWHOBDDTCBMR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">43₁₆ to 54₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">55₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportWWHOBDDTCWithPermanentStatus</b><br>This parameter specifies that the server shall transmit to the client a list of WWH OBD DTCs with &quot;permanent DTC&quot; status as described in3.12.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RWWHOBDDTCWPS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">56₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCInformationByDTCReadinessGroupIdentifier</b><br>This parameter specifies that the server shall transmit to the client a list of OBD DTCs which matches the DTCReadiness Group Identifier.</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCBRGI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">57₁₆ to 7F₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>",
           "zh": "<table><tr><td colspan=\"1\" rowspan=\"1\">位 6–0</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0C₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportFirstConfirmedDTC</b><br>该参数规定服务端应向客户端发送自上一次清除诊断信息以来服务端检测到的第一个已确认 DTC。<br>经由该子服务参数报告的信息应独立于已确认 DTC 的老化过程（例如，如果某 DTC 老化到允许复位其状态的程度，服务端仍应继续保留第一个已确认 DTC 的记录，无论之后是否有其他 DTC 被确认）。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RFCDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0D₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportMostRecentTestFailedDTC</b><br>该参数规定服务端应向客户端发送自上一次清除诊断信息以来服务端检测到的最近一次失败 DTC。注意，经由该子服务参数报告的信息应与该 DTC 是否已被确认或已老化无关。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RMRTFDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">0E₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportMostRecentConfirmedDTC</b><br>该参数规定服务端应向客户端发送自上一次清除诊断信息以来服务端检测到的最近一次已确认 DTC。<br>注意，经由该子服务参数报告的信息应独立于已确认 DTC 的老化过程（例如，如果某 DTC 老化到允许复位其状态的程度，在假定之后没有其他 DTC 被确认的情况下，服务端仍应继续保留第一个已确认 DTC 的记录）。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RMRCDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">14₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCFaultDetectionCounter</b><br>该参数规定服务端应向客户端发送当前“预失败”（prefailed）DTC 的列表，无论其是否已被检测为“pending”或“confirmed”。<br>DTCFaultDetectionCounter 旨在提供一种简单方法，用来识别无法通过特定 DTC 的 statusOfDTC 字节识别/读出的、逐渐加重或间歇性的问题。DTCFaultDetectionCounter 的内部实现应由车辆制造商专门规定（例如字节数、有符号还是无符号等），但所报告的值应是经过缩放的 1 字节有符号值，使 +127（7F₁₆）表示测试结果“failed”，其他任何非零正值表示测试结果“prefailed”。<br>但 DTCFaultDetectionCounter 值为 +127 的 DTC 不应按下述规则报告。每当测试逻辑运行且该次测试运行指示失败时，DTCFaultDetectionCounter 应增加车辆制造商规定的量。<br>所报告的 DTCFaultDetectionCounter 值大于零且小于 +127（即 01₁₆ 至 7E₁₆），表示已满足该 DTC 的启用条件，且一个未完成的测试结果至少在一个条件或阈值上已预失败。<br>只有 DTCFaultDetectionCounter 为非零正值</td><td colspan=\"2\" rowspan=\"1\">U  RDTCFDC</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">且小于 +127（7F₁₆）的 DTC 才应被报告。<br>每当测试逻辑运行且该次测试运行指示通过时，DTCFaultDetectionCounter 应减少车辆制造商规定的量。如果 DTCFaultDetectionCounter 减至零或以下，该 DTC 不应再在正响应消息中报告。DTCFaultDetectionCounter 的值不应在操作周期之间保持。<br>如果收到 ClearDiagnosticInformation 服务请求，所有 DTC 的 DTCFaultDetectionCounter 值应复位为零。<br>其他复位条件应由车辆制造商定义。实现细节示例参见<a class=\"xref\" data-ref=\"node:D.5\">D.5</a>。</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">15₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCWithPermanentStatus</b><br>该参数规定服务端应向客户端发送具有 3.12 所述“永久 DTC”（permanent DTC）状态的 DTC 列表。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCWPS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">16₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCExtDataRecordByRecordNumber</b><br>该参数规定服务端应向客户端发送与客户端定义的、小于 F0₁₆ 的 DTCExtendedData 记录号相关联的 DTCExtendedData 记录。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCEDBR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">17₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportUserDefMemoryDTCByStatusMask</b><br>该参数规定服务端应向客户端发送用户定义 DTC 存储器中、与客户端定义的状态掩码相匹配的 DTC 及其相应状态的列表。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RUDMDTCBSM</td></tr><tr><td colspan=\"1\" rowspan=\"1\">18₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportUserDefMemoryDTCSnapshotRecordByDTCNumber</b><br>该参数规定服务端应向客户端发送用户定义 DTC 存储器中、与客户端定义的 DTC 编号和 DTCSnapshot 记录号（FF₁₆ 表示全部记录）相关联的 DTCSnapshot 记录。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RUDMDTCSSBDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">19₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportUserDefMemoryDTCExtDataRecordByDTCNumber</b><br>该参数规定服务端应向客户端发送用户定义 DTC 存储器中、与客户端定义的 DTC 编号和 DTCExtendedData 记录号（FF₁₆ 表示全部记录）相关联的 DTCExtendedData 记录。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RUDMDTCEDRBDN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1A₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCExtendedDataRecordIdentification</b><br>该参数规定服务端应向客户端发送支持某个 DTCExtendedDataRecord 的 DTC。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCEDI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1B₁₆ 至 41₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>本文件保留该取值，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">42₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportWWHOBDDTCByMaskRecord</b><br>该参数规定服务端应向客户端发送与客户端定义的状态掩码和严重性掩码记录相匹配的 WWH OBD DTC 及其相应状态和严重性信息的列表。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RWWHOBDDTCBMR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">43₁₆ 至 54₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>本文件保留该取值，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">55₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportWWHOBDDTCWithPermanentStatus</b><br>该参数规定服务端应向客户端发送具有 3.12 所述“永久 DTC”（permanent DTC）状态的 WWH OBD DTC 列表。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RWWHOBDDTCWPS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">56₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>reportDTCInformationByDTCReadinessGroupIdentifier</b><br>该参数规定服务端应向客户端发送与 DTC 就绪组标识符（DTCReadiness Group Identifier）相匹配的 OBD DTC 列表。</td><td colspan=\"1\" rowspan=\"1\">U</td><td colspan=\"1\" rowspan=\"1\">RDTCBRGI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">57₁₆ 至 7F₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>ISOSAEReserved</b><br>本文件保留该取值，供将来定义。</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">ISOSAERESRVD</td></tr></table>",
           "state": "t",
-          "hash": "4d1d9385",
+          "hash": "84364349",
           "file": "12.3.2.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "2": [
+          [0, "bits6to0descriptioncvtmnemonic", 255],
+          [3, "0116reportnumberofdtcbystatusmaskthispar", 256]
+        ],
+        "4": [
+          [0, "bits6to0descriptioncvtmnemonic", 257],
+          [5, "valuelessthan1277f16shallbereportedthedt", 258],
+          [15, "5516reportwwhobddtcwithpermanentstatusth", 259]
+        ]
+      }
     },
     {
       "id": "12.3.2.3",
@@ -2355,7 +2358,14 @@
           "hash": "14976c01",
           "file": "12.3.2.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "2": [
+          [0, "definition", 259],
+          [7, "dtcstoreddatarecordnumberdtcstoreddatare", 260],
+          [19, "dtcreadinessgroupidentifierthedtcreadine", 261]
+        ]
+      }
     },
     {
       "id": "12.3.3",
@@ -2471,14 +2481,14 @@
           "key": "12.3.3.1#11",
           "en": [
             "<p class=\"caption\" id=\"tbl-322\">Table 322 — Response message definition - SubFunction = reportDTCSnapshotRecordByDTCNumber</p>",
-            "<table><tr><td>A_Data byte</td><td>Parameter Name</td><td>Cvt</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td>ReadDTCInformation Response SID</td><td>M</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [ reportDTCSnapshotRecordByDTCNumber ]</td><td>M</td><td>04₁₆</td><td>LEV_ RDTCSSBDTC</td></tr><tr><td></td><td>DTCAndStatusRecord[] = [</td><td></td><td></td><td>DTCASR</td></tr><tr><td>#3</td><td>DTCHighByte</td><td>M</td><td>00₁₆ to FF₁₆</td><td>DTCHB</td></tr><tr><td>#4</td><td>DTCMiddleByte</td><td>M</td><td>00₁₆ to FF₁₆</td><td>DTCMB</td></tr><tr><td>#5</td><td>DTCLowByte</td><td>M</td><td>00₁₆ to FF₁₆</td><td>DTCLB</td></tr><tr><td>#6</td><td>statusOfDTC]</td><td>M</td><td>00₁₆ to FF₁₆</td><td>SODTC</td></tr><tr><td></td><td></td><td></td><td>00₁₆ to FF₁₆</td><td>DTCSSRN</td></tr><tr><td>#7 #8</td><td>DTCSnapshotRecordNumber#1</td><td>C1 C1</td><td>00₁₆ to FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#9</td><td>DTCSnapshotRecordNumberOfIdentifiers#1 DTCSnapshotRecord[]#1 = [ data identifier#1 byte#1 (MSB)</td><td>C1</td><td>00₁₆ to FF₁₆</td><td>DTCSSR_ DIDB11</td></tr><tr><td>#10 #11</td><td>data identifier#1 byte#2 (LSB) snapshotData#1 byte#1</td><td>C1 C1</td><td>00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td>DIDB12 SSD11</td></tr><tr><td>#  11+(p-1) </td><td>: snapshotData#1 byte#p</td><td>C1 C1</td><td>00₁₆ to FF₁₆</td><td></td></tr><tr><td></td><td></td><td>:</td><td></td><td>SSD1p</td></tr><tr><td>#r-(m-1)-2</td><td>data identifier#w byte#1 (MSB)</td><td>C₂</td><td>00₁₆ to FF₁₆</td><td>DIDB21</td></tr><tr><td>#r-(m-1)-1</td><td>data identifier#w byte#2 (LSB)</td><td>C2</td><td>00₁₆ to FF₁₆</td><td>DIDB22</td></tr><tr><td>#r-(m-1)</td><td>snapshotData#w byte#1</td><td>C2</td><td>00₁₆ to FF₁₆</td><td>SSD21</td></tr><tr><td>:</td><td></td><td>C2</td><td></td><td></td></tr><tr><td>#r</td><td>snapshotData#w byte#m ]</td><td>C₂</td><td>00₁₆ to FF₁₆</td><td>SSD2m</td></tr><tr><td>•</td><td></td><td>:</td><td>•</td><td>…</td></tr><tr><td>#t</td><td>DTCSnapshotRecordNumber#x</td><td>C3</td><td>00₁₆ to FF₁₆</td><td>DTCSSRN</td></tr><tr><td>#t+1</td><td>DTCSnapshotRecordNumberOfIdentifiers#x</td><td>C3</td><td>00₁₆ to FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#t+2</td><td>DTCSnapshotRecord[]#x = [ data identifier#1 byte#1 (MSB)</td><td></td><td></td><td>DTCSSR</td></tr><tr><td></td><td></td><td>C3</td><td>00₁₆ to FF₁₆</td><td>DIDB11</td></tr><tr><td>#t+3</td><td>data identifier#1 byte#2 (LSB)</td><td>C3</td><td>00₁₆ to FF₁₆</td><td>DIDB12</td></tr><tr><td>#t+5</td><td></td><td></td><td>00₁₆ to FF₁₆</td><td></td></tr><tr><td></td><td>snapshotData#1 byte#1</td><td>C3</td><td></td><td>SSD11</td></tr><tr><td></td><td></td><td>C3</td><td></td><td></td></tr><tr><td> t+5+(p-1) </td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>snapshotData#1 byte#p</td><td>C3</td><td>00₁₆ to FF₁₆</td><td>SSD1p</td></tr><tr><td></td><td></td><td>:</td><td>•</td><td></td></tr><tr><td>#n-(u-1)-2</td><td>data identifier#w byte#1 (MSB)</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>C4</td><td> 00₁₆ to FF₁₆ </td><td>DIDB21</td></tr><tr><td>#n-(u-1)-1</td><td>data identifier#w byte#2 (LSB)</td><td>C4</td><td>00₁₆ to FF₁₆</td><td>DIDB22</td></tr><tr><td>#n-(u-1)</td><td>snapshotData#w byte#1</td><td>C4</td><td>00₁₆ to FF₁₆</td><td>SSD21</td></tr><tr><td>:</td><td></td><td>C4</td><td></td><td></td></tr><tr><td>#n</td><td>snapshotData#w byte#u ]</td><td>C₄</td><td>00₁₆ to FF₁₆</td><td>SSD2u</td></tr><tr><td colspan=\"5\">C1: The DTCSnapshotRecordNumber and the first data identifier/snapshotData combination in the DTCSnapshotRecord parameter is only present if at least one DTCSnapshot record is available to be reported.</td></tr><tr><td colspan=\"5\">C2/C4: There are multiple data identifier/snapshotData combinations allowed to be present in a single DTCSnapshotRecord. This can, for example be the case for the situation where a single data identifier only references an integral part of data. When the data identifier references a block of data then a single data identifier/snapshotData combination can be used.</td></tr><tr><td colspan=\"5\">C3: The DTCSnapshotRecordNumber and the first data identifier/snapshotData combination in the DTCSnapshotRecord parameter is only present if all records are requested to be reported (DTCSnapshotRecordNumber set to FF₁₆ in the request)</td></tr></table>"
+            "<table><tr><td>A_Data byte</td><td>Parameter Name</td><td>Cvt</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td>ReadDTCInformation Response SID</td><td>M</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [ reportDTCSnapshotRecordByDTCNumber ]</td><td>M</td><td>04₁₆</td><td>LEV_ RDTCSSBDTC</td></tr><tr><td></td><td>DTCAndStatusRecord[] = [</td><td></td><td></td><td>DTCASR</td></tr><tr><td>#3</td><td>DTCHighByte</td><td>M</td><td>00₁₆ to FF₁₆</td><td>DTCHB</td></tr><tr><td>#4</td><td>DTCMiddleByte</td><td>M</td><td>00₁₆ to FF₁₆</td><td>DTCMB</td></tr><tr><td>#5</td><td>DTCLowByte</td><td>M</td><td>00₁₆ to FF₁₆</td><td>DTCLB</td></tr><tr><td>#6</td><td>statusOfDTC]</td><td>M</td><td>00₁₆ to FF₁₆</td><td>SODTC</td></tr><tr><td></td><td></td><td></td><td>00₁₆ to FF₁₆</td><td>DTCSSRN</td></tr><tr><td>#7 #8</td><td>DTCSnapshotRecordNumber#1</td><td>C1 C1</td><td>00₁₆ to FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#9</td><td>DTCSnapshotRecordNumberOfIdentifiers#1 DTCSnapshotRecord[]#1 = [ dataIdentifier#1 byte#1 (MSB)</td><td>C1</td><td>00₁₆ to FF₁₆</td><td>DTCSSR_ DIDB11</td></tr><tr><td>#10 #11</td><td>dataIdentifier#1 byte#2 (LSB) snapshotData#1 byte#1</td><td>C1 C1</td><td>00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td>DIDB12 SSD11</td></tr><tr><td>#  11+(p-1) </td><td>: snapshotData#1 byte#p</td><td>C1 C1</td><td>00₁₆ to FF₁₆</td><td></td></tr><tr><td></td><td></td><td>:</td><td></td><td>SSD1p</td></tr><tr><td>#r-(m-1)-2</td><td>dataIdentifier#w byte#1 (MSB)</td><td>C₂</td><td>00₁₆ to FF₁₆</td><td>DIDB21</td></tr><tr><td>#r-(m-1)-1</td><td>dataIdentifier#w byte#2 (LSB)</td><td>C2</td><td>00₁₆ to FF₁₆</td><td>DIDB22</td></tr><tr><td>#r-(m-1)</td><td>snapshotData#w byte#1</td><td>C2</td><td>00₁₆ to FF₁₆</td><td>SSD21</td></tr><tr><td>:</td><td></td><td>C2</td><td></td><td></td></tr><tr><td>#r</td><td>snapshotData#w byte#m ]</td><td>C₂</td><td>00₁₆ to FF₁₆</td><td>SSD2m</td></tr><tr><td>•</td><td></td><td>:</td><td>•</td><td>…</td></tr><tr><td>#t</td><td>DTCSnapshotRecordNumber#x</td><td>C3</td><td>00₁₆ to FF₁₆</td><td>DTCSSRN</td></tr><tr><td>#t+1</td><td>DTCSnapshotRecordNumberOfIdentifiers#x</td><td>C3</td><td>00₁₆ to FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#t+2</td><td>DTCSnapshotRecord[]#x = [ dataIdentifier#1 byte#1 (MSB)</td><td></td><td></td><td>DTCSSR</td></tr><tr><td></td><td></td><td>C3</td><td>00₁₆ to FF₁₆</td><td>DIDB11</td></tr><tr><td>#t+3</td><td>dataIdentifier#1 byte#2 (LSB)</td><td>C3</td><td>00₁₆ to FF₁₆</td><td>DIDB12</td></tr><tr><td>#t+5</td><td></td><td></td><td>00₁₆ to FF₁₆</td><td></td></tr><tr><td></td><td>snapshotData#1 byte#1</td><td>C3</td><td></td><td>SSD11</td></tr><tr><td></td><td></td><td>C3</td><td></td><td></td></tr><tr><td> t+5+(p-1) </td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>snapshotData#1 byte#p</td><td>C3</td><td>00₁₆ to FF₁₆</td><td>SSD1p</td></tr><tr><td></td><td></td><td>:</td><td>•</td><td></td></tr><tr><td>#n-(u-1)-2</td><td>dataIdentifier#w byte#1 (MSB)</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>C4</td><td> 00₁₆ to FF₁₆ </td><td>DIDB21</td></tr><tr><td>#n-(u-1)-1</td><td>dataIdentifier#w byte#2 (LSB)</td><td>C4</td><td>00₁₆ to FF₁₆</td><td>DIDB22</td></tr><tr><td>#n-(u-1)</td><td>snapshotData#w byte#1</td><td>C4</td><td>00₁₆ to FF₁₆</td><td>SSD21</td></tr><tr><td>:</td><td></td><td>C4</td><td></td><td></td></tr><tr><td>#n</td><td>snapshotData#w byte#u ]</td><td>C₄</td><td>00₁₆ to FF₁₆</td><td>SSD2u</td></tr><tr><td colspan=\"5\">C1: The DTCSnapshotRecordNumber and the first dataIdentifier/snapshotData combination in the DTCSnapshotRecord parameter is only present if at least one DTCSnapshot record is available to be reported.</td></tr><tr><td colspan=\"5\">C2/C4: There are multiple dataIdentifier/snapshotData combinations allowed to be present in a single DTCSnapshotRecord. This can, for example be the case for the situation where a single dataIdentifier only references an integral part of data. When the dataIdentifier references a block of data then a single dataIdentifier/snapshotData combination can be used.</td></tr><tr><td colspan=\"5\">C3: The DTCSnapshotRecordNumber and the first dataIdentifier/snapshotData combination in the DTCSnapshotRecord parameter is only present if all records are requested to be reported (DTCSnapshotRecordNumber set to FF₁₆ in the request)</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-322\">Table 322 — Response message definition - SubFunction = reportDTCSnapshotRecordByDTCNumber</p>",
             "<table><tr><td>A_Data 字节</td><td>参数名</td><td>Cvt</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>ReadDTCInformation 响应 SID</td><td>M</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [<br>reportDTCSnapshotRecordByDTCNumber ]</td><td>M</td><td>04₁₆</td><td>LEV_<br>RDTCSSBDTC</td></tr><tr><td>#3<br>#4<br>#5<br>#6</td><td>DTCAndStatusRecord[] = [<br>DTCHighByte<br>DTCMiddleByte<br>DTCLowByte<br>statusOfDTC ]</td><td>M<br>M<br>M<br>M</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>DTCASR_<br>DTCHB<br>DTCMB<br>DTCLB<br>SODTC</td></tr><tr><td>#7</td><td>DTCSnapshotRecordNumber#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRN</td></tr><tr><td>#8</td><td>DTCSnapshotRecordNumberOfIdentifiers#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#9<br>#10<br>#11<br>:<br>#11+(p-1)<br>:<br>#r-(m-1)-2<br>#r-(m-1)-1<br>#r-(m-1)<br>:<br>#r</td><td>DTCSnapshotRecord[]#1 = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>snapshotData#1 byte#1<br>:<br>snapshotData#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>snapshotData#w byte#1<br>:<br>snapshotData#w byte#m ]</td><td>C1<br>C1<br>C1<br>C1<br>C1<br>:<br>C2<br>C2<br>C2<br>C2<br>C2</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSSR_<br>DIDB11<br>DIDB12<br>SSD11<br>:<br>SSD1p<br>:<br>DIDB21<br>DIDB22<br>SSD21<br>:<br>SSD2m</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>#t</td><td>DTCSnapshotRecordNumber#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRN</td></tr><tr><td>#t+1</td><td>DTCSnapshotRecordNumberOfIdentifiers#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#t+2<br>#t+3<br>#t+5<br>:<br>#t+5+(p-1)<br>:<br>#n-(u-1)-2<br>#n-(u-1)-1<br>#n-(u-1)<br>:<br>#n</td><td>DTCSnapshotRecord[]#x = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>snapshotData#1 byte#1<br>:<br>snapshotData#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>snapshotData#w byte#1<br>:<br>snapshotData#w byte#u ]</td><td>C3<br>C3<br>C3<br>C3<br>C3<br>:<br>C4<br>C4<br>C4<br>C4<br>C4</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSSR_<br>DIDB11<br>DIDB12<br>SSD11<br>:<br>SSD1p<br>:<br>DIDB21<br>DIDB22<br>SSD21<br>:<br>SSD2u</td></tr><tr><td colspan=5>C1：仅当至少有一条 DTCSnapshot 记录可供报告时，才存在 DTCSnapshotRecordNumber 以及 DTCSnapshotRecord 参数中的第一个 dataIdentifier/snapshotData 组合。<br>C2/C4：单个 DTCSnapshotRecord 中允许存在多个 dataIdentifier/snapshotData 组合。例如，当单个 dataIdentifier 只引用数据的一个组成部分时，就可能出现这种情况。当 dataIdentifier 引用一个数据块时，可以使用单个 dataIdentifier/snapshotData 组合。<br>C3：仅当请求报告所有记录（请求中 DTCSnapshotRecordNumber 置为 FF₁₆）且有多于一条记录可供报告时，才存在 DTCSnapshotRecordNumber 以及 DTCSnapshotRecord 参数中的第一个 dataIdentifier/snapshotData 组合。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "95b274e9",
+          "hash": "85ea9838",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {"page": 264},
@@ -2487,7 +2497,7 @@
           "en": [
             "Table 323 specifies the positive response message format of the SubFunction parameter.  ",
             "<p class=\"caption\" id=\"tbl-323\">Table 323 — Response message definition - SubFunction = reportDTCStoredDataByRecordNumber</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"1\" rowspan=\"1\">Parameter Name</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"1\" rowspan=\"1\">ReadDTCInformation Response SID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 59₁₆ </td><td colspan=\"1\" rowspan=\"1\">RDTCIPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"1\" rowspan=\"1\">reportType = [reportDTCStoredDataByRecordNumber]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 05₁₆ </td><td colspan=\"1\" rowspan=\"1\">LEV_RDTCSDBRN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecordNumber#1</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDRN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4#5#6#7</td><td colspan=\"1\" rowspan=\"1\">DTCAndStatusRecord[]#1 = [DTCHighByteDTCMiddleByteDTCLowBytestatusOfDTC ]</td><td colspan=\"1\" rowspan=\"1\"> C<sub>1</sub>  C<sub>1</sub>  C<sub>1</sub>  C<sub>1</sub> </td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCASR_DTCHBDTCMBDTCLBSODTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#8</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecordNumberOfIdentifiers#1</td><td colspan=\"1\" rowspan=\"1\"> C<sub>1</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDRNI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9#10#11: 11+(p-1) #r-(m-1)-2#r-(m-1)-1#r-(m-1) r </td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecord[]#1 = [data identifier#1 byte#1 (MSB)data identifier#1 byte#2 (LSB)DTCstoredData#1 byte#1DTCstoredData#1 byte#pdataIdentifier#w byte#1 (MSB)data identifier#w byte#2 (LSB)DTCstoredData#w byte#1DTCstoredData#w byte#m ]</td><td colspan=\"1\" rowspan=\"1\"> C<sub>1</sub>  C<sub>1</sub>  C<sub>1</sub>  C<sub>1</sub>  C<sub>2</sub>  C<sub>2</sub>  C<sub>2</sub>  C<sub>2</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDR_DIDB11DIDB12DSD11DSD1pDIDB21DIDB22DSD21DSD2m</td></tr><tr><td colspan=\"1\" rowspan=\"1\">…</td><td colspan=\"1\" rowspan=\"1\">:</td><td colspan=\"1\" rowspan=\"1\">:</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">#t</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecordNumber#x</td><td colspan=\"1\" rowspan=\"1\"> C<sub>3</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDRN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#t+1#t+2#t+3 t+4 </td><td colspan=\"1\" rowspan=\"1\">DTCAndStatusRecord[]#x = [DTCHighByteDTCMiddleByteDTCLowBytestatusOfDTC]</td><td colspan=\"1\" rowspan=\"1\"> C<sub>3</sub>  C<sub>3</sub>  C<sub>3</sub>  C<sub>3</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCASR_DTCHBDTCMBDTCLBSODTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#t+5</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecordNumberOfIdentifiers#x</td><td colspan=\"1\" rowspan=\"1\"> C<sub>3</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDRNI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#t+6#t+7#t+8#t+8+(p-1)#n-(u-1)-2#n-(u-1)-1#n-(u-1)e#n</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecord[]#x = [data identifier#1 byte#1 (MSB)data identifier#1 byte#2 (LSB)DTCstoredData#1 byte#1DTCstoredDataa#1 byte#pdataIdentifier#w byte#1 (MSB)data identifier#w byte#2 (LSB)DTCstoredData#w byte#1DTCstoredData#w byte#u ]</td><td colspan=\"1\" rowspan=\"1\">C3C3C3:C3:C₄C₄C₄:C4</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">DTCSDRDIDB11DIDB12DSD11DSD1pDIDB21DIDB22DSD21DSD2u</td></tr><tr><td colspan=\"5\" rowspan=\"1\">C1: The DTCAndStatusRecord and the first data identifier/DTCStoredData combination in the DTCStoredDataRecord parameter is only present if at least one DTCStoredData record is available to be reported.C2/C4: There are multiple data identifier/DTCStoredData combinations allowed to be present in a singleDTCStoredDataRecord. This can for example be the case for the situation where a single data identifier only references an integral part of data. When the data identifier references a block of data then a single data identifier/DTCStoredData combination can be used.C3: The DTCStoredDataRecordNumber, DTCAndStatusRecord, and the first data identifier/DTCStoredData combination in theDTCStoredDataRecord parameter is only present if all records are requested to be reported (DTCStoredDataRecordNumber set to FF₁₆ in the request) and more than one record is available to be reported.</td></tr></table>"
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"1\" rowspan=\"1\">Parameter Name</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"1\" rowspan=\"1\">ReadDTCInformation Response SID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 59₁₆ </td><td colspan=\"1\" rowspan=\"1\">RDTCIPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"1\" rowspan=\"1\">reportType = [reportDTCStoredDataByRecordNumber]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 05₁₆ </td><td colspan=\"1\" rowspan=\"1\">LEV_RDTCSDBRN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecordNumber#1</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDRN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4#5#6#7</td><td colspan=\"1\" rowspan=\"1\">DTCAndStatusRecord[]#1 = [DTCHighByteDTCMiddleByteDTCLowBytestatusOfDTC ]</td><td colspan=\"1\" rowspan=\"1\"> C<sub>1</sub>  C<sub>1</sub>  C<sub>1</sub>  C<sub>1</sub> </td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCASR_DTCHBDTCMBDTCLBSODTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#8</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecordNumberOfIdentifiers#1</td><td colspan=\"1\" rowspan=\"1\"> C<sub>1</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDRNI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9#10#11: 11+(p-1) #r-(m-1)-2#r-(m-1)-1#r-(m-1) r </td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecord[]#1 = [dataIdentifier#1 byte#1 (MSB)dataIdentifier#1 byte#2 (LSB)DTCstoredData#1 byte#1DTCstoredData#1 byte#pdataIdentifier#w byte#1 (MSB)dataIdentifier#w byte#2 (LSB)DTCstoredData#w byte#1DTCstoredData#w byte#m ]</td><td colspan=\"1\" rowspan=\"1\"> C<sub>1</sub>  C<sub>1</sub>  C<sub>1</sub>  C<sub>1</sub>  C<sub>2</sub>  C<sub>2</sub>  C<sub>2</sub>  C<sub>2</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDR_DIDB11DIDB12DSD11DSD1pDIDB21DIDB22DSD21DSD2m</td></tr><tr><td colspan=\"1\" rowspan=\"1\">…</td><td colspan=\"1\" rowspan=\"1\">:</td><td colspan=\"1\" rowspan=\"1\">:</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">#t</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecordNumber#x</td><td colspan=\"1\" rowspan=\"1\"> C<sub>3</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDRN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#t+1#t+2#t+3 t+4 </td><td colspan=\"1\" rowspan=\"1\">DTCAndStatusRecord[]#x = [DTCHighByteDTCMiddleByteDTCLowBytestatusOfDTC]</td><td colspan=\"1\" rowspan=\"1\"> C<sub>3</sub>  C<sub>3</sub>  C<sub>3</sub>  C<sub>3</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCASR_DTCHBDTCMBDTCLBSODTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#t+5</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecordNumberOfIdentifiers#x</td><td colspan=\"1\" rowspan=\"1\"> C<sub>3</sub> </td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">DTCSDRNI</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#t+6#t+7#t+8#t+8+(p-1)#n-(u-1)-2#n-(u-1)-1#n-(u-1)e#n</td><td colspan=\"1\" rowspan=\"1\">DTCStoredDataRecord[]#x = [dataIdentifier#1 byte#1 (MSB)dataIdentifier#1 byte#2 (LSB)DTCstoredData#1 byte#1DTCstoredDataa#1 byte#pdataIdentifier#w byte#1 (MSB)dataIdentifier#w byte#2 (LSB)DTCstoredData#w byte#1DTCstoredData#w byte#u ]</td><td colspan=\"1\" rowspan=\"1\">C3C3C3:C3:C₄C₄C₄:C4</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">DTCSDRDIDB11DIDB12DSD11DSD1pDIDB21DIDB22DSD21DSD2u</td></tr><tr><td colspan=\"5\" rowspan=\"1\">C1: The DTCAndStatusRecord and the first dataIdentifier/DTCStoredData combination in the DTCStoredDataRecord parameter is only present if at least one DTCStoredData record is available to be reported.C2/C4: There are multiple dataIdentifier/DTCStoredData combinations allowed to be present in a singleDTCStoredDataRecord. This can for example be the case for the situation where a single dataIdentifier only references an integral part of data. When the dataIdentifier references a block of data then a single dataIdentifier/DTCStoredData combination can be used.C3: The DTCStoredDataRecordNumber, DTCAndStatusRecord, and the first dataIdentifier/DTCStoredData combination in theDTCStoredDataRecord parameter is only present if all records are requested to be reported (DTCStoredDataRecordNumber set to FF₁₆ in the request) and more than one record is available to be reported.</td></tr></table>"
           ],
           "zh": [
             "<a class=\"xref\" data-ref=\"table:323\">表 323</a> 规定了该子服务参数对应的正响应消息格式。",
@@ -2496,7 +2506,7 @@
             "<table><tr><td>A_Data 字节</td><td>参数名</td><td>Cvt</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>ReadDTCInformation 响应 SID</td><td>M</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [<br>reportDTCStoredDataByRecordNumber ]</td><td>M</td><td>05₁₆</td><td>LEV_<br>RDTCSDBRN</td></tr><tr><td>#3</td><td>DTCStoredDataRecordNumber#1</td><td>M</td><td>00₁₆ 至 FF₁₆</td><td>DTCSDRN</td></tr><tr><td>#4<br>#5<br>#6<br>#7</td><td>DTCAndStatusRecord[]#1 = [<br>DTCHighByte<br>DTCMiddleByte<br>DTCLowByte<br>statusOfDTC ]</td><td>C1<br>C1<br>C1<br>C1</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>DTCASR_<br>DTCHB<br>DTCMB<br>DTCLB<br>SODTC</td></tr><tr><td>#8</td><td>DTCStoredDataRecordNumberOfIdentifiers#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>DTCSDRNI</td></tr><tr><td>#9<br>#10<br>#11<br>:<br>#11+(p-1)<br>:<br>#r-(m-1)-2<br>#r-(m-1)-1<br>#r-(m-1)<br>:<br>#r</td><td>DTCStoredDataRecord[]#1 = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>DTCstoredData#1 byte#1<br>:<br>DTCstoredData#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>DTCstoredData#w byte#1<br>:<br>DTCstoredData#w byte#m ]</td><td>C1<br>C1<br>C1<br>:<br>C1<br>:<br>C2<br>C2<br>C2<br>:<br>C2</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSDR_<br>DIDB11<br>DIDB12<br>DSD11<br>:<br>DSD1p<br>:<br>DIDB21<br>DIDB22<br>DSD21<br>:<br>DSD2m</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>#t</td><td>DTCStoredDataRecordNumber#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>DTCSDRN</td></tr><tr><td>#t+1<br>#t+2<br>#t+3<br>#t+4</td><td>DTCAndStatusRecord[]#x = [<br>DTCHighByte<br>DTCMiddleByte<br>DTCLowByte<br>statusOfDTC ]</td><td>C3<br>C3<br>C3<br>C3</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>DTCASR_<br>DTCHB<br>DTCMB<br>DTCLB<br>SODTC</td></tr><tr><td>#t+5</td><td>DTCStoredDataRecordNumberOfIdentifiers#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>DTCSDRNI</td></tr><tr><td>#t+6<br>#t+7<br>#t+8<br>:<br>#t+8+(p-1)<br>:<br>#n-(u-1)-2<br>#n-(u-1)-1<br>#n-(u-1)<br>:<br>#n</td><td>DTCStoredDataRecord[]#x = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>DTCstoredData#1 byte#1<br>:<br>DTCstoredDataa#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>DTCstoredData#w byte#1<br>:<br>DTCstoredData#w byte#u ]</td><td>C3<br>C3<br>C3<br>:<br>C3<br>:<br>C4<br>C4<br>C4<br>:<br>C4</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSDR_<br>DIDB11<br>DIDB12<br>DSD11<br>:<br>DSD1p<br>:<br>DIDB21<br>DIDB22<br>DSD21<br>:<br>DSD2u</td></tr><tr><td colspan=5>C1：仅当至少有一条 DTCStoredData 记录可供报告时，才存在 DTCAndStatusRecord 以及 DTCStoredDataRecord 参数中的第一个 dataIdentifier/DTCStoredData 组合。<br>C2/C4：单个 DTCStoredDataRecord 中允许存在多个 dataIdentifier/DTCStoredData 组合。例如，当单个 dataIdentifier 只引用数据的一个组成部分时，就可能出现这种情况。当 dataIdentifier 引用一个数据块时，可以使用单个 dataIdentifier/DTCStoredData 组合。<br>C3：仅当请求报告所有记录（请求中 DTCStoredDataRecordNumber 置为 FF₁₆）且有多于一条记录可供报告时，才存在 DTCStoredDataRecordNumber、DTCAndStatusRecord 以及 DTCStoredDataRecord 参数中的第一个 dataIdentifier/DTCStoredData 组合。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "b1d880b6",
+          "hash": "42e81f7e",
           "file": "12.3.3.md"
         },
         {"page": 265},
@@ -2631,14 +2641,14 @@
           "key": "12.3.3.1#30",
           "en": [
             "<p class=\"caption\" id=\"tbl-329\">Table 329 — Response message definition - SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber</p>",
-            "<table><tr><td>A_Data byte</td><td>Parameter Name</td><td>Cvt</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td>ReadDTCInformation Response SID</td><td>M</td><td> 59₁₆ </td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [ reportUserDefMemoryDTCSnapshotRecordByDTCNum</td><td>M</td><td> 18₁₆ </td><td>LEV_ RUDMDTCSSBDTC</td></tr><tr><td>#3</td><td>ber] MemorySelection</td><td>M</td><td> 00₁₆ to FF₁₆ </td><td>MEMYS</td></tr><tr><td></td><td>DTCAndStatusRecord[] = [</td><td></td><td></td><td>DTCASR</td></tr><tr><td>#4</td><td>DTCHighByte</td><td>M</td><td> 00₁₆  to  FF₁₆ </td><td>DTCHB</td></tr><tr><td>#5</td><td>DTCMiddleByte</td><td>M</td><td> 00₁₆ to FF₁₆ </td><td>DTCMB</td></tr><tr><td>#6</td><td>DTCLowByte</td><td>M</td><td> 00₁₆  to  FF₁₆ </td><td>DTCLB</td></tr><tr><td>#7</td><td>statusOfDTC]</td><td>M</td><td> 00₁₆  to  FF₁₆ </td><td>SODTC</td></tr><tr><td>#8 #9</td><td>UserDefDTCSnapshotRecordNumber#1</td><td> C<sub>1</sub> </td><td> 00₁₆  to FF₁₆</td><td>UDDTCSSRN DTCSSRNI</td></tr><tr><td></td><td>DTCSnapshotRecordNumberOfIdentifiers#1 DTCSnapshotRecord[]#1 = [</td><td>C1</td><td> 00₁₆ to FF₁₆ </td><td>DTCSSR</td></tr><tr><td>#10 #11</td><td>data identifier#1 byte#1 (MSB) data identifier#1 byte#2 (LSB)</td><td> C<sub>1</sub>   C<sub>1</sub> </td><td> 00₁₆  to  FF₁₆   00₁₆  to FF₁₆</td><td>DIDB11 DIDB12</td></tr><tr><td>#12</td><td>snapshotData#1 byte#1</td><td> C<sub>1</sub> </td><td> 00₁₆  to  FF₁₆ </td><td>SSD11</td></tr><tr><td></td><td>:</td><td> C<sub>1</sub> </td><td>:</td><td></td></tr><tr><td> 12+(p-1) </td><td>snapshotData#1 byte#p</td><td> C<sub>1</sub> </td><td> 00₁₆  to  FF₁₆ </td><td>SSD1p</td></tr><tr><td></td><td></td><td></td><td>:</td><td></td></tr><tr><td> r-(m-1)-2 </td><td>data identifier#w byte#1 (MSB)</td><td> C<sub>2</sub> </td><td> 00₁₆  to  FF₁₆ </td><td>DIDB21</td></tr><tr><td> r-(m-1)-1 </td><td>data identifier#w byte#2 (LSB)</td><td> C<sub>2</sub> </td><td> 00₁₆  to  FF₁₆ </td><td></td></tr><tr><td></td><td></td><td></td><td></td><td>DIDB22</td></tr><tr><td> r-(m-1) </td><td>snapshotData#w byte#1</td><td> C<sub>2</sub> </td><td> 00₁₆ to FF₁₆ </td><td>SSD21</td></tr><tr><td></td><td></td><td> C<sub>2</sub> </td><td></td><td></td></tr><tr><td>#r</td><td>snapshotData#w byte#m ]</td><td> C<sub>2</sub> </td><td> 00₁₆ to FF₁₆ </td><td>SSD2m</td></tr><tr><td>#t #t+1</td><td>UserDefDTCSnapshotRecordNumber#x DTCSnapshotRecordNumberOfIdentifiers#x</td><td> C<sub>3</sub> </td><td> 00₁₆ to FF₁₆ </td><td>UDDTCSSRN</td></tr><tr><td> t+2   t+3 </td><td>DTCSnapshotRecord[]#x = [ data identifier#1 byte#1 (MSB)</td><td> C<sub>3</sub> </td><td> 00₁₆ to FF₁₆ </td><td>DTCSSRNI DTCSSR</td></tr><tr><td></td><td></td><td> C<sub>3</sub> </td><td> 00₁₆ to FF₁₆ </td><td>DIDB11</td></tr><tr><td> t+5 </td><td>data identifier#1 byte#2 (LSB)</td><td> C<sub>3</sub>   C<sub>3</sub> </td><td> 00₁₆ to FF₁₆   00₁₆ to FF₁₆ </td><td>DIDB12</td></tr><tr><td></td><td>snapshotData#1 byte#1</td><td> C<sub>3</sub> </td><td></td><td>SSD11</td></tr><tr><td> t+5+(p-1) </td><td></td><td> C<sub>3</sub> </td><td> 00₁₆ to FF₁₆ </td><td></td></tr><tr><td></td><td>snapshotData#1 byte#p</td><td></td><td></td><td>SSD1p</td></tr><tr><td> n-(u-1)-2 </td><td></td><td> C<sub>4</sub> </td><td></td><td></td></tr><tr><td></td><td>data identifier#w byte#1 (MSB)</td><td></td><td> 00₁₆ to FF₁₆ </td><td>DIDB21</td></tr><tr><td> n-(u-1)-1 </td><td>data identifier#w byte#2 (LSB)</td><td> C<sub>4</sub> </td><td> 00₁₆ to FF₁₆ </td><td></td></tr><tr><td> n-(u-1) </td><td></td><td> C<sub>4</sub> </td><td></td><td>DIDB22</td></tr><tr><td></td><td>snapshotData#w byte#1</td><td></td><td> 00₁₆ to FF₁₆ </td><td>SSD21</td></tr><tr><td></td><td></td><td> C<sub>4</sub> </td><td></td><td></td></tr><tr><td>#n</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>snapshotData#w byte#u ]</td><td> C<sub>4</sub> </td><td></td><td></td></tr><tr><td></td><td></td><td></td><td> 00₁₆ to FF₁₆ </td><td>SSD2u</td></tr><tr><td></td><td>C1: The UserDefDTCSnapshotRecordNumber and the first data identifier/snapshotData combination in the</td><td></td><td></td><td></td></tr><tr><td>DTCSnapshotRecord parameter is only present if at least one DTCSnapshot record is available to be reported.</td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"5\">C2/C4: There are multiple data identifier/snapshotData combinations allowed to be present in a single DTCSnapshotRecord.</td></tr></table>"
+            "<table><tr><td>A_Data byte</td><td>Parameter Name</td><td>Cvt</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td>ReadDTCInformation Response SID</td><td>M</td><td> 59₁₆ </td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [ reportUserDefMemoryDTCSnapshotRecordByDTCNum</td><td>M</td><td> 18₁₆ </td><td>LEV_ RUDMDTCSSBDTC</td></tr><tr><td>#3</td><td>ber] MemorySelection</td><td>M</td><td> 00₁₆ to FF₁₆ </td><td>MEMYS</td></tr><tr><td></td><td>DTCAndStatusRecord[] = [</td><td></td><td></td><td>DTCASR</td></tr><tr><td>#4</td><td>DTCHighByte</td><td>M</td><td> 00₁₆  to  FF₁₆ </td><td>DTCHB</td></tr><tr><td>#5</td><td>DTCMiddleByte</td><td>M</td><td> 00₁₆ to FF₁₆ </td><td>DTCMB</td></tr><tr><td>#6</td><td>DTCLowByte</td><td>M</td><td> 00₁₆  to  FF₁₆ </td><td>DTCLB</td></tr><tr><td>#7</td><td>statusOfDTC]</td><td>M</td><td> 00₁₆  to  FF₁₆ </td><td>SODTC</td></tr><tr><td>#8 #9</td><td>UserDefDTCSnapshotRecordNumber#1</td><td> C<sub>1</sub> </td><td> 00₁₆  to FF₁₆</td><td>UDDTCSSRN DTCSSRNI</td></tr><tr><td></td><td>DTCSnapshotRecordNumberOfIdentifiers#1 DTCSnapshotRecord[]#1 = [</td><td>C1</td><td> 00₁₆ to FF₁₆ </td><td>DTCSSR</td></tr><tr><td>#10 #11</td><td>dataIdentifier#1 byte#1 (MSB) dataIdentifier#1 byte#2 (LSB)</td><td> C<sub>1</sub>   C<sub>1</sub> </td><td> 00₁₆  to  FF₁₆   00₁₆  to FF₁₆</td><td>DIDB11 DIDB12</td></tr><tr><td>#12</td><td>snapshotData#1 byte#1</td><td> C<sub>1</sub> </td><td> 00₁₆  to  FF₁₆ </td><td>SSD11</td></tr><tr><td></td><td>:</td><td> C<sub>1</sub> </td><td>:</td><td></td></tr><tr><td> 12+(p-1) </td><td>snapshotData#1 byte#p</td><td> C<sub>1</sub> </td><td> 00₁₆  to  FF₁₆ </td><td>SSD1p</td></tr><tr><td></td><td></td><td></td><td>:</td><td></td></tr><tr><td> r-(m-1)-2 </td><td>dataIdentifier#w byte#1 (MSB)</td><td> C<sub>2</sub> </td><td> 00₁₆  to  FF₁₆ </td><td>DIDB21</td></tr><tr><td> r-(m-1)-1 </td><td>dataIdentifier#w byte#2 (LSB)</td><td> C<sub>2</sub> </td><td> 00₁₆  to  FF₁₆ </td><td></td></tr><tr><td></td><td></td><td></td><td></td><td>DIDB22</td></tr><tr><td> r-(m-1) </td><td>snapshotData#w byte#1</td><td> C<sub>2</sub> </td><td> 00₁₆ to FF₁₆ </td><td>SSD21</td></tr><tr><td></td><td></td><td> C<sub>2</sub> </td><td></td><td></td></tr><tr><td>#r</td><td>snapshotData#w byte#m ]</td><td> C<sub>2</sub> </td><td> 00₁₆ to FF₁₆ </td><td>SSD2m</td></tr><tr><td>#t #t+1</td><td>UserDefDTCSnapshotRecordNumber#x DTCSnapshotRecordNumberOfIdentifiers#x</td><td> C<sub>3</sub> </td><td> 00₁₆ to FF₁₆ </td><td>UDDTCSSRN</td></tr><tr><td> t+2   t+3 </td><td>DTCSnapshotRecord[]#x = [ dataIdentifier#1 byte#1 (MSB)</td><td> C<sub>3</sub> </td><td> 00₁₆ to FF₁₆ </td><td>DTCSSRNI DTCSSR</td></tr><tr><td></td><td></td><td> C<sub>3</sub> </td><td> 00₁₆ to FF₁₆ </td><td>DIDB11</td></tr><tr><td> t+5 </td><td>dataIdentifier#1 byte#2 (LSB)</td><td> C<sub>3</sub>   C<sub>3</sub> </td><td> 00₁₆ to FF₁₆   00₁₆ to FF₁₆ </td><td>DIDB12</td></tr><tr><td></td><td>snapshotData#1 byte#1</td><td> C<sub>3</sub> </td><td></td><td>SSD11</td></tr><tr><td> t+5+(p-1) </td><td></td><td> C<sub>3</sub> </td><td> 00₁₆ to FF₁₆ </td><td></td></tr><tr><td></td><td>snapshotData#1 byte#p</td><td></td><td></td><td>SSD1p</td></tr><tr><td> n-(u-1)-2 </td><td></td><td> C<sub>4</sub> </td><td></td><td></td></tr><tr><td></td><td>dataIdentifier#w byte#1 (MSB)</td><td></td><td> 00₁₆ to FF₁₆ </td><td>DIDB21</td></tr><tr><td> n-(u-1)-1 </td><td>dataIdentifier#w byte#2 (LSB)</td><td> C<sub>4</sub> </td><td> 00₁₆ to FF₁₆ </td><td></td></tr><tr><td> n-(u-1) </td><td></td><td> C<sub>4</sub> </td><td></td><td>DIDB22</td></tr><tr><td></td><td>snapshotData#w byte#1</td><td></td><td> 00₁₆ to FF₁₆ </td><td>SSD21</td></tr><tr><td></td><td></td><td> C<sub>4</sub> </td><td></td><td></td></tr><tr><td>#n</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>snapshotData#w byte#u ]</td><td> C<sub>4</sub> </td><td></td><td></td></tr><tr><td></td><td></td><td></td><td> 00₁₆ to FF₁₆ </td><td>SSD2u</td></tr><tr><td></td><td>C1: The UserDefDTCSnapshotRecordNumber and the first dataIdentifier/snapshotData combination in the</td><td></td><td></td><td></td></tr><tr><td>DTCSnapshotRecord parameter is only present if at least one DTCSnapshot record is available to be reported.</td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"5\">C2/C4: There are multiple dataIdentifier/snapshotData combinations allowed to be present in a single DTCSnapshotRecord.</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-329\">Table 329 — Response message definition - SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber</p>",
             "<table><tr><td>A_Data 字节</td><td>参数名</td><td>Cvt</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>ReadDTCInformation 响应 SID</td><td>M</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td>reportType = [<br>reportUserDefMemoryDTCSnapshotRecordByDTCNumber ]</td><td>M</td><td>18₁₆</td><td>LEV_<br>RUDMDTCSSBDTC</td></tr><tr><td>#3</td><td>MemorySelection</td><td>M</td><td>00₁₆-FF₁₆</td><td>MEMYS</td></tr><tr><td>#4<br>#5<br>#6<br>#7</td><td>DTCAndStatusRecord[] = [<br>DTCHighByte<br>DTCMiddleByte<br>DTCLowByte<br>statusOfDTC ]</td><td>M<br>M<br>M<br>M</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td>DTCASR_<br>DTCHB<br>DTCMB<br>DTCLB<br>SODTC</td></tr><tr><td>#8</td><td>UserDefDTCSnapshotRecordNumber#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>UDDTCSSRN</td></tr><tr><td>#9</td><td>DTCSnapshotRecordNumberOfIdentifiers#1</td><td>C1</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#10<br>#11<br>#12<br>:<br>#12+(p-1)<br>:<br>#r-(m-1)-2<br>#r-(m-1)-1<br>#r-(m-1)<br>:<br>#r</td><td>DTCSnapshotRecord[]#1 = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>snapshotData#1 byte#1<br>:<br>snapshotData#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>snapshotData#w byte#1<br>:<br>snapshotData#w byte#m ]</td><td>C1<br>C1<br>C1<br>C1<br>C1<br>:<br>C2<br>C2<br>C2<br>C2<br>C2</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSSR_<br>DIDB11<br>DIDB12<br>SSD11<br>:<br>SSD1p<br>:<br>DIDB21<br>DIDB22<br>SSD21<br>:<br>SSD2m</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>#t</td><td>UserDefDTCSnapshotRecordNumber#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>UDDTCSSRN</td></tr><tr><td>#t+1</td><td>DTCSnapshotRecordNumberOfIdentifiers#x</td><td>C3</td><td>00₁₆ 至 FF₁₆</td><td>DTCSSRNI</td></tr><tr><td>#t+2<br>#t+3<br>#t+5<br>:<br>#t+5+(p-1)<br>:<br>#n-(u-1)-2<br>#n-(u-1)-1<br>#n-(u-1)<br>:<br>#n</td><td>DTCSnapshotRecord[]#x = [<br>dataIdentifier#1 byte#1 (MSB)<br>dataIdentifier#1 byte#2 (LSB)<br>snapshotData#1 byte#1<br>:<br>snapshotData#1 byte#p<br>:<br>dataIdentifier#w byte#1 (MSB)<br>dataIdentifier#w byte#2 (LSB)<br>snapshotData#w byte#1<br>:<br>snapshotData#w byte#u ]</td><td>C3<br>C3<br>C3<br>C3<br>C3<br>:<br>C4<br>C4<br>C4<br>C4<br>C4</td><td>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td>DTCSSR_<br>DIDB11<br>DIDB12<br>SSD11<br>:<br>SSD1p<br>:<br>DIDB21<br>DIDB22<br>SSD21<br>:<br>SSD2u</td></tr><tr><td colspan=5>C1：仅当至少有一条 DTCSnapshot 记录可供报告时，才存在 UserDefDTCSnapshotRecordNumber 以及 DTCSnapshotRecord 参数中的第一个 dataIdentifier/snapshotData 组合。<br>C2/C4：单个 DTCSnapshotRecord 中允许存在多个 dataIdentifier/snapshotData 组合。例如，当单个 dataIdentifier 只引用数据的一个组成部分时，就可能出现这种情况。当 dataIdentifier 引用一个数据块时，可以使用单个 dataIdentifier/snapshotData 组合。<br>C3：仅当请求报告所有记录（请求中 UserDefDTCSnapshotRecordNumber 置为 FF₁₆）且有多于一条记录可供报告时，才存在 UserDefDTCSnapshotRecordNumber 以及 DTCSnapshotRecord 参数中的第一个 dataIdentifier/snapshotData 组合。<br>（C2/C4 后半部分及 C3 在转换文本中缺失，按 PDF 补出）</td></tr></table>"
           ],
           "state": "t",
-          "hash": "a3e33102",
+          "hash": "1b07008f",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {"page": 270},
@@ -2748,7 +2758,29 @@
           "hash": "2aeb63f0",
           "file": "12.3.3.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "8": [
+          [0, "adatabyteparameternamecvtbytevaluemnemon", 262],
+          [13, "ndtcsnapshotrecordnumbermc20016toff16dtc", 263]
+        ],
+        "11": [
+          [0, "adatabyteparameternamecvtbytevaluemnemon", 263],
+          [37, "c1thedtcsnapshotrecordnumberandthefirstd", 264]
+        ],
+        "16": [
+          [0, "adatabyteparameternamecvtbytevaluemnemon", 265],
+          [9, "c1thedtcextdatarecordnumberandtheextende", 266]
+        ],
+        "24": [
+          [0, "adatabyteparameternamecvtbytevaluemnemon", 267],
+          [8, "t4t4p1dtcextdatarecordxextendeddataxbyte", 268]
+        ],
+        "34": [
+          [0, "adatabyteparameternamecvtbytevaluemnemon", 270],
+          [8, "c1thisparametershallbepresentifatleaston", 271]
+        ]
+      }
     },
     {
       "id": "12.3.3.2",
@@ -2785,7 +2817,14 @@
           "hash": "7fec9580",
           "file": "12.3.3.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "3": [
+          [0, "definition", 273],
+          [21, "thestatusofaparticulardtcegtestfailedthi", 274],
+          [38, "dtcstoreddatarecord", 275]
+        ]
+      }
     },
     {
       "id": "12.3.4",
@@ -3068,14 +3107,21 @@
           "key": "12.3.5.2.3#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-340\">Table 340 — ReadDTCInformation, SubFunction = reportNumberOfDTCByStatusMask, request message flow example #1</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Request SID</td><td rowspan=1 colspan=1> 19₁₆ </td><td rowspan=1 colspan=1>RDTCI</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction =  reportNumberOfDTCByStatusMask,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>RNODTCBSM</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>DTCStatusMask</td><td rowspan=1 colspan=1>08₁₆</td><td rowspan=1 colspan=1>DTCSM</td></tr></table>"
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>ReadDTCInformation Request SID</td><td>19₁₆</td><td>RDTCI</td></tr>",
+            "<tr><td>#2</td><td>SubFunction = reportWWHOBDDTCWithPermanentStatus, suppressPosRspMsgIndicationBit = FALSE PS</td><td>55₁₆</td><td>RWWHOBDDTCW</td></tr>",
+            "<tr><td>#3</td><td>FunctionalGroupIdentifier</td><td>33₁₆</td><td>FGID</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-340\">Table 340 — ReadDTCInformation, SubFunction = reportNumberOfDTCByStatusMask, request message flow example #1</p>",
             "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 请求 SID</td><td>19₁₆</td><td>RDTCI</td></tr><tr><td>#2</td><td colspan=\"2\">SubFunction = reportNumberOfDTCByStatusMask，suppressPosRspMsgIndicationBit = FALSE</td><td>01₁₆</td><td>RNODTCBSM</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStatusMask</td><td>08₁₆</td><td>DTCSM</td></tr></table>"
           ],
           "state": "t",
-          "hash": "b3b91b65",
+          "hash": "33026783",
           "file": "12.3.5_13-14.md"
         },
         {
@@ -3090,14 +3136,36 @@
           "key": "12.3.5.2.3#5",
           "en": [
             "<p class=\"caption\" id=\"tbl-341\">Table 341 — ReadDTCInformation, SubFunction = reportNumberOfDTCByStatusMask, positive response, example #1</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>server → client</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Response</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Response SID</td><td rowspan=1 colspan=1> 59₁₆ </td><td rowspan=1 colspan=1>RDTCIPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>reportType = reportNumberOfDTCByStatusMask</td><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1>RNODTCBSM</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>DTCStatusAvailabilityMask</td><td rowspan=1 colspan=1> 2F₁₆ </td><td rowspan=1 colspan=1>DTCSAM</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>DTCFormatIdentifier = ISO_14229-1_DTCFormat</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>14229-1DTCF</td></tr><tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=2>DTCCount [ DTCCountHighByte ]DTCCount [ DTCCountLowByte ]</td><td rowspan=1 colspan=1> 00₁₆  01₁₆ </td><td rowspan=1 colspan=1>DTCCHBDTCCLB</td></tr></table>"
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">server → client</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Response</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>ReadDTCInformation Response SID</td><td>59₁₆</td><td>RDTCIPR</td></tr>",
+            "<tr><td>#2</td><td>reportType = reportDTCInformationByDTCReadinessGroupIdentifier,</td><td>56₁₆</td><td>RDTCBRGI</td></tr>",
+            "<tr><td>#3</td><td>FunctionalGroupIdentifier</td><td>33₁₆</td><td>DTCSAM</td></tr>",
+            "<tr><td>#4</td><td>DTCStatusAvailabilityMask</td><td>FF₁₆</td><td>DTCSAM</td></tr>",
+            "<tr><td>#5</td><td>DTCFormatIdentifier = [ SAE_J2012-DA_DTCFormat_04 ] 04₁₆ J2012-DADTCF04</td><td></td><td></td></tr>",
+            "<tr><td>#6</td><td>DTCReadinessGroupIdentifier</td><td>01₁₆</td><td>DTCRGID</td></tr>",
+            "<tr><td>#7</td><td>DTCAndStatusRecord#1 [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr>",
+            "<tr><td>#8</td><td>DTCAndStatusRecord#1 [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr>",
+            "<tr><td>#9</td><td>DTCAndStatusRecord#1 [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr>",
+            "<tr><td>#10</td><td>DTCAndStatusRecord#1 [ statusOfDTC ]</td><td>24₁₆</td><td>SODTC</td></tr>",
+            "<tr><td>#11</td><td>DTCAndStatusRecord#2 [ DTCHighByte ]</td><td>23₁₆</td><td>DTCHB</td></tr>",
+            "<tr><td>#12</td><td>DTCAndStatusRecord#2 [ DTCMiddleByte ]</td><td>45₁₆</td><td>DTCMB</td></tr>",
+            "<tr><td>#13</td><td>DTCAndStatusRecord#2 [ DTCLowByte ]</td><td>05₁₆</td><td>DTCLB</td></tr>",
+            "<tr><td>#14</td><td>DTCAndStatusRecord#2 [ statusOfDTC ]</td><td>00₁₆</td><td>SODTC</td></tr>",
+            "<tr><td>#15</td><td>DTCAndStatusRecord#3 [ DTCHighByte ]</td><td>AB₁₆</td><td>DTCHB</td></tr>",
+            "<tr><td>#16</td><td>DTCAndStatusRecord#3 [ DTCMiddleByte ]</td><td>CD₁₆</td><td>DTCMB</td></tr>",
+            "<tr><td>#17</td><td>DTCAndStatusRecord#3 [ DTCLowByte ]</td><td>01₁₆</td><td>DTCLB</td></tr>",
+            "<tr><td>#18</td><td>DTCAndStatusRecord#3 [ statusOfDTC ]</td><td>2F₁₆</td><td>SODTC</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-341\">Table 341 — ReadDTCInformation, SubFunction = reportNumberOfDTCByStatusMask, positive response, example #1</p>",
             "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 响应 SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportNumberOfDTCByStatusMask</td><td>01₁₆</td><td>RNODTCBSM</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStatusAvailabilityMask</td><td>2F₁₆</td><td>DTCSAM</td></tr><tr><td>#4</td><td colspan=\"2\">DTCFormatIdentifier = ISO_14229-1_DTCFormat</td><td>01₁₆</td><td>14229-1DTCF</td></tr><tr><td>#5<br>#6</td><td colspan=\"2\">DTCCount [ DTCCountHighByte ]<br>DTCCount [ DTCCountLowByte ]</td><td>00₁₆<br>01₁₆</td><td>DTCCHB<br>DTCCLB</td></tr></table>"
           ],
           "state": "t",
-          "hash": "a2207c94",
+          "hash": "f49e52b8",
           "file": "12.3.5_13-14.md"
         }
       ]
@@ -3235,15 +3303,63 @@
           "key": "12.3.5.3.2#9",
           "en": [
             "<p class=\"caption\" id=\"tbl-344\">Table 344 — statusOfDTC = 2F₁₆ of DTC P0805-11</p>",
-            "<table><tr><td rowspan=1 colspan=1>statusOfDTC: bit field name</td><td rowspan=1 colspan=1>Bit #</td><td rowspan=1 colspan=1>Bit state</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>testFailed</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC is failed at the time of the request</td></tr><tr><td rowspan=1 colspan=1>testFailedThisOperationCycle</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC failed on the current operation cycle</td></tr><tr><td rowspan=1 colspan=1>pendingDTC</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC failed on the current or previous operation cycle</td></tr><tr><td rowspan=1 colspan=1>confirmedDTC</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC is confirmed at the time of the request</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedSinceLastClear</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC test was completed since the last code clear</td></tr><tr><td rowspan=1 colspan=1>testFailedSinceLastClear</td><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC test failed at least once since last code clear</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedThisOperationCycle</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC test completed this operation cycle</td></tr><tr><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>Server is not requesting warningIndicator to be active</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>statusOfDTC: bit field name</td><td rowspan=1 colspan=1>Bit #</td><td rowspan=1 colspan=1>Bit state</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>testFailed</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC is failed at the time of the request</td></tr><tr><td rowspan=1 colspan=1>testFailedThisOperationCycle</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC failed on the current operation cycle</td></tr><tr><td rowspan=1 colspan=1>pendingDTC</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC failed on the current or previous operation cycle</td></tr><tr><td rowspan=1 colspan=1>confirmedDTC</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC is confirmed at the time of the request</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedSinceLastClear</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC test was completed since the last code clear</td></tr><tr><td rowspan=1 colspan=1>testFailedSinceLastClear</td><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>DTC test failed at least once since last code clear</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedThisOperationCycle</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC test completed this operatio<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>DynamicallyDefineDataIdentifier Request SID</td><td>2C₁₆</td><td>DDDI</td></tr>",
+            "<tr><td>#2</td><td>SubFunction = defineByIdentifier, suppressPosRspMsgIndicationBit = FALSE</td><td>01₁₆</td><td>DBID</td></tr>",
+            "<tr><td>#3</td><td>dynamicallyDefinedDataIdentifier [ byte#1 ] (MSB)</td><td>F3₁₆</td><td>DDDDI_B1</td></tr>",
+            "<tr><td>#4</td><td>dynamicallyDefinedDataIdentifier [ byte#2 ] (LSB)</td><td>01₁₆</td><td>DDDDI_B2</td></tr>",
+            "<tr><td>#5</td><td>sourceDataIdentifier#1 [ byte#1 ] (MSB) - Engine Oil Temperature</td><td>12₁₆</td><td>SDI_B1</td></tr>",
+            "<tr><td>#6</td><td>sourceDataIdentifier#1 [ byte#2 ]</td><td>34₁₆</td><td>SDI_B2</td></tr>",
+            "<tr><td>#7</td><td>positionInSourceDataRecord#1 01₁₆ PISDR#1</td><td></td><td></td></tr>",
+            "<tr><td>#8</td><td>memorySize#1 02₁₆ MS#1</td><td></td><td></td></tr>",
+            "<tr><td>#9</td><td>sourceDataIdentifier#2 [ byte#1 ] (MSB) - Ambient Air Temperature</td><td>56₁₆</td><td>SDI_B1</td></tr>",
+            "<tr><td>#10</td><td>sourceDataIdentifier#2 [ byte#2 ] (LSB)</td><td>78₁₆</td><td>SDI_B2</td></tr>",
+            "<tr><td>#11</td><td>positionInSourceDataRecord#2 01₁₆ PISDR#2</td><td></td><td></td></tr>",
+            "<tr><td>#12</td><td>memorySize#2 01₁₆ MS#2</td><td></td><td></td></tr>",
+            "</table>on, SubFunction = reportDTCByStatusMask, request message flow example #2."
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-344\">Table 344 — statusOfDTC = 2F₁₆ of DTC P0805-11</p>",
             "<table><tr><td rowspan=1 colspan=1>statusOfDTC：位字段名</td><td rowspan=1 colspan=1>位号</td><td rowspan=1 colspan=1>位状态</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>testFailed</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>请求时该 DTC 处于失败状态</td></tr><tr><td rowspan=1 colspan=1>testFailedThisOperationCycle</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>该 DTC 在当前操作周期内失败</td></tr><tr><td rowspan=1 colspan=1>pendingDTC</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>该 DTC 在当前或上一操作周期内失败</td></tr><tr><td rowspan=1 colspan=1>confirmedDTC</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>请求时该 DTC 已确认</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedSinceLastClear</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>自上次清除代码以来该 DTC 测试已完成</td></tr><tr><td rowspan=1 colspan=1>testFailedSinceLastClear</td><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>自上次清除代码以来该 DTC 测试至少失败过一次</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedThisOperationCycle</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>该 DTC 测试在本操作周期内已完成</td></tr><tr><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>服务端未请求激活 warningIndicator</td></tr></table>"
           ],
           "state": "t",
-          "hash": "be4389d0",
+          "hash": "ccd60dc8",
           "file": "12.3.5_13-14.md"
+        },
+        {
+          "key": "12.3.5.3.2#10",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-345\">Table 345 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, request message flow example #2</p>",
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>RoutineControl Request SID</td><td>31₁₆</td><td>RC</td></tr>",
+            "<tr><td>#2</td><td>SubFunction = startRoutine, suppressPosRspMsgIndicationBit = FALSE</td><td>01₁₆</td><td>LEV_STR</td></tr>",
+            "<tr><td>#3</td><td>routineIdentifier [ byte#1 ] (MSB)</td><td>02₁₆</td><td>RI_B1</td></tr>",
+            "<tr><td>#4</td><td>routineIdentifier [ byte#2 ] (LSB)</td><td>01₁₆</td><td>RI_B2</td></tr>",
+            "</table>"
+          ],
+          "state": "u",
+          "hash": "bf311bca"
+        },
+        {
+          "key": "12.3.5.3.2#11",
+          "en": "<a class=\"xref\" data-ref=\"table:346\">Table 346</a> specifies the ReadDTCInformation, SubFunction = reportDTCByStatusMask, positive response, example #2.",
+          "state": "u",
+          "hash": "8f621642"
+        },
+        {
+          "key": "12.3.5.3.2#12",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-346\">Table 346 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, positive response, example #2</p>",
+            "<table><tr><td colspan=\"2\" rowspan=\"1\">Message direction</td><td colspan=\"4\" rowspan=\"1\">server → client</td></tr><tr><td colspan=\"2\" rowspan=\"1\">Message type</td><td colspan=\"4\" rowspan=\"1\">Response</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"2\" rowspan=\"1\">Description (all values are in hexadecimal)</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"2\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"2\" rowspan=\"1\">ReadDTCInformation Response SID</td><td colspan=\"1\" rowspan=\"1\"> 59₁₆ </td><td colspan=\"2\" rowspan=\"1\">RDTCIPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"2\" rowspan=\"1\">reportType = reportDTCByStatusMask</td><td colspan=\"1\" rowspan=\"1\"> 02₁₆ </td><td colspan=\"2\" rowspan=\"1\">RDTCBSM</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3</td><td colspan=\"2\" rowspan=\"1\">DTCStatusAvailabilityMask</td><td colspan=\"1\" rowspan=\"1\"> 7F₁₆ </td><td colspan=\"2\" rowspan=\"1\">DTCSAM</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"2\" rowspan=\"1\">DTCAndStatusRecord#1 [DTCHighByte ]</td><td colspan=\"1\" rowspan=\"1\"> 0A₁₆ </td><td colspan=\"2\" rowspan=\"1\">DTCHB</td></tr><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\"></td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td><td></td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td></td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#5</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#1 [DTCMiddleByte ]</td><td>9B₁₆</td><td>DTCMB</td></tr><tr><td>#6</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#1 [ DTCLowByte ]</td><td>17₁₆</td><td>DTCLB</td></tr><tr><td>#7</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#1 [statusOfDTC ]</td><td>24₁₆</td><td>SODTC</td></tr><tr><td>#8</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#2 [ DTCHighByte ]</td><td>08₁₆</td><td>DTCHB</td></tr><tr><td>#9 #10</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#2 [ DTCMiddleByte ]</td><td>05₁₆</td><td>DTCMB</td></tr><tr><td>#11</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#2 [DTCLowByte ]</td><td>11₁₆</td><td>DTCLB</td></tr><tr><td></td><td colspan=\"2\"></td><td>DTCAndStatusRecord#2 [statusOfDTC ]</td><td>2F₁₆</td><td>SODTC</td></tr></table>"
+          ],
+          "state": "u",
+          "hash": "030ffc03"
         }
       ]
     },
@@ -3258,59 +3374,7 @@
       "level": 4,
       "children": [],
       "blocks": [
-        {"page": 280},
-        {
-          "key": "12.3.5.3.3#1",
-          "en": "In the following example, DTCs P0A9B-17 (0A9B17₁₆) and P0805-11 (080511₁₆) are returned to the client’s request. DTC P2522-1F (25221F₁₆) is not returned because its status of 00₁₆ does not match the DTCStatusMask of 84₁₆ (as specified in the client request messsage in the following example). The server shall bypass masking on those status bits it does not support.",
-          "zh": "在以下示例中，DTC P0A9B-17（0A9B17₁₆）和 P0805-11（080511₁₆）作为对客户端请求的响应被返回。DTC P2522-1F（25221F₁₆）未被返回，因为其状态 00₁₆ 与 DTCStatusMask 84₁₆（如以下示例中客户端请求消息所规定）不匹配。服务端应对其不支持的状态位跳过掩码处理。",
-          "state": "t",
-          "hash": "477afec7",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.3.3#2",
-          "en": "<a class=\"xref\" data-ref=\"table:345\">Table 345</a> specifies the ReadDTCInformation, SubFunction = reportDTCByStatusMask, request message flow example #2.",
-          "zh": "<a class=\"xref\" data-ref=\"table:345\">表 345</a> 规定了 ReadDTCInformation（SubFunction = reportDTCByStatusMask）请求消息流示例 #2。",
-          "state": "t",
-          "hash": "caa51745",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.3.3#3",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-345\">Table 345 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, request message flow example #2</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Request SID</td><td rowspan=1 colspan=1> 19₁₆ </td><td rowspan=1 colspan=1>RDTCI</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction =reportDTCByStatusMasksuppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>RDTCBSM</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>DTCStatusMask</td><td rowspan=1 colspan=1> 84₁₆ </td><td rowspan=1 colspan=1>DTCSM</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-345\">Table 345 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, request message flow example #2</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 请求 SID</td><td>19₁₆</td><td>RDTCI</td></tr><tr><td>#2</td><td colspan=\"2\">SubFunction = reportDTCByStatusMask，suppressPosRspMsgIndicationBit = FALSE</td><td>02₁₆</td><td>RDTCBSM</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStatusMask</td><td>84₁₆</td><td>DTCSM</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "b7465c34",
-          "file": "12.3.5_13-14.md"
-        },
-        {
-          "key": "12.3.5.3.3#4",
-          "en": "<a class=\"xref\" data-ref=\"table:346\">Table 346</a> specifies the ReadDTCInformation, SubFunction = reportDTCByStatusMask, positive response, example #2.",
-          "zh": "<a class=\"xref\" data-ref=\"table:346\">表 346</a> 规定了 ReadDTCInformation（SubFunction = reportDTCByStatusMask）正响应示例 #2。",
-          "state": "t",
-          "hash": "8f621642",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.3.3#5",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-346\">Table 346 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, positive response, example #2</p>",
-            "<table><tr><td colspan=\"2\" rowspan=\"1\">Message direction</td><td colspan=\"4\" rowspan=\"1\">server → client</td></tr><tr><td colspan=\"2\" rowspan=\"1\">Message type</td><td colspan=\"4\" rowspan=\"1\">Response</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"2\" rowspan=\"1\">Description (all values are in hexadecimal)</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"2\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"2\" rowspan=\"1\">ReadDTCInformation Response SID</td><td colspan=\"1\" rowspan=\"1\"> 59₁₆ </td><td colspan=\"2\" rowspan=\"1\">RDTCIPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"2\" rowspan=\"1\">reportType = reportDTCByStatusMask</td><td colspan=\"1\" rowspan=\"1\"> 02₁₆ </td><td colspan=\"2\" rowspan=\"1\">RDTCBSM</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3</td><td colspan=\"2\" rowspan=\"1\">DTCStatusAvailabilityMask</td><td colspan=\"1\" rowspan=\"1\"> 7F₁₆ </td><td colspan=\"2\" rowspan=\"1\">DTCSAM</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"2\" rowspan=\"1\">DTCAndStatusRecord#1 [DTCHighByte ]</td><td colspan=\"1\" rowspan=\"1\"> 0A₁₆ </td><td colspan=\"2\" rowspan=\"1\">DTCHB</td></tr><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\"></td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td><td></td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td></td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#5</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#1 [DTCMiddleByte ]</td><td>9B₁₆</td><td>DTCMB</td></tr><tr><td>#6</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#1 [ DTCLowByte ]</td><td>17₁₆</td><td>DTCLB</td></tr><tr><td>#7</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#1 [statusOfDTC ]</td><td>24₁₆</td><td>SODTC</td></tr><tr><td>#8</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#2 [ DTCHighByte ]</td><td>08₁₆</td><td>DTCHB</td></tr><tr><td>#9 #10</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#2 [ DTCMiddleByte ]</td><td>05₁₆</td><td>DTCMB</td></tr><tr><td>#11</td><td colspan=\"2\"></td><td>DTCAndStatusRecord#2 [DTCLowByte ]</td><td>11₁₆</td><td>DTCLB</td></tr><tr><td></td><td colspan=\"2\"></td><td>DTCAndStatusRecord#2 [statusOfDTC ]</td><td>2F₁₆</td><td>SODTC</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-346\">Table 346 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, positive response, example #2</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 响应 SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCByStatusMask</td><td>02₁₆</td><td>RDTCBSM</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStatusAvailabilityMask</td><td>7F₁₆</td><td>DTCSAM</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCHighByte ]</td><td>0A₁₆</td><td>DTCHB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCMiddleByte ]</td><td>9B₁₆</td><td>DTCMB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCLowByte ]</td><td>17₁₆</td><td>DTCLB</td></tr><tr><td>#7</td><td colspan=\"2\">DTCAndStatusRecord#1 [ statusOfDTC ]</td><td>24₁₆</td><td>SODTC</td></tr><tr><td>#8</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCHighByte ]</td><td>08₁₆</td><td>DTCHB</td></tr><tr><td>#9</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCMiddleByte ]</td><td>05₁₆</td><td>DTCMB</td></tr><tr><td>#10</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCLowByte ]</td><td>11₁₆</td><td>DTCLB</td></tr><tr><td>#11</td><td colspan=\"2\">DTCAndStatusRecord#2 [ statusOfDTC ]</td><td>2F₁₆</td><td>SODTC</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "030ffc03",
-          "file": "12.3.5_13-14.md"
-        }
+        {"key": "12.3.5.3.3#0", "en": "", "state": "s", "hash": "da39a3ee"}
       ]
     },
     {
@@ -3418,23 +3482,45 @@
           "key": "12.3.5.4.2#7",
           "en": [
             "<p class=\"caption\" id=\"tbl-348\">Table 348 — statusOfDTC = 00₁₆ of DTC P0A9B-17</p>",
-            "<table><tr><td rowspan=1 colspan=1>statusOfDTC: bit field name</td><td rowspan=1 colspan=1>Bit #</td><td rowspan=1 colspan=1>Bit state</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>testFailed</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC is not failed at the time of the request</td></tr><tr><td rowspan=1 colspan=1>testFailedThisOperationCycle</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC failed during the current operation cycle</td></tr><tr><td rowspan=1 colspan=1>pendingDTC</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC was not failed on the current or previous operation cycle</td></tr><tr><td rowspan=1 colspan=1>confirmedDTC</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC is not confirmed at the time of the request</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedSinceLastClear</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC test was completed since the last code clear</td></tr><tr><td rowspan=1 colspan=1>testFailedSinceLastClear</td><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC test never failed since last code clear</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedThisOperationCycle</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC test completed this operation cycle</td></tr><tr><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>Server is not requesting warningIndicator to be active</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>statusOfDTC: bit field name</td><td rowspan=1 colspan=1>Bit #</td><td rowspan=1 colspan=1>Bit state</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>testFailed</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC is not failed at the time of the request</td></tr><tr><td rowspan=1 colspan=1>testFailedThisOperationCycle</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC failed during the current operation cycle</td></tr><tr><td rowspan=1 colspan=1>pendingDTC</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC was not failed on the current or previous operation cycle</td></tr><tr><td rowspan=1 colspan=1>confirmedDTC</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC is not confirmed at the time of the request</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedSinceLastClear</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC test was completed since the last code clear</td></tr><tr><td rowspan=1 colspan=1>testFailedSinceLastClear</td><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>DTC test never failed since last code clear</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedThisOperationCycle</td><td rowspan=1 colspa<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>DynamicallyDefineDataIdentifier Request SID</td><td>2C₁₆</td><td>DDDI</td></tr>",
+            "<tr><td>#2</td><td>SubFunction = defineByMemoryAddress, suppressPosRspMsgIndicationBit = FALSE</td><td>02₁₆</td><td>DBMA</td></tr>",
+            "<tr><td>#3</td><td>dynamicallyDefinedDataIdentifier [ byte#1 ] (MSB)</td><td>F3₁₆</td><td>DDDDI_B1</td></tr>",
+            "<tr><td>#4</td><td>dynamicallyDefinedDataIdentifier [ byte#2 ] (LSB)</td><td>01₁₆</td><td>DDDDI_B2</td></tr>",
+            "<tr><td>#5</td><td>addressAndLengthFormatIdentifier</td><td>14₁₆</td><td>ALFID</td></tr>",
+            "<tr><td>#6</td><td>memoryAddress#1 [ byte#1 ] (MSB) - Engine Coolant Temperature 21₁₆ MA_B1#1</td><td></td><td></td></tr>",
+            "<tr><td>#7</td><td>memoryAddress#1 [ byte#2 ] 09₁₆ MA_B2#1</td><td></td><td></td></tr>",
+            "<tr><td>#8</td><td>memoryAddress#1 [ byte#3 ] 19₁₆ MA_B3#1</td><td></td><td></td></tr>",
+            "<tr><td>#9</td><td>memoryAddress#1 [ byte#4 ] 69₁₆ MA_B4#1</td><td></td><td></td></tr>",
+            "<tr><td>#10</td><td>memorySize#1 01₁₆ MS#1</td><td></td><td></td></tr>",
+            "<tr><td>#11</td><td>memoryAddress#2 [ byte#1 ] (MSB) - Engine Speed 21₁₆ MA_B1#2</td><td></td><td></td></tr>",
+            "<tr><td>#12</td><td>memoryAddress#2 [ byte#2 ] 09₁₆ MA_B2#2</td><td></td><td></td></tr>",
+            "<tr><td>#13</td><td>memoryAddress#2 [ byte#3 ] 19₁₆ MA_B3#2</td><td></td><td></td></tr>",
+            "<tr><td>#14</td><td>memoryAddress#2 [ byte#4 ] 6B₁₆ MA_B4#2</td><td></td><td></td></tr>",
+            "<tr><td>#15</td><td>memorySize#2 02₁₆ MS#2</td><td></td><td></td></tr>",
+            "</table>n, SubFunction = reportDTCByStatusMask, request message flow example #3",
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td cols<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">server → client</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Response</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>WriteMemoryByAddress Response SID</td><td>7D₁₆</td><td>WMBAPR</td></tr>",
+            "<tr><td>#2</td><td>addressAndLengthFormatIdentifier</td><td>12₁₆</td><td>ALFID</td></tr>",
+            "<tr><td>#3</td><td>memoryAddress [ byte#1 ] (MSB)</td><td>20₁₆</td><td>MA_B1</td></tr>",
+            "<tr><td>#4</td><td>memoryAddress [ byte#2 ] (LSB)</td><td>48₁₆</td><td>MA_B2</td></tr>",
+            "<tr><td>#5</td><td>memorySize [ byte#1 ]</td><td>02₁₆</td><td>MS_B1</td></tr>",
+            "</table>>server → client</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Response</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Response SID</td><td rowspan=1 colspan=1> 59₁₆ </td><td rowspan=1 colspan=1>RDTCIPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>reportType = reportDTCByStatusMask</td><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>RDTCBSM</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>DTCStatusAvailabilityMask</td><td rowspan=1 colspan=1> 7F₁₆ </td><td rowspan=1 colspan=1>DTCSAM</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-348\">Table 348 — statusOfDTC = 00₁₆ of DTC P0A9B-17</p>",
             "<table><tr><td rowspan=1 colspan=1>statusOfDTC：位字段名</td><td rowspan=1 colspan=1>位号</td><td rowspan=1 colspan=1>位状态</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>testFailed</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>请求时该 DTC 未处于失败状态</td></tr><tr><td rowspan=1 colspan=1>testFailedThisOperationCycle</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>该 DTC 在当前操作周期内未失败</td></tr><tr><td rowspan=1 colspan=1>pendingDTC</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>该 DTC 在当前或上一操作周期内未失败</td></tr><tr><td rowspan=1 colspan=1>confirmedDTC</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>请求时该 DTC 未确认</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedSinceLastClear</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>自上次清除代码以来该 DTC 测试已完成</td></tr><tr><td rowspan=1 colspan=1>testFailedSinceLastClear</td><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>自上次清除代码以来该 DTC 测试从未失败</td></tr><tr><td rowspan=1 colspan=1>testNotCompletedThisOperationCycle</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>该 DTC 测试在本操作周期内已完成</td></tr><tr><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>服务端未请求激活 warningIndicator</td></tr></table>"
           ],
           "state": "t",
-          "hash": "1db1a886",
+          "hash": "a638478e",
           "file": "12.3.5_13-14.md"
-        },
-        {
-          "key": "12.3.5.4.2#8",
-          "en": "The client requests the server to reportByStatusMask all DTCs having bit 0 (TestFailed) set to logical ‘1’.",
-          "zh": "客户端请求服务端以 reportByStatusMask 方式报告位 0（TestFailed）置为逻辑“1”的全部 DTC。",
-          "state": "t",
-          "hash": "260259e5",
-          "file": "12.3.5.md"
         }
       ]
     },
@@ -3449,59 +3535,7 @@
       "level": 4,
       "children": [],
       "blocks": [
-        {"page": 282},
-        {
-          "key": "12.3.5.4.3#1",
-          "en": "In the following example, none of the above DTCs are returned to the client’s request because none of the DTCs has failed the test at the time of the request.",
-          "zh": "在以下示例中，上述 DTC 均未作为对客户端请求的响应被返回，因为在请求时没有任何 DTC 的测试处于失败状态。",
-          "state": "t",
-          "hash": "97f3a325",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.4.3#2",
-          "en": "<a class=\"xref\" data-ref=\"table:349\">Table 349</a> specifies the ReadDTCInformation, SubFunction = reportDTCByStatusMask, request message flow example #3.",
-          "zh": "<a class=\"xref\" data-ref=\"table:349\">表 349</a> 规定了 ReadDTCInformation（SubFunction = reportDTCByStatusMask）请求消息流示例 #3。",
-          "state": "t",
-          "hash": "4a37dcf9",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.4.3#3",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-349\">Table 349 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, request message flow example #3</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Request SID</td><td rowspan=1 colspan=1> 19₁₆ </td><td rowspan=1 colspan=1>RDTCI</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = reportDTCByStatusMasksuppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>RDTCBSM</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>DTCStatusMask</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>DTCSM</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-349\">Table 349 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, request message flow example #3</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 请求 SID</td><td>19₁₆</td><td>RDTCI</td></tr><tr><td>#2</td><td colspan=\"2\">SubFunction = reportDTCByStatusMask，suppressPosRspMsgIndicationBit = FALSE</td><td>02₁₆</td><td>RDTCBSM</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStatusMask</td><td>01₁₆</td><td>DTCSM</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "589ca646",
-          "file": "12.3.5_13-14.md"
-        },
-        {
-          "key": "12.3.5.4.3#4",
-          "en": "<a class=\"xref\" data-ref=\"table:350\">Table 350</a> specifies the ReadDTCInformation, SubFunction = reportDTCByStatusMask, positive response, example #3.",
-          "zh": "<a class=\"xref\" data-ref=\"table:350\">表 350</a> 规定了 ReadDTCInformation（SubFunction = reportDTCByStatusMask）正响应示例 #3。",
-          "state": "t",
-          "hash": "5277df3f",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.4.3#5",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-350\">Table 350 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, positive response, example #3</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>server → client</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Response</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Response SID</td><td rowspan=1 colspan=1> 59₁₆ </td><td rowspan=1 colspan=1>RDTCIPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>reportType = reportDTCByStatusMask</td><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>RDTCBSM</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>DTCStatusAvailabilityMask</td><td rowspan=1 colspan=1> 7F₁₆ </td><td rowspan=1 colspan=1>DTCSAM</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-350\">Table 350 — ReadDTCInformation, SubFunction = reportDTCByStatusMask, positive response, example #3</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 响应 SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCByStatusMask</td><td>02₁₆</td><td>RDTCBSM</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStatusAvailabilityMask</td><td>7F₁₆</td><td>DTCSAM</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "3a5b5e94",
-          "file": "12.3.5_13-14.md"
-        }
+        {"key": "12.3.5.4.3#0", "en": "", "state": "s", "hash": "da39a3ee"}
       ]
     },
     {
@@ -3570,26 +3604,46 @@
         },
         {
           "key": "12.3.5.5.2#3",
-          "en": "The server shall indicate that two DTCSnapshot records are currently stored for DTC number 123456₁₆. For the purpose of this example, assume that this DTC had occurred three times (such that only the first and most recent DTCSnapshot records are stored because of lack of storage space within the server).",
-          "zh": "服务端应指示 DTC 编号 123456₁₆ 当前存储了两条 DTCSnapshot 记录。在本例中，假设该 DTC 已发生三次（由于服务端内存储空间不足，只存储了第一条和最近一条 DTCSnapshot 记录）。",
-          "state": "t",
-          "hash": "9705306c",
+          "en": [
+            "The se<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexa<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>DynamicallyDefineDataIdentifier Request SID</td><td>2C₁₆</td><td>DDDI</td></tr>",
+            "<tr><td>#2</td><td>SubFunction = defineByIdentifier, suppressPosRspMsgIndicationBit = FALSE</td><td>01₁₆</td><td>DBID</td></tr>",
+            "<tr><td>#3</td><td>dynamicallyDefinedDataIdentifier [ byte#1 ] (MSB)</td><td>F3₁₆</td><td>DDDDI_B1</td></tr>",
+            "<tr><td>#4</td><td>dynamicallyDefinedDataIdentifier [ byte#2 ] (LSB)</td><td>01₁₆</td><td>DDDDI_B2</td></tr>",
+            "<tr><td>#5</td><td>sourceDataIdentifier#1 [ byte#1 ] (MSB) - Engine Oil Level</td><td>9A₁₆</td><td>SDI_B1</td></tr>",
+            "<tr><td>#6</td><td>sourceDataIdentifier#1 [ byte#2 ]</td><td>BC₁₆</td><td>SDI_B2</td></tr>",
+            "<tr><td>#7</td><td>positionInSourceDataRecord#1 01₁₆ PISDR#3</td><td></td><td></td></tr>",
+            "<tr><td>#8</td><td>memorySize#1 04₁₆ MS#3</td><td></td><td></td></tr>",
+            "</table>DATA_3</td></tr>",
+            "</table>ation, request message flow example #4",
+            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Request SID</td><td rowspan=1 colspan=1>19₁₆</td><td rowspan=1 colspan=1>RDTCI</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction =    reportDTCSnapshotIdentification,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1>RDTCSSI</td></tr></table>"
+          ],
+          "state": "x",
+          "hash": "9e830fd2",
           "file": "12.3.5.md"
         },
         {
           "key": "12.3.5.5.2#4",
-          "en": "— The server shall indicate that one DTCSnapshot record is currently stored for DTC number 789ABC₁₆.",
+          "en": "Table 352 specifies the ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, positive response, example #4.",
           "zh": "— 服务端应指示 DTC 编号 789ABC₁₆ 当前存储了一条 DTCSnapshot 记录。",
           "state": "t",
-          "hash": "b022998f",
+          "hash": "98c59243",
           "file": "12.3.5.md"
         },
         {
           "key": "12.3.5.5.2#5",
-          "en": "— All DTCSnapshot records are stored in ascending order.",
-          "zh": "— 所有 DTCSnapshot 记录均按升序存储。",
-          "state": "t",
-          "hash": "304715fa",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-352\">Table 352 — ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, positive response, example #4</p>",
+            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation Response SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCSnapshotIdentification</td><td>03₁₆</td><td>RDTCSSI</td></tr><tr><td>#3</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCSnapshotRecordNumber#1</td><td>01₁₆</td><td>DTCEDRC</td></tr><tr><td>#7</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr><tr><td>#8</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr><tr><td>#9</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr><tr><td>#10</td><td colspan=\"2\">DTCSnapshotRecordNumber#2</td><td>02₁₆</td><td>DTCEDRC</td></tr><tr><td>#11</td><td colspan=\"2\">DTCAndStatusRecord#3 [ DTCHighByte ]</td><td>78₁₆</td><td>DTCHB</td></tr><tr><td>#12</td><td colspan=\"2\">DTCAndStatusRecord#3 [ DTCMiddleByte ]</td><td>9A₁₆</td><td>DTCMB</td></tr><tr><td>#13</td><td colspan=\"2\">DTCAndStatusRecord#3 [DTCLowByte ]</td><td>BC₁₆</td><td>DTCLB</td></tr><tr><td>#14</td><td colspan=\"2\">DTCSnapshotRecordNumber#3</td><td>01₁₆</td><td>DTCEDRC</td></tr></table>"
+          ],
+          "state": "x",
+          "hash": "020368aa",
           "file": "12.3.5.md"
         }
       ]
@@ -3605,60 +3659,7 @@
       "level": 4,
       "children": [],
       "blocks": [
-        {"page": 283},
-        {
-          "key": "12.3.5.5.3#1",
-          "en": "In the following example, three DTCSnapshot records are returned to the client’s request.",
-          "zh": "在以下示例中，三条 DTCSnapshot 记录作为对客户端请求的响应被返回。",
-          "state": "t",
-          "hash": "5520d6fe",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.5.3#2",
-          "en": "<a class=\"xref\" data-ref=\"table:351\">Table 351</a> specifies the ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, request message flow example #4.",
-          "zh": "<a class=\"xref\" data-ref=\"table:351\">表 351</a> 规定了 ReadDTCInformation（SubFunction = reportDTCSnapshotIdentification）请求消息流示例 #4。",
-          "state": "t",
-          "hash": "e389de15",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.5.3#3",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-351\">Table 351 — ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, request message flow example #4</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Request SID</td><td rowspan=1 colspan=1>19₁₆</td><td rowspan=1 colspan=1>RDTCI</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction =    reportDTCSnapshotIdentification,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1>RDTCSSI</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-351\">Table 351 — ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, request message flow example #4</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 请求 SID</td><td>19₁₆</td><td>RDTCI</td></tr><tr><td>#2</td><td colspan=\"2\">SubFunction = reportDTCSnapshotIdentification，suppressPosRspMsgIndicationBit = FALSE</td><td>03₁₆</td><td>RDTCSSI</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "92feef27",
-          "file": "12.3.5_13-14.md"
-        },
-        {
-          "key": "12.3.5.5.3#4",
-          "en": "Table 352 specifies the ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, positive response, example #4.",
-          "zh": "<a class=\"xref\" data-ref=\"table:352\">表 352</a> 规定了 ReadDTCInformation（SubFunction = reportDTCSnapshotIdentification）正响应示例 #4。",
-          "state": "t",
-          "hash": "98c59243",
-          "file": "12.3.5.md"
-        },
-        {"page": 284},
-        {
-          "key": "12.3.5.5.3#6",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-352\">Table 352 — ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, positive response, example #4</p>",
-            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation Response SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCSnapshotIdentification</td><td>03₁₆</td><td>RDTCSSI</td></tr><tr><td>#3</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCSnapshotRecordNumber#1</td><td>01₁₆</td><td>DTCEDRC</td></tr><tr><td>#7</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr><tr><td>#8</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr><tr><td>#9</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr><tr><td>#10</td><td colspan=\"2\">DTCSnapshotRecordNumber#2</td><td>02₁₆</td><td>DTCEDRC</td></tr><tr><td>#11</td><td colspan=\"2\">DTCAndStatusRecord#3 [ DTCHighByte ]</td><td>78₁₆</td><td>DTCHB</td></tr><tr><td>#12</td><td colspan=\"2\">DTCAndStatusRecord#3 [ DTCMiddleByte ]</td><td>9A₁₆</td><td>DTCMB</td></tr><tr><td>#13</td><td colspan=\"2\">DTCAndStatusRecord#3 [DTCLowByte ]</td><td>BC₁₆</td><td>DTCLB</td></tr><tr><td>#14</td><td colspan=\"2\">DTCSnapshotRecordNumber#3</td><td>01₁₆</td><td>DTCEDRC</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-352\">Table 352 — ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, positive response, example #4</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 响应 SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCSnapshotIdentification</td><td>03₁₆</td><td>RDTCSSI</td></tr><tr><td>#3</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord#1 [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCSnapshotRecordNumber#1</td><td>01₁₆</td><td>DTCEDRC</td></tr><tr><td>#7</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr><tr><td>#8</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr><tr><td>#9</td><td colspan=\"2\">DTCAndStatusRecord#2 [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr><tr><td>#10</td><td colspan=\"2\">DTCSnapshotRecordNumber#2</td><td>02₁₆</td><td>DTCEDRC</td></tr><tr><td>#11</td><td colspan=\"2\">DTCAndStatusRecord#3 [ DTCHighByte ]</td><td>78₁₆</td><td>DTCHB</td></tr><tr><td>#12</td><td colspan=\"2\">DTCAndStatusRecord#3 [ DTCMiddleByte ]</td><td>9A₁₆</td><td>DTCMB</td></tr><tr><td>#13</td><td colspan=\"2\">DTCAndStatusRecord#3 [ DTCLowByte ]</td><td>BC₁₆</td><td>DTCLB</td></tr><tr><td>#14</td><td colspan=\"2\">DTCSnapshotRecordNumber#3</td><td>01₁₆</td><td>DTCEDRC</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "020368aa",
-          "file": "12.3.5_13-14.md"
-        }
+        {"key": "12.3.5.5.3#0", "en": "", "state": "s", "hash": "da39a3ee"}
       ]
     },
     {
@@ -3751,10 +3752,10 @@
         },
         {
           "key": "12.3.5.6.2#6",
-          "en": "— The DTCSnapshot record data is referenced via the data identifier 4711₁₆.",
+          "en": "— The DTCSnapshot record data is referenced via the dataIdentifier 4711₁₆.",
           "zh": "— DTCSnapshot 记录数据通过 dataIdentifier 4711₁₆ 引用。",
           "state": "t",
-          "hash": "2cb8c36d",
+          "hash": "08363b70",
           "file": "12.3.5.md"
         },
         {
@@ -3836,17 +3837,23 @@
           "key": "12.3.5.6.3#5",
           "en": [
             "<p class=\"caption\" id=\"tbl-355\">Table 355 — ReadDTCInformation, SubFunction = reportDTCSnapshotRecordByDTCNumber, positive response, example #5</p>",
-            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\"></td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation Response SID</td><td> 59₁₆ </td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCSnapshotRecordByDTCNumber</td><td> 04₁₆ </td><td>RDTCSSRBDN</td></tr><tr><td>#3</td><td colspan=\"2\">DTCAndStatusRecord [ DTCHighByte ]</td><td> 12₁₆ </td><td>DTCHB</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord [ DTCMiddleByte ]</td><td> 34₁₆ </td><td>DTCMB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord [ DTCLowByte ]</td><td> 56₁₆ </td><td>DTCLB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCAndStatusRecord [ statusOfDTC ]</td><td> 24₁₆ </td><td>SODTC</td></tr><tr><td>#7</td><td colspan=\"2\">DTCSnapshotRecordNumber</td><td>02₁₆</td><td>DTCEDRN</td></tr><tr><td colspan=\"2\">Message direction server → client</td><td colspan=\"3\"></td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#8</td><td colspan=\"2\">DTCSnapshotRecordNumberOfIdentifiers</td><td> 01₁₆ </td><td>DTCSSRNI</td></tr><tr><td>#9</td><td colspan=\"2\">data identifier [ byte#1] (MSB)</td><td> 47₁₆ </td><td>DIDB1</td></tr><tr><td>#10</td><td colspan=\"2\">data identifier [ byte#2 ] (LSB)</td><td> 11₁₆ </td><td>DIDB2</td></tr><tr><td>#11</td><td colspan=\"2\">DTCSnapshotRecord [ data#1 1 = ECT</td><td> A6₁₆ </td><td>ED_1</td></tr><tr><td>#12</td><td colspan=\"2\">DTCSnapshotRecord [ data#2 ] = TP</td><td> 66.6₁₆ </td><td>ED_2</td></tr><tr><td>#13</td><td colspan=\"2\">DTCSnapshotRecord [ data#3 ] = RPM</td><td> 07₁₆ </td><td>ED_3</td></tr><tr><td>#14</td><td colspan=\"2\">DTCSnapshotRecord [ data#4 ] = RPM</td><td> 50₁₆ </td><td>ED_4</td></tr><tr><td>#15</td><td colspan=\"2\">DTCSnapshotRecord [ data#5 ] = MAP</td><td> 20₁₆ </td><td>ED_5</td></tr></table>"
+            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\"></td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation Response SID</td><td> 59₁₆ </td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCSnapshotRecordByDTCNumber</td><td> 04₁₆ </td><td>RDTCSSRBDN</td></tr><tr><td>#3</td><td colspan=\"2\">DTCAndStatusRecord [ DTCHighByte ]</td><td> 12₁₆ </td><td>DTCHB</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord [ DTCMiddleByte ]</td><td> 34₁₆ </td><td>DTCMB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord [ DTCLowByte ]</td><td> 56₁₆ </td><td>DTCLB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCAndStatusRecord [ statusOfDTC ]</td><td> 24₁₆ </td><td>SODTC</td></tr><tr><td>#7</td><td colspan=\"2\">DTCSnapshotRecordNumber</td><td>02₁₆</td><td>DTCEDRN</td></tr><tr><td colspan=\"2\">Message direction server → client</td><td colspan=\"3\"></td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#8</td><td colspan=\"2\">DTCSnapshotRecordNumberOfIdentifiers</td><td> 01₁₆ </td><td>DTCSSRNI</td></tr><tr><td>#9</td><td colspan=\"2\">dataIdentifier [ byte#1] (MSB)</td><td> 47₁₆ </td><td>DIDB1</td></tr><tr><td>#10</td><td colspan=\"2\">dataIdentifier [ byte#2 ] (LSB)</td><td> 11₁₆ </td><td>DIDB2</td></tr><tr><td>#11</td><td colspan=\"2\">DTCSnapshotRecord [ data#1 1 = ECT</td><td> A6₁₆ </td><td>ED_1</td></tr><tr><td>#12</td><td colspan=\"2\">DTCSnapshotRecord [ data#2 ] = TP</td><td> 66.6₁₆ </td><td>ED_2</td></tr><tr><td>#13</td><td colspan=\"2\">DTCSnapshotRecord [ data#3 ] = RPM</td><td> 07₁₆ </td><td>ED_3</td></tr><tr><td>#14</td><td colspan=\"2\">DTCSnapshotRecord [ data#4 ] = RPM</td><td> 50₁₆ </td><td>ED_4</td></tr><tr><td>#15</td><td colspan=\"2\">DTCSnapshotRecord [ data#5 ] = MAP</td><td> 20₁₆ </td><td>ED_5</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-355\">Table 355 — ReadDTCInformation, SubFunction = reportDTCSnapshotRecordByDTCNumber, positive response, example #5</p>",
             "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 响应 SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCSnapshotRecordByDTCNumber</td><td>04₁₆</td><td>RDTCSSRBDN</td></tr><tr><td>#3</td><td colspan=\"2\">DTCAndStatusRecord [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCAndStatusRecord [ statusOfDTC ]</td><td>24₁₆</td><td>SODTC</td></tr><tr><td>#7</td><td colspan=\"2\">DTCSnapshotRecordNumber</td><td>02₁₆</td><td>DTCEDRN</td></tr><tr><td>#8</td><td colspan=\"2\">DTCSnapshotRecordNumberOfIdentifiers</td><td>01₁₆</td><td>DTCSSRNI</td></tr><tr><td>#9</td><td colspan=\"2\">dataIdentifier [ byte#1 ]（MSB）</td><td>47₁₆</td><td>DIDB1</td></tr><tr><td>#10</td><td colspan=\"2\">dataIdentifier [ byte#2 ]（LSB）</td><td>11₁₆</td><td>DIDB2</td></tr><tr><td>#11</td><td colspan=\"2\">DTCSnapshotRecord [ data#1 ] = ECT</td><td>A6₁₆</td><td>ED_1</td></tr><tr><td>#12</td><td colspan=\"2\">DTCSnapshotRecord [ data#2 ] = TP</td><td>66₁₆</td><td>ED_2</td></tr><tr><td>#13</td><td colspan=\"2\">DTCSnapshotRecord [ data#3 ] = RPM</td><td>07₁₆</td><td>ED_3</td></tr><tr><td>#14</td><td colspan=\"2\">DTCSnapshotRecord [ data#4 ] = RPM</td><td>50₁₆</td><td>ED_4</td></tr><tr><td>#15</td><td colspan=\"2\">DTCSnapshotRecord [ data#5 ] = MAP</td><td>20₁₆</td><td>ED_5</td></tr></table>"
           ],
           "state": "t",
-          "hash": "792c9c86",
+          "hash": "0a45a732",
           "file": "12.3.5_13-14.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "5": [
+          [0, "messagedirection", 285],
+          [13, "8dtcsnapshotrecordnumberofidentifiers011", 286]
+        ]
+      }
     },
     {
       "id": "12.3.5.7",
@@ -3938,10 +3945,10 @@
         },
         {
           "key": "12.3.5.7.2#6",
-          "en": "— The DTCStoredData record data is referenced via the data identifier 4711₁₆",
+          "en": "— The DTCStoredData record data is referenced via the dataIdentifier 4711₁₆",
           "zh": "— DTCStoredData 记录数据通过 dataIdentifier 4711₁₆ 引用。",
           "state": "t",
-          "hash": "a54e6f57",
+          "hash": "f5ab826a",
           "file": "12.3.5.md"
         },
         {
@@ -3956,17 +3963,64 @@
           "key": "12.3.5.7.2#8",
           "en": [
             "<p class=\"caption\" id=\"tbl-356\">Table 356 — DTCStoredData record content</p>",
-            "<table><tr><td rowspan=1 colspan=1>Data byte</td><td rowspan=1 colspan=1>DTCSnapshot Record Contents</td><td rowspan=1 colspan=1>Byte value</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>DTCStoredDatatRecord [ data#1 ] = ECT (Engine Coolant Temp.)</td><td rowspan=1 colspan=1> A6₁₆ </td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=1>DTCStoredDataRecord [ data#2 ] = TP (Throttle Position)</td><td rowspan=1 colspan=1> 66.6₁₆ </td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=1>DTCStoredDataRecord [ data#3 ] = RPM (Engine Speed)</td><td rowspan=1 colspan=1> 07₁₆ </td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>DTCStoredDataRecord [ data#4] = RPM (Engine Speed)</td><td rowspan=1 colspan=1> 50₁₆ </td></tr><tr><td rowspan=1 colspan=1>#5</td><td rowspan=1 colspan=1>DTCStoredDataRecord [ data#5 ] = MAP (Manifold Absolute Pressure]</td><td rowspan=1 colspan=1> 20₁₆ </td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>Data byte</td><td rowspan=1 colspan=1>DTCSnapshot Record Contents</td><td rowspan=1 colspan=1>Byte value</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>DTCStoredDatatRecord [ data#1 ] = ECT (Engine Coolant Temp.)</td><td rowspan=1 colspan=1> A6₁₆ </td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=1>DTCStoredDataRecord [ data#2 ] = TP (Throttle Position)</td><td rowspan=1 colspan=1> 66.6₁₆ </td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 col<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>DynamicallyDefineDataIdentifier Request SID</td><td>2C₁₆</td><td>DDDI</td></tr>",
+            "<tr><td>#2</td><td>SubFunction = clearDynamicallyDefinedDataIdentifier, suppressPosRspMsgIndicationBit = FALSE</td><td>03₁₆</td><td>CDDDI</td></tr>",
+            "<tr><td>#3</td><td>dynamicallyDefinedDataIdentifier [ byte#1 ] (MSB)</td><td>F3₁₆</td><td>DDDDI_B1</td></tr>",
+            "<tr><td>#4</td><td>dynamicallyDefinedDataIdentifier [ byte#2 ] (LSB)</td><td>01₁₆</td><td>DDDDI_B2</td></tr>",
+            "</table>oredDataByRecordNumber, request message flow example #6."
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-356\">Table 356 — DTCStoredData record content</p>",
             "<table><tr><td>数据字节</td><td>DTCSnapshot 记录内容</td><td>字节值</td></tr><tr><td>#1</td><td>DTCStoredDataRecord [ data#1 ] = ECT（发动机冷却液温度）</td><td>A6₁₆</td></tr><tr><td>#2</td><td>DTCStoredDataRecord [ data#2 ] = TP（节气门位置）</td><td>66₁₆</td></tr><tr><td>#3</td><td>DTCStoredDataRecord [ data#3 ] = RPM（发动机转速）</td><td>07₁₆</td></tr><tr><td>#4</td><td>DTCStoredDataRecord [ data#4 ] = RPM（发动机转速）</td><td>50₁₆</td></tr><tr><td>#5</td><td>DTCStoredDataRecord [ data#5 ] = MAP（进气歧管绝对压力）</td><td>20₁₆</td></tr></table>"
           ],
           "state": "t",
-          "hash": "1c0b9cfd",
+          "hash": "ed746256",
           "file": "12.3.5_13-14.md"
+        },
+        {"page": 287},
+        {
+          "key": "12.3.5.7.2#10",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-357\">Table 357 — ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, request message flow example #6</p>",
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>RoutineControl Request SID</td><td>31₁₆</td><td>RC</td></tr>",
+            "<tr><td>#2</td><td>SubFunction = requestRoutineResults, suppressPosRspMsgIndicationBit = FALSE</td><td>03₁₆</td><td>RRR</td></tr>",
+            "<tr><td>#3</td><td>routineIdentifier [ byte#1 ] (MSB)</td><td>02₁₆</td><td>RI_B1</td></tr>",
+            "<tr><td>#4</td><td>routineIdentifier [ byte#2 ] (LSB)</td><td>01₁₆</td><td>RI_B2</td></tr>",
+            "</table>"
+          ],
+          "state": "u",
+          "hash": "837a5573"
+        },
+        {
+          "key": "12.3.5.7.2#11",
+          "en": "Table 358 specifies the ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, positive response, example #6.",
+          "state": "u",
+          "hash": "d5da0ef1"
+        },
+        {
+          "key": "12.3.5.7.2#12",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-358\">Table 358 — ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, positive response, example #6</p>",
+            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation Response SID</td><td> 59₁₆ </td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCStoredDataByRecordNumber</td><td> 05₁₆ </td><td>RDTCSDRBRN</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStoredDataRecordNumber</td><td> 02₁₆ </td><td>DTCSDRN</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord [ DTCHighByte ]</td><td> 12₁₆ </td><td>DTCHB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord [ DTCMiddleByte ]</td><td> 34₁₆ </td><td>DTCMB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCAndStatusRecord [ DTCLowByte ]</td><td> 56.6 </td><td>DTCLB</td></tr><tr><td>#7</td><td colspan=\"2\">DTCAndStatusRecord [statusOfDTC ]</td><td> 24₁₆ </td><td>SODTC</td></tr><tr><td>#8</td><td colspan=\"2\">DTCStoredDataRecordNumberOfIdentifiers</td><td> 01₁₆ </td><td>DTCSDRNI</td></tr><tr><td>#9</td><td colspan=\"2\">dataIdentifier [ byte#1 (MSB) ]</td><td> 47₁₆ </td><td>DIDB1</td></tr><tr><td>#10</td><td colspan=\"2\">dataIdentifier [ byte#2 ] (LSB)</td><td> 11₁₆ </td><td>DIDB2</td></tr><tr><td>#11</td><td colspan=\"2\">DTCStoredDataRecord [ data#1 ] = ECT</td><td> A6₁₆ </td><td>ED_1</td></tr><tr><td>#12</td><td colspan=\"2\">DTCStoredDataRecord [ data#2 ] = TP</td><td> 66₁₆ </td><td>ED_2</td></tr><tr><td>#13</td><td colspan=\"2\">DTCStoredDataRecord [ data#3 ] = RPM</td><td> 07₁₆ </td><td>ED_3</td></tr><tr><td>#14</td><td colspan=\"2\">DTCStoredDataRecord [ data#4] = RPM</td><td> 50₁₆ </td><td>ED_4</td></tr><tr><td>#15</td><td colspan=\"2\">DTCStoredDataRecord [ data#5 ] = MAP</td><td> 20₁₆ </td><td>ED_5</td></tr></table>"
+          ],
+          "state": "u",
+          "hash": "cfea73c1"
         }
-      ]
+      ],
+      "tablePages": {
+        "8": [
+          [0, "databytedtcsnapshotrecordcontentsbyteval", 286],
+          [4, "messagetyperequest", 287]
+        ]
+      }
     },
     {
       "id": "12.3.5.7.3",
@@ -3979,59 +4033,7 @@
       "level": 4,
       "children": [],
       "blocks": [
-        {"page": 287},
-        {
-          "key": "12.3.5.7.3#1",
-          "en": "In the following example, DTCStoredData record number two is requested and the server returns the DTC and DTCStoredData record content.",
-          "zh": "在以下示例中，客户端请求第 2 号 DTCStoredData 记录，服务端返回该 DTC 及 DTCStoredData 记录内容。",
-          "state": "t",
-          "hash": "980e138c",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.7.3#2",
-          "en": "<a class=\"xref\" data-ref=\"table:357\">Table 357</a> specifies the ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, request message flow example #6.",
-          "zh": "<a class=\"xref\" data-ref=\"table:357\">表 357</a> 规定了 ReadDTCInformation（SubFunction = reportDTCStoredDataByRecordNumber）请求消息流示例 #6。",
-          "state": "t",
-          "hash": "793cd20b",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.7.3#3",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-357\">Table 357 — ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, request message flow example #6</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Request SID</td><td rowspan=1 colspan=1> 19₁₆ </td><td rowspan=1 colspan=1>RDTCI</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction =   reportDTCStoredDataByRecordNumber,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1> 05₁₆ </td><td rowspan=1 colspan=1>RDTCSDRBRN</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>DTCStoredDataRecordNumber</td><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>DTCSDRN</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-357\">Table 357 — ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, request message flow example #6</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 请求 SID</td><td>19₁₆</td><td>RDTCI</td></tr><tr><td>#2</td><td colspan=\"2\">SubFunction = reportDTCStoredDataByRecordNumber，suppressPosRspMsgIndicationBit = FALSE</td><td>05₁₆</td><td>RDTCSDRBRN</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStoredDataRecordNumber</td><td>02₁₆</td><td>DTCSDRN</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "dfa41946",
-          "file": "12.3.5_13-14.md"
-        },
-        {
-          "key": "12.3.5.7.3#4",
-          "en": "Table 358 specifies the ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, positive response, example #6.",
-          "zh": "<a class=\"xref\" data-ref=\"table:358\">表 358</a> 规定了 ReadDTCInformation（SubFunction = reportDTCStoredDataByRecordNumber）正响应示例 #6。",
-          "state": "t",
-          "hash": "d5da0ef1",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.7.3#5",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-358\">Table 358 — ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, positive response, example #6</p>",
-            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation Response SID</td><td> 59₁₆ </td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCStoredDataByRecordNumber</td><td> 05₁₆ </td><td>RDTCSDRBRN</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStoredDataRecordNumber</td><td> 02₁₆ </td><td>DTCSDRN</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord [ DTCHighByte ]</td><td> 12₁₆ </td><td>DTCHB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord [ DTCMiddleByte ]</td><td> 34₁₆ </td><td>DTCMB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCAndStatusRecord [ DTCLowByte ]</td><td> 56.6 </td><td>DTCLB</td></tr><tr><td>#7</td><td colspan=\"2\">DTCAndStatusRecord [statusOfDTC ]</td><td> 24₁₆ </td><td>SODTC</td></tr><tr><td>#8</td><td colspan=\"2\">DTCStoredDataRecordNumberOfIdentifiers</td><td> 01₁₆ </td><td>DTCSDRNI</td></tr><tr><td>#9</td><td colspan=\"2\">data identifier [ byte#1 (MSB) ]</td><td> 47₁₆ </td><td>DIDB1</td></tr><tr><td>#10</td><td colspan=\"2\">data identifier [ byte#2 ] (LSB)</td><td> 11₁₆ </td><td>DIDB2</td></tr><tr><td>#11</td><td colspan=\"2\">DTCStoredDataRecord [ data#1 ] = ECT</td><td> A6₁₆ </td><td>ED_1</td></tr><tr><td>#12</td><td colspan=\"2\">DTCStoredDataRecord [ data#2 ] = TP</td><td> 66₁₆ </td><td>ED_2</td></tr><tr><td>#13</td><td colspan=\"2\">DTCStoredDataRecord [ data#3 ] = RPM</td><td> 07₁₆ </td><td>ED_3</td></tr><tr><td>#14</td><td colspan=\"2\">DTCStoredDataRecord [ data#4] = RPM</td><td> 50₁₆ </td><td>ED_4</td></tr><tr><td>#15</td><td colspan=\"2\">DTCStoredDataRecord [ data#5 ] = MAP</td><td> 20₁₆ </td><td>ED_5</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-358\">Table 358 — ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, positive response, example #6</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 响应 SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCStoredDataByRecordNumber</td><td>05₁₆</td><td>RDTCSDRBRN</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStoredDataRecordNumber</td><td>02₁₆</td><td>DTCSDRN</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCAndStatusRecord [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr><tr><td>#7</td><td colspan=\"2\">DTCAndStatusRecord [ statusOfDTC ]</td><td>24₁₆</td><td>SODTC</td></tr><tr><td>#8</td><td colspan=\"2\">DTCStoredDataRecordNumberOfIdentifiers</td><td>01₁₆</td><td>DTCSDRNI</td></tr><tr><td>#9</td><td colspan=\"2\">dataIdentifier [ byte#1 ]（MSB）</td><td>47₁₆</td><td>DIDB1</td></tr><tr><td>#10</td><td colspan=\"2\">dataIdentifier [ byte#2 ]（LSB）</td><td>11₁₆</td><td>DIDB2</td></tr><tr><td>#11</td><td colspan=\"2\">DTCStoredDataRecord [ data#1 ] = ECT</td><td>A6₁₆</td><td>ED_1</td></tr><tr><td>#12</td><td colspan=\"2\">DTCStoredDataRecord [ data#2 ] = TP</td><td>66₁₆</td><td>ED_2</td></tr><tr><td>#13</td><td colspan=\"2\">DTCStoredDataRecord [ data#3 ] = RPM</td><td>07₁₆</td><td>ED_3</td></tr><tr><td>#14</td><td colspan=\"2\">DTCStoredDataRecord [ data#4 ] = RPM</td><td>50₁₆</td><td>ED_4</td></tr><tr><td>#15</td><td colspan=\"2\">DTCStoredDataRecord [ data#5 ] = MAP</td><td>20₁₆</td><td>ED_5</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "93bf1139",
-          "file": "12.3.5_13-14.md"
-        }
+        {"key": "12.3.5.7.3#0", "en": "", "state": "s", "hash": "da39a3ee"}
       ]
     },
     {
@@ -4878,14 +4880,24 @@
           "key": "12.3.5.12.3#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-375\">Table 375 — ReadDTCInformation, SubFunction = reportSupportedDTCs, request message flow example #11</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Request SID</td><td rowspan=1 colspan=1>19₁₆</td><td rowspan=1 colspan=1>RDTCI</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction =   reportSupportedDTCs,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>0A₁₆</td><td rowspan=1 colspan=1>RSUPDTC</td></tr></table>"
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>RoutineControl Request SID</td><td>31₁₆</td><td>RC</td></tr>",
+            "<tr><td>#2</td><td>SubFunction = startRoutine, suppressPosRspMsgIndicationBit = FALSE</td><td>01₁₆</td><td>STR</td></tr>",
+            "<tr><td>#3</td><td>routineIdentifier [ byte#1 ] (MSB)</td><td>02₁₆</td><td>RI_B1</td></tr>",
+            "<tr><td>#4</td><td>routineIdentifier [ byte#2 ] (LSB)</td><td>02₁₆</td><td>RI_B2</td></tr>",
+            "<tr><td>#5</td><td>routineControlOption#1 [ selected gear ] = vehicle manufacturer- specific</td><td>06₁₆</td><td>RCO_</td></tr>",
+            "<tr><td>#6</td><td>routineControlOption#2 [ test condition ]</td><td>01₁₆</td><td>RCO_</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-375\">Table 375 — ReadDTCInformation, SubFunction = reportSupportedDTCs, request message flow example #11</p>",
             "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 请求 SID</td><td>19₁₆</td><td>RDTCI</td></tr><tr><td>#2</td><td colspan=\"2\">SubFunction = reportSupportedDTCs，suppressPosRspMsgIndicationBit = FALSE</td><td>0A₁₆</td><td>RSUPDTC</td></tr></table>"
           ],
           "state": "t",
-          "hash": "db53770d",
+          "hash": "7e241092",
           "file": "12.3.5_13-14.md"
         },
         {"page": 296},
@@ -5098,7 +5110,13 @@
           "hash": "057d30fa",
           "file": "12.3.5_13-14.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "4": [
+          [0, "messagedirectionserverclient", 297],
+          [9, "4dtcandstatusrecorddtchighbyte1216dtchb", 298]
+        ]
+      }
     },
     {
       "id": "12.3.5.14",
@@ -5228,14 +5246,25 @@
           "key": "12.3.5.14.3#4",
           "en": [
             "<p class=\"caption\" id=\"tbl-381\">Table 381 — ReadDTCInformation, SubFunction = reportFirstTestFailedDTC, positive response, example #13</p>",
-            "<table><tr><td>Message direction</td><td colspan=\"3\">server → client</td></tr><tr><td>Message type</td><td>Response</td><td></td><td></td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td colspan=\"2\" rowspan=\"1\">Message type</td><td colspan=\"3\" rowspan=\"1\">Response</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"2\" rowspan=\"1\">Description (all values are in hexadecimal)</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"2\" rowspan=\"1\">ReadDTCInformation Response SID</td><td colspan=\"1\" rowspan=\"1\">59₁₆</td><td colspan=\"1\" rowspan=\"1\">RDTCIPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"2\" rowspan=\"1\">reportType = reportFirstTestFailedDTC</td><td colspan=\"1\" rowspan=\"1\">0B₁₆</td><td colspan=\"1\" rowspan=\"1\">RFCDTC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3</td><td colspan=\"2\" rowspan=\"1\">DTCStatusAvailabilityMask</td><td colspan=\"1\" rowspan=\"1\">FF₁₆</td><td colspan=\"1\" rowspan=\"1\">DTCSAM</td></tr></table>"
+            "<table><tr><td>Message direction</td><td colspan=\"3\">server → client</td></tr><tr><td>Message type</td><td>Response</td><td></td><td></td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td colspan=\"2\" rowspan=\"1\">Message type</td><td colspan=\"3\" rowspan=\"1\">Response</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"2\" rowspan=\"1\">Description (all values ar<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>WriteMemoryByAddress Request SID</td><td>3D₁₆</td><td>WMBA</td></tr>",
+            "<tr><td>#2</td><td>addressAndLengthFormatIdentifier</td><td>12₁₆</td><td>ALFID</td></tr>",
+            "<tr><td>#3</td><td>memoryAddress [ byte#1 ] (MSB)</td><td>20₁₆</td><td>MA_B1</td></tr>",
+            "<tr><td>#4</td><td>memoryAddress [ byte#2 ] (LSB)</td><td>48₁₆</td><td>MA_B2</td></tr>",
+            "<tr><td>#5</td><td>memorySize [ byte#1 ]</td><td>02₁₆</td><td>MS_B1</td></tr>",
+            "<tr><td>#6</td><td>dataRecord [ data#1 ]</td><td>00₁₆</td><td>DREC_DATA_1</td></tr>",
+            "<tr><td>#7</td><td>dataRecord [ data#2 ]</td><td>8C₁₆</td><td>DREC_DATA_2</td></tr>",
+            "</table>\" rowspan=\"1\">DTCSAM</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-381\">Table 381 — ReadDTCInformation, SubFunction = reportFirstTestFailedDTC, positive response, example #13</p>",
             "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 响应 SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportFirstTestFailedDTC</td><td>0B₁₆</td><td>RFCDTC</td></tr><tr><td>#3</td><td colspan=\"2\">DTCStatusAvailabilityMask</td><td>FF₁₆</td><td>DTCSAM</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ef2dfbe8",
+          "hash": "e101f24a",
           "file": "12.3.5_13-14.md"
         }
       ]
@@ -5268,11 +5297,36 @@
         {"page": 299},
         {
           "key": "12.3.5.15.1#1",
-          "en": "This example demonstrates the usage of the reportDTCFaultDetectionCounter SubFunction parameter.",
+          "en": [
+            "This example demonstrates the usage of the reportDTCF<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"2\">client → server</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"2\">Request</td></tr>",
+            "<tr><td>A_Data byte</td><td>Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>WriteMemoryByAddress Request SID</td><td>3D₁₆</td><td>WMBA</td></tr>",
+            "<tr><td>#2</td><td>addressAndLengthFormatIdentifier</td><td>14₁₆</td><td>ALFID</td></tr>",
+            "<tr><td>#3</td><td>memoryAddress [ byte#1 ] (MSB)</td><td>20₁₆</td><td>MA_B1</td></tr>",
+            "<tr><td>#4</td><td>memoryAddress [ byte#2 ]</td><td>48₁₆</td><td>MA_B2</td></tr>",
+            "</table>owspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data Byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte Value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Request SID</td><td rowspan=1 colspan=1>19₁₆</td><td rowspan=1 colspan=1>RDTCI</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction =   reportDTCFaultDetectionCountersuppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>14₁₆</td><td rowspan=1 colspan=1>RDTCFDC</td></tr></table>"
+          ],
           "zh": "本例演示 reportDTCFaultDetectionCounter 子服务参数的用法。",
           "state": "t",
-          "hash": "7c2451f3",
+          "hash": "8867a745",
           "file": "12.3.5.md"
+        },
+        {
+          "key": "12.3.5.15.1#2",
+          "en": "Table 383 specifies the ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, positive response, example #14.",
+          "state": "u",
+          "hash": "20f66ca4"
+        },
+        {
+          "key": "12.3.5.15.1#3",
+          "en": [
+            "<p class=\"caption\" id=\"tbl-383\">Table 383 — ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, positive response, example #14</p>",
+            "<table><tr><td colspan=\"2\" rowspan=\"1\">Message direction</td><td colspan=\"4\" rowspan=\"1\">server → client</td></tr><tr><td colspan=\"2\" rowspan=\"1\">Message type</td><td colspan=\"4\" rowspan=\"1\">Response</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data Byte</td><td colspan=\"2\" rowspan=\"1\">Description (all values are in hexadecimal)</td><td colspan=\"1\" rowspan=\"1\">Byte Value</td><td colspan=\"2\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"2\" rowspan=\"1\">ReadDTCInformation Response SID</td><td colspan=\"1\" rowspan=\"1\">59₁₆</td><td colspan=\"2\" rowspan=\"1\">RDTCIPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"2\" rowspan=\"1\">reportType = reportDTCFaultDetectionCounter</td><td colspan=\"1\" rowspan=\"1\">14₁₆</td><td colspan=\"2\" rowspan=\"1\">RDTCFDC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3</td><td colspan=\"2\" rowspan=\"1\">DTCAndStatusRecord [ DTCHighByte ]</td><td colspan=\"1\" rowspan=\"1\">12₁₆</td><td colspan=\"2\" rowspan=\"1\">DTCHB</td></tr><tr><td colspan=\"2\">Message direction server → client</td><td colspan=\"3\"></td></tr><tr><td>Message type</td><td colspan=\"3\">Response</td><td colspan=\"2\"></td></tr><tr><td>A_Data Byte</td><td colspan=\"3\">Description (all values are in hexadecimal)</td><td>Byte Value</td><td>Mnemonic</td></tr><tr><td>#4</td><td colspan=\"3\">DTCAndStatusRecord [ DTCMiddleByte ]</td><td> 34₁₆ </td><td>DTCMB</td></tr><tr><td>#5</td><td colspan=\"3\">DTCAndStatusRecord [ DTCLowByte ]</td><td> 56.6 </td><td>DTCLB</td></tr><tr><td>#6</td><td colspan=\"3\">DTCAndStatusRecord [statusOfDTC ]</td><td> 24₁₆ </td><td>SODTC</td></tr><tr><td>#7</td><td colspan=\"3\">DTCFaultDetectionCounter</td><td> 60₁₆ </td><td>DTCFDC</td></tr></table>"
+          ],
+          "state": "u",
+          "hash": "07a4820b"
         }
       ]
     },
@@ -5287,23 +5341,7 @@
       "level": 4,
       "children": [],
       "blocks": [
-        {"page": 299},
-        {
-          "key": "12.3.5.15.2#1",
-          "en": "The following assumptions apply:",
-          "zh": "以下假设适用：",
-          "state": "t",
-          "hash": "37deaad3",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.15.2#2",
-          "en": "— The server supports FaultDetectionCounter for continuously executed monitors.",
-          "zh": "— 服务端对连续执行的监控器支持 FaultDetectionCounter。",
-          "state": "t",
-          "hash": "001c6307",
-          "file": "12.3.5.md"
-        }
+        {"key": "12.3.5.15.2#0", "en": "", "state": "s", "hash": "da39a3ee"}
       ]
     },
     {
@@ -5317,59 +5355,7 @@
       "level": 4,
       "children": [],
       "blocks": [
-        {"page": 299},
-        {
-          "key": "12.3.5.15.3#1",
-          "en": "In the following example, the client requests DTCs which has not yet got the status “TestFailed”, i.e. they are prefailed. The server returns one DTC with the status of preFailed to the Client.",
-          "zh": "在以下示例中，客户端请求尚未获得“TestFailed”状态的 DTC，即处于预失败（prefailed）状态的 DTC。服务端向客户端返回一个状态为 preFailed 的 DTC。",
-          "state": "t",
-          "hash": "a1bed068",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.15.3#2",
-          "en": "<a class=\"xref\" data-ref=\"table:382\">Table 382</a> specifies the ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, request message flow example #14.",
-          "zh": "<a class=\"xref\" data-ref=\"table:382\">表 382</a> 规定了 ReadDTCInformation（SubFunction = reportDTCFaultDetectionCounter）请求消息流示例 #14。",
-          "state": "t",
-          "hash": "c21d525a",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.15.3#3",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-382\">Table 382 — ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, request message flow example #14</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data Byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte Value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>ReadDTCInformation Request SID</td><td rowspan=1 colspan=1>19₁₆</td><td rowspan=1 colspan=1>RDTCI</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction =   reportDTCFaultDetectionCountersuppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>14₁₆</td><td rowspan=1 colspan=1>RDTCFDC</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-382\">Table 382 — ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, request message flow example #14</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">客户端 → 服务端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">请求</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 请求 SID</td><td>19₁₆</td><td>RDTCI</td></tr><tr><td>#2</td><td colspan=\"2\">SubFunction = reportDTCFaultDetectionCounter，suppressPosRspMsgIndicationBit = FALSE</td><td>14₁₆</td><td>RDTCFDC</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "513fd37e",
-          "file": "12.3.5_13-14.md"
-        },
-        {
-          "key": "12.3.5.15.3#4",
-          "en": "Table 383 specifies the ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, positive response, example #14.",
-          "zh": "<a class=\"xref\" data-ref=\"table:383\">表 383</a> 规定了 ReadDTCInformation（SubFunction = reportDTCFaultDetectionCounter）正响应示例 #14。",
-          "state": "t",
-          "hash": "20f66ca4",
-          "file": "12.3.5.md"
-        },
-        {
-          "key": "12.3.5.15.3#5",
-          "en": [
-            "<p class=\"caption\" id=\"tbl-383\">Table 383 — ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, positive response, example #14</p>",
-            "<table><tr><td colspan=\"2\" rowspan=\"1\">Message direction</td><td colspan=\"4\" rowspan=\"1\">server → client</td></tr><tr><td colspan=\"2\" rowspan=\"1\">Message type</td><td colspan=\"4\" rowspan=\"1\">Response</td></tr><tr><td colspan=\"1\" rowspan=\"1\">A_Data Byte</td><td colspan=\"2\" rowspan=\"1\">Description (all values are in hexadecimal)</td><td colspan=\"1\" rowspan=\"1\">Byte Value</td><td colspan=\"2\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"2\" rowspan=\"1\">ReadDTCInformation Response SID</td><td colspan=\"1\" rowspan=\"1\">59₁₆</td><td colspan=\"2\" rowspan=\"1\">RDTCIPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2</td><td colspan=\"2\" rowspan=\"1\">reportType = reportDTCFaultDetectionCounter</td><td colspan=\"1\" rowspan=\"1\">14₁₆</td><td colspan=\"2\" rowspan=\"1\">RDTCFDC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#3</td><td colspan=\"2\" rowspan=\"1\">DTCAndStatusRecord [ DTCHighByte ]</td><td colspan=\"1\" rowspan=\"1\">12₁₆</td><td colspan=\"2\" rowspan=\"1\">DTCHB</td></tr><tr><td colspan=\"2\">Message direction server → client</td><td colspan=\"3\"></td></tr><tr><td>Message type</td><td colspan=\"3\">Response</td><td colspan=\"2\"></td></tr><tr><td>A_Data Byte</td><td colspan=\"3\">Description (all values are in hexadecimal)</td><td>Byte Value</td><td>Mnemonic</td></tr><tr><td>#4</td><td colspan=\"3\">DTCAndStatusRecord [ DTCMiddleByte ]</td><td> 34₁₆ </td><td>DTCMB</td></tr><tr><td>#5</td><td colspan=\"3\">DTCAndStatusRecord [ DTCLowByte ]</td><td> 56.6 </td><td>DTCLB</td></tr><tr><td>#6</td><td colspan=\"3\">DTCAndStatusRecord [statusOfDTC ]</td><td> 24₁₆ </td><td>SODTC</td></tr><tr><td>#7</td><td colspan=\"3\">DTCFaultDetectionCounter</td><td> 60₁₆ </td><td>DTCFDC</td></tr></table>"
-          ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-383\">Table 383 — ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, positive response, example #14</p>",
-            "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">ReadDTCInformation 响应 SID</td><td>59₁₆</td><td>RDTCIPR</td></tr><tr><td>#2</td><td colspan=\"2\">reportType = reportDTCFaultDetectionCounter</td><td>14₁₆</td><td>RDTCFDC</td></tr><tr><td>#3</td><td colspan=\"2\">DTCAndStatusRecord [ DTCHighByte ]</td><td>12₁₆</td><td>DTCHB</td></tr><tr><td>#4</td><td colspan=\"2\">DTCAndStatusRecord [ DTCMiddleByte ]</td><td>34₁₆</td><td>DTCMB</td></tr><tr><td>#5</td><td colspan=\"2\">DTCAndStatusRecord [ DTCLowByte ]</td><td>56₁₆</td><td>DTCLB</td></tr><tr><td>#6</td><td colspan=\"2\">DTCAndStatusRecord [ statusOfDTC ]</td><td>24₁₆</td><td>SODTC</td></tr><tr><td>#7</td><td colspan=\"2\">DTCFaultDetectionCounter</td><td>60₁₆</td><td>DTCFDC</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "07a4820b",
-          "file": "12.3.5_13-14.md"
-        }
+        {"key": "12.3.5.15.3#0", "en": "", "state": "s", "hash": "da39a3ee"}
       ]
     },
     {
@@ -6234,7 +6220,13 @@
           "hash": "12306a55",
           "file": "12.3.5_13-14.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "3": [
+          [0, "messagedirectionclientserver", 307],
+          [4, "2subfunctionreportdtcinformationbydtcrea", 308]
+        ]
+      }
     }
   ]
 }

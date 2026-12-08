@@ -20,6 +20,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import collections
 import difflib
 import json
 import re
@@ -90,9 +91,27 @@ def main(argv=None) -> int:
         a, b = content_words(prev), content_words(new_text)
         dist = sum(1 for d in difflib.ndiff(a, b) if d.startswith(("+ ", "- ")))
         ratio = dist / max(len(a), len(b), 1)
+        # A rebuilt table keeps the same words in a different cell order. Recall of the old words
+        # in the new text says the translation still applies; a different table does not.
+        old_counts, new_counts = collections.Counter(a), collections.Counter(b)
+        old_total = sum(old_counts.values())
+        recall = (
+            sum(min(old_counts[w], new_counts[w]) for w in old_counts) / old_total if old_total else 1.0
+        )
+        # `defaultSession` and `default` + `session` are the same letters; a camelCase fix
+        # must not retire the translation.
+        old_chars, new_chars = collections.Counter("".join(a)), collections.Counter("".join(b))
+        char_total = sum(old_chars.values())
+        char_recall = (
+            sum(min(old_chars[c], new_chars[c]) for c in old_chars) / char_total if char_total else 1.0
+        )
+        size_ratio = (sum(new_counts.values()) / old_total) if old_total else 1.0
+        table = "<table" in prev or "<table" in new_text
         # Short blocks (a single value or a table row) make the ratio meaningless; the absolute
         # edit count already bounds them, so only longer blocks are held to the ratio.
         if dist <= args.max_edit and (ratio <= args.max_ratio or max(len(a), len(b)) < 60):
+            accepted[key] = new_hash
+        elif table and old_total >= 8 and (recall >= 0.8 or (char_recall >= 0.92 and 0.5 <= size_ratio <= 2.0)):
             accepted[key] = new_hash
         else:
             rejected.append((key, dist, round(ratio, 4)))

@@ -110,14 +110,14 @@
           "key": "11.1#11",
           "en": [
             "<p class=\"caption\" id=\"tbl-39\">Table 39 — Supported TCP ports</p>",
-            "<table><tr><td rowspan=1 colspan=1>Name</td><td rowspan=1 colspan=1>Protocol</td><td rowspan=1 colspan=1>Port number</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=1>TCP_DATA</td><td rowspan=1 colspan=1>TCP(unicast)</td><td rowspan=1 colspan=1>13400 for unsecuredcommunication3496 for secured (TLS)communication(see [10] for further information)</td><td rowspan=1 colspan=1>DoIP routing messages from the client DoIP entity to the vehicle servers (e.g. diagnostic requests) and vice versa (e.g.diagnostic responses)</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>Name</td><td rowspan=1 colspan=1>Protocol</td><td rowspan=1 colspan=1>Port number</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=1>TCP_DATA</td><td rowspan=1 colspan=1>TCP(unicast)</td><td rowspan=1 colspan=1>13400 for unsecuredcommunication3496 for secured (TLS)communication(see [10] for further information)</td><td rowspan=1 colspan=1>DoIP routing messages from the client DoIP entity to the vehicle servers (e.g. diagnostic requests) and vice versa (e.g. diagnostic responses)</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-39\">Table 39 — Supported TCP ports</p>",
             "<table><tr><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>协议</td><td rowspan=1 colspan=1>端口号</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>支持条件</td></tr><tr><td rowspan=1 colspan=1>TCP_DATA</td><td rowspan=1 colspan=1>TCP（单播）</td><td rowspan=1 colspan=1>非安全通信为 13400；安全（TLS）通信为 3496（更多信息见 [10]）</td><td rowspan=1 colspan=1>将客户端 DoIP 实体的 DoIP 路由消息发往车辆服务端（例如诊断请求），以及反向发送（例如诊断响应）</td><td rowspan=1 colspan=1>强制</td></tr></table>"
           ],
           "state": "t",
-          "hash": "b963bdc2",
+          "hash": "e495b65b",
           "file": "11.md"
         },
         {"page": 66},
@@ -322,14 +322,14 @@
           "key": "11.2#7",
           "en": [
             "<p class=\"caption\" id=\"tbl-41\">Table 41 — UDP ports</p>",
-            "<table><tr><td rowspan=1 colspan=1>Name</td><td rowspan=1 colspan=1>Protocol</td><td rowspan=1 colspan=1>Port number</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=1>UDP_DISCOVERY</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>13400(see [10] for further informa-tion)</td><td rowspan=1 colspan=1>Used for vehicle information requests and control commands from the client DoIP entity to the vehicle&#x27;s DoIP entities. This port is used as the destination port in UDP packets sent by the client DoIP entity.Used for UDP packets sent by the DoIP entities without having received a request(e.g. vehicle announcement message). This port is used as the destination port in theseUDP packets. The source port for these UDP packets may be UDP_DISCOVERY but can also be assigned dynamically.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>UDP TEST EQUIP-MENT_REQUEST</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>Dynamically assigned</td><td rowspan=1 colspan=1>This port is assigned dynamically by the client DoIP entity and used as the source port in UDP packets when transmitting messages (destination port set toUDP_DISCOVERY) to DoIP entities.This port is used as the destination port inUDP packets sent by the DoIP entities as response to the corresponding message. The source port for these UDP packets is set toUDP_DISCOVERY but can also be assigned dynamically.</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>Name</td><td rowspan=1 colspan=1>Protocol</td><td rowspan=1 colspan=1>Port number</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=1>UDP_DISCOVERY</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>13400(see [10] for further informa-tion)</td><td rowspan=1 colspan=1>Used for vehicle information requests and control commands from the client DoIP entity to the vehicle&#x27;s DoIP entities. This port is used as the destination port in UDP packets sent by the client DoIP entity.Used for UDP packets sent by the DoIP entities without having received a request(e.g. vehicle announcement message). This port is used as the destination port in theseUDP packets. The source port for these UDP packets may be UDP_DISCOVERY but can also be assigned dynamically.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>UDP TEST EQUIP-MENT_REQUEST</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>Dynamically assigned</td><td rowspan=1 colspan=1>This port is assigned dynamically by the client DoIP entity and used as the source port in UDP packets when transmitting messages (destination port set toUDP_DISCOVERY) to DoIP entities. This port is used as the destination port inUDP packets sent by the DoIP entities as response to the corresponding message. The source port for these UDP packets is set toUDP_DISCOVERY but can also be assigned dynamically.</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-41\">Table 41 — UDP ports</p>",
             "<table><tr><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>协议</td><td rowspan=1 colspan=1>端口号</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>支持条件</td></tr><tr><td rowspan=1 colspan=1>UDP_DISCOVERY</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>13400（更多信息见 [10]）</td><td rowspan=1 colspan=1>用于客户端 DoIP 实体向车辆各 DoIP 实体发送的车辆信息请求与控制命令。该端口用作客户端 DoIP 实体所发 UDP 报文的目的端口。也用于 DoIP 实体在未收到请求的情况下所发的 UDP 报文（例如车辆声明消息）。该端口用作这些 UDP 报文的目的端口。这些 UDP 报文的源端口可为 UDP_DISCOVERY，也可动态分配。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>UDP TEST EQUIP-MENT_REQUEST</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>动态分配</td><td rowspan=1 colspan=1>该端口由客户端 DoIP 实体动态分配，在向 DoIP 实体发送消息（目的端口设为 UDP_DISCOVERY）时用作 UDP 报文的源端口。该端口用作 DoIP 实体为响应相应消息而发送的 UDP 报文的目的端口。这些 UDP 报文的源端口设为 UDP_DISCOVERY，但也可动态分配。</td><td rowspan=1 colspan=1>强制</td></tr></table>"
           ],
           "state": "t",
-          "hash": "a2b99bdf",
+          "hash": "f9ec896b",
           "file": "11.md"
         },
         {
@@ -481,7 +481,13 @@
           "hash": "6af76307",
           "file": "11.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "3": [
+          [0, "req4doip006tldoipentityudpietfrfc768", 67],
+          [2, "req4doip007tldoipentityudpietfrfc1122", 68]
+        ]
+      }
     },
     {
       "id": "11.3",

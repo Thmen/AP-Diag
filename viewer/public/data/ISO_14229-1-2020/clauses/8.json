@@ -248,14 +248,14 @@
           "key": "8.4#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-2\">Table 2 — Service identifier values</p>",
-            "<table><tr><td rowspan=1 colspan=1> A_SI </td><td rowspan=1 colspan=1>Service type (bit 6)</td><td rowspan=1 colspan=1>Defined in</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> 01₁₆to 0F₁₆ </td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979 specified services</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979</td></tr><tr><td rowspan=1 colspan=1> 10₁₆to3E₁₆ </td><td rowspan=1 colspan=1>Service requests specified in this document</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> 3F₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> 40₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> 41₁₆ to 4F₁₆ </td><td rowspan=1 colspan=1>ISO 15031-5 / SAE J1979 positive service response</td><td rowspan=1 colspan=1>ISO 15031-5 / SAE J1979</td></tr><tr><td rowspan=1 colspan=1> 50₁₆to7E₁₆ </td><td rowspan=1 colspan=1>Positive service responses specified in this document</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> 7F₁₆ </td><td rowspan=1 colspan=1>Negative response service identifier</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> 80₁₆to82₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> 83₁₆ to 88₁₆ </td><td rowspan=1 colspan=1>Service requests</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> 89₁₆toB9₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> BA₁₆to be₁₆ </td><td rowspan=1 colspan=1>Service requests</td><td rowspan=1 colspan=1>Defined by system supplier</td></tr><tr><td rowspan=1 colspan=1> BF₁₆ to C2₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> C3₁₆toC8₁₆ </td><td rowspan=1 colspan=1>Positive service responses specified in this document</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> C9₁₆ to F9₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> FA₁₆ to FE₁₆ </td><td rowspan=1 colspan=1>Positive service responses</td><td rowspan=1 colspan=1>Defined by system supplier</td></tr><tr><td rowspan=1 colspan=1> FF₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1> A_SI </td><td rowspan=1 colspan=1>Service type (bit 6)</td><td rowspan=1 colspan=1>Defined in</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> 01₁₆to 0F₁₆ </td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979 specified services</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979</td></tr><tr><td rowspan=1 colspan=1> 10₁₆to3E₁₆ </td><td rowspan=1 colspan=1>Service requests specified in this document</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> 3F₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> 40₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> 41₁₆ to 4F₁₆ </td><td rowspan=1 colspan=1>ISO 15031-5 / SAE J1979 positive service response</td><td rowspan=1 colspan=1>ISO 15031-5 / SAE J1979</td></tr><tr><td rowspan=1 colspan=1> 50₁₆to7E₁₆ </td><td rowspan=1 colspan=1>Positive service responses specified in this document</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> 7F₁₆ </td><td rowspan=1 colspan=1>Negative response service identifier</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> 80₁₆to82₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> 83₁₆ to 88₁₆ </td><td rowspan=1 colspan=1>Service requests</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> 89₁₆toB9₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> BA₁₆toBE₁₆ </td><td rowspan=1 colspan=1>Service requests</td><td rowspan=1 colspan=1>Defined by system supplier</td></tr><tr><td rowspan=1 colspan=1> BF₁₆ to C2₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> C3₁₆toC8₁₆ </td><td rowspan=1 colspan=1>Positive service responses specified in this document</td><td rowspan=1 colspan=1>This document</td></tr><tr><td rowspan=1 colspan=1> C9₁₆ to F9₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr><tr><td rowspan=1 colspan=1> FA₁₆ to FE₁₆ </td><td rowspan=1 colspan=1>Positive service responses</td><td rowspan=1 colspan=1>Defined by system supplier</td></tr><tr><td rowspan=1 colspan=1> FF₁₆ </td><td rowspan=1 colspan=1>Not applicable</td><td rowspan=1 colspan=1>Reserved by this document</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-2\">Table 2 — Service identifier values</p>",
             "<table><tr><td rowspan=1 colspan=1>A<sub>SI</sub></td><td rowspan=1 colspan=1>服务类型（位 6）</td><td rowspan=1 colspan=1>定义于</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>01₁₆ 至 0F₁₆</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979 规定的服务</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979</td></tr><tr><td rowspan=1 colspan=1>10₁₆ 至 3E₁₆</td><td rowspan=1 colspan=1>本文件规定的服务请求</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>3F₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>40₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>41₁₆ 至 4F₁₆</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979 正服务响应</td><td rowspan=1 colspan=1>ISO 15031-5/SAE J1979</td></tr><tr><td rowspan=1 colspan=1>50₁₆ 至 7E₁₆</td><td rowspan=1 colspan=1>本文件规定的正服务响应</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>负响应服务标识符</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>80₁₆ 至 82₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>83₁₆ 至 88₁₆</td><td rowspan=1 colspan=1>服务请求</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>89₁₆ 至 B9₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>BA₁₆ 至 BE₁₆</td><td rowspan=1 colspan=1>服务请求</td><td rowspan=1 colspan=1>由系统供应商定义</td></tr><tr><td rowspan=1 colspan=1>BF₁₆ 至 C2₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>C3₁₆ 至 C8₁₆</td><td rowspan=1 colspan=1>本文件规定的正服务响应</td><td rowspan=1 colspan=1>本文件</td></tr><tr><td rowspan=1 colspan=1>C9₁₆ 至 F9₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr><tr><td rowspan=1 colspan=1>FA₁₆ 至 FE₁₆</td><td rowspan=1 colspan=1>正服务响应</td><td rowspan=1 colspan=1>由系统供应商定义</td></tr><tr><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1>不适用</td><td rowspan=1 colspan=1>本文件保留</td></tr></table>"
           ],
           "state": "t",
-          "hash": "834de7ae",
+          "hash": "7df17739",
           "file": "08.md"
         },
         {
@@ -371,14 +371,14 @@
           "key": "8.6#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-3\">Table 3 — Negative response A_PDU</p>",
-            "<table><tr><td rowspan=1 colspan=1>A_PDU parameter</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>SA</td><td rowspan=1 colspan=1>Source Address</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX16</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>TA</td><td rowspan=1 colspan=1>Target Address</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX16</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>TAtype</td><td rowspan=1 colspan=1>Target Address type</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>TAT</td></tr><tr><td rowspan=1 colspan=1>RA</td><td rowspan=1 colspan=1>Remote Address (optional)</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>XXXX16</td><td rowspan=1 colspan=1>RA</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.NR_SI</td><td rowspan=1 colspan=1>Negative Response SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDNR</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI. SI</td><td rowspan=1 colspan=1>&lt;Service Name&gt; Request SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 1</td><td rowspan=1 colspan=1>response code</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>NRC_</td></tr><tr><td rowspan=1 colspan=5>M (Mandatory):  In case the negative response A_PDU is issued then those A_PDU parameters shall be present.C (Conditional):  The RA (Remote Address) PDU parameter is only present in case of remote addressing.</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>A_PDU parameter</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>SA</td><td rowspan=1 colspan=1>Source Address</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX16</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>TA</td><td rowspan=1 colspan=1>Target Address</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX16</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>TAtype</td><td rowspan=1 colspan=1>Target Address type</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>TAT</td></tr><tr><td rowspan=1 colspan=1>RA</td><td rowspan=1 colspan=1>Remote Address (optional)</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>XXXX16</td><td rowspan=1 colspan=1>RA</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.NR_SI</td><td rowspan=1 colspan=1>Negative Response SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDNR</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI. SI</td><td rowspan=1 colspan=1>&lt;Service Name&gt; Request SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 1</td><td rowspan=1 colspan=1>responseCode</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>NRC_</td></tr><tr><td rowspan=1 colspan=5>M (Mandatory):  In case the negative response A_PDU is issued then those A_PDU parameters shall be present.C (Conditional):  The RA (Remote Address) PDU parameter is only present in case of remote addressing.</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-3\">Table 3 — Negative response A_PDU</p>",
             "<table><tr><td rowspan=1 colspan=1>A_PDU 参数</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>SA</td><td rowspan=1 colspan=1>源地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX₁₆</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>TA</td><td rowspan=1 colspan=1>目标地址</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XXXX₁₆</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>TAtype</td><td rowspan=1 colspan=1>目标地址类型</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>TAT</td></tr><tr><td rowspan=1 colspan=1>RA</td><td rowspan=1 colspan=1>远程地址（可选）</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>XXXX₁₆</td><td rowspan=1 colspan=1>RA</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.NR_SI</td><td rowspan=1 colspan=1>负响应 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDNR</td></tr><tr><td rowspan=1 colspan=1>A_Data.A_PCI.SI</td><td rowspan=1 colspan=1>&lt;服务名&gt;请求 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>A_Data.Parameter 1</td><td rowspan=1 colspan=1>responseCode</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>NRC_</td></tr><tr><td rowspan=1 colspan=5>M（必选）：发出负响应 A_PDU 时，这些 A_PDU 参数应存在。<br>C（条件）：RA（远程地址）PDU 参数仅在远程寻址时存在。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "85559497",
+          "hash": "65f19580",
           "file": "08.md"
         },
         {
@@ -391,10 +391,10 @@
         },
         {
           "key": "8.6#4",
-          "en": "The parameter response code is used in the negative response message to indicate why the diagnostic service failed or could not be completed in time. Values are defined in <a class=\"xref\" data-ref=\"node:A.1\">A.1</a>.",
+          "en": "The parameter responseCode is used in the negative response message to indicate why the diagnostic service failed or could not be completed in time. Values are defined in <a class=\"xref\" data-ref=\"node:A.1\">A.1</a>.",
           "zh": "参数 responseCode 用于在负响应消息中指明诊断服务失败或未能及时完成的原因，其取值在<a class=\"xref\" data-ref=\"node:A.1\">A.1</a> 中定义。",
           "state": "t",
-          "hash": "2a0d8a1a",
+          "hash": "5b8cad15",
           "file": "08.md"
         }
       ]
@@ -459,7 +459,13 @@
           "hash": "14faac82",
           "file": "08.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "3": [
+          [0, "abbreviation", 30],
+          [9, "nonenoneoftherequesteddataparameterofthe", 31]
+        ]
+      }
     },
     {
       "id": "8.7.2",
@@ -570,7 +576,7 @@
           "en": [
             "![](./images/c01_e63f1df31b32965ff54afdc1fe67e491c4913c00c697ad5c070608a3177b534e.jpg)  ",
             "1 at least 2 (SID+SubFunction Parameter)  ",
-            "2 if SubFunction is subject to sequence check, e.g. LinkControl or security access  ",
+            "2 if SubFunction is subject to sequence check, e.g. LinkControl or SecurityAccess  ",
             "3 refer to the response behaviour (supported negative response codes) of each service"
           ]
         },
@@ -1118,10 +1124,10 @@
             "CASE SubFunction\\_00: /\\* test if SubFunction parameter value is supported \\*/   ",
             "IF (message\\_length == expected\\_SubFunction\\_message\\_length) THEN   ",
             ": /\\* prepare response message \\*/   ",
-            "response code = positive response; /\\* pos. response message; set internal NRC = 00₁₆ \\*/"
+            "responseCode = positiveResponse; /\\* pos. response message; set internal NRC = 00₁₆ \\*/"
           ],
           "state": "s",
-          "hash": "5ae9977b",
+          "hash": "6e7c18dd",
           "file": "08.md"
         },
         {"page": 40},
@@ -1129,27 +1135,27 @@
           "key": "8.7.5#4",
           "en": [
             "ELSE   ",
-            "response code = IMLOIF; /\\* NRC 13₁₆: incorrectMessageLengthOrInvalidFormat \\*/   ",
+            "responseCode = IMLOIF; /\\* NRC 13₁₆: incorrectMessageLengthOrInvalidFormat \\*/   ",
             "ENDIF   ",
             "BREAK;   ",
             "CASE SubFunction\\_01: /\\* test if SubFunction parameter value is supported \\*/   ",
             ": /\\* prepare response message \\*/   ",
-            "response code = positive response; /\\* positive response message; set internal NRC = 00₁₆ \\*/   ",
+            "responseCode = positiveResponse; /\\* positive response message; set internal NRC = 00₁₆ \\*/   ",
             ":   ",
             "CASE SubFunction\\_127: /\\* test if SubFunction parameter value is supported \\*/   ",
             ": /\\* prepare response message \\*/   ",
-            "response code = positive response; /\\* positive response message; set internal NRC = 00₁₆ \\*/   ",
+            "responseCode = positiveResponse; /\\* positive response message; set internal NRC = 00₁₆ \\*/   ",
             "BREAK;   ",
             "DEFAULT:   ",
-            "response code = SFNS; /\\* NRC 12₁₆: SubFunctionNotSupported \\*/   ",
+            "responseCode = SFNS; /\\* NRC 12₁₆: SubFunctionNotSupported \\*/   ",
             "}   ",
             "ELSE   ",
-            "response code = IMLOIF; /\\* NRC 13₁₆: incorrectMessageLengthOrInvalidFormat \\*/   ",
+            "responseCode = IMLOIF; /\\* NRC 13₁₆: incorrectMessageLengthOrInvalidFormat \\*/   ",
             "ENDIF   ",
             "suppressPosRspMsgIndicationBit = (A\\_PDU.A\\_Data.Parameter1 & 80₁₆);   ",
             "/\\* results in either 00₁₆ or 80₁₆ \\*/   ",
-            "IF ( (suppressPosRspMsgIndicationBit) && (response code == positive response) &&   ",
-            "(“not yet a NRC 78₁₆ response sent”)) THEN /\\* test if pos. response is required and if response code   ",
+            "IF ( (suppressPosRspMsgIndicationBit) && (responseCode == positiveResponse) &&   ",
+            "(“not yet a NRC 78₁₆ response sent”)) THEN /\\* test if pos. response is required and if responseCode   ",
             "is positive 00₁₆ \\*/   ",
             "suppressResponse = TRUE; /\\* flag to NOT send a positive response message \\*/   ",
             "ELSE   ",
@@ -1162,19 +1168,19 @@
             "IF (A\\_PDU.A\\_Data.Parameter1 == supported) THEN   ",
             "/\\* test if data-parameter following the SID is supported\\*/   ",
             ": /\\* read data and prepare response message \\*/   ",
-            "response code = positive response;/\\* positive response message; set internal NRC = 00₁₆ \\*/   ",
+            "responseCode = positiveResponse;/\\* positive response message; set internal NRC = 00₁₆ \\*/   ",
             "ELSE   ",
-            "response code = ROOR; /\\* NRC 31₁₆: requestOutOfRange \\*/   ",
+            "responseCode = ROOR; /\\* NRC 31₁₆: requestOutOfRange \\*/   ",
             "ENDIF   ",
             "ELSE   ",
-            "response code = IMLOIF; /\\* NRC 13₁₆: incorrectMessageLengthOrInvalidFormat \\*/   ",
+            "responseCode = IMLOIF; /\\* NRC 13₁₆: incorrectMessageLengthOrInvalidFormat \\*/   ",
             "ENDIF   ",
             "BREAK;   ",
             "DEFAULT:   ",
-            "response code = SNS; /\\* NRC 11₁₆: serviceNotSupported \\*/   ",
+            "responseCode = SNS; /\\* NRC 11₁₆: serviceNotSupported \\*/   ",
             "}   ",
-            "IF (A\\_PDU.TA\\_type == functional && ((response code == SNS) ¦¦ (response code == SFNS) ¦¦ (response code == SNSIAS) ¦   ",
-            "(response code == SFNSIAS) ¦¦ (response code == ROOR)) &&   ",
+            "IF (A\\_PDU.TA\\_type == functional && ((responseCode == SNS) ¦¦ (responseCode == SFNS) ¦¦ (responseCode == SNSIAS) ¦   ",
+            "(responseCode == SFNSIAS) ¦¦ (responseCode == ROOR)) &&   ",
             "(“not yet a NRC 78₁₆ response sent”)) THEN   ",
             "/\\* suppress negative response message \\*/   ",
             "ELSE   ",
@@ -1183,8 +1189,8 @@
             "ENDIF   ",
             "ENDIF"
           ],
-          "state": "s",
-          "hash": "94f3a8fd",
+          "state": "x",
+          "hash": "88c30e5c",
           "file": "08.md"
         },
         {

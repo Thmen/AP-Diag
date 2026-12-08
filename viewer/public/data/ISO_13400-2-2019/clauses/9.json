@@ -273,12 +273,7 @@
           "hash": "64d2115a",
           "file": "09.md"
         },
-        {
-          "key": "9.1.2#14",
-          "en": ["**Table 15 (continued)**", "<div class=\"pg\" data-page=\"45\"></div>"],
-          "state": "s",
-          "hash": "e51da11d"
-        },
+        {"page": 45},
         {
           "key": "9.1.2#15",
           "en": "**REQ 7.DoIP-018 AL – IPv4 DoIP entity concurrent AutoIP-based and DHCP-assigned IP address**",
@@ -448,7 +443,18 @@
           "hash": "e5411982",
           "file": "09.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "13": [
+          [0, "parameterthisdocumentsrecommendedperform", 44],
+          [6, "announcenum1message2messagesnumberofanno", 45]
+        ]
+      },
+      "contNotes": {
+        "13": [
+          [45, "Table 15 (continued)"]
+        ]
+      }
     },
     {
       "id": "9.1.3",
@@ -608,22 +614,17 @@
           "key": "9.2#11",
           "en": [
             "<p class=\"caption\" id=\"tbl-16\">Table 16 — Generic DoIP header structure</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">Item</td><td colspan=\"1\" rowspan=\"1\">Pos.</td><td colspan=\"1\" rowspan=\"1\">Len.</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Values</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Protocol version</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">Identifies the protocol version of DoIP packets.</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆: reserved 01₁₆: ISO/DIS 13400-2:2010  02₁₆: ISO13400-2:2012 03₁₆: this document 04₁₆ to FE₁₆: reserved by this document FF₁₆: default value for vehicle identification request messages</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Inverse protocol version</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">Contains the bit-wise inverse value of the protocol version, which is used in conjunction with the DoIP protocol version as a protocol verification pattern to ensure that a correctly formatted DoIP message is received.</td><td colspan=\"1\" rowspan=\"1\">Equals the &lt;Protocol_Version&gt;XOR FF₁₆ (e.g. FE₁₆ for protocol version 01₁₆) </td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload type(GH_PT)</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">Contains information about how to interpret the data following the generic DoIP header (e.g.gateway command, diagnostic message, etc.)</td><td colspan=\"1\" rowspan=\"1\">SeeTable 17 for a complete list of currently specified payload type values.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload length(GH_PL)</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">Contains the length of the DoIP message payload in bytes (i.e. excluding the genericDoIP header bytes).Some payload types do not require any additional parameters (payload length is 0),some require a fixed DoIP message length while others allow for dynamic length DoIP messages.</td><td colspan=\"1\" rowspan=\"1\">0 to 4 294 967 295 bytes (= &lt;d&gt;)</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payloadtypespecificmessagecontent</td><td colspan=\"1\" rowspan=\"1\">8</td><td colspan=\"1\" rowspan=\"1\">…</td><td colspan=\"1\" rowspan=\"1\">The payload type specific message content starts here.This implies that, for example, byte position 0of the payload type-specific part of the message(see 12.5.1) means byte position 8 in the context of the overall DoIP message.</td><td colspan=\"1\" rowspan=\"1\"></td></tr></table>"
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">Item</td><td colspan=\"1\" rowspan=\"1\">Pos.</td><td colspan=\"1\" rowspan=\"1\">Len.</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Values</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Protocol version</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">Identifies the protocol version of DoIP packets.</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆: reserved 01₁₆: ISO/DIS 13400-2:2010  02₁₆: ISO13400-2:2012 03₁₆: this document 04₁₆ to FE₁₆: reserved by this document FF₁₆: default value for vehicle identification request messages</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Inverse protocol version</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">Contains the bit-wise inverse value of the protocol version, which is used in conjunction with the DoIP protocol version as a protocol verification pattern to ensure that a correctly formatted DoIP message is received.</td><td colspan=\"1\" rowspan=\"1\">Equals the &lt;Protocol_Version&gt;XOR FF₁₆ (e.g. FE₁₆ for protocol version 01₁₆) </td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload type(GH_PT)</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">Contains information about how to interpret the data following the generic DoIP header (e.g. gateway command, diagnostic message, etc.)</td><td colspan=\"1\" rowspan=\"1\">SeeTable 17 for a complete list of currently specified payload type values.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload length(GH_PL)</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">Contains the length of the DoIP message payload in bytes (i.e. excluding the genericDoIP header bytes).Some payload types do not require any additional parameters (payload length is 0),some require a fixed DoIP message length while others allow for dynamic length DoIP messages.</td><td colspan=\"1\" rowspan=\"1\">0 to 4 294 967 295 bytes (= &lt;d&gt;)</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payloadtypespecificmessagecontent</td><td colspan=\"1\" rowspan=\"1\">8</td><td colspan=\"1\" rowspan=\"1\">…</td><td colspan=\"1\" rowspan=\"1\">The payload type specific message content starts here. This implies that, for example, byte position 0of the payload type-specific part of the message(see 12.5.1) means byte position 8 in the context of the overall DoIP message.</td><td colspan=\"1\" rowspan=\"1\"></td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-16\">Table 16 — Generic DoIP header structure</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">项</td><td colspan=\"1\" rowspan=\"1\">位置</td><td colspan=\"1\" rowspan=\"1\">长度</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">取值</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Protocol version</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">标识 DoIP 报文的协议版本。</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆：保留 01₁₆：ISO/DIS 13400-2:2010  02₁₆：ISO13400-2:2012 03₁₆：本文件 04₁₆ 至 FE₁₆：本文件保留 FF₁₆：车辆识别请求消息的默认值</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Inverse protocol version</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">包含协议版本的逐位取反值，它与 DoIP 协议版本一起用作协议校验模式，以确保收到的是格式正确的 DoIP 消息。</td><td colspan=\"1\" rowspan=\"1\">等于 &lt;Protocol_Version&gt; XOR FF₁₆（例如协议版本 01₁₆ 时为 FE₁₆）</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload type（GH_PT）</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">包含如何解读通用 DoIP 报文头之后数据的信息（例如网关命令、诊断消息等）。</td><td colspan=\"1\" rowspan=\"1\">当前规定的全部负载类型取值见<a class=\"xref\" data-ref=\"table:17\">表 17</a>。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload length（GH_PL）</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">包含 DoIP 消息负载的长度（字节数，即不含通用 DoIP 报文头字节）。某些负载类型不需要任何附加参数（负载长度为 0），某些要求固定的 DoIP 消息长度，还有些允许长度可变的 DoIP 消息。</td><td colspan=\"1\" rowspan=\"1\">0 至 4 294 967 295 字节（= &lt;d&gt;）</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload type 专用消息内容</td><td colspan=\"1\" rowspan=\"1\">8</td><td colspan=\"1\" rowspan=\"1\">…</td><td colspan=\"1\" rowspan=\"1\">负载类型专用的消息内容从此处开始。这意味着，例如消息负载类型专用部分的字节位置 0（见 12.5.1）在整个 DoIP 消息的语境中对应字节位置 8。</td><td colspan=\"1\" rowspan=\"1\"></td></tr></table>"
           ],
           "state": "t",
-          "hash": "2f2eda18",
+          "hash": "b6678949",
           "file": "09.md"
         },
-        {
-          "key": "9.2#12",
-          "en": ["**Table 16 (continued)**", "<div class=\"pg\" data-page=\"49\"></div>"],
-          "state": "s",
-          "hash": "fac8bd6e"
-        },
+        {"page": 49},
         {
           "key": "9.2#13",
           "en": "Table 17 provides an overview of the payload types that are specified for DoIP.",
@@ -646,12 +647,7 @@
           "hash": "de16d172",
           "file": "09.md"
         },
-        {
-          "key": "9.2#15",
-          "en": ["**Table 17 (continued)**", "<div class=\"pg\" data-page=\"50\"></div>"],
-          "state": "s",
-          "hash": "98982b9c"
-        },
+        {"page": 50},
         {
           "key": "9.2#16",
           "en": "Figure 16 shows the DoIP generic header handler.",
@@ -802,7 +798,29 @@
           "hash": "1174329d",
           "file": "09.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "11": [
+          [0, "itemposlendescriptionvalues", 48],
+          [3, "payloadtypeghpt22containsinformationabou", 49]
+        ],
+        "14": [
+          [0, "payloadtypevaluepayloadtypenamespecified", 49],
+          [12, "400216doipentitystatusresponse76optional", 50]
+        ],
+        "31": [
+          [0, "req7doip041aldoipentitydoesnotmatchgener", 52],
+          [2, "req7doip042aldoipentitynackcodesetto0116", 53]
+        ]
+      },
+      "contNotes": {
+        "11": [
+          [49, "Table 16 (continued)"]
+        ],
+        "14": [
+          [50, "Table 17 (continued)"]
+        ]
+      }
     },
     {
       "id": "9.3",
@@ -884,12 +902,7 @@
           "hash": "29dceaeb",
           "file": "09.md"
         },
-        {
-          "key": "9.4#3",
-          "en": ["**Table 20 (continued)**", "<div class=\"pg\" data-page=\"54\"></div>"],
-          "state": "s",
-          "hash": "0e327d45"
-        },
+        {"page": 54},
         {
           "key": "9.4#4",
           "en": "NOTE 2 In case of secured communication, only the TCP connection over the dedicated TCP\\_DATA port 3496 for TLS is secured. For Vehicle discovery and UDP protocol based DoIP communication, no secured communication and no dedicated ports are applied.",
@@ -906,7 +919,18 @@
           "hash": "4c46f00c",
           "file": "09.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "2": [
+          [0, "usecasepayloadtypesendersourceportreceiv", 53],
+          [4, "datatransmissionegroutingactivationreque", 54]
+        ]
+      },
+      "contNotes": {
+        "2": [
+          [54, "Table 20 (continued)"]
+        ]
+      }
     },
     {
       "id": "9.5",
@@ -1022,12 +1046,7 @@
           "hash": "7e822c01",
           "file": "09.md"
         },
-        {
-          "key": "9.5#13",
-          "en": ["**Table 23 (continued)**", "<div class=\"pg\" data-page=\"57\"></div>"],
-          "state": "s",
-          "hash": "0356b1e1"
-        },
+        {"page": 57},
         {
           "key": "9.5#14",
           "en": [
@@ -1184,7 +1203,18 @@
           "hash": "70c18d12",
           "file": "09.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "12": [
+          [0, "itemposlendescriptionvaluessupport", 56],
+          [2, "targetaddressta22containsthelogicaladdre", 57]
+        ]
+      },
+      "contNotes": {
+        "12": [
+          [57, "Table 23 (continued)"]
+        ]
+      }
     },
     {
       "id": "9.6",

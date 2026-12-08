@@ -64,14 +64,14 @@
           "key": "9.1#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-8\">Table 8 — A_PDU parameter conventions</p>",
-            "<table><tr><td rowspan=1 colspan=1>Type</td><td rowspan=1 colspan=1>Name</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>Mandatory</td><td rowspan=1 colspan=1>The parameter shall be present in the A_PDU.</td></tr><tr><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>Conditional</td><td rowspan=1 colspan=1>The parameter can be present in the A_PDU, based on certain criteria (e.g.SubFunction/parameters within the A_PDU).</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>Selection</td><td rowspan=1 colspan=1>Indicates that the parameter is mandatory (unless otherwise specified) and is a selection from a parameter list.</td></tr><tr><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>User option</td><td rowspan=1 colspan=1>The parameter may or may not be present, depending on dynamic usage by the user.</td></tr><tr><td rowspan=1 colspan=3>The &quot;&lt;Service Name&gt; Request SID&quot; marked as &#x27;M&#x27; (Mandatory), shall not imply that this service shall be supported by the server. The &#x27;M&#x27; only indicates the mandatory presence of this parameter in the request A_PDU in case the server supports the service.</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>Type</td><td rowspan=1 colspan=1>Name</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>Mandatory</td><td rowspan=1 colspan=1>The parameter shall be present in the A_PDU.</td></tr><tr><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>Conditional</td><td rowspan=1 colspan=1>The parameter can be present in the A_PDU, based on certain criteria (e.g. SubFunction/parameters within the A_PDU).</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>Selection</td><td rowspan=1 colspan=1>Indicates that the parameter is mandatory (unless otherwise specified) and is a selection from a parameter list.</td></tr><tr><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>User option</td><td rowspan=1 colspan=1>The parameter may or may not be present, depending on dynamic usage by the user.</td></tr><tr><td rowspan=1 colspan=3>The &quot;&lt;Service Name&gt; Request SID&quot; marked as &#x27;M&#x27; (Mandatory), shall not imply that this service shall be supported by the server. The &#x27;M&#x27; only indicates the mandatory presence of this parameter in the request A_PDU in case the server supports the service.</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-8\">Table 8 — A_PDU parameter conventions</p>",
             "<table><tr><td rowspan=1 colspan=1>类型</td><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>Mandatory（必选）</td><td rowspan=1 colspan=1>该参数应出现在 A_PDU 中。</td></tr><tr><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>Conditional（条件）</td><td rowspan=1 colspan=1>该参数能否出现在 A_PDU 中，取决于特定判据（例如 A_PDU 中的子服务/参数）。</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>Selection（选择）</td><td rowspan=1 colspan=1>表示该参数为必选（除非另有规定），且是从参数列表中选取的。</td></tr><tr><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>User option（用户可选）</td><td rowspan=1 colspan=1>该参数可以出现也可以不出现，取决于用户的动态使用。</td></tr><tr><td rowspan=1 colspan=3>标为“M”（必选）的“&lt;Service Name&gt; 请求 SID”并不意味着服务端应支持该服务。“M”仅表示在服务端支持该服务的情况下，该参数必须出现在请求 A_PDU 中。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "d25fb9f6",
+          "hash": "1dbad39b",
           "file": "09.md"
         }
       ]
@@ -211,14 +211,14 @@
           "key": "9.2.2#4",
           "en": [
             "<p class=\"caption\" id=\"tbl-11\">Table 11 — SubFunction parameter structure</p>",
-            "<table><tr><td>Bit position</td><td>Description</td></tr><tr><td>7</td><td>suppressPosRspMsgIndicationBit<br>This bit indicates if a positive response message shall be suppressed by the server.<br>'0' = FALSE, do not suppress a positive response message (a positive response message is required).<br>'1' = TRUE, suppress response message (a positive response message shall not be sent; the server being addressed shall not send a positive response message).<br>Independent of the suppressPosRspMsgIndicationBit, negative response messages are sent by the server(s) according to the restrictions specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.<br>Even if a positive response is not required (i.e. SPRMIB = true), the execution of the service shall be completely passed to keep the implementation consistent regardless of SPRMIB value.<br>suppressPosRspMsgIndicationBit values of both '0' and '1' shall be supported for all SubFunction parameter values (i.e. bits 6-0 of the SubFunction structure) supported by the server for any given service.</td></tr><tr><td>6-0</td><td>SubFunction parameter value<br>The bits 0-6 of the SubFunction parameter contain the SubFunction parameter value of the service (00₁₆ to 7F₁₆).</td></tr></table>"
+            "<table><tr><td>Bit position</td><td>Description</td></tr><tr><td>7</td><td><b>suppressPosRspMsgIndicationBit</b><br>This bit indicates if a positive response message shall be suppressed by the server.<br>'0' = FALSE, do not suppress a positive response message (a positive response message is required).<br>'1' = TRUE, suppress response message (a positive response message shall not be sent; the server being addressed shall not send a positive response message).<br>Independent of the suppressPosRspMsgIndicationBit, negative response messages are sent by the server(s) according to the restrictions specified in <a class=\"xref\" data-ref=\"node:8.7\">8.7</a>.<br>Even if a positive response is not required (i.e. SPRMIB = true), the execution of the service shall be completely passed to keep the implementation consistent regardless of SPRMIB value.<br>suppressPosRspMsgIndicationBit values of both '0' and '1' shall be supported for all SubFunction parameter values (i.e. bits 6-0 of the SubFunction structure) supported by the server for any given service.</tr><tr><td>6-0</td><td><b>SubFunction parameter value</b><br>The bits 0-6 of the SubFunction parameter contain the SubFunction parameter value of the service (00₁₆ to 7F₁₆).</tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-11\">Table 11 — SubFunction parameter structure</p>",
             "<table><tr><td>位</td><td>描述</td></tr><tr><td>7</td><td>suppressPosRspMsgIndicationBit<br>该位指示服务端是否应抑制正响应消息。<br>'0' = FALSE，不抑制正响应消息（需要正响应消息）。<br>'1' = TRUE，抑制响应消息（不应发送正响应消息；被寻址的服务端不应发送正响应消息）。<br>无论 suppressPosRspMsgIndicationBit 取何值，服务端都按照<a class=\"xref\" data-ref=\"node:8.7\">8.7</a> 中规定的限制发送负响应消息。<br>即使不需要正响应（即 SPRMIB = true），服务也应完整执行，以确保无论 SPRMIB 取何值，实现都保持一致。<br>对于服务端针对任一给定服务所支持的全部子服务参数值（即子服务结构的位 6–0），suppressPosRspMsgIndicationBit 的取值 '0' 和 '1' 均应得到支持。</td></tr><tr><td>6-0</td><td>子服务参数值<br>子服务参数的位 0–6 包含该服务的子服务参数值（00₁₆ 至 7F₁₆）。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "d6e2e3e9",
+          "hash": "74f6c6da",
           "file": "09.md"
         },
         {"page": 44},
@@ -464,7 +464,13 @@
           "hash": "5d756a2a",
           "file": "09.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "4": [
+          [0, "apduparameterparameternamecvtbytevaluemn", 45],
+          [6, "adataparameter1dataparameter1uxxdp1", 46]
+        ]
+      }
     },
     {
       "id": "9.3.2",
@@ -559,14 +565,18 @@
           "key": "9.4#5",
           "en": [
             "<p class=\"caption\" id=\"tbl-18\">Table 18 — Supported negative response codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>NegativeResponseCode#11. condition#1:m. condition#m</td><td rowspan=1 colspan=1>NRC_</td></tr><tr><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>NRC_</td></tr><tr><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>NegativeResponseCode#n1. condition#1:k. condition#k</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
+            "<table>",
+            "<tr><td>NRC</td><td>Description</td><td>Mnemonic</td></tr>",
+            "<tr><td>XX16</td><td><b>NegativeResponseCode#1</b><br>1. condition#1 : m. condition#m : : NRC_</td><td>NRC_</td></tr>",
+            "<tr><td>XX16</td><td><b>NegativeResponseCode#n</b><br>1. condition#1 : k. condition#k</td><td>NRC_</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-18\">Table 18 — Supported negative response codes</p>",
             "<table><tr><td rowspan=1 colspan=1>NRC</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>NegativeResponseCode#1<br>1. 条件 #1<br>:<br>m. 条件 #m</td><td rowspan=1 colspan=1>NRC_</td></tr><tr><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>NRC_</td></tr><tr><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>NegativeResponseCode#n<br>1. 条件 #1<br>:<br>k. 条件 #k</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
           ],
           "state": "t",
-          "hash": "45700af0",
+          "hash": "a7e906ea",
           "file": "09.md"
         }
       ]
@@ -654,14 +664,14 @@
           "key": "9.5#8",
           "en": [
             "<p class=\"caption\" id=\"tbl-21\">Table 21 — Negative response message flow example</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>server → client</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Response</td></tr><tr><td rowspan=1 colspan=1>A_Data</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1 (A_PCI.NR_SI)</td><td rowspan=1 colspan=2>Negative Response SID</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDRSIDNRQ</td></tr><tr><td rowspan=1 colspan=1>#2 (A_PCI.SI)</td><td rowspan=1 colspan=2>&lt;Service Name&gt; Request SID</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>response code</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>server → client</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Response</td></tr><tr><td rowspan=1 colspan=1>A_Data</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1 (A_PCI.NR_SI)</td><td rowspan=1 colspan=2>Negative Response SID</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDRSIDNRQ</td></tr><tr><td rowspan=1 colspan=1>#2 (A_PCI.SI)</td><td rowspan=1 colspan=2>&lt;Service Name&gt; Request SID</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>responseCode</td><td rowspan=1 colspan=1>XX16</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-21\">Table 21 — Negative response message flow example</p>",
             "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>服务端 → 客户端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>响应</td></tr><tr><td rowspan=1 colspan=1>A_Data</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1 (A_PCI.NR_SI)</td><td rowspan=1 colspan=2>负响应 SID</td><td rowspan=1 colspan=1>7F₁₆</td><td rowspan=1 colspan=1>SIDRSIDNRQ</td></tr><tr><td rowspan=1 colspan=1>#2 (A_PCI.SI)</td><td rowspan=1 colspan=2>&lt;Service Name&gt; 请求 SID</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>SIDRQ</td></tr><tr><td rowspan=1 colspan=1>#3</td><td rowspan=1 colspan=2>responseCode</td><td rowspan=1 colspan=1>XX₁₆</td><td rowspan=1 colspan=1>NRC_</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ebf3379f",
+          "hash": "2ec7e3ae",
           "file": "09.md"
         }
       ]

@@ -4,7 +4,7 @@ import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import { useAnnotations } from "../annotations";
 import { fmtHex, plainText, textKey, type Spec } from "../data";
-import { rehypeFigurePdf, rehypeHex, rehypeLongCells, rehypeHighlight, rehypeTerms } from "../hast";
+import { rehypeFigurePdf, rehypeHex, rehypeLongCells, rehypeTables, rehypeHighlight, rehypeTerms } from "../hast";
 import type { BlockMeta, HexMode, Lang, SpecNode, TextAnchor } from "../types";
 import { AnnPanel, type NoteTarget } from "./Annotations";
 import { ServiceCard } from "./ServiceCard";
@@ -57,6 +57,21 @@ function pageOf(el: Element): number {
   for (let s = el.previousElementSibling; s; s = s.previousElementSibling)
     if (s.classList.contains("pg")) return Number((s as HTMLElement).dataset.page);
   return Number(el.closest<HTMLElement>("section")?.dataset.page ?? 0);
+}
+
+/**
+ * PDF page of a block that may be one table spanning several pages.
+ *
+ * A `data-page` attribute on a row (written by `Body` from the build-time row→page runs) wins, so a
+ * long table reports the page its visible row is on instead of the block's first page.
+ */
+function pageOfDeep(el: Element): number {
+  const row = el.closest<HTMLElement>("[data-page]");
+  if (row?.dataset.page) return Number(row.dataset.page);
+  const cell = el.closest<HTMLElement>("td,th");
+  const host = cell?.closest<HTMLElement>("[data-page]");
+  if (host?.dataset.page) return Number(host.dataset.page);
+  return pageOf(el);
 }
 
 export function Reader(props: Props) {
@@ -169,7 +184,7 @@ export function Reader(props: Props) {
     const meta = spec.blockMeta(src.node, src.k);
     setNote({
       top: el.getBoundingClientRect().bottom - host.getBoundingClientRect().top + host.scrollTop + 6,
-      target: { key: meta.key, hash: meta.hash, page: pageOf(el), lang },
+      target: { key: meta.key, hash: meta.hash, page: pageOfDeep(el), lang },
     });
   };
 
@@ -215,6 +230,12 @@ export function Reader(props: Props) {
           if (y > readingLine) break;
           if (s.dataset.node && y <= top) cur = s.dataset.node;
           page = Number(s.dataset.page) || page;
+        }
+        // Inside a table that spans several PDF pages the block's own marker is stale: use the row.
+        for (const r of root.querySelectorAll<HTMLElement>("tr[data-page]")) {
+          const y = r.getBoundingClientRect().top;
+          if (y > readingLine) break;
+          page = Number(r.dataset.page) || page;
         }
         if (cur) onActive(cur);
         if (page) onReadPage(page);
@@ -355,7 +376,7 @@ export function Reader(props: Props) {
               e.stopPropagation();
               const src = sourceOf(gutter.el);
               const text = src ? spec.enBlockText(src.node, src.k) : gutter.el.textContent ?? "";
-              onLocate({ page: pageOf(gutter.el), text: text.slice(0, 600), seq: Date.now() });
+              onLocate({ page: pageOfDeep(gutter.el), text: text.slice(0, 600), seq: Date.now() });
             }}
           >
             ⇥
@@ -487,7 +508,17 @@ const Section = memo(function Section({
         </button>
       </H>
       {md && (
-        <Body md={md} mode={mode} terms={terms} mdBase={spec.mdBase} glossaryRe={spec.glossaryRe} page={node.page} onPdfPage={onPdfPage} />
+        <Body
+          md={md}
+          mode={mode}
+          terms={terms}
+          mdBase={spec.mdBase}
+          glossaryRe={spec.glossaryRe}
+          page={node.page}
+          onPdfPage={onPdfPage}
+          tablePages={(k, rows) => spec.tableRowPages(node.id, k, rows)}
+          contNote={(k, p) => spec.contNote(node.id, k, p, lang)}
+        />
       )}
     </section>
   );
@@ -501,6 +532,8 @@ const Body = memo(function Body({
   glossaryRe,
   page,
   onPdfPage,
+  tablePages,
+  contNote,
 }: {
   md: string;
   mode: HexMode;
@@ -509,6 +542,10 @@ const Body = memo(function Body({
   glossaryRe: RegExp | null;
   page: number;
   onPdfPage: (page: number) => void;
+  /** Row→page of block `k` for its rendered row texts; null when the table does not span a break. */
+  tablePages: (k: number, rows: string[]) => number[] | null;
+  /** The PDF's `Table N (continued)` label for block `k` on `page`, in the reading language. */
+  contNote: (k: number, page: number) => string | null;
 }) {
   return (
     <div
@@ -525,6 +562,7 @@ const Body = memo(function Body({
         rehypePlugins={[
           rehypeRaw,
           [rehypeFigurePdf, { page }],
+          [rehypeTables, { pages: tablePages, note: contNote }],
           rehypeLongCells,
           [rehypeHighlight, { terms }],
           [rehypeTerms, { re: glossaryRe }],

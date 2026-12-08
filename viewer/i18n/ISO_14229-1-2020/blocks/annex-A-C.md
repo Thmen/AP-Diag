@@ -1,10 +1,10 @@
-@@ C.2#1 06516a3d
+@@ C.2#1 21985f53
 参数 scalingByte（SBYT）由一个字节（高半字节和低半字节）组成。scalingByte 高半字节规定用于表示该 dataIdentifier（DID）的数据类型；scalingByte 低半字节规定在数据流中表示该参数所用的字节数。
 
 @@ C.2#2 c8e794c1
 表 C.2 规定了 scalingByte（高半字节）参数。
 
-@@ C.2#3 7db7c83d
+@@ C.2#3 54e7c95b
 <table><tr><td colspan="1" rowspan="1">高半字节编码</td><td colspan="1" rowspan="1">数据类型描述</td><td colspan="1" rowspan="1">Cvt</td><td colspan="1" rowspan="1">助记符</td></tr><tr><td colspan="1" rowspan="1">0₁₆</td><td colspan="1" rowspan="1"><b>unSignedNumeric（1 至 4 字节）</b><br>该编码采用普通的二进制加权方案，以离散的递增步长表示数值。一个字节提供 256 个步长；两个字节提供 65 536 个步长，依此类推。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">USN</td></tr><tr><td colspan="1" rowspan="1">1₁₆</td><td colspan="1" rowspan="1"><b>signedNumeric（1 至 4 字节）</b><br>该编码采用二进制补码加权方案，以离散的递增步长表示数值。一个字节提供 256 个步长；两个字节提供 65 536 个步长，依此类推。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">SN</td></tr><tr><td colspan="1" rowspan="1">2₁₆</td><td colspan="1" rowspan="1"><b>bitMappedReportedWithOutMask</b><br>位映射编码用单个位或由少数几位组成的位组来表示状态。有效性掩码用于指示各位对特定应用是否有效。BitMappedReportedWithOutMask 编码表示有效性掩码不属于参数定义本身。需要另外的 scalingByteExtension（见 C.3.1）来报告有效性掩码。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">BMRWOM</td></tr><tr><td colspan="1" rowspan="1">3₁₆</td><td colspan="1" rowspan="1"><b>bitMappedReportedWithMask</b><br>位映射编码用单个位或由少数几位组成的位组来表示状态。BitMappedReportedWithMask 编码表示有效性掩码作为参数定义本身的一部分包含在内。对于每个表示状态的位，参数定义中都需要有一个对应的掩码位。掩码指示各位对特定应用是否有效。此类位映射参数针对每个表示数据的状态字节，各包含一个有效性掩码字节。由于有效性掩码是参数定义的一部分，因此不需要另外的 scalingByteExtension。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">BMRWM</td></tr><tr><td colspan="1" rowspan="1">4₁₆</td><td colspan="1" rowspan="1"><b>BinaryCodedDecimal</b><br>采用常规的二进制编码十进制（BCD）编码，每个字节表示两位十进制数字。高半字节表示最高有效位数字（0 至 9），低半字节表示最低有效位数字（0 至 9）。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">BCD</td></tr><tr><td colspan="1" rowspan="1">5₁₆</td><td colspan="1" rowspan="1"><b>stateEncodedVariable（1 字节）</b><br>该编码采用二进制加权方案，最多表示 256 种不同状态。例如某个表示点火开关状态的参数，代码“00”“01”“02”和“03”可分别表示点火关闭、锁止、运行和起动。该表示方式始终限于一个字节。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">SEV</td></tr><tr><td colspan="1" rowspan="1">6₁₆</td><td colspan="1" rowspan="1"><b>ASCII（每个 scalingByte 1 至 15 字节）</b><br>采用常规 ASCII 编码，在 MSB = 逻辑“0”时最多表示 128 个标准字符。在 MSB = 逻辑“1”时，可另外表示 128 个自定义字符。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">ASCII</td></tr><tr><td colspan="1" rowspan="1">7₁₆</td><td colspan="1" rowspan="1"><b>signedFloatingPoint</b><br>浮点编码用于需要以浮点数或科学计数法表示的数据。应按照 IEEE 754-2008 使用标准 IEEE 格式。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">SFP</td></tr><tr><td colspan="1" rowspan="1">8₁₆</td><td colspan="1" rowspan="1"><b>packet</b><br>数据包包含多个数据值，这些值通常相互关联，且各有其独特的缩放方式。数据包中不包含各单个值的缩放信息。见 C.3.1。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">P</td></tr><tr><td colspan="1" rowspan="1">9₁₆</td><td colspan="1" rowspan="1"><b>formula</b><br>使用公式根据原始数据计算数值。FormulaIdentifier 在定义 formulaIdentifier 编码的表中规定。见 C.3.2。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">F</td></tr><tr><td colspan="1" rowspan="1">A₁₆</td><td colspan="1" rowspan="1"><b>unit/format</b><br>单位和格式用于以更便于用户理解的形式呈现数据。单位和格式标识符在定义 formulaIdentifier 编码的表中规定。如果使用组合的单位和/或格式（例如 mV），则 readScalingDataByIdentifier 正响应中应针对每个单位/格式各包含一个 scalingByte（及 scalingData）。见 C.3.3。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">U</td></tr><tr><td colspan="1" rowspan="1">B₁₆</td><td colspan="1" rowspan="1"><b>stateAndConnectionType（1 字节）</b><br>该编码尤其用于输入和输出信号。数据字节中编码的信息规定了高层物理布局、电平和功能状态。建议对数字输入和输出参数使用该选项。见 C.3.4。</td><td colspan="1" rowspan="1">U</td><td colspan="1" rowspan="1">SACT</td></tr><tr><td colspan="1" rowspan="1">C₁₆ 至 F₁₆</td><td colspan="1" rowspan="1"><b>ISOSAEReserved</b><br>本文件保留，供将来定义。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">ISOSAERESRVD</td></tr></table>
 
 @@ C.2#5 f6e3adb9
@@ -21,13 +21,13 @@
 @@ C.3.1#1 89258512
 参数 scalingByteExtension（SBYE）仅支持高半字节编码为 formula、unit/format 或 bitMappedReportedWithOutMask 的 scalingByte 参数。
 
-@@ C.3.1#2 b4605e3b
+@@ C.3.1#2 5239ae5e
 高半字节编码为 bitMappedReportedWithOutMask 的 scalingByte 之后，应跟随表示该位映射 dataIdentifier 有效性掩码的 scalingByteExtension 字节。每个字节应指示对应的 dataIdentifier 字节中哪些位受当前应用支持。
 
 @@ C.3.1#3 0392f83e
 表 C.4 规定了 bitMappedReportedWithOutMask 的 scalingByteExtension。
 
-@@ C.3.1#4 cbafa694
+@@ C.3.1#4 03950ac8
 <table><tr><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>dataIdentifier dataRecord#1 有效性掩码</td><td rowspan=1 colspan=1>M</td></tr><tr><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>C1</td></tr><tr><td rowspan=1 colspan=1>#p</td><td rowspan=1 colspan=1>dataIdentifier dataRecord#p 有效性掩码</td><td rowspan=1 colspan=1>C1</td></tr><tr><td rowspan=1 colspan=3>C1：该参数是否存在，取决于所请求信息对应的 dataIdentifier 的大小。有效性掩码的字节数应与该 dataIdentifier 的 dataRecord 个数相同。</td></tr></table>
 
 @@ C.3.2#1 89258512
@@ -48,7 +48,7 @@
 @@ C.3.2#7 917f47e1
 <table><tr><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>y = C0 * x + C1</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>y = C0 * (x + C1)</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1>y = C0/(x + C1) + C2</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1>y = x/C0 + C1</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>04₁₆</td><td rowspan=1 colspan=1>y = (x + C0)/C1</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>05₁₆</td><td rowspan=1 colspan=1>y = (x + C0)/C1 + C2</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>06₁₆</td><td rowspan=1 colspan=1>y = C0 * x</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>07₁₆</td><td rowspan=1 colspan=1>y = x/C0</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>08₁₆</td><td rowspan=1 colspan=1>y = x + C0</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>09₁₆</td><td rowspan=1 colspan=1>y = x * C0/C1</td><td rowspan=1 colspan=1>U</td></tr><tr><td rowspan=1 colspan=1>0A₁₆ 至 7F₁₆</td><td rowspan=1 colspan=1>ISO/SAE 保留</td><td rowspan=1 colspan=1>M</td></tr><tr><td rowspan=1 colspan=1>80₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>车辆制造商专用</td><td rowspan=1 colspan=1>U</td></tr></table>
 
-@@ C.3.2#8 f826d383
+@@ C.3.2#8 bbcde520
 公式用变量（y、x 等）和常数（C0、C1、C2 等）定义。变量 y 为计算所得的值。其他变量按先后顺序构成 dataIdentifier 所引用数据流的一部分。每个常数均以表 C.7 定义的双字节实数表示。双字节实数（C = M × 10<sup>E</sup>）包含一个 12 位有符号（二进制补码）尾数（M）和一个 4 位有符号（二进制补码）指数（E）。尾数可容纳 –2 048 至 +2 047 范围内的值，指数可将该数按 10<sup>-8</sup> 至 10<sup>7</sup> 缩放。指数编码在双字节实数高字节的高半字节中；尾数编码在双字节实数高字节的低半字节以及整个低字节中。
 
 @@ C.3.2#9 3a4f31c2
@@ -72,7 +72,7 @@
 @@ C.4#1 97223ba8
 表 C.10 规定了 transmissionMode 参数。
 
-@@ C.4#3 3ddf97e0
+@@ C.4#3 5eff52e8
 <table><tr><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>该值应由本文件保留，供将来定义。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1><b>sendAtSlowRate</b><br>该参数规定服务端应以慢速率发送所请求的 dataRecord 信息，作为对请求消息的响应。transmissionMode 参数 slow 所规定的重复速率为车辆制造商专用，并在服务端中预先定义。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>SASR</td></tr><tr><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1><b>sendAtMediumRate</b><br>该参数规定服务端应以中速率发送所请求的 dataRecord 信息，作为对请求消息的响应。transmissionMode 参数 medium 所规定的重复速率为车辆制造商专用，并在服务端中预先定义。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>SAMR</td></tr><tr><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1><b>sendAtFastRate</b><br>该参数规定服务端应以快速率发送所请求的 dataRecord 信息，作为对请求消息的响应。transmissionMode 参数 fast 所规定的重复速率为车辆制造商专用，并在服务端中预先定义。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>SAFR</td></tr><tr><td rowspan=1 colspan=1>04₁₆</td><td rowspan=1 colspan=1><b>stopSending</b><br>服务端停止发送周期性/重复发送的正响应消息。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>SS</td></tr><tr><td rowspan=1 colspan=1>05₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>该值应由本文件保留，供将来定义。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr></table>
 
 @@ C.5#1 71e8782f

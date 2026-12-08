@@ -246,10 +246,10 @@
         },
         {
           "key": "17.1#30",
-          "en": "Within this step, only physical addressing is used by the client, which allows for parallel or sequential programming of multiple nodes. In the case where the preprogramming step is not used, then the DiagnosticSessionControl (10₁₆) withSubFunction programming session can also be performed using functional addressing.",
+          "en": "Within this step, only physical addressing is used by the client, which allows for parallel or sequential programming of multiple nodes. In the case where the preprogramming step is not used, then the DiagnosticSessionControl (10₁₆) withSubFunction programmingSession can also be performed using functional addressing.",
           "zh": "在此步骤中，客户端只使用物理寻址，从而可以对多个节点并行或顺序编程。在不使用编程前步骤的情况下，带子服务 programmingSession 的 DiagnosticSessionControl（10₁₆）也可以使用功能寻址执行。",
           "state": "t",
-          "hash": "86cbaa2a",
+          "hash": "99e2a49c",
           "file": "17.md"
         },
         {
@@ -495,34 +495,34 @@
         },
         {
           "key": "17.2.1.1#5",
-          "en": "2 in order to be able to disable the normal communication between the servers and the setting of DTCs, it is required to start a non-default session in each server where normal communication and DTCs shall be disabled. This is achieved via a DiagnosticSessionControl (10₁₆) service with sessionType equal to extendedDiagnosticSession. The request is either transmitted functionally addressed to all servers with a single request message, or physically",
+          "en": "2 in order to be able to disable the normal communication between the servers and the setting of DTCs, it is required to start a non-defaultSession in each server where normal communication and DTCs shall be disabled. This is achieved via a DiagnosticSessionControl (10₁₆) service with sessionType equal to extendedDiagnosticSession. The request is either transmitted functionally addressed to all servers with a single request message, or physically",
           "zh": "2 为了能够禁止服务端之间的正常通信以及 DTC 的设置，需要在每个应禁止正常通信和 DTC 的服务端中启动一个非默认会话。这通过 sessionType 等于 extendedDiagnosticSession 的 DiagnosticSessionControl（10₁₆）服务实现。该请求或者以单条请求消息、功能寻址方式发送给所有服务端，或者",
           "state": "t",
-          "hash": "2a5847ea",
+          "hash": "670df2e3",
           "file": "17.md"
         },
         {"page": 384},
         {
           "key": "17.2.1.1#7",
           "en": [
-            "|  | addressed to each server in a separate request message [requires a physically addressed TesterPresent (3E₁₆) request message to be transmitted to each server that is transitioned into a non-default session]. It is vehicle |",
+            "|  | addressed to each server in a separate request message [requires a physically addressed TesterPresent (3E₁₆) request message to be transmitted to each server that is transitioned into a non-defaultSession]. It is vehicle |",
             "| --- | --- |",
             "| 3 | manufacturer specific whether response messages are required or not following the transition into the extendedDiagnosticSession, further vehicle manufacturer specific data link |",
             "|  | initialization steps can optionally be performed EXAMPLE A vehicle manufacturer specific additional initialization step can be to issue a request that causes gateway devices to perform a wake-up on all data links which are not accessible by the client directly through the |",
-            "| 4 | diagnostic connector. The gateway will keep the data link(s) awake as long as the non-default session is kept active in the gateway. this optional routineIdentifier (number chosen by the vehicle manufacturer) allows a client to check whether all pre- |",
-            "| 5 | conditions to transition to the programming session are fulfilled prior to attempting the transition the client disables the setting of DTCs in each server using the ControlDTCSetting (85₁₆) service with DTCSettingType equal to “off\". The request is either transmitted functionally addressed to all servers with a single request message, or transmitted physically addressed to each server in a separate request message. It is vehicle manufacturer |",
+            "| 4 | diagnostic connector. The gateway will keep the data link(s) awake as long as the non-defaultSession is kept active in the gateway. this optional routineIdentifier (number chosen by the vehicle manufacturer) allows a client to check whether all pre- |",
+            "| 5 | conditions to transition to the programmingSession are fulfilled prior to attempting the transition the client disables the setting of DTCs in each server using the ControlDTCSetting (85₁₆) service with DTCSettingType equal to “off\". The request is either transmitted functionally addressed to all servers with a single request message, or transmitted physically addressed to each server in a separate request message. It is vehicle manufacturer |",
             "| 6 | specific whether response messages are required or not This optional routineIdentifier (number chosen by the vehicle manufacturer) allows a client to enable or disable the failsafe reaction of an ECU if needed for safety reasons. |",
             "| 7 | the client disables the transmission and reception of non-diagnostic messages using the CommunicationControl (28₁₆) service. The controlType parameter and communicationType parameter values are vehicle manufacturer specific (one OEM might disable the transmission only while another OEM might disable the transmission and the reception based on vehicle manufacturer specific needs). The request is either transmitted functionally addressed to all servers with a single request message, or transmitted physically addressed to each server in a separate |",
             "| 8 | request message. It is vehicle manufacturer specific whether response messages are required or not after disabling normal communication an optional vehicle manufacturer specific step follows, which allows the following: |",
             "|  | Reading the status of the server(s) to be programmed (e.g. application software/data programmed). |",
             "|  | Reading server identification data from the server(s) to be programmed: |",
-            "|  | —identification (see data identifier definitions): applicationSoftwareIdentification, applicationDataIdentification, |",
-            "|  | —fingerprint (see data identifier definitions): applicationSoftwareFingerprint, applicationDataFingerprint. |",
+            "|  | —identification (see dataIdentifier definitions): applicationSoftwareIdentification, applicationDataIdentification, |",
+            "|  | —fingerprint (see dataIdentifier definitions): applicationSoftwareFingerprint, applicationDataFingerprint. |",
             "|  | Communication configuration such as dynamic assignment of address identifiers for a “Service ECU\". |",
             "|  | Preparation of non-programmable servers for the upcoming programming event in order to allow them to optimize their data link hardware acceptance filtering in a way that they can handle a 100 % bus utilization without dropping data link frames (only accept the function request address identifier and its own physical request address identifier) |",
-            "| 9 | it is optional to increase the bandwidth for the programming event in order to decrease the overall programming time and to gain additional bandwidth to be able to program multiple servers in parallel. A LinkControl (87₁₆) service with linkControl equal to either verifyBaudrateTransitionWithFixedMode or verifyBaudrateTransitionWithSpecificMode is transmitted functionally or physically addressed to all servers with a single request message with response required equal to “yes\". This service is used to verify if a mode transition at the associated data link can be performed. At this point the transition is not performed. A second LinkControl (87₁₆) service withSubFunction transitionMode is transmitted functionally addressed to all servers with a single request message with response required equal to “no\". |",
+            "| 9 | it is optional to increase the bandwidth for the programming event in order to decrease the overall programming time and to gain additional bandwidth to be able to program multiple servers in parallel. A LinkControl (87₁₆) service with linkControl equal to either verifyBaudrateTransitionWithFixedMode or verifyBaudrateTransitionWithSpecificMode is transmitted functionally or physically addressed to all servers with a single request message with responseRequired equal to “yes\". This service is used to verify if a mode transition at the associated data link can be performed. At this point the transition is not performed. A second LinkControl (87₁₆) service withSubFunction transitionMode is transmitted functionally addressed to all servers with a single request message with responseRequired equal to “no\". |",
             "|  | Once the request message is successfully transmitted, the client and all servers transition to the previously verified mode for the programming event. The servers shall transition the individual data link specific mode within a vehicle manufacturer specific timing window. For this duration plus a safety margin, the client is not allowed to transmit any request message onto the vehicle network (including the TesterPresent request message). When the transition is successfully performed, then the requested mode shall stay active for the duration the server switches |",
-            "|  | between non-defaultSessions. Once the server transitions to the default session, it shall re-enable the normal mode of the vehicle link it is connected to. The usage of mode switches requires the support of functional diagnostic communication in each server on a single data link that shall be transitioned to the associated data link dependent mode |"
+            "|  | between non-defaultSessions. Once the server transitions to the defaultSession, it shall re-enable the normal mode of the vehicle link it is connected to. The usage of mode switches requires the support of functional diagnostic communication in each server on a single data link that shall be transitioned to the associated data link dependent mode |"
           ],
           "zh": [
             "以单独的请求消息、物理寻址方式发送给每个服务端［这要求向每个已切换到非默认会话的服务端发送物理寻址的 TesterPresent（3E₁₆）请求消息］。是否需要响应消息由车辆制造商规定",
@@ -560,7 +560,7 @@
             "使用模式切换要求：在应切换到相关数据链路专用模式的单个数据链路上，每个服务端都支持功能寻址诊断通信"
           ],
           "state": "t",
-          "hash": "1b71bf58",
+          "hash": "f45242ca",
           "file": "17.md"
         },
         {
@@ -604,27 +604,27 @@
         {"page": 386},
         {
           "key": "17.2.1.2#5",
-          "en": "the programming event is started in the server(s) via a physically/functionally addressed request of the DiagnosticSessionControl (10₁₆) service with sessionType equal to programming session. When the server(s) receive(s) the request, it/they shall allocate all necessary resources required for programming. It is implementation specific whether the server(s) start(s) executing out of boot software",
+          "en": "the programming event is started in the server(s) via a physically/functionally addressed request of the DiagnosticSessionControl (10₁₆) service with sessionType equal to programmingSession. When the server(s) receive(s) the request, it/they shall allocate all necessary resources required for programming. It is implementation specific whether the server(s) start(s) executing out of boot software",
           "zh": "1 通过物理/功能寻址的 DiagnosticSessionControl（10₁₆）服务请求（sessionType 等于 programmingSession）在服务端中启动编程事件。服务端收到该请求时，应分配编程所需的全部资源。服务端是否开始从引导软件中执行，取决于具体实现",
           "state": "t",
-          "hash": "7505a795",
+          "hash": "77a4df6e",
           "file": "17.md"
         },
         {"page": 387},
         {
           "key": "17.2.1.2#7",
-          "en": "a programming event should be secured. The security access (27₁₆) service shall be mandatory for emissions-related and safety systems. Other systems are not required to implement this service. The method on how a security access is performed is specified in this document",
+          "en": "a programming event should be secured. The SecurityAccess (27₁₆) service shall be mandatory for emissions-related and safety systems. Other systems are not required to implement this service. The method on how a security access is performed is specified in this document",
           "zh": "2 编程事件宜受到安全保护。对于排放相关系统和安全系统，SecurityAccess（27₁₆）服务应是强制性的。其他系统不要求实现此服务。安全访问的执行方法在本文件中规定",
           "state": "t",
-          "hash": "55b8d951",
+          "hash": "7b73a67d",
           "file": "17.md"
         },
         {
           "key": "17.2.1.2#8",
-          "en": "it is vehicle manufacturer specific to write a \"fingerprint\" into the server memory prior to the download of any data (e.g. application software) into the ECU. The \"fingerprint\" identifies the one who modifies the server memory. When using this option then the dataIdentifiers bootSoftwareFingerprint, applicationSoftwareFingerprint and applicationDataFingerprint shall be used to write the fingerprint information (see data identifier definitions)",
+          "en": "it is vehicle manufacturer specific to write a \"fingerprint\" into the server memory prior to the download of any data (e.g. application software) into the ECU. The \"fingerprint\" identifies the one who modifies the server memory. When using this option then the dataIdentifiers bootSoftwareFingerprint, applicationSoftwareFingerprint and applicationDataFingerprint shall be used to write the fingerprint information (see dataIdentifier definitions)",
           "zh": "3 在向 ECU 下载任何数据（例如应用软件）之前，是否向服务端存储器写入“指纹”由车辆制造商规定。“指纹”标识修改服务端存储器的一方。使用此选项时，应使用 dataIdentifier bootSoftwareFingerprint、applicationSoftwareFingerprint 和 applicationDataFingerprint 写入指纹信息（见 dataIdentifier 定义）",
           "state": "t",
-          "hash": "55d91448",
+          "hash": "8de31f70",
           "file": "17.md"
         },
         {
@@ -637,18 +637,18 @@
         },
         {
           "key": "17.2.1.2#10",
-          "en": "it is vehicle manufacturer specific if a routine control (31₁₆) is used to check whether the download of the memory erase routine was successful. Alternative methods are to provide the result in the RequestTransferExit positive response message or via a negative response message including the appropriate negative response code to the RequestTransferExit request message",
+          "en": "it is vehicle manufacturer specific if a RoutineControl (31₁₆) is used to check whether the download of the memory erase routine was successful. Alternative methods are to provide the result in the RequestTransferExit positive response message or via a negative response message including the appropriate negative response code to the RequestTransferExit request message",
           "zh": "5 是否使用 RoutineControl（31₁₆）检查存储器擦除例程是否下载成功，由车辆制造商规定。替代方法是在 RequestTransferExit 正响应消息中提供结果，或者通过对 RequestTransferExit 请求消息给出带相应负响应码的负响应消息来提供结果",
           "state": "t",
-          "hash": "1c051f9c",
+          "hash": "dbe147c9",
           "file": "17.md"
         },
         {
           "key": "17.2.1.2#11",
-          "en": "the memory of the server shall be erased when required by the memory technology (e.g. flash memory) in order to allow an application software/data download. This is achieved via a routineIdentifier, using the routine control (31₁₆) service to execute the erase routine",
+          "en": "the memory of the server shall be erased when required by the memory technology (e.g. flash memory) in order to allow an application software/data download. This is achieved via a routineIdentifier, using the RoutineControl (31₁₆) service to execute the erase routine",
           "zh": "6 当存储器技术（例如闪存）有此要求时，应擦除服务端的存储器，以便下载应用软件/数据。这通过一个 routineIdentifier、使用 RoutineControl（31₁₆）服务执行擦除例程来实现",
           "state": "t",
-          "hash": "c5e620ba",
+          "hash": "5af8c6f1",
           "file": "17.md"
         },
         {
@@ -661,10 +661,10 @@
         },
         {
           "key": "17.2.1.2#13",
-          "en": "it is vehicle manufacturer specific if a routine control (31₁₆) is used to check whether the download of the memory program routine was successful. Alternative methods are to provide the result in the RequestTransferExit positive response message or via a negative response message including the appropriate negative response code to the RequestTransferExit request message",
+          "en": "it is vehicle manufacturer specific if a RoutineControl (31₁₆) is used to check whether the download of the memory program routine was successful. Alternative methods are to provide the result in the RequestTransferExit positive response message or via a negative response message including the appropriate negative response code to the RequestTransferExit request message",
           "zh": "8 是否使用 RoutineControl（31₁₆）检查存储器编程例程是否下载成功，由车辆制造商规定。替代方法是在 RequestTransferExit 正响应消息中提供结果，或者通过对 RequestTransferExit 请求消息给出带相应负响应码的负响应消息来提供结果",
           "state": "t",
-          "hash": "55094982",
+          "hash": "aa06a90c",
           "file": "17.md"
         },
         {
@@ -709,10 +709,10 @@
         },
         {
           "key": "17.2.1.2#19",
-          "en": "it is vehicle manufacturer specific if a routine control (31₁₆) is used to check whether the download of the memory was successful. Alternative methods are to provide the result in the RequestTransferExit positive response message or via a negative response message including the appropriate negative response code to the RequestTransferExit request message",
+          "en": "it is vehicle manufacturer specific if a RoutineControl (31₁₆) is used to check whether the download of the memory was successful. Alternative methods are to provide the result in the RequestTransferExit positive response message or via a negative response message including the appropriate negative response code to the RequestTransferExit request message",
           "zh": "10 是否使用 RoutineControl（31₁₆）检查存储器下载是否成功，由车辆制造商规定。替代方法是在 RequestTransferExit 正响应消息中提供结果，或者通过对 RequestTransferExit 请求消息给出带相应负响应码的负响应消息来提供结果",
           "state": "t",
-          "hash": "35f50b88",
+          "hash": "6b9831d9",
           "file": "17.md"
         },
         {
@@ -769,9 +769,9 @@
           "key": "17.2.1.3#2",
           "en": [
             "![](./images/c12_ae3bde7ccea31cb3a0e537e92e678c88647dddef2d08b64a89ae728b75956ad1.jpg)  ",
-            "1 the client transmits either an ECUReset (11₁₆) service request message onto the vehicle network with resetType equal to hardReset or DiagnosticSessionControl (10₁₆) with sessionType equal to default session. This can either be done functionally addressed or physically addressed (depends on the supported vehicle approach). Further it is vehicle manufacturer specific whether a response message is required or not.  ",
+            "1 the client transmits either an ECUReset (11₁₆) service request message onto the vehicle network with resetType equal to hardReset or DiagnosticSessionControl (10₁₆) with sessionType equal to defaultSession. This can either be done functionally addressed or physically addressed (depends on the supported vehicle approach). Further it is vehicle manufacturer specific whether a response message is required or not.  ",
             "When a bit ratebit rate switch has been performed, then this step shall be performed functionally, not requiring a response message, because the servers perform a bit ratebit rate transition to their normal speed of operation.  ",
-            "The reception of the ECUReset (11₁₆) request message causes the server(s) to perform a reset and to start the default session"
+            "The reception of the ECUReset (11₁₆) request message causes the server(s) to perform a reset and to start the defaultSession"
           ]
         },
         {
@@ -831,10 +831,10 @@
         },
         {
           "key": "17.2.1.4#7",
-          "en": "2 in order to be able to perform certain services in the programming step of phase #2, a non-default session shall be started in each server on the data link that is involved in the conclusion of the programming event. This is performed via a DiagnosticSessionControl (10₁₆) service with sessionType equal to extendedDiagnosticSession",
+          "en": "2 in order to be able to perform certain services in the programming step of phase #2, a non-defaultSession shall be started in each server on the data link that is involved in the conclusion of the programming event. This is performed via a DiagnosticSessionControl (10₁₆) service with sessionType equal to extendedDiagnosticSession",
           "zh": "2 为了能够在阶段 #2 的编程步骤中执行某些服务，应在数据链路上参与结束编程事件的每个服务端中启动一个非默认会话。这通过 sessionType 等于 extendedDiagnosticSession 的 DiagnosticSessionControl（10₁₆）服务执行",
           "state": "t",
-          "hash": "8d716102",
+          "hash": "5d94de68",
           "file": "17.md"
         },
         {
@@ -851,10 +851,10 @@
         },
         {
           "key": "17.2.1.4#10",
-          "en": "EXAMPLE A vehicle manufacturer-specific additional initialization step can be to issue a request that causes gateway devices to perform a wake-up on all data links which are not accessible by the client directly through the diagnostic connector. The gateway will keep the data link(s) awake as long as the non-default session is kept active in the gateway.",
+          "en": "EXAMPLE A vehicle manufacturer-specific additional initialization step can be to issue a request that causes gateway devices to perform a wake-up on all data links which are not accessible by the client directly through the diagnostic connector. The gateway will keep the data link(s) awake as long as the non-defaultSession is kept active in the gateway.",
           "zh": "示例：车辆制造商专用的其他初始化步骤可以是发出一个请求，使网关设备唤醒客户端无法通过诊断连接器直接访问的所有数据链路。只要网关中的非默认会话保持激活，网关就会使该（这些）数据链路保持唤醒。",
           "state": "t",
-          "hash": "376195cf",
+          "hash": "95651d7f",
           "file": "17.md"
         }
       ]
@@ -926,20 +926,20 @@
           "key": "17.2.1.6#2",
           "en": [
             "![](./images/c12_9f987fa031a0464942476acf26342d9f203700e3f492ca75901525c8f61db1ce.jpg)  ",
-            "1 the client transmits either an ECUReset (11₁₆) service request message onto the vehicle network with resetType equal to hardReset or DiagnosticSessionControl (10₁₆) with sessionType equal to default session. This can either be done functionally addressed or physically addressed (depends on the supported vehicle approach). Further it is vehicle manufacturer-specific whether a response message is required or not."
+            "1 the client transmits either an ECUReset (11₁₆) service request message onto the vehicle network with resetType equal to hardReset or DiagnosticSessionControl (10₁₆) with sessionType equal to defaultSession. This can either be done functionally addressed or physically addressed (depends on the supported vehicle approach). Further it is vehicle manufacturer-specific whether a response message is required or not."
           ]
         },
         {"page": 391},
         {
           "key": "17.2.1.6#4",
-          "en": "When a bit ratebit rate switch has been performed, then this step shall be performed functionally, not requiring a response message, because the servers perform a bit rate transition to their normal speed of operation. The reception of the ECUReset (11₁₆) request message causes the server(s) to perform a reset and to start the default session",
+          "en": "When a bit ratebit rate switch has been performed, then this step shall be performed functionally, not requiring a response message, because the servers perform a bit rate transition to their normal speed of operation. The reception of the ECUReset (11₁₆) request message causes the server(s) to perform a reset and to start the defaultSession",
           "zh": [
             "如果执行过比特率切换，则此步骤应以功能寻址方式执行，且不要求响应消息，因为各服务端要将比特率切换回其正常运行速率。",
             "",
             "收到 ECUReset（11₁₆）请求消息后，服务端执行复位并启动 defaultSession"
           ],
           "state": "t",
-          "hash": "b0208152",
+          "hash": "bcd88271",
           "file": "17.md"
         },
         {
@@ -1079,8 +1079,8 @@
           "key": "17.3.1.1.1#10",
           "en": [
             "![](./images/c12_758d4a999e0e6a926f87878a4d5e2fd8398c21de4b8c26249aa27a0f9651e7e2.jpg)  ",
-            "1 some implementations may have the capability to transition to the reprogramming software programming session without going through a full power on reset  ",
-            "2 this check can serve two purposes. One is to check whether the application requested a transition into the reprogramming software's programming session. The other is an alternative entry into the reprogramming software by other conditions (e.g. by scanning for a SessionControl programming session request over a small-time window)"
+            "1 some implementations may have the capability to transition to the reprogramming software programmingSession without going through a full power on reset  ",
+            "2 this check can serve two purposes. One is to check whether the application requested a transition into the reprogramming software's programmingSession. The other is an alternative entry into the reprogramming software by other conditions (e.g. by scanning for a SessionControl programmingSession request over a small-time window)"
           ]
         },
         {
@@ -1114,14 +1114,14 @@
           "key": "17.3.1.1.2#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-501\">Table 501 — Boot software diagnostic service support during preprogramming step of phase #1</p>",
-            "<table><tr><td rowspan=1 colspan=1>Service</td><td rowspan=1 colspan=1>SubFunction/Data parameter</td><td rowspan=1 colspan=1>Sequence step No.</td><td rowspan=1 colspan=1>Remark</td></tr><tr><td rowspan=1 colspan=1>DiagnosticSessionControl(10₁₆)</td><td rowspan=1 colspan=1>sessionType =extendedDiagnosticSession(03₁₆)</td><td rowspan=1 colspan=1>(2)</td><td rowspan=1 colspan=1>Mandatory:Required for session management(S3server timeout, especially when performing a baudrate transition andSecurityAccess service)</td></tr><tr><td rowspan=1 colspan=1>CommunicationControl(28₁₆)</td><td rowspan=1 colspan=1>controlType =vehicle manufacturer specific(disable non-diagnostic communication messages)</td><td rowspan=1 colspan=1>(7)</td><td rowspan=1 colspan=1>Mandatory:The server does not need to perform any special action (non-diagnostic messages are disabled when running out of boot), except the transmission of a positive response message.</td></tr><tr><td rowspan=1 colspan=1>routine control(31₁₆)</td><td rowspan=1 colspan=1>routineIdentifier = vehicle manufacturer specific</td><td rowspan=1 colspan=1>(4), (6)</td><td rowspan=1 colspan=1>Optional:Required if check programming pre-conditions or disable failsafe reaction are supported.</td></tr><tr><td rowspan=1 colspan=1>ControlDTCSetting(85₁₆)</td><td rowspan=1 colspan=1>DTCSettingType =off (02₁₆)</td><td rowspan=1 colspan=1>(5)</td><td rowspan=1 colspan=1>Mandatory:The server does not need to perform any special action (DTCs are disabled when running out of boot), except the transmission of a positive response message.</td></tr><tr><td rowspan=1 colspan=1>ReadDataByIdentifier(22₁₆)</td><td rowspan=1 colspan=1>data identifier =vehicle manufacturer specific</td><td rowspan=1 colspan=1>(8)</td><td rowspan=1 colspan=1>Optional:Required to be supported when reading software/data identification data.</td></tr><tr><td rowspan=1 colspan=1>LinkControl(87₁₆)</td><td rowspan=1 colspan=1>linkControlType =verifyWithFixedBaudrate(01₁₆),verifyWithSpecifcBaudrate(02₁₆),transitionBaudrate(03₁₆)</td><td rowspan=1 colspan=1>(9)</td><td rowspan=1 colspan=1>Optional:Required to be supported when performing a baudrate switch.</td></tr></table>"
+            "<table><tr><td rowspan=1 colspan=1>Service</td><td rowspan=1 colspan=1>SubFunction/Data parameter</td><td rowspan=1 colspan=1>Sequence step No.</td><td rowspan=1 colspan=1>Remark</td></tr><tr><td rowspan=1 colspan=1>DiagnosticSessionControl(10₁₆)</td><td rowspan=1 colspan=1>sessionType =extendedDiagnosticSession(03₁₆)</td><td rowspan=1 colspan=1>(2)</td><td rowspan=1 colspan=1>Mandatory:Required for session management(S3server timeout, especially when performing a baudrate transition andSecurityAccess service)</td></tr><tr><td rowspan=1 colspan=1>CommunicationControl(28₁₆)</td><td rowspan=1 colspan=1>controlType =vehicle manufacturer specific(disable non-diagnostic communication messages)</td><td rowspan=1 colspan=1>(7)</td><td rowspan=1 colspan=1>Mandatory:The server does not need to perform any special action (non-diagnostic messages are disabled when running out of boot), except the transmission of a positive response message.</td></tr><tr><td rowspan=1 colspan=1>RoutineControl(31₁₆)</td><td rowspan=1 colspan=1>routineIdentifier = vehicle manufacturer specific</td><td rowspan=1 colspan=1>(4), (6)</td><td rowspan=1 colspan=1>Optional:Required if check programming pre-conditions or disable failsafe reaction are supported.</td></tr><tr><td rowspan=1 colspan=1>ControlDTCSetting(85₁₆)</td><td rowspan=1 colspan=1>DTCSettingType =off (02₁₆)</td><td rowspan=1 colspan=1>(5)</td><td rowspan=1 colspan=1>Mandatory:The server does not need to perform any special action (DTCs are disabled when running out of boot), except the transmission of a positive response message.</td></tr><tr><td rowspan=1 colspan=1>ReadDataByIdentifier(22₁₆)</td><td rowspan=1 colspan=1>dataIdentifier =vehicle manufacturer specific</td><td rowspan=1 colspan=1>(8)</td><td rowspan=1 colspan=1>Optional:Required to be supported when reading software/data identification data.</td></tr><tr><td rowspan=1 colspan=1>LinkControl(87₁₆)</td><td rowspan=1 colspan=1>linkControlType =verifyWithFixedBaudrate(01₁₆),verifyWithSpecifcBaudrate(02₁₆),transitionBaudrate(03₁₆)</td><td rowspan=1 colspan=1>(9)</td><td rowspan=1 colspan=1>Optional:Required to be supported when performing a baudrate switch.</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-501\">Table 501 — Boot software diagnostic service support during preprogramming step of phase #1</p>",
             "<table><tr><td rowspan=1 colspan=1>服务</td><td rowspan=1 colspan=1>SubFunction/数据参数</td><td rowspan=1 colspan=1>时序步骤编号</td><td rowspan=1 colspan=1>备注</td></tr><tr><td rowspan=1 colspan=1>DiagnosticSessionControl（10₁₆）</td><td rowspan=1 colspan=1>sessionType = extendedDiagnosticSession（03₁₆）</td><td rowspan=1 colspan=1>(2)</td><td rowspan=1 colspan=1>必选：<br>会话管理所需（S3<sub>Server</sub> 超时，尤其是在执行波特率切换和 SecurityAccess 服务时）。</td></tr><tr><td rowspan=1 colspan=1>CommunicationControl（28₁₆）</td><td rowspan=1 colspan=1>controlType = 车辆制造商专用（禁止非诊断通信消息）</td><td rowspan=1 colspan=1>(7)</td><td rowspan=1 colspan=1>必选：<br>服务端除发送正响应消息外，无需执行任何特殊操作（从引导软件运行时，非诊断消息本就处于禁止状态）。</td></tr><tr><td rowspan=1 colspan=1>RoutineControl（31₁₆）</td><td rowspan=1 colspan=1>routineIdentifier = 车辆制造商专用</td><td rowspan=1 colspan=1>(4)、(6)</td><td rowspan=1 colspan=1>可选：<br>如果支持检查编程前提条件或禁用失效安全反应，则需要。</td></tr><tr><td rowspan=1 colspan=1>ControlDTCSetting（85₁₆）</td><td rowspan=1 colspan=1>DTCSettingType = off（02₁₆）</td><td rowspan=1 colspan=1>(5)</td><td rowspan=1 colspan=1>必选：<br>服务端除发送正响应消息外，无需执行任何特殊操作（从引导软件运行时，DTC 本就处于禁止状态）。</td></tr><tr><td rowspan=1 colspan=1>ReadDataByIdentifier（22₁₆）</td><td rowspan=1 colspan=1>dataIdentifier = 车辆制造商专用</td><td rowspan=1 colspan=1>(8)</td><td rowspan=1 colspan=1>可选：<br>读取软件/数据标识数据时需要支持。</td></tr><tr><td rowspan=1 colspan=1>LinkControl（87₁₆）</td><td rowspan=1 colspan=1>linkControlType = verifyWithFixedBaudrate（01₁₆）、verifyWithSpecifcBaudrate（02₁₆）、transitionBaudrate（03₁₆）</td><td rowspan=1 colspan=1>(9)</td><td rowspan=1 colspan=1>可选：<br>执行波特率切换时需要支持。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "e08b6d1e",
+          "hash": "a2c81bba",
           "file": "17.md"
         },
         {
@@ -1136,14 +1136,14 @@
           "key": "17.3.1.1.2#5",
           "en": [
             "<p class=\"caption\" id=\"tbl-502\">Table 502 — Boot software diagnostic service support during programming step of phase #1</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">Service</td><td colspan=\"1\" rowspan=\"1\">SubFunction/Data parameter</td><td colspan=\"1\" rowspan=\"1\">Sequence step No.</td><td colspan=\"1\" rowspan=\"1\">Remark</td></tr><tr><td colspan=\"1\" rowspan=\"1\">DiagnosticSessionControl(10₁₆)</td><td colspan=\"1\" rowspan=\"1\">sessionType =programming session(02₁₆)</td><td colspan=\"1\" rowspan=\"1\">(1)</td><td colspan=\"1\" rowspan=\"1\">Mandatory:Required for compatibility with application software in order to allow for the identical handling in the programming application of the client.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">security access(27₁₆)</td><td colspan=\"1\" rowspan=\"1\">securityAccessType =requestSeed (01₁₆),sendKey (02₁₆)</td><td colspan=\"1\" rowspan=\"1\">(2)</td><td colspan=\"1\" rowspan=\"1\">Optional:Required to be supported by theft-,emission- and safety-related systems.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">WriteDataByIdentifier(2E₁₆)</td><td colspan=\"1\" rowspan=\"1\">bootSoftwareFingerprint,appSoftwareFingerprint,appDataFingerprint,vehicle manufacturer</td><td colspan=\"1\" rowspan=\"1\">(3)</td><td colspan=\"1\" rowspan=\"1\">Optional:Required for writing the fingerprint and other identification data.</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">specific</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestDownload(34₁₆)</td><td colspan=\"1\" rowspan=\"1\">vehicle manufacturer specific</td><td colspan=\"1\" rowspan=\"1\">(4), (7),(9)</td><td colspan=\"1\" rowspan=\"3\">Mandatory:In general required for the transfer of data from the client to the server when running out of boot.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">TransferData(36₁₆)</td><td colspan=\"1\" rowspan=\"1\">routine data, application software, or application data</td><td colspan=\"1\" rowspan=\"2\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestTransferExit(37₁₆)</td><td colspan=\"1\" rowspan=\"1\">vehicle manufacturer specific</td></tr><tr><td colspan=\"1\" rowspan=\"1\">routine control(31₁₆)</td><td colspan=\"1\" rowspan=\"1\">routineControlType =startRoutine (01₁₆)routineIdentifier =refer to sequence step details for required numbers</td><td colspan=\"1\" rowspan=\"1\">(5), (6),(8),(10), (11)</td><td colspan=\"1\" rowspan=\"1\">Optional:Required if any of the sequence steps are supported by the vehicle manufacturer.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ECUReset(11₁₆)</td><td colspan=\"1\" rowspan=\"1\">resetType =hardReset (01₁₆)</td><td colspan=\"1\" rowspan=\"1\">(12)</td><td colspan=\"1\" rowspan=\"1\">Mandatory:Required for a reset of the reprogrammed server at the end of the programming step. The server(s) that have been reprogrammed are forced to perform a reset in order to start the application</td></tr><tr><td colspan=\"4\" rowspan=\"1\">software. The service(s) to be supported for step (m) shall be defined by the vehicle manufacturer.</td></tr></table>"
+            "<table><tr><td colspan=\"1\" rowspan=\"1\">Service</td><td colspan=\"1\" rowspan=\"1\">SubFunction/Data parameter</td><td colspan=\"1\" rowspan=\"1\">Sequence step No.</td><td colspan=\"1\" rowspan=\"1\">Remark</td></tr><tr><td colspan=\"1\" rowspan=\"1\">DiagnosticSessionControl(10₁₆)</td><td colspan=\"1\" rowspan=\"1\">sessionType =programmingSession(02₁₆)</td><td colspan=\"1\" rowspan=\"1\">(1)</td><td colspan=\"1\" rowspan=\"1\">Mandatory:Required for compatibility with application software in order to allow for the identical handling in the programming application of the client.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">SecurityAccess(27₁₆)</td><td colspan=\"1\" rowspan=\"1\">securityAccessType =requestSeed (01₁₆),sendKey (02₁₆)</td><td colspan=\"1\" rowspan=\"1\">(2)</td><td colspan=\"1\" rowspan=\"1\">Optional:Required to be supported by theft-,emission- and safety-related systems.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">WriteDataByIdentifier(2E₁₆)</td><td colspan=\"1\" rowspan=\"1\">bootSoftwareFingerprint,appSoftwareFingerprint,appDataFingerprint,vehicle manufacturer</td><td colspan=\"1\" rowspan=\"1\">(3)</td><td colspan=\"1\" rowspan=\"1\">Optional:Required for writing the fingerprint and other identification data.</td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">specific</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestDownload(34₁₆)</td><td colspan=\"1\" rowspan=\"1\">vehicle manufacturer specific</td><td colspan=\"1\" rowspan=\"1\">(4), (7),(9)</td><td colspan=\"1\" rowspan=\"3\">Mandatory:In general required for the transfer of data from the client to the server when running out of boot.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">TransferData(36₁₆)</td><td colspan=\"1\" rowspan=\"1\">routine data, application software, or application data</td><td colspan=\"1\" rowspan=\"2\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestTransferExit(37₁₆)</td><td colspan=\"1\" rowspan=\"1\">vehicle manufacturer specific</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RoutineControl(31₁₆)</td><td colspan=\"1\" rowspan=\"1\">routineControlType =startRoutine (01₁₆)routineIdentifier =refer to sequence step details for required numbers</td><td colspan=\"1\" rowspan=\"1\">(5), (6),(8),(10), (11)</td><td colspan=\"1\" rowspan=\"1\">Optional:Required if any of the sequence steps are supported by the vehicle manufacturer.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ECUReset(11₁₆)</td><td colspan=\"1\" rowspan=\"1\">resetType =hardReset (01₁₆)</td><td colspan=\"1\" rowspan=\"1\">(12)</td><td colspan=\"1\" rowspan=\"1\">Mandatory:Required for a reset of the reprogrammed server at the end of the programming step. The server(s) that have been reprogrammed are forced to perform a reset in order to start the application</td></tr><tr><td colspan=\"4\" rowspan=\"1\">software. The service(s) to be supported for step (m) shall be defined by the vehicle manufacturer.</td></tr></table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-502\">Table 502 — Boot software diagnostic service support during programming step of phase #1</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">服务</td><td colspan=\"1\" rowspan=\"1\">SubFunction/数据参数</td><td colspan=\"1\" rowspan=\"1\">时序步骤编号</td><td colspan=\"1\" rowspan=\"1\">备注</td></tr><tr><td colspan=\"1\" rowspan=\"1\">DiagnosticSessionControl（10₁₆）</td><td colspan=\"1\" rowspan=\"1\">sessionType = programmingSession（02₁₆）</td><td colspan=\"1\" rowspan=\"1\">(1)</td><td colspan=\"1\" rowspan=\"1\">必选：<br>为与应用软件保持兼容所需，以便客户端的编程应用程序能够进行相同的处理。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">SecurityAccess（27₁₆）</td><td colspan=\"1\" rowspan=\"1\">securityAccessType = requestSeed（01₁₆）、sendKey（02₁₆）</td><td colspan=\"1\" rowspan=\"1\">(2)</td><td colspan=\"1\" rowspan=\"1\">可选：<br>防盗、排放和安全相关系统需要支持。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">WriteDataByIdentifier（2E₁₆）</td><td colspan=\"1\" rowspan=\"1\">bootSoftwareFingerprint、appSoftwareFingerprint、appDataFingerprint、车辆制造商专用</td><td colspan=\"1\" rowspan=\"1\">(3)</td><td colspan=\"1\" rowspan=\"1\">可选：<br>写入指纹及其他标识数据时需要。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestDownload（34₁₆）</td><td colspan=\"1\" rowspan=\"1\">车辆制造商专用</td><td colspan=\"1\" rowspan=\"3\">(4)、(7)、(9)</td><td colspan=\"1\" rowspan=\"3\">必选：<br>从引导软件运行时，一般需要用于从客户端向服务端传输数据。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">TransferData（36₁₆）</td><td colspan=\"1\" rowspan=\"1\">例程数据、应用软件或应用数据</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RequestTransferExit（37₁₆）</td><td colspan=\"1\" rowspan=\"1\">车辆制造商专用</td></tr><tr><td colspan=\"1\" rowspan=\"1\">RoutineControl（31₁₆）</td><td colspan=\"1\" rowspan=\"1\">routineControlType = startRoutine（01₁₆）<br>routineIdentifier = 所需编号参见各时序步骤的细节</td><td colspan=\"1\" rowspan=\"1\">(5)、(6)、(8)、(10)、(11)</td><td colspan=\"1\" rowspan=\"1\">可选：<br>如果车辆制造商支持其中任一时序步骤，则需要。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ECUReset（11₁₆）</td><td colspan=\"1\" rowspan=\"1\">resetType = hardReset（01₁₆）</td><td colspan=\"1\" rowspan=\"1\">(12)</td><td colspan=\"1\" rowspan=\"1\">必选：<br>在编程步骤结束时复位已重编程的服务端所需。已重编程的服务端被强制执行复位，以启动应用软件。</td></tr><tr><td colspan=\"4\" rowspan=\"1\">步骤 (m) 需要支持的服务应由车辆制造商定义。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "33389020",
+          "hash": "ccf5ecf7",
           "file": "17.md"
         },
         {"page": 394},
@@ -1161,7 +1161,13 @@
           "hash": "b807eaa9",
           "file": "17.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "5": [
+          [0, "servicesubfunctiondataparametersequences", 393],
+          [6, "transferdata3616routinedataapplicationso", 394]
+        ]
+      }
     },
     {
       "id": "17.3.1.2",
@@ -1177,10 +1183,10 @@
         {"page": 394},
         {
           "key": "17.3.1.2#1",
-          "en": "All programmable servers that have emission, safety or theft related features shall employ a seed and key security feature, accessible via the security access (27₁₆) service, to protect the programmed server from inadvertent erasure and unauthorized programming. All such field service replacement servers shall be shipped to the field with the security feature activated (i.e. a programming tool cannot gain access to the server without first gaining access through the security access service).",
+          "en": "All programmable servers that have emission, safety or theft related features shall employ a seed and key security feature, accessible via the SecurityAccess (27₁₆) service, to protect the programmed server from inadvertent erasure and unauthorized programming. All such field service replacement servers shall be shipped to the field with the security feature activated (i.e. a programming tool cannot gain access to the server without first gaining access through the SecurityAccess service).",
           "zh": "所有具有排放、安全（safety）或防盗相关功能的可编程服务端，都应采用可通过 SecurityAccess（27₁₆）服务访问的种子与密钥（seed and key）安全功能，以保护已编程的服务端免遭意外擦除和未经授权的编程。所有此类售后维修用替换服务端在交付现场时都应已激活该安全功能（即编程工具若不先通过 SecurityAccess 服务获得访问权限，就无法访问该服务端）。",
           "state": "t",
-          "hash": "37dbb31b",
+          "hash": "b57cfa8e",
           "file": "17.md"
         }
       ]
@@ -1213,10 +1219,10 @@
         {"page": 394},
         {
           "key": "17.3.2.1#1",
-          "en": "The boot software, application software and application data may be identified via the dataIdentifiers according to <a class=\"xref\" data-ref=\"node:C.1\">C.1</a>. The structure of the data record for bootSoftwareIdentification, applicationSoftwareIdentification and applicationDataIdentification is vehicle manufacturer specific.",
+          "en": "The boot software, application software and application data may be identified via the dataIdentifiers according to <a class=\"xref\" data-ref=\"node:C.1\">C.1</a>. The structure of the dataRecord for bootSoftwareIdentification, applicationSoftwareIdentification and applicationDataIdentification is vehicle manufacturer specific.",
           "zh": "引导软件、应用软件和应用数据可以通过按<a class=\"xref\" data-ref=\"node:C.1\">C.1</a> 定义的 dataIdentifier 进行标识。bootSoftwareIdentification、applicationSoftwareIdentification 和 applicationDataIdentification 的 dataRecord 结构由车辆制造商规定。",
           "state": "t",
-          "hash": "e2dd67a5",
+          "hash": "62588cb4",
           "file": "17.md"
         },
         {"page": 395},
@@ -1260,10 +1266,10 @@
         },
         {
           "key": "17.3.2.2#3",
-          "en": "The structure of the data record for bootSoftwareFingerprint, applicationSoftwareFingerprint, and applicationDataFingerprint is vehicle manufacturer specific.",
+          "en": "The structure of the dataRecord for bootSoftwareFingerprint, applicationSoftwareFingerprint, and applicationDataFingerprint is vehicle manufacturer specific.",
           "zh": "bootSoftwareFingerprint、applicationSoftwareFingerprint 和 applicationDataFingerprint 的 dataRecord 结构由车辆制造商规定。",
           "state": "t",
-          "hash": "a5a29547",
+          "hash": "e21883d3",
           "file": "17.md"
         }
       ]
@@ -1387,28 +1393,38 @@
           "key": "17.4.2#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-505\">Table 505 — StartDiagnosticSessionControl(extendedSession)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>27,2174</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 100355 55 55 55 55</td><td rowspan=1 colspan=1>DSC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>06 50030096 17 70 AA</td><td rowspan=1 colspan=1>DSC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E9</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>06 50 03 0096 17 70 AA</td><td rowspan=1 colspan=1>DSC message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>27,2174</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 10 03 55 55 55 55 55</td><td>DSC message-SF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>06 50 03 00 96 17 70 AA</td><td>DSC message-SF</td></tr>",
+            "<tr><td>0,0002</td><td>1</td><td>7E9</td><td>Response</td><td>8</td><td>06 50 03 00 96 17 70 AA</td><td>DSC message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-505\">Table 505 — StartDiagnosticSessionControl(extendedSession)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>27,2174</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 10 03 55 55 55 55 55</td><td>DSC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>06 50 03 00 96 17 70 AA</td><td>DSC 消息-SF</td></tr><tr><td>0,0002</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>06 50 03 00 96 17 70 AA</td><td>DSC 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "b36edbcc",
+          "hash": "2ca759e8",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.2#4",
           "en": [
             "<p class=\"caption\" id=\"tbl-506\">Table 506 — ControlDTCSetting(off)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,0505</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 85 02 55 55 55 55 55</td><td rowspan=1 colspan=1>CDTCS message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 C5 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>CDTCS message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E9</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 C5 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>CDTCS message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>0,0505</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 85 02 55 55 55 55 55</td><td>CDTCS message- SF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>02 C5 02 AA AA AA AA AA</td><td>CDTCS message- SF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E9</td><td>Response</td><td>8</td><td>02 C5 02 AA AA AA AA AA</td><td>CDTCS message- SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-506\">Table 506 — ControlDTCSetting(off)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,0505</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 85 02 55 55 55 55 55</td><td>CDTCS 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 C5 02 AA AA AA AA AA</td><td>CDTCS 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>02 C5 02 AA AA AA AA AA</td><td>CDTCS 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "c6b03d6b",
+          "hash": "9520a81f",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
@@ -1450,72 +1466,106 @@
         {
           "key": "17.4.3#2",
           "en": [
-            "<p class=\"caption\" id=\"tbl-508\">Table 508 — DiagnosticSessionControl(programming session)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,6964</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 10 02 55 55 55 55 55</td><td rowspan=1 colspan=1>DSC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>06 50 0200FA0B B8 AA</td><td rowspan=1 colspan=1>DSC message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9987</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80555555 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<p class=\"caption\" id=\"tbl-508\">Table 508 — DiagnosticSessionControl(programmingSession)</p>",
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,6964</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>02 10 02 55 55 55 55 55</td><td>DSC message-SF</td></tr>",
+            "<tr><td>0,0012</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>06 50 02 00 FA 0B B8 AA</td><td>DSC message-SF</td></tr>",
+            "<tr><td>1,9987</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-508\">Table 508 — DiagnosticSessionControl(programming session)</p>",
+            "<p class=\"caption\" id=\"tbl-508\">Table 508 — DiagnosticSessionControl(programmingSession)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,6964</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>02 10 02 55 55 55 55 55</td><td>DSC 消息-SF</td></tr><tr><td>0,0012</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>06 50 02 00 FA 0B B8 AA</td><td>DSC 消息-SF</td></tr><tr><td>1,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "969d54a3",
+          "hash": "51505658",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {"page": 397},
         {
           "key": "17.4.3#4",
           "en": [
-            "<p class=\"caption\" id=\"tbl-509\">Table 509 — security access(requestSeed)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,0000</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 27 01 55 55 55 55 55</td><td rowspan=1 colspan=1>SA message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0008</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 67 01 21 74 AA AA AA</td><td rowspan=1 colspan=1>SA message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9989</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<p class=\"caption\" id=\"tbl-509\">Table 509 — SecurityAccess(requestSeed)</p>",
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,0000</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>02 27 01 55 55 55 55 55</td><td>SA message-SF</td></tr>",
+            "<tr><td>0,0008</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>04 67 01 21 74 AA AA AA</td><td>SA message-SF</td></tr>",
+            "<tr><td>0,9989</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-509\">Table 509 — security access(requestSeed)</p>",
+            "<p class=\"caption\" id=\"tbl-509\">Table 509 — SecurityAccess(requestSeed)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0000</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>02 27 01 55 55 55 55 55</td><td>SA 消息-SF</td></tr><tr><td>0,0008</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 67 01 21 74 AA AA AA</td><td>SA 消息-SF</td></tr><tr><td>0,9989</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "008691c3",
+          "hash": "82e3a820",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#5",
           "en": [
-            "<p class=\"caption\" id=\"tbl-510\">Table 510 — security access(sendKey)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9998</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 27 02 47 11 55 55 55</td><td rowspan=1 colspan=1>SA message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 5555 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0008</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 67 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>SA message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9992</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<p class=\"caption\" id=\"tbl-510\">Table 510 — SecurityAccess(sendKey)</p>",
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,9998</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>04 27 02 47 11 55 55 55</td><td>SA message-SF</td></tr>",
+            "<tr><td>0,0002</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>0,0008</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>02 67 02 AA AA AA AA AA</td><td>SA message-SF</td></tr>",
+            "<tr><td>1,9992</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-510\">Table 510 — security access(sendKey)</p>",
+            "<p class=\"caption\" id=\"tbl-510\">Table 510 — SecurityAccess(sendKey)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9998</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>04 27 02 47 11 55 55 55</td><td>SA 消息-SF</td></tr><tr><td>0,0002</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0008</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 67 02 AA AA AA AA AA</td><td>SA 消息-SF</td></tr><tr><td>1,9992</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "3def266d",
+          "hash": "9ddde8e4",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#6",
           "en": [
-            "<p class=\"caption\" id=\"tbl-511\">Table 511 — routine control(eraseMemory)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,9995</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 31 01 FF 00 55 55 55</td><td rowspan=1 colspan=1>RC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 7F 31 78 AA AA AA AA</td><td rowspan=1 colspan=1>NR w/ NRC78-SF</td></tr><tr><td rowspan=1 colspan=1>1,0004</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9995</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 7F 31 78 AA AA AA AA</td><td rowspan=1 colspan=1>NR w/ NRC78-SF</td></tr><tr><td rowspan=1 colspan=1>0,0005</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>1,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 71 01 FF 00 AA AA AA</td><td rowspan=1 colspan=1>RC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9998</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<p class=\"caption\" id=\"tbl-511\">Table 511 — RoutineControl(eraseMemory)</p>",
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>0,9995</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>04 31 01 FF 00 55 55 55</td><td>RC message-SF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>NR w/ NRC78-SF</td></tr>",
+            "<tr><td>1,0004</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>1,9995</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>NR w/ NRC78-SF</td></tr>",
+            "<tr><td>0,0005</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>2,0001</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>1,0002</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>04 71 01 FF 00 AA AA AA</td><td>RC message-SF</td></tr>",
+            "<tr><td>0,9998</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-511\">Table 511 — routine control(eraseMemory)</p>",
+            "<p class=\"caption\" id=\"tbl-511\">Table 511 — RoutineControl(eraseMemory)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9995</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>04 31 01 FF 00 55 55 55</td><td>RC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>1,0004</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>1,9995</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>0,0005</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>1,0002</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 71 01 FF 00 AA AA AA</td><td>RC 消息-SF</td></tr><tr><td>0,9998</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "54198bcb",
+          "hash": "29475ed4",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#7",
           "en": [
             "<p class=\"caption\" id=\"tbl-512\">Table 512 — RequestDownload — Module #1</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9989</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 09 34 00 33 00 19 68</td><td rowspan=1 colspan=1>RD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 00 01 FF 55 55 55 55</td><td rowspan=1 colspan=1>RD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 74 20 00 FF AA AA AA</td><td rowspan=1 colspan=1>RD message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9987</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,9989</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>10 09 34 00 33 00 19 68</td><td>RD message-FF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>21 00 01 FF 55 55 55 55</td><td>RD message-CF</td></tr>",
+            "<tr><td>0,0012</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>04 74 20 00 FF AA AA AA</td><td>RD message-SF</td></tr>",
+            "<tr><td>1,9987</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-512\">Table 512 — RequestDownload — Module #1</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9989</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 09 34 00 33 00 19 68</td><td>RD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0010</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 00 01 FF 55 55 55 55</td><td>RD 消息-CF</td></tr><tr><td>0,0012</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 74 20 00 FF AA AA AA</td><td>RD 消息-SF</td></tr><tr><td>1,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "2035c497",
+          "hash": "f92a856e",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {"page": 398},
@@ -1523,42 +1573,71 @@
           "key": "17.4.3#9",
           "en": [
             "<p class=\"caption\" id=\"tbl-513\">Table 513 — TransferData — Module #1 (block #1)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,9996</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 FF 36 01 02 03 04 05</td><td rowspan=1 colspan=1>TD message-FF)</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 06 07 08 09 0A 0B 0C</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 0D 0E 0F 10 11 12 13</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 14 15 16 17 18 19 1A</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 F4 F5 F6 F7 F8 F9 FA</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>24 FB FC FD FE 55 55 55</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 01 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9630</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>0,9996</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>10 FF 36 01 02 03 04 05</td><td>TD message-FF)</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr>",
+            "<tr><td>0,0012</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>23 14 N 17 18 19 1A</td><td>TD message-CF</td></tr>",
+            "<tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0009</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>02 76 01 AA AA AA AA AA</td><td>TD message-SF</td></tr>",
+            "<tr><td>0,9630</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-513\">Table 513 — TransferData — Module #1 (block #1)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9996</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 01 02 03 04 05</td><td>TD 消息-FF)</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息-CF</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息-CF</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 01 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>0,9630</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "2dff669e",
+          "hash": "e8cbfa6e",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#10",
           "en": [
             "<p class=\"caption\" id=\"tbl-514\">Table 514 — TransferData — Module #1 (block #2)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9994</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 FF 36 02 02 03 04 05</td><td rowspan=1 colspan=1>TD message (FF)</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 06 07 08 09 0A 0B 0C</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 0D 0E 0F 10 11 12 13</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 14 15 16 17 18 19 1A</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>.</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 F4 F5 F6 F7 F8 F9 FA</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>24 FB FC FD FE 55 55 55</td><td rowspan=1 colspan=1>TD message (CF)</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message</td></tr><tr><td rowspan=1 colspan=1>1,9633</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,9994</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>10 FF 36 02 02 03 04 05</td><td>TD message (FF)</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr>",
+            "<tr><td>0,0012</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD message (CF)</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD message (CF)</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>23 14 N 17 18 19 1A</td><td>TD message (CF)</td></tr>",
+            "<tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD message (CF)</td></tr>",
+            "<tr><td>0,0009</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD message (CF)</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>02 76 02 AA AA AA AA AA</td><td>TD message</td></tr>",
+            "<tr><td>1,9633</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-514\">Table 514 — TransferData — Module #1 (block #2)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9994</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 02 02 03 04 05</td><td>TD 消息（FF）</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息（CF）</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息（CF）</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息（CF）</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息（CF）</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息（CF）</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 02 AA AA AA AA AA</td><td>TD 消息</td></tr><tr><td>1,9633</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息</td></tr></table>"
           ],
           "state": "t",
-          "hash": "c940d7b7",
+          "hash": "d1a8b743",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#11",
           "en": [
             "<p class=\"caption\" id=\"tbl-515\">Table 515 — TransferData — Module #1 (block #3)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,9991</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>07 36 03 02 03 04 05 06</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 03 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9998</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>0,9991</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>07 36 03 02 03 04 05 06</td><td>TD message-SF</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>02 76 03 AA AA AA AA AA</td><td>TD message-SF</td></tr>",
+            "<tr><td>0,9998</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-515\">Table 515 — TransferData — Module #1 (block #3)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9991</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>07 36 03 02 03 04 05 06</td><td>TD 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 03 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>0,9998</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "b86028c3",
+          "hash": "b82564ff",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {"page": 399},
@@ -1566,42 +1645,69 @@
           "key": "17.4.3#13",
           "en": [
             "<p class=\"caption\" id=\"tbl-516\">Table 516 — RequestTransferExit — Module #1</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9999</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>01 37 55 55 55 55 55 55</td><td rowspan=1 colspan=1>RTE message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>01 77 AA AA AA AA AA AA</td><td rowspan=1 colspan=1>RTE message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9992</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,9999</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>01 37 55 55 55 55 55 55</td><td>RTE message-SF</td></tr>",
+            "<tr><td>0,0002</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>0,0009</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>01 77 AA AA AA AA AA AA</td><td>RTE message-SF</td></tr>",
+            "<tr><td>1,9992</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>2,0001</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-516\">Table 516 — RequestTransferExit — Module #1</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9999</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>01 37 55 55 55 55 55 55</td><td>RTE 消息-SF</td></tr><tr><td>0,0002</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0009</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>01 77 AA AA AA AA AA AA</td><td>RTE 消息-SF</td></tr><tr><td>1,9992</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ba05ed59",
+          "hash": "14385ced",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#14",
           "en": [
             "<p class=\"caption\" id=\"tbl-517\">Table 517 — RequestDownload — Module #2</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9995</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 09 34 00 33 00 1B 67</td><td rowspan=1 colspan=1>RD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0004</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0007</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 00 01 FF 55 55 55 55</td><td rowspan=1 colspan=1>RD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 74 20 00 FF AA AA AA</td><td rowspan=1 colspan=1>RD message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9982</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,9995</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>10 09 34 00 33 00 1B 67</td><td>RD message-FF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr>",
+            "<tr><td>0,0004</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>0,0007</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>21 00 01 FF 55 55 55 55</td><td>RD message-CF</td></tr>",
+            "<tr><td>0,0012</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>04 74 20 00 FF AA AA AA</td><td>RD message-SF</td></tr>",
+            "<tr><td>1,9982</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-517\">Table 517 — RequestDownload — Module #2</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9995</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 09 34 00 33 00 1B 67</td><td>RD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0004</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0007</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 00 01 FF 55 55 55 55</td><td>RD 消息-CF</td></tr><tr><td>0,0012</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 74 20 00 FF AA AA AA</td><td>RD 消息-SF</td></tr><tr><td>1,9982</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "1550fc45",
+          "hash": "38627ebb",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#15",
           "en": [
             "<p class=\"caption\" id=\"tbl-518\">Table 518 — TransferData — Module #2 (block #1)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 FF 36 01 02 03 04 05</td><td rowspan=1 colspan=1>TD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 06 07 08 09 0A 0B 0C</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 0D 0E 0F 10 11 12 13</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 14 15 16 17 18 19 1A</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>…</td><td rowspan=1 colspan=1>•</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 F4 F5 F6 F7 F8 F9 FA</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>24 FB FC FD FE 55 55 55</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 01 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9626</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,0002</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>10 FF 36 01 02 03 04 05</td><td>TD message-FF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr>",
+            "<tr><td>0,0012</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>23 14 N 17 18 19 1A</td><td>TD message-CF</td></tr>",
+            "<tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0009</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>02 76 01 AA AA AA AA AA</td><td>TD message-SF</td></tr>",
+            "<tr><td>1,9626</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-518\">Table 518 — TransferData — Module #2 (block #1)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0002</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 01 02 03 04 05</td><td>TD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息-CF</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息-CF</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 01 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>1,9626</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "438daf50",
+          "hash": "085e37d7",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {"page": 400},
@@ -1609,71 +1715,115 @@
           "key": "17.4.3#17",
           "en": [
             "<p class=\"caption\" id=\"tbl-519\">Table 519 — TransferData — Module #2 (block #2)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,9994</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 FF 36 02 02 03 04 05</td><td rowspan=1 colspan=1>TD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 06 07 08 09 0A 0B 0C</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 0D 0E 0F 10 11 12 13</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 14 15 16 17 18 19 1A</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>•</td><td rowspan=1 colspan=1>.</td><td rowspan=1 colspan=1>:</td><td rowspan=1 colspan=1>:</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>23 F4 F5 F6 F7 F8 F9 FA</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0009</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>24 FB FC FD FE 55 55 55</td><td rowspan=1 colspan=1>TD message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 02 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9633</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,9994</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>10 FF 36 02 02 03 04 05</td><td>TD message-FF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr>",
+            "<tr><td>0,0012</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>23 14 N 17 18 19 1A</td><td>TD message-CF</td></tr>",
+            "<tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0009</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD message-CF</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>02 76 02 AA AA AA AA AA</td><td>TD message-SF</td></tr>",
+            "<tr><td>1,9633</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-519\">Table 519 — TransferData — Module #2 (block #2)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,9994</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 FF 36 02 02 03 04 05</td><td>TD 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 06 07 08 09 0A 0B 0C</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 0D 0E 0F 10 11 12 13</td><td>TD 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 14 15 16 17 18 19 1A</td><td>TD 消息-CF</td></tr><tr><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>23 F4 F5 F6 F7 F8 F9 FA</td><td>TD 消息-CF</td></tr><tr><td>0,0009</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>24 FB FC FD FE 55 55 55</td><td>TD 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 02 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>1,9633</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "58349baa",
+          "hash": "e33a27d1",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#18",
           "en": [
             "<p class=\"caption\" id=\"tbl-520\">Table 520 — TransferData — Module #2 (block #3)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,9996</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>07 36 03 02 03 04 05 06</td><td rowspan=1 colspan=1>TD message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 76 03 AA AA AA AA AA</td><td rowspan=1 colspan=1>TD message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9993</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>0,9996</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>07 36 03 02 03 04 05 06</td><td>TD message-FF</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>02 76 03 AA AA AA AA AA</td><td>TD message-SF</td></tr>",
+            "<tr><td>0,9993</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>2,0001</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-520\">Table 520 — TransferData — Module #2 (block #3)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,9996</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>07 36 03 02 03 04 05 06</td><td>TD 消息-FF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 76 03 AA AA AA AA AA</td><td>TD 消息-SF</td></tr><tr><td>0,9993</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "e5d6628b",
+          "hash": "304f947a",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#19",
           "en": [
             "<p class=\"caption\" id=\"tbl-521\">Table 521 — RequestTransferExit — Module #2</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,0002</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>01 37 55 55 55 55 55 55</td><td rowspan=1 colspan=1>RTE message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>01 77 AA AA AA AA AA AA</td><td rowspan=1 colspan=1>RTE message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9987</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>0,0002</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>01 37 55 55 55 55 55 55</td><td>RTE message-SF</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>01 77 AA AA AA AA AA AA</td><td>RTE message-SF</td></tr>",
+            "<tr><td>1,9987</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>2,0001</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-521\">Table 521 — RequestTransferExit — Module #2</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,0002</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>01 37 55 55 55 55 55 55</td><td>RTE 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>01 77 AA AA AA AA AA AA</td><td>RTE 消息-SF</td></tr><tr><td>1,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "680b877d",
+          "hash": "35e497e5",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {"page": 401},
         {
           "key": "17.4.3#21",
           "en": [
-            "<p class=\"caption\" id=\"tbl-522\">Table 522 — routine control(validate application)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>1,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 31 01 FF 01 55 55 55</td><td rowspan=1 colspan=1>RC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 7F 31 78 AA AA AA AA</td><td rowspan=1 colspan=1>NR w/ NRC78-SF</td></tr><tr><td rowspan=1 colspan=1>0,9987</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 7F 31 78 AA AA AA AA</td><td rowspan=1 colspan=1>NR w/ NRC78-SF</td></tr><tr><td rowspan=1 colspan=1>1,9990</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>1,0019</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>04 71 01 FF 01 AA AA AA</td><td rowspan=1 colspan=1>RC message-SF</td></tr><tr><td rowspan=1 colspan=1>0,9982</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<p class=\"caption\" id=\"tbl-522\">Table 522 — RoutineControl(validate application)</p>",
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>1,0012</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>04 31 01 FF 01 55 55 55</td><td>RC message-SF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>NR w/ NRC78-SF</td></tr>",
+            "<tr><td>0,9987</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>2,0001</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>NR w/ NRC78-SF</td></tr>",
+            "<tr><td>1,9990</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>1,0019</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>04 71 01 FF 01 AA AA AA</td><td>RC message-SF</td></tr>",
+            "<tr><td>0,9982</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>2,0001</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-522\">Table 522 — routine control(validate application)</p>",
+            "<p class=\"caption\" id=\"tbl-522\">Table 522 — RoutineControl(validate application)</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>1,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>04 31 01 FF 01 55 55 55</td><td>RC 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>0,9987</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 7F 31 78 AA AA AA AA</td><td>带 NRC78 的 NR-SF</td></tr><tr><td>1,9990</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>1,0019</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>04 71 01 FF 01 AA AA AA</td><td>RC 消息-SF</td></tr><tr><td>0,9982</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "a987d082",
+          "hash": "dfbe0d5a",
           "file": "remaining_10.9_12.3_15_17.md"
         },
         {
           "key": "17.4.3#22",
           "en": [
-            "<p class=\"caption\" id=\"tbl-523\">Table 523 — WriteDataByIdentifier — data identifier = VIN</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,0004</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>10 14 2E F1 90 57 41 4C</td><td rowspan=1 colspan=1>WDBI message-FF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>30 00 00 AA AA AA AA AA</td><td rowspan=1 colspan=1>FlowControl</td></tr><tr><td rowspan=1 colspan=1>0,0012</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>21 54 4F 4E 53 2D 57 45</td><td rowspan=1 colspan=1>WDBI message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0010</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E0</td><td rowspan=1 colspan=1>Phys. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>22 42 2E 43 4F 4D 20 20</td><td rowspan=1 colspan=1>WDBI message-CF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>03 6E F1 90 AA AA AA AA</td><td rowspan=1 colspan=1>WDBI message-SF</td></tr><tr><td rowspan=1 colspan=1>1,9961</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr><tr><td rowspan=1 colspan=1>2,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 3E 80 55 55 55 55 55</td><td rowspan=1 colspan=1>TP message-SF</td></tr></table>"
+            "<p class=\"caption\" id=\"tbl-523\">Table 523 — WriteDataByIdentifier — dataIdentifier = VIN</p>",
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>0,0004</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>10 14 2E F1 90 57 41 4C</td><td>WDBI message-FF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr>",
+            "<tr><td>0,0012</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>21 54 4F 4E 53 2D 57 45</td><td>WDBI message-CF</td></tr>",
+            "<tr><td>0,0010</td><td>1</td><td>7E0</td><td>Phys. Request</td><td>8</td><td>22 42 2E 43 4F 4D 20 20</td><td>WDBI message-CF</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>03 6E F1 90 AA AA AA AA</td><td>WDBI message-SF</td></tr>",
+            "<tr><td>1,9961</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "<tr><td>2,0001</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
-            "<p class=\"caption\" id=\"tbl-523\">Table 523 — WriteDataByIdentifier — data identifier = VIN</p>",
+            "<p class=\"caption\" id=\"tbl-523\">Table 523 — WriteDataByIdentifier — dataIdentifier = VIN</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,0004</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>10 14 2E F1 90 57 41 4C</td><td>WDBI 消息-FF</td></tr><tr><td>0,0001</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>30 00 00 AA AA AA AA AA</td><td>FlowControl</td></tr><tr><td>0,0012</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>21 54 4F 4E 53 2D 57 45</td><td>WDBI 消息-CF</td></tr><tr><td>0,0010</td><td>1</td><td>7E0</td><td>物理寻址请求</td><td>8</td><td>22 42 2E 43 4F 4D 20 20</td><td>WDBI 消息-CF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>03 6E F1 90 AA AA AA AA</td><td>WDBI 消息-SF</td></tr><tr><td>1,9961</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr><tr><td>2,0001</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 3E 80 55 55 55 55 55</td><td>TP 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "2a745a2f",
+          "hash": "136f99c4",
           "file": "remaining_10.9_12.3_15_17.md"
         }
       ]
@@ -1702,14 +1852,19 @@
           "key": "17.4.4#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-524\">Table 524 — ECUReset — hardReset</p>",
-            "<table><tr><td rowspan=1 colspan=1>Relative time</td><td rowspan=1 colspan=1>Ch.#</td><td rowspan=1 colspan=1>CANID</td><td rowspan=1 colspan=1>Client request/Server response</td><td rowspan=1 colspan=1>DLC</td><td rowspan=1 colspan=1>PCI and frame data bytes</td><td rowspan=1 colspan=1>Comments</td></tr><tr><td rowspan=1 colspan=1>0,3946</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7DF</td><td rowspan=1 colspan=1>Func. Request</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 11 01 55 55 55 55 55</td><td rowspan=1 colspan=1>ER message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0011</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E8</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 51 01 AA AA AA AA AA</td><td rowspan=1 colspan=1>ER message-SF</td></tr><tr><td rowspan=1 colspan=1>0,0001</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>7E9</td><td rowspan=1 colspan=1>Response</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>02 51 01 AA AA AA AA AA</td><td rowspan=1 colspan=1>ER message-SF</td></tr></table>"
+            "<table>",
+            "<tr><td>Relative time</td><td>Ch.#</td><td>CAN ID</td><td>Client request/Server response</td><td>DLC</td><td>PCI and frame data bytes</td><td>Comments</td></tr>",
+            "<tr><td>0,3946</td><td>1</td><td>7DF</td><td>Func. Request</td><td>8</td><td>02 11 01 55 55 55 55 55</td><td>ER message-SF</td></tr>",
+            "<tr><td>0,0011</td><td>1</td><td>7E8</td><td>Response</td><td>8</td><td>02 51 01 AA AA AA AA AA</td><td>ER message-SF</td></tr>",
+            "<tr><td>0,0001</td><td>1</td><td>7E9</td><td>Response</td><td>8</td><td>02 51 01 AA AA AA AA AA</td><td>ER message-SF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-524\">Table 524 — ECUReset — hardReset</p>",
             "<table><tr><td>相对时间</td><td>Ch.#</td><td>CAN ID</td><td>客户端请求/服务端响应</td><td>DLC</td><td>PCI 及帧数据字节</td><td>说明</td></tr><tr><td>0,3946</td><td>1</td><td>7DF</td><td>功能寻址请求</td><td>8</td><td>02 11 01 55 55 55 55 55</td><td>ER 消息-SF</td></tr><tr><td>0,0011</td><td>1</td><td>7E8</td><td>响应</td><td>8</td><td>02 51 01 AA AA AA AA AA</td><td>ER 消息-SF</td></tr><tr><td>0,0001</td><td>1</td><td>7E9</td><td>响应</td><td>8</td><td>02 51 01 AA AA AA AA AA</td><td>ER 消息-SF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "22b47f78",
+          "hash": "3a276a12",
           "file": "remaining_10.9_12.3_15_17.md"
         }
       ]

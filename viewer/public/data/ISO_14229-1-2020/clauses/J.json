@@ -282,7 +282,13 @@
           "hash": "3e9a8a93",
           "file": "annex-D-J_front_back.md"
         }
-      ]
+      ],
+      "tablePages": {
+        "2": [
+          [0, "usecasepseudoparallelconceptpriorityconc", 473],
+          [4, "conparallelhadlingjustpossibleifclientsd", 474]
+        ]
+      }
     },
     {
       "id": "J.5",

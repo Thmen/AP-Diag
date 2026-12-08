@@ -397,6 +397,16 @@ kbd {
   overflow-x: auto;
   margin: 8px 0 16px;
 }
+/* A table wider than the column can be scrolled sideways; the shadow says so instead of hiding it. */
+.table-wrap.scrollable {
+  box-shadow: inset -14px 0 12px -12px rgba(31, 35, 40, 0.28);
+}
+/* `overflow-x: auto` makes the wrapper a scroll container, so a sticky <thead> could only stick inside
+   it. The class is added only when the table really is too wide, so tables that fit keep a header that
+   stays in view for the whole table (see styles.css: `.reader thead th`). */
+.table-wrap.scrollable > table {
+  min-width: max-content;
+}
 .reader table {
   border-collapse: collapse;
   font-size: 13px;
@@ -413,9 +423,34 @@ kbd {
   overflow-wrap: anywhere;
   min-width: 9em;
 }
-.reader tr:first-child td {
+/* The converted tables have no <thead>: MinerU emits plain rows, and the first row is often the PDF's
+   `Message direction | client -> server` band rather than the column header. `rehypeTables` moves the
+   real header into <thead>, so it can stay in view while a table runs over several pages. */
+.reader th {
   background: #f3f4f1;
   font-weight: 600;
+  text-align: left;
+}
+.reader thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.reader table:not(:has(thead)) tr:first-child td {
+  background: #f3f4f1;
+  font-weight: 600;
+}
+/* `Table 5 (continued)` — the PDF's own mark, placed where the table continues on the next page. */
+.reader .cont-note td {
+  background: #f7f7f4;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+}
+.reader tr[data-page] td {
+  border-top-color: #c8cdc4;
 }
 .reader img {
   max-width: 100%;

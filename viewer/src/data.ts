@@ -153,6 +153,49 @@ export class Spec {
     return { key: `${id}#${k}`, hash: m[0], file: m[1] ? `${this.memory}/blocks/${m[1]}` : null, reviewed: m[2], state: m[3] };
   }
 
+  /**
+   * PDF page of each row of one table, from the row→page runs recorded at build time.
+   *
+   * `rows` are the rendered row texts in document order. A run marks the row where a new PDF page
+   * starts, matched by a prefix of the normalized text, so rows the reader merged or dropped do not
+   * shift the mapping. Returns `null` when the table does not span a page break.
+   */
+  tableRowPages(id: string, k: number, rows: string[]): number[] | null {
+    const runs = this.byId.get(id)?.tablePages?.[String(k)];
+    if (!runs || runs.length < 2) return null;
+    const keys = rows.map((r) => textKey(r));
+    const out: number[] = [];
+    let page = runs[0][2];
+    let at = 0;
+    for (let i = 0; i < keys.length; i++) {
+      while (at + 1 < runs.length) {
+        const [ri, rk] = runs[at + 1];
+        // A run is the row a page starts on. The stored row index survives translation (the Chinese
+        // table has the same rows), and the row text covers the case where rows were merged or dropped.
+        const byIndex = i >= ri;
+        const k24 = keys[i].slice(0, 24);
+        const byText = !!k24 && (k24.startsWith(rk.slice(0, 24)) || rk.startsWith(k24));
+        if (!byIndex && !byText) break;
+        at += 1;
+        page = runs[at][2];
+      }
+      out.push(page);
+    }
+    return page > runs[0][2] ? out : null;
+  }
+
+  /**
+   * The PDF's `Table N (continued)` mark for block `k` on `page`, or null. The mark belongs to the row
+   * the next page starts with; the viewer inserts it there as a full-width note row.
+   */
+  contNote(id: string, k: number, page: number, lang: string): string | null {
+    const hit = this.byId.get(id)?.contNotes?.[String(k)]?.find(([p]) => p === page);
+    if (!hit) return null;
+    const [kind, num] = hit[1].split(" (")[0].split(" ");
+    if (lang === "en") return `${kind} ${num} (continued)`;
+    const zh = this.zh?.captions[`${kind === "Table" ? "tbl" : "fig"}-${num.replace(/\./g, "-")}`];
+    return `${kind === "Table" ? "表" : "图"} ${num}${zh ? ` — ${zh}` : ""}（续）`;
+  }
   enBlockText(id: string, k: number): string {
     return plainText(this.blocks(id)[k] ?? "");
   }
