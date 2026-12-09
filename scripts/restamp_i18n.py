@@ -32,6 +32,16 @@ from iso_viewer_dataset import REPO, Dataset, decode_block
 
 SUB16 = I.SUB16
 
+_REQ_ID = re.compile(r"\b(\d+\.DoIP-\d+)\b")
+_CAPTION_NO = re.compile(r'<p class="caption"[^>]*>(Table|Figure)\s+([\w.]+)')
+
+
+def markers_of(text: str) -> frozenset[str]:
+    """The identifiers that make a block the block it is: requirement ids and table/figure numbers."""
+    out = {m.group(0) for m in _REQ_ID.finditer(text)}
+    out |= {f"{m.group(1).lower()} {m.group(2)}" for m in _CAPTION_NO.finditer(text)}
+    return frozenset(out)
+
 
 def git_blocks(spec: str, rev: str) -> dict[str, list[str]]:
     """`<node>#<k>` → English source of that block, as committed at `rev`."""
@@ -88,6 +98,13 @@ def main(argv=None) -> int:
         if old_hash == new_hash:
             continue
         prev = "\n".join(old.get(key, []))
+        # A key names a position, not a fact. When a table was split, the block at that position can
+        # now be a different requirement or table; its translation belongs to the old neighbour, and
+        # the texts look similar enough for the checks below to accept it. The identifiers the block
+        # carries (`3.DoIP-062`, `table 13`) are what makes it that block, so they must agree.
+        if markers_of(prev) != markers_of(new_text):
+            rejected.append((key, 999, 9.99))
+            continue
         a, b = content_words(prev), content_words(new_text)
         dist = sum(1 for d in difflib.ndiff(a, b) if d.startswith(("+ ", "- ")))
         ratio = dist / max(len(a), len(b), 1)

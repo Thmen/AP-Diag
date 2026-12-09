@@ -70,52 +70,76 @@
           "key": "9.1.1#5",
           "en": [
             "<p class=\"caption\" id=\"tbl-14\">Table 14 — DHCP on OSI layers</p>",
-            "<table><tr><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr><tr><td rowspan=1 colspan=1>Application</td><td rowspan=1 colspan=1>IPv4: DHCP (IETF RFC 2131)IPv6: DHCPv6 (IETF RFC 3315)</td></tr><tr><td rowspan=1 colspan=1>Transport</td><td rowspan=1 colspan=1>UDP</td></tr><tr><td rowspan=1 colspan=1>Network</td><td rowspan=1 colspan=1>IP (IPv4, IPv6)</td></tr><tr><td rowspan=1 colspan=1>Data link / Physical</td><td rowspan=1 colspan=1>Ethernet (ISO/IEC/IEEE 8802-3)</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Application</td><td rowspan=1 colspan=1>IPv4: DHCP (IETF RFC 2131)IPv6: DHCPv6 (IETF RFC 3315)</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Transport</td><td rowspan=1 colspan=1>UDP</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Network</td><td rowspan=1 colspan=1>IP (IPv4, IPv6)</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Data link / Physical</td><td rowspan=1 colspan=1>Ethernet (ISO/IEC/IEEE 8802-3)</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-14\">Table 14 — DHCP on OSI layers</p>",
             "<table><tr><td rowspan=1 colspan=1>OSI 层</td><td rowspan=1 colspan=1>协议</td></tr><tr><td rowspan=1 colspan=1>应用层</td><td rowspan=1 colspan=1>IPv4：DHCP（IETF RFC 2131）IPv6：DHCPv6（IETF RFC 3315）</td></tr><tr><td rowspan=1 colspan=1>传输层</td><td rowspan=1 colspan=1>UDP</td></tr><tr><td rowspan=1 colspan=1>网络层</td><td rowspan=1 colspan=1>IP（IPv4、IPv6）</td></tr><tr><td rowspan=1 colspan=1>数据链路/物理层</td><td rowspan=1 colspan=1>以太网（ISO/IEC/IEEE 8802-3）</td></tr></table>"
           ],
           "state": "t",
-          "hash": "535929a1",
+          "hash": "b165a181",
           "file": "09.md"
         },
         {
           "key": "9.1.1#6",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-014 AL - IPv4 DHCP client DoIP entity</td></tr><tr><td colspan=\"2\">If IPv4 is used, each DoIP entity shall implement the DHCP client DoIP entity behaviour as specified in IETF RFC 2131.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-014 AL - IPv4 DHCP client DoIP entity</td></tr>",
+            "<tr><td colspan=\"2\">If IPv4 is used, each DoIP entity shall implement the DHCP client DoIP entity behaviour as specified in IETF RFC 2131.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-014 AL——IPv4 DHCP 客户端 DoIP 实体</td></tr><tr><td colspan=\"2\">若使用 IPv4，每个 DoIP 实体都应实现 IETF RFC 2131 规定的 DHCP 客户端 DoIP 实体行为。</td></tr></table>",
           "state": "t",
-          "hash": "89505ba0",
+          "hash": "e9dffc39",
           "file": "09.md"
         },
         {
           "key": "9.1.1#7",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-015 AL - IPv6 DHCPv6 client DoIP entity</td></tr><tr><td colspan=\"2\">If IPv6 is used, each DoIP entity shall implement the DHCPv6 client DoIP entity behaviour as specified in IETF RFC 3315.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-015 AL - IPv6 DHCPv6 client DoIP entity</td></tr>",
+            "<tr><td colspan=\"2\">If IPv6 is used, each DoIP entity shall implement the DHCPv6 client DoIP entity behaviour as specified in IETF RFC 3315.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-015 AL——IPv6 DHCPv6 客户端 DoIP 实体</td></tr><tr><td colspan=\"2\">若使用 IPv6，每个 DoIP 实体都应实现 IETF RFC 3315 规定的 DHCPv6 客户端 DoIP 实体行为。</td></tr></table>",
           "state": "t",
-          "hash": "f9c1c241",
+          "hash": "159c872e",
           "file": "09.md"
         },
         {
           "key": "9.1.1#8",
           "en": [
             "NOTE 1 When supporting either DoIP-014 or DoIP-015, considering DoIP-109 is important.",
-            "<table><tr><td>REQ</td><td>7.DoIP-016 AL - DoIP entity host name option</td></tr><tr><td colspan=\"2\">Each DoIP entity shall implement either the &quot;host name option&quot; as defined in IETF RFC 2132, or the &quot;fully qualified domain name&quot; as defined in IETF RFC 4702.</td></tr></table>"
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-016 AL - DoIP entity host name option</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall implement either the &quot;host name option&quot; as defined in IETF RFC 2132, or the &quot;fully qualified domain name&quot; as defined in IETF RFC 4702.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "注 1：支持 DoIP-014 或 DoIP-015 时，考虑 DoIP-109 很重要。",
             "<table><tr><td>REQ</td><td>7.DoIP-016 AL——DoIP 实体主机名选项</td></tr><tr><td colspan=\"2\">每个 DoIP 实体应实现 IETF RFC 2132 定义的“主机名选项”，或 IETF RFC 4702 定义的“完全限定域名”。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ceab6962",
+          "hash": "bf7bc5b0",
           "file": "09.md"
         },
         {
           "key": "9.1.1#9",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-017 AL - Host name option DoIP-&lt;manufacturer_specific&gt;</td></tr><tr><td colspan=\"2\">The host name option shall contain at minimum “DoIP-&lt;manufacturer_specific&gt;&quot;, where the &lt;manufacturer_specific&gt; part can be replaced with any text that meets the specific requirements of the manufacturer.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-017 AL - Host name option DoIP-&lt;manufacturer_specific&gt;</td></tr>",
+            "<tr><td colspan=\"2\">The host name option shall contain at minimum “DoIP-&lt;manufacturer_specific&gt;&quot;, where the &lt;manufacturer_specific&gt; part can be replaced with any text that meets the specific requirements of the manufacturer.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-017 AL——主机名选项 DoIP-&lt;manufacturer_specific&gt;</td></tr><tr><td colspan=\"2\">主机名选项至少应包含 “DoIP-&lt;manufacturer_specific&gt;”，其中 &lt;manufacturer_specific&gt; 部分可替换为符合制造商特定要求的任意文本。</td></tr></table>",
           "state": "t",
-          "hash": "f629c00a",
+          "hash": "d1073cdd",
           "file": "09.md"
         },
         {
@@ -128,10 +152,15 @@
         },
         {
           "key": "9.1.1#11",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-138 AL - DoIP entity IP address assignment</td></tr><tr><td colspan=\"2\">If the DoIP activation line is actived as specified in ISO 13400-3 each DoIP entity shall start the IP address assignment process for its externally accessible interfaces.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-138 AL - DoIP entity IP address assignment</td></tr>",
+            "<tr><td colspan=\"2\">If the DoIP activation line is actived as specified in ISO 13400-3 each DoIP entity shall start the IP address assignment process for its externally accessible interfaces.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-138 AL——DoIP 实体 IP 地址分配</td></tr><tr><td colspan=\"2\">若 DoIP 激活线按 ISO 13400-3 的规定被激活，则每个 DoIP 实体应为其外部可访问接口启动 IP 地址分配过程。</td></tr></table>",
           "state": "t",
-          "hash": "5abfa6c7",
+          "hash": "e1a563f6",
           "file": "09.md"
         },
         {
@@ -263,14 +292,23 @@
           "key": "9.1.2#13",
           "en": [
             "<p class=\"caption\" id=\"tbl-15\">Table 15 — IETF RFC 3927 adapted timings</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">Parameter</td><td colspan=\"1\" rowspan=\"1\">This document'srecommendedperformance values</td><td colspan=\"1\" rowspan=\"1\">IETF RFC 3927value</td><td colspan=\"1\" rowspan=\"1\">Description/rationale</td></tr><tr><td colspan=\"1\" rowspan=\"1\">PROBE_WAIT</td><td colspan=\"1\" rowspan=\"1\">1s</td><td colspan=\"1\" rowspan=\"1\">1s</td><td colspan=\"1\" rowspan=\"1\">Time before first probe message after link becomes active (initial delay)</td></tr><tr><td colspan=\"1\" rowspan=\"1\">PROBE_NUM</td><td colspan=\"1\" rowspan=\"1\">1 message</td><td colspan=\"1\" rowspan=\"1\">3 messages</td><td colspan=\"1\" rowspan=\"1\">Number of probe messages</td></tr><tr><td colspan=\"1\" rowspan=\"1\">PROBE_MIN</td><td colspan=\"1\" rowspan=\"1\">1s</td><td colspan=\"1\" rowspan=\"1\">1s</td><td colspan=\"1\" rowspan=\"1\">Minimum time between ARP probe messages</td></tr><tr><td colspan=\"1\" rowspan=\"1\">PROBE_MAX</td><td colspan=\"1\" rowspan=\"1\">1s</td><td colspan=\"1\" rowspan=\"1\">2 s</td><td colspan=\"1\" rowspan=\"1\">Maximum time between ARP probe messages</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ANNOUNCE_WAIT</td><td colspan=\"1\" rowspan=\"1\">1s</td><td colspan=\"1\" rowspan=\"1\">2 s</td><td colspan=\"1\" rowspan=\"1\">Delay before announcing locally configured IP address</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ANNOUNCE_NUM</td><td colspan=\"1\" rowspan=\"1\">1 message</td><td colspan=\"1\" rowspan=\"1\">2 messages</td><td colspan=\"1\" rowspan=\"1\">Number of announcement messages</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ANNOUNCE_INTERVAL</td><td colspan=\"1\" rowspan=\"1\">1 s</td><td colspan=\"1\" rowspan=\"1\">2 s</td><td colspan=\"1\" rowspan=\"1\">Time between announcement messages</td></tr></table>"
+            "<table>",
+            "<tr><td>Parameter</td><td>This document's recommended performance values</td><td>IETF RFC 3927 value</td><td>Description/rationale</td></tr>",
+            "<tr><td>PROBE_WAIT</td><td>1 s</td><td>1 s</td><td>Time before first probe message after link becomes active (initial delay)</td></tr>",
+            "<tr><td>PROBE_NUM</td><td>1 message</td><td>3 messages</td><td>Number of probe messages</td></tr>",
+            "<tr><td>PROBE_MIN</td><td>1 s</td><td>1 s</td><td>Minimum time between ARP probe messages</td></tr>",
+            "<tr><td>PROBE_MAX</td><td>1 s</td><td>2 s</td><td>Maximum time between ARP probe messages</td></tr>",
+            "<tr><td>ANNOUNCE_WAIT</td><td>1 s</td><td>2 s</td><td>Delay before announcing locally configured IP address</td></tr>",
+            "<tr><td>ANNOUNCE_NUM</td><td>1 message</td><td>2 messages</td><td>Number of announcement messages</td></tr>",
+            "<tr><td>ANNOUNCE_INTERVAL</td><td>1 s</td><td>2 s</td><td>Time between announcement messages</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-15\">Table 15 — IETF RFC 3927 adapted timings</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">参数</td><td colspan=\"1\" rowspan=\"1\">本文件推荐的性能值</td><td colspan=\"1\" rowspan=\"1\">IETF RFC 3927 取值</td><td colspan=\"1\" rowspan=\"1\">描述/理由</td></tr><tr><td colspan=\"1\" rowspan=\"1\">PROBE_WAIT</td><td colspan=\"1\" rowspan=\"1\">1 s</td><td colspan=\"1\" rowspan=\"1\">1 s</td><td colspan=\"1\" rowspan=\"1\">链路激活后到发出第一条探测消息之前的时间（初始延迟）</td></tr><tr><td colspan=\"1\" rowspan=\"1\">PROBE_NUM</td><td colspan=\"1\" rowspan=\"1\">1 条消息</td><td colspan=\"1\" rowspan=\"1\">3 条消息</td><td colspan=\"1\" rowspan=\"1\">探测消息数量</td></tr><tr><td colspan=\"1\" rowspan=\"1\">PROBE_MIN</td><td colspan=\"1\" rowspan=\"1\">1 s</td><td colspan=\"1\" rowspan=\"1\">1 s</td><td colspan=\"1\" rowspan=\"1\">ARP 探测消息之间的最短时间</td></tr><tr><td colspan=\"1\" rowspan=\"1\">PROBE_MAX</td><td colspan=\"1\" rowspan=\"1\">1 s</td><td colspan=\"1\" rowspan=\"1\">2 s</td><td colspan=\"1\" rowspan=\"1\">ARP 探测消息之间的最长时间</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ANNOUNCE_WAIT</td><td colspan=\"1\" rowspan=\"1\">1 s</td><td colspan=\"1\" rowspan=\"1\">2 s</td><td colspan=\"1\" rowspan=\"1\">公告本地已配置 IP 地址之前的延迟</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ANNOUNCE_NUM</td><td colspan=\"1\" rowspan=\"1\">1 条消息</td><td colspan=\"1\" rowspan=\"1\">2 条消息</td><td colspan=\"1\" rowspan=\"1\">公告消息数量</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ANNOUNCE_INTERVAL</td><td colspan=\"1\" rowspan=\"1\">1 s</td><td colspan=\"1\" rowspan=\"1\">2 s</td><td colspan=\"1\" rowspan=\"1\">公告消息之间的时间</td></tr></table>"
           ],
           "state": "t",
-          "hash": "64d2115a",
+          "hash": "0c0a8826",
           "file": "09.md"
         },
         {"page": 45},
@@ -405,42 +443,67 @@
         {"page": 47},
         {
           "key": "9.1.2#33",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-024 AL – IPv6 DoIP entity link-local IPv6 unicast address</td></tr><tr><td colspan=\"2\">For IPv6, each DoIP entity shall support the configuration of a link-local IPv6 unicast address as specified in IETF RFC 4291 for its externally accessible interfaces.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-024 AL – IPv6 DoIP entity link-local IPv6 unicast address</td></tr>",
+            "<tr><td colspan=\"2\">For IPv6, each DoIP entity shall support the configuration of a link-local IPv6 unicast address as specified in IETF RFC 4291 for its externally accessible interfaces.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-024 AL——IPv6 DoIP 实体链路本地 IPv6 单播地址</td></tr><tr><td colspan=\"2\">对于 IPv6，每个 DoIP 实体都应支持为其外部可访问接口配置 IETF RFC 4291 规定的链路本地 IPv6 单播地址。</td></tr></table>",
           "state": "t",
-          "hash": "66c203e5",
+          "hash": "4e2306c7",
           "file": "09.md"
         },
         {
           "key": "9.1.2#34",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-025 AL – DoIP entity interface ID from IEEE 48 bit MAC identifier</td></tr><tr><td colspan=\"2\">The interface ID of the link-local address of a DoIP entity shall be generated from its IEEE 48 bit MAC identifier as defined in IETF RFC 4291.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-025 AL – DoIP entity interface ID from IEEE 48 bit MAC identifier</td></tr>",
+            "<tr><td colspan=\"2\">The interface ID of the link-local address of a DoIP entity shall be generated from its IEEE 48 bit MAC identifier as defined in IETF RFC 4291.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-025 AL——DoIP 实体由 IEEE 48 位 MAC 标识生成接口 ID</td></tr><tr><td colspan=\"2\">DoIP 实体链路本地地址的接口 ID 应依据 IETF RFC 4291 的规定由其 IEEE 48 位 MAC 标识生成。</td></tr></table>",
           "state": "t",
-          "hash": "ce36bc6c",
+          "hash": "1aa59f2e",
           "file": "09.md"
         },
         {
           "key": "9.1.2#35",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-139 AL – IPv6 address from router advertisement messages</td></tr><tr><td colspan=\"2\">If present in the network, an IPv6 address shall be derived from the router advertisement messages in accordance with IETF RFC 4862.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-139 AL – IPv6 address from router advertisement messages</td></tr>",
+            "<tr><td colspan=\"2\">If present in the network, an IPv6 address shall be derived from the router advertisement messages in accordance with IETF RFC 4862.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-139 AL——由路由器通告消息获得 IPv6 地址</td></tr><tr><td colspan=\"2\">若网络中提供了路由器通告消息，则应按照 IETF RFC 4862 从中导出一个 IPv6 地址。</td></tr></table>",
           "state": "t",
-          "hash": "a4ed5717",
+          "hash": "6de058fe",
           "file": "09.md"
         },
         {
           "key": "9.1.2#36",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-140 AL – IPv6 address gathered from DHCPv6 server DoIP entity</td></tr><tr><td colspan=\"2\">If present in the network, an IPv6 address shall be gathered from a DHCPv6 server DoIP entity.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-140 AL – IPv6 address gathered from DHCPv6 server DoIP entity</td></tr>",
+            "<tr><td colspan=\"2\">If present in the network, an IPv6 address shall be gathered from a DHCPv6 server DoIP entity.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-140 AL——从 DHCPv6 服务端 DoIP 实体获取 IPv6 地址</td></tr><tr><td colspan=\"2\">若网络中提供了 DHCPv6 服务端 DoIP 实体，则应从该实体获取一个 IPv6 地址。</td></tr></table>",
           "state": "t",
-          "hash": "e18cfe35",
+          "hash": "5ff5980f",
           "file": "09.md"
         },
         {
           "key": "9.1.2#37",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-141 AL – IPv6 source address selection</td></tr><tr><td colspan=\"2\">IPv6 source address selection shall be performed in accordance with IETF RFC 3484.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-141 AL – IPv6 source address selection</td></tr>",
+            "<tr><td colspan=\"2\">IPv6 source address selection shall be performed in accordance with IETF RFC 3484.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-141 AL——IPv6 源地址选择</td></tr><tr><td colspan=\"2\">IPv6 源地址选择应按照 IETF RFC 3484 执行。</td></tr></table>",
           "state": "t",
-          "hash": "e5411982",
+          "hash": "9286c346",
           "file": "09.md"
         }
       ],
@@ -478,18 +541,28 @@
         },
         {
           "key": "9.1.3#2",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-028 AL – DoIP entity discard IP address</td></tr><tr><td colspan=\"2\">Each DoIP entity shall discard its IP dynamically assigned address when any one of the following conditions occurs:</td></tr><tr><td colspan=\"2\">the lease of the DHCP-assigned IP address expires, including DHCPNAK messages or a new DHCP-assigned IP address is received (for further details, see IETF RFC 2131 for IPv4 and IETF RFC 4291 for IPv6);</td></tr><tr><td></td><td>the client DoIP entity disconnects (if the physical layer can detect this event) or the activation line is in the “deactivation criteria fulfilled&quot; state;</td></tr><tr><td colspan=\"2\">a duplicate IP address conflict is detected; the IP address is remotely invalidated (optional; vehicle-manufacturer-specific implementation).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-028 AL – DoIP entity discard IP address</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall discard its IP dynamically assigned address when any one of the following conditions occurs:<br>— the lease of the DHCP-assigned IP address expires, including DHCPNAK messages or a new DHCP-assigned IP address is received (for further details, see IETF RFC 2131 for IPv4 and IETF RFC 4291 for IPv6);<br>— the client DoIP entity disconnects (if the physical layer can detect this event) or the activation line is in the “deactivation criteria fulfilled” state;<br>— a duplicate IP address conflict is detected;<br>— the IP address is remotely invalidated (optional; vehicle-manufacturer-specific implementation).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-028 AL——DoIP 实体丢弃 IP 地址</td></tr><tr><td colspan=\"2\">出现以下任一条件时，每个 DoIP 实体都应丢弃其动态分配的 IP 地址：</td></tr><tr><td colspan=\"2\">DHCP 分配 IP 地址的租期到期，包括收到 DHCPNAK 消息或收到新的 DHCP 分配 IP 地址（细节见 IPv4 的 IETF RFC 2131 和 IPv6 的 IETF RFC 4291）；</td></tr><tr><td></td><td>客户端 DoIP 实体断开连接（若物理层能检测到该事件），或激活线处于“满足去激活准则”状态；</td></tr><tr><td colspan=\"2\">检测到 IP 地址重复冲突；IP 地址被远程作废（可选；车辆制造商特定实现）。</td></tr></table>",
           "state": "t",
-          "hash": "c2387dd0",
+          "hash": "d53ecace",
           "file": "09.md"
         },
         {
           "key": "9.1.3#3",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-029 AL – DoIP entity configure a new IP address</td></tr><tr><td colspan=\"2\">Each DoIP entity shall attempt to configure a new IP address as specified in 9.1.2.2 for IPv4 or 9.1.2.3 for IPv6 if it has discarded its IP address due to one of the reasons in requirement DoIP-028.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-029 AL – DoIP entity configure a new IP address</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall attempt to configure a new IP address as specified in 9.1.2.2 for IPv4 or 9.1.2.3 for IPv6 if it has discarded its IP address due to one of the reasons in requirement DoIP-028.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-029 AL——DoIP 实体配置新的 IP 地址</td></tr><tr><td colspan=\"2\">若 DoIP 实体因要求 DoIP-028 中任一原因丢弃了其 IP 地址，则应尝试按 9.1.2.2（IPv4）或 9.1.2.3（IPv6）的规定配置新的 IP 地址。</td></tr></table>",
           "state": "t",
-          "hash": "a8b2e630",
+          "hash": "2a0a8c17",
           "file": "09.md"
         },
         {
@@ -502,10 +575,15 @@
         },
         {
           "key": "9.1.3#5",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-030 AL – DoIP entity close and reset all TCP sockets</td></tr><tr><td colspan=\"2\">Each DoIP entity shall close and reset all TCP sockets, including any authentications (e.g. routing activation) on these sockets, when the underlying IP stack discards or invalidates its current IP address.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-030 AL – DoIP entity close and reset all TCP sockets</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall close and reset all TCP sockets, including any authentications (e.g. routing activation) on these sockets, when the underlying IP stack discards or invalidates its current IP address.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-030 AL——DoIP 实体关闭并复位所有 TCP 套接字</td></tr><tr><td colspan=\"2\">当底层 IP 栈丢弃或作废其当前 IP 地址时，每个 DoIP 实体应关闭并复位所有 TCP 套接字，包括这些套接字上的任何认证（例如路由激活）。</td></tr></table>",
           "state": "t",
-          "hash": "91367dbb",
+          "hash": "0af950c8",
           "file": "09.md"
         }
       ]
@@ -596,10 +674,15 @@
         },
         {
           "key": "9.2#9",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-037 AL – DoIP entity processes generic DoIP header structure</td></tr><tr><td colspan=\"2\">Each DoIP entity shall process the generic DoIP header structure for all DoIP messages in the order specified in Figure 15.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-037 AL – DoIP entity processes generic DoIP header structure</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall process the generic DoIP header structure for all DoIP messages in the order specified in Figure 15.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-037 AL——DoIP 实体处理通用 DoIP 报文头结构</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应按照<a class=\"xref\" data-ref=\"figure:15\">图 15</a> 规定的顺序处理所有 DoIP 消息的通用 DoIP 报文头结构。</td></tr></table>",
           "state": "t",
-          "hash": "66eaca9d",
+          "hash": "0cc2e4a7",
           "file": "09.md"
         },
         {
@@ -614,14 +697,21 @@
           "key": "9.2#11",
           "en": [
             "<p class=\"caption\" id=\"tbl-16\">Table 16 — Generic DoIP header structure</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">Item</td><td colspan=\"1\" rowspan=\"1\">Pos.</td><td colspan=\"1\" rowspan=\"1\">Len.</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Values</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Protocol version</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">Identifies the protocol version of DoIP packets.</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆: reserved 01₁₆: ISO/DIS 13400-2:2010  02₁₆: ISO13400-2:2012 03₁₆: this document 04₁₆ to FE₁₆: reserved by this document FF₁₆: default value for vehicle identification request messages</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Inverse protocol version</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">Contains the bit-wise inverse value of the protocol version, which is used in conjunction with the DoIP protocol version as a protocol verification pattern to ensure that a correctly formatted DoIP message is received.</td><td colspan=\"1\" rowspan=\"1\">Equals the &lt;Protocol_Version&gt;XOR FF₁₆ (e.g. FE₁₆ for protocol version 01₁₆) </td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload type(GH_PT)</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">Contains information about how to interpret the data following the generic DoIP header (e.g. gateway command, diagnostic message, etc.)</td><td colspan=\"1\" rowspan=\"1\">SeeTable 17 for a complete list of currently specified payload type values.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload length(GH_PL)</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">Contains the length of the DoIP message payload in bytes (i.e. excluding the genericDoIP header bytes).Some payload types do not require any additional parameters (payload length is 0),some require a fixed DoIP message length while others allow for dynamic length DoIP messages.</td><td colspan=\"1\" rowspan=\"1\">0 to 4 294 967 295 bytes (= &lt;d&gt;)</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payloadtypespecificmessagecontent</td><td colspan=\"1\" rowspan=\"1\">8</td><td colspan=\"1\" rowspan=\"1\">…</td><td colspan=\"1\" rowspan=\"1\">The payload type specific message content starts here. This implies that, for example, byte position 0of the payload type-specific part of the message(see 12.5.1) means byte position 8 in the context of the overall DoIP message.</td><td colspan=\"1\" rowspan=\"1\"></td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td></tr>",
+            "<tr><td>Protocol version</td><td>0</td><td>1</td><td>Identifies the protocol version of DoIP packets.</td><td>00₁₆: reserved<br>01₁₆: ISO/DIS 13400-2:2010<br>02₁₆: ISO 13400-2:2012<br>03₁₆: this document<br>04₁₆ to FE₁₆: reserved by this document<br>FF₁₆: default value for vehicle identification request messages</td></tr>",
+            "<tr><td>Inverse protocol version</td><td>1</td><td>1</td><td>Contains the bit-wise inverse value of the protocol version, which is used in conjunction with the DoIP protocol version as a protocol verification pattern to ensure that a correctly formatted DoIP message is received.</td><td>Equals the &lt;Protocol_Version&gt; XOR FF₁₆ (e.g. FE₁₆ for protocol version 01₁₆).</td></tr>",
+            "<tr><td>Payload type (GH_PT)</td><td>2</td><td>2</td><td>Contains information about how to interpret the data following the generic DoIP header (e.g. gateway command, diagnostic message, etc.)</td><td>See Table 17 for a complete list of currently specified payload type values.</td></tr>",
+            "<tr><td>Payload length (GH_PL)</td><td>4</td><td>4</td><td>Contains the length of the DoIP message payload in bytes (i.e. excluding the generic DoIP header bytes).<br>Some payload types do not require any additional parameters (payload length is 0), some require a fixed DoIP message length while others allow for dynamic length DoIP messages.</td><td>0 to 4 294 967 295 bytes (= &lt;d&gt;)</td></tr>",
+            "<tr><td>Payload type specific message content</td><td>8</td><td>…</td><td>The payload type specific message content starts here.<br>This implies that, for example, byte position 0 of the payload type-specific part of the message (see 12.5.1) means byte position 8 in the context of the overall DoIP message.</td><td>—</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-16\">Table 16 — Generic DoIP header structure</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">项</td><td colspan=\"1\" rowspan=\"1\">位置</td><td colspan=\"1\" rowspan=\"1\">长度</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">取值</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Protocol version</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">标识 DoIP 报文的协议版本。</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆：保留 01₁₆：ISO/DIS 13400-2:2010  02₁₆：ISO13400-2:2012 03₁₆：本文件 04₁₆ 至 FE₁₆：本文件保留 FF₁₆：车辆识别请求消息的默认值</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Inverse protocol version</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">包含协议版本的逐位取反值，它与 DoIP 协议版本一起用作协议校验模式，以确保收到的是格式正确的 DoIP 消息。</td><td colspan=\"1\" rowspan=\"1\">等于 &lt;Protocol_Version&gt; XOR FF₁₆（例如协议版本 01₁₆ 时为 FE₁₆）</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload type（GH_PT）</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">包含如何解读通用 DoIP 报文头之后数据的信息（例如网关命令、诊断消息等）。</td><td colspan=\"1\" rowspan=\"1\">当前规定的全部负载类型取值见<a class=\"xref\" data-ref=\"table:17\">表 17</a>。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload length（GH_PL）</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">包含 DoIP 消息负载的长度（字节数，即不含通用 DoIP 报文头字节）。某些负载类型不需要任何附加参数（负载长度为 0），某些要求固定的 DoIP 消息长度，还有些允许长度可变的 DoIP 消息。</td><td colspan=\"1\" rowspan=\"1\">0 至 4 294 967 295 字节（= &lt;d&gt;）</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Payload type 专用消息内容</td><td colspan=\"1\" rowspan=\"1\">8</td><td colspan=\"1\" rowspan=\"1\">…</td><td colspan=\"1\" rowspan=\"1\">负载类型专用的消息内容从此处开始。这意味着，例如消息负载类型专用部分的字节位置 0（见 12.5.1）在整个 DoIP 消息的语境中对应字节位置 8。</td><td colspan=\"1\" rowspan=\"1\"></td></tr></table>"
           ],
           "state": "t",
-          "hash": "b6678949",
+          "hash": "d700d1c1",
           "file": "09.md"
         },
         {"page": 49},
@@ -637,14 +727,36 @@
           "key": "9.2#14",
           "en": [
             "<p class=\"caption\" id=\"tbl-17\">Table 17 — Overview of DoIP payload types</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">Payload type value</td><td colspan=\"1\" rowspan=\"1\">Payload type name</td><td colspan=\"1\" rowspan=\"1\">Specifiedinsubclause</td><td colspan=\"1\" rowspan=\"1\">Support(DoIP gateways)</td><td colspan=\"1\" rowspan=\"1\">Support(DoIP nodes)</td><td colspan=\"1\" rowspan=\"1\">Port and protocol</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0000₁₆ </td><td colspan=\"1\" rowspan=\"1\">Generic DoIP header negative acknowledge</td><td colspan=\"1\" rowspan=\"1\">9.3</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERYUDP_TEST_EQUIPMENT_REQUESTTCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0001₁₆ </td><td colspan=\"1\" rowspan=\"1\">Vehicleidentificationrequest message</td><td colspan=\"1\" rowspan=\"1\">7.4</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0002₁₆ </td><td colspan=\"1\" rowspan=\"1\">Vehicleidentificationrequest message with EID</td><td colspan=\"1\" rowspan=\"1\">7.4</td><td colspan=\"1\" rowspan=\"1\">optional</td><td colspan=\"1\" rowspan=\"1\">optional</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0003₁₆ </td><td colspan=\"1\" rowspan=\"1\">Vehicleidentificationrequest message with VIN</td><td colspan=\"1\" rowspan=\"1\">7.4</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0004₁₆ </td><td colspan=\"1\" rowspan=\"1\">Vehicleannouncementmessage/vehicleidentificationresponse message</td><td colspan=\"1\" rowspan=\"1\">7.4</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERYUDP_TEST_EQUIPMENT_REQUEST</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0005₁₆ </td><td colspan=\"1\" rowspan=\"1\">Routing activation request</td><td colspan=\"1\" rowspan=\"1\">12.5.2</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0006₁₆ </td><td colspan=\"1\" rowspan=\"1\">Routing activation response</td><td colspan=\"1\" rowspan=\"1\">12.5.2</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0007₁₆ </td><td colspan=\"1\" rowspan=\"1\">Alive check request</td><td colspan=\"1\" rowspan=\"1\">9.6</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0008₁₆ </td><td colspan=\"1\" rowspan=\"1\">Alive check response</td><td colspan=\"1\" rowspan=\"1\">9.6</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0009₁₆ to 4000₁₆ </td><td colspan=\"5\" rowspan=\"1\">Reserved by this document</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4001₁₆ </td><td colspan=\"1\" rowspan=\"1\">DoIP entity status request</td><td colspan=\"1\" rowspan=\"1\">7.6</td><td colspan=\"1\" rowspan=\"1\">optional</td><td colspan=\"1\" rowspan=\"1\">optional</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4002₁₆ </td><td colspan=\"1\" rowspan=\"1\">DoIP entity status response</td><td colspan=\"1\" rowspan=\"1\">7.6</td><td colspan=\"1\" rowspan=\"1\">optional</td><td colspan=\"1\" rowspan=\"1\">optional</td><td colspan=\"1\" rowspan=\"1\">UDP_TEST_EQUIPMENT_REQUEST</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4003₁₆ </td><td colspan=\"1\" rowspan=\"1\">Diagnostic power mode information request</td><td colspan=\"1\" rowspan=\"1\">7.5</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4004₁₆ </td><td colspan=\"1\" rowspan=\"1\">Diagnostic power mode information response</td><td colspan=\"1\" rowspan=\"1\">7.5</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">UDP_TEST_EQUIPMENT_REQUEST</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4005₁₆ to  8000₁₆ </td><td colspan=\"5\" rowspan=\"1\">Reserved by this document</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 8001₁₆ </td><td colspan=\"1\" rowspan=\"1\">Diagnostic message</td><td colspan=\"1\" rowspan=\"1\">9.5</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 8002₁₆ </td><td colspan=\"1\" rowspan=\"1\">Diagnostic messagepositiveacknowledgement</td><td colspan=\"1\" rowspan=\"1\">9.5</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 8003₁₆ </td><td colspan=\"1\" rowspan=\"1\">Diagnostic messagenegativeacknowledgement</td><td colspan=\"1\" rowspan=\"1\">9.5</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">mandatory</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 8004₁₆ to  EFFF₁₆ </td><td colspan=\"5\" rowspan=\"1\">Reserved by this document</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> F000₁₆ to FFFF₁₆ </td><td colspan=\"1\" rowspan=\"1\">Reserved for manufacturer-specific use</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">optional</td><td colspan=\"1\" rowspan=\"1\">optional</td><td colspan=\"1\" rowspan=\"1\"></td></tr></table>"
+            "<table>",
+            "<tr><td>Payload type value</td><td>Payload type name</td><td>Specified in subclause</td><td>Support (DoIP gateways)</td><td>Support (DoIP nodes)</td><td>Port and protocol</td></tr>",
+            "<tr><td>0000₁₆</td><td>Generic DoIP header negative acknowledge</td><td>9.3</td><td>mandatory</td><td>mandatory</td><td>UDP_DISCOVERY<br>UDP_TEST_EQUIPMENT_REQUEST<br>TCP_DATA</td></tr>",
+            "<tr><td>0001₁₆</td><td>Vehicle identification request message</td><td>7.4</td><td>mandatory</td><td>mandatory</td><td>UDP_DISCOVERY</td></tr>",
+            "<tr><td>0002₁₆</td><td>Vehicle identification request message with EID</td><td>7.4</td><td>optional</td><td>optional</td><td>UDP_DISCOVERY</td></tr>",
+            "<tr><td>0003₁₆</td><td>Vehicle identification request message with VIN</td><td>7.4</td><td>mandatory</td><td>mandatory</td><td>UDP_DISCOVERY</td></tr>",
+            "<tr><td>0004₁₆</td><td>Vehicle announcement message/vehicle identification response message</td><td>7.4</td><td>mandatory</td><td>mandatory</td><td>UDP_DISCOVERY<br>UDP_TEST_EQUIPMENT_REQUEST</td></tr>",
+            "<tr><td>0005₁₆</td><td>Routing activation request</td><td>12.5.2</td><td>mandatory</td><td>mandatory</td><td>TCP_DATA</td></tr>",
+            "<tr><td>0006₁₆</td><td>Routing activation response</td><td>12.5.2</td><td>mandatory</td><td>mandatory</td><td>TCP_DATA</td></tr>",
+            "<tr><td>0007₁₆</td><td>Alive check request</td><td>9.6</td><td>mandatory</td><td>mandatory</td><td>TCP_DATA</td></tr>",
+            "<tr><td>0008₁₆</td><td>Alive check response</td><td>9.6</td><td>mandatory</td><td>mandatory</td><td>TCP_DATA</td></tr>",
+            "<tr><td>0009₁₆ to 4000₁₆</td><td colspan=\"5\">Reserved by this document</td></tr>",
+            "<tr><td>4001₁₆</td><td>DoIP entity status request</td><td>7.6</td><td>optional</td><td>optional</td><td>UDP_DISCOVERY</td></tr>",
+            "<tr><td>4002₁₆</td><td>DoIP entity status response</td><td>7.6</td><td>optional</td><td>optional</td><td>UDP_TEST_EQUIPMENT_REQUEST</td></tr>",
+            "<tr><td>4003₁₆</td><td>Diagnostic power mode information request</td><td>7.5</td><td>mandatory</td><td>mandatory</td><td>UDP_DISCOVERY</td></tr>",
+            "<tr><td>4004₁₆</td><td>Diagnostic power mode information response</td><td>7.5</td><td>mandatory</td><td>mandatory</td><td>UDP_TEST_EQUIPMENT_REQUEST</td></tr>",
+            "<tr><td>4005₁₆ to 8000₁₆</td><td colspan=\"5\">Reserved by this document</td></tr>",
+            "<tr><td>8001₁₆</td><td>Diagnostic message</td><td>9.5</td><td>mandatory</td><td>mandatory</td><td>TCP_DATA</td></tr>",
+            "<tr><td>8002₁₆</td><td>Diagnostic message positive acknowledgement</td><td>9.5</td><td>mandatory</td><td>mandatory</td><td>TCP_DATA</td></tr>",
+            "<tr><td>8003₁₆</td><td>Diagnostic message negative acknowledgement</td><td>9.5</td><td>mandatory</td><td>mandatory</td><td>TCP_DATA</td></tr>",
+            "<tr><td>8004₁₆ to EFFF₁₆</td><td colspan=\"5\">Reserved by this document</td></tr>",
+            "<tr><td>F000₁₆ to FFFF₁₆</td><td>Reserved for manufacturer-specific use</td><td>—</td><td>optional</td><td>optional</td><td>—</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-17\">Table 17 — Overview of DoIP payload types</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">负载类型取值</td><td colspan=\"1\" rowspan=\"1\">负载类型名称</td><td colspan=\"1\" rowspan=\"1\">规定于条款</td><td colspan=\"1\" rowspan=\"1\">支持（DoIP 网关）</td><td colspan=\"1\" rowspan=\"1\">支持（DoIP 节点）</td><td colspan=\"1\" rowspan=\"1\">端口与协议</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0000₁₆ </td><td colspan=\"1\" rowspan=\"1\">Generic DoIP header negative acknowledge</td><td colspan=\"1\" rowspan=\"1\">9.3</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY UDP_TEST_EQUIPMENT_REQUEST TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0001₁₆ </td><td colspan=\"1\" rowspan=\"1\">车辆识别请求消息</td><td colspan=\"1\" rowspan=\"1\">7.4</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0002₁₆ </td><td colspan=\"1\" rowspan=\"1\">带 EID 的车辆识别请求消息</td><td colspan=\"1\" rowspan=\"1\">7.4</td><td colspan=\"1\" rowspan=\"1\">可选</td><td colspan=\"1\" rowspan=\"1\">可选</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0003₁₆ </td><td colspan=\"1\" rowspan=\"1\">带 VIN 的车辆识别请求消息</td><td colspan=\"1\" rowspan=\"1\">7.4</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0004₁₆ </td><td colspan=\"1\" rowspan=\"1\">车辆声明消息/车辆识别响应消息</td><td colspan=\"1\" rowspan=\"1\">7.4</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY UDP_TEST_EQUIPMENT_REQUEST</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0005₁₆ </td><td colspan=\"1\" rowspan=\"1\">路由激活请求</td><td colspan=\"1\" rowspan=\"1\">12.5.2</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0006₁₆ </td><td colspan=\"1\" rowspan=\"1\">路由激活响应</td><td colspan=\"1\" rowspan=\"1\">12.5.2</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0007₁₆ </td><td colspan=\"1\" rowspan=\"1\">存活检查请求</td><td colspan=\"1\" rowspan=\"1\">9.6</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0008₁₆ </td><td colspan=\"1\" rowspan=\"1\">存活检查响应</td><td colspan=\"1\" rowspan=\"1\">9.6</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 0009₁₆ 至 4000₁₆ </td><td colspan=\"5\" rowspan=\"1\">本文件保留</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4001₁₆ </td><td colspan=\"1\" rowspan=\"1\">DoIP 实体状态请求</td><td colspan=\"1\" rowspan=\"1\">7.6</td><td colspan=\"1\" rowspan=\"1\">可选</td><td colspan=\"1\" rowspan=\"1\">可选</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4002₁₆ </td><td colspan=\"1\" rowspan=\"1\">DoIP 实体状态响应</td><td colspan=\"1\" rowspan=\"1\">7.6</td><td colspan=\"1\" rowspan=\"1\">可选</td><td colspan=\"1\" rowspan=\"1\">可选</td><td colspan=\"1\" rowspan=\"1\">UDP_TEST_EQUIPMENT_REQUEST</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4003₁₆ </td><td colspan=\"1\" rowspan=\"1\">诊断电源模式信息请求</td><td colspan=\"1\" rowspan=\"1\">7.5</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4004₁₆ </td><td colspan=\"1\" rowspan=\"1\">诊断电源模式信息响应</td><td colspan=\"1\" rowspan=\"1\">7.5</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">UDP_TEST_EQUIPMENT_REQUEST</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 4005₁₆ 至  8000₁₆ </td><td colspan=\"5\" rowspan=\"1\">本文件保留</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 8001₁₆ </td><td colspan=\"1\" rowspan=\"1\">诊断消息</td><td colspan=\"1\" rowspan=\"1\">9.5</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 8002₁₆ </td><td colspan=\"1\" rowspan=\"1\">诊断消息肯定确认</td><td colspan=\"1\" rowspan=\"1\">9.5</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 8003₁₆ </td><td colspan=\"1\" rowspan=\"1\">诊断消息否定确认</td><td colspan=\"1\" rowspan=\"1\">9.5</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">强制</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> 8004₁₆ 至  EFFF₁₆ </td><td colspan=\"5\" rowspan=\"1\">本文件保留</td></tr><tr><td colspan=\"1\" rowspan=\"1\"> F000₁₆ 至 FFFF₁₆ </td><td colspan=\"1\" rowspan=\"1\">保留供制造商专用</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">可选</td><td colspan=\"1\" rowspan=\"1\">可选</td><td colspan=\"1\" rowspan=\"1\"></td></tr></table>"
           ],
           "state": "t",
-          "hash": "de16d172",
+          "hash": "4f658c9d",
           "file": "09.md"
         },
         {"page": 50},
@@ -675,34 +787,54 @@
         },
         {
           "key": "9.2#21",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-038 AL – DoIP entity supports generic DoIP header NACK structure</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the generic DoIP header negative acknowledge structure as specified in Table 18.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-038 AL – DoIP entity supports generic DoIP header NACK structure</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the generic DoIP header negative acknowledge structure as specified in Table 18.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-038 AL——DoIP 实体支持通用 DoIP 报文头 NACK 结构</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:18\">表 18</a> 规定的通用 DoIP 报文头否定确认结构。</td></tr></table>",
           "state": "t",
-          "hash": "9d42877c",
+          "hash": "a468fb66",
           "file": "09.md"
         },
         {
           "key": "9.2#22",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-087 AL - DoIP entity supports generic DoIP header NACK codes</td></tr><tr><td colspan=\"2\">Each DoIP entity shall perform the required action specified in Table 19 after having sent the generic DoIP header negative acknowledge message.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-087 AL - DoIP entity supports generic DoIP header NACK codes</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall perform the required action specified in Table 19 after having sent the generic DoIP header negative acknowledge message.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-087 AL——DoIP 实体支持通用 DoIP 报文头 NACK 代码</td></tr><tr><td colspan=\"2\">每个 DoIP 实体在发送通用 DoIP 报文头否定确认消息后，都应执行<a class=\"xref\" data-ref=\"table:19\">表 19</a> 规定的所需动作。</td></tr></table>",
           "state": "t",
-          "hash": "094ad395",
+          "hash": "5985d189",
           "file": "09.md"
         },
         {
           "key": "9.2#23",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-039 AL - DoIP entity ignores generic DoIP header NACK messages</td></tr><tr><td colspan=\"2\">Each DoIP entity shall ignore received generic DoIP header negative acknowledge messages.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-039 AL - DoIP entity ignores generic DoIP header NACK messages</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall ignore received generic DoIP header negative acknowledge messages.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-039 AL——DoIP 实体忽略通用 DoIP 报文头 NACK 消息</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应忽略收到的通用 DoIP 报文头否定确认消息。</td></tr></table>",
           "state": "t",
-          "hash": "3776a5ec",
+          "hash": "a632589c",
           "file": "09.md"
         },
         {
           "key": "9.2#24",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-040 AL - Client DoIP entity generic DoIP header NACK messages</td></tr><tr><td colspan=\"2\">The client DoIP entity shall not send generic DoIP header negative acknowledge messages upon receipt of an incorrect DoIP message from a DoIP entity.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-040 AL - Client DoIP entity generic DoIP header NACK messages</td></tr>",
+            "<tr><td colspan=\"2\">The client DoIP entity shall not send generic DoIP header negative acknowledge messages upon receipt of an incorrect DoIP message from a DoIP entity.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-040 AL——客户端 DoIP 实体的通用 DoIP 报文头 NACK 消息</td></tr><tr><td colspan=\"2\">客户端 DoIP 实体在收到来自 DoIP 实体的不正确 DoIP 消息时，不应发送通用 DoIP 报文头否定确认消息。</td></tr></table>",
           "state": "t",
-          "hash": "dd5da49c",
+          "hash": "fb67e9d8",
           "file": "09.md"
         },
         {
@@ -733,14 +865,17 @@
           "key": "9.2#28",
           "en": [
             "<p class=\"caption\" id=\"tbl-18\">Table 18 — Generic DoIP header negative acknowledge structure</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td></tr><tr><td rowspan=1 colspan=1>Generic DoIP header NACK code</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>The generic header negative acknowledge code indicates the specific error, detected in the generic DoIP header, or it indicates an unsupported payload or a memory overload condition.</td><td rowspan=1 colspan=1>See Table 19.</td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td></tr>",
+            "<tr><td>Generic DoIP header NACK code</td><td>0</td><td>1</td><td>The generic header negative acknowledge code indicates the specific error, detected in the generic DoIP header, or it indicates an unsupported payload or a memory overload condition.</td><td>See Table 19.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-18\">Table 18 — Generic DoIP header negative acknowledge structure</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td></tr><tr><td rowspan=1 colspan=1>Generic DoIP header NACK code</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>通用报文头否定确认代码指示在通用 DoIP 报文头中检测到的具体错误，或指示不支持的负载或内存过载状况。</td><td rowspan=1 colspan=1\">见<a class=\"xref\" data-ref=\"table:19\">表 19</a>。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "52d1b438",
+          "hash": "9b166164",
           "file": "09.md"
         },
         {
@@ -755,47 +890,77 @@
           "key": "9.2#30",
           "en": [
             "<p class=\"caption\" id=\"tbl-19\">Table 19 — Generic DoIP header NACK codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Required action</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>incorrect pattern format</td><td rowspan=1 colspan=1>close socket</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1>unknown payload type</td><td rowspan=1 colspan=1>discard DoIP message</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>message too large</td><td rowspan=1 colspan=1>discard DoIP message</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 03₁₆ </td><td rowspan=1 colspan=1>out of memory</td><td rowspan=1 colspan=1>discard DoIP message</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 04₁₆ </td><td rowspan=1 colspan=1>invalid payload length</td><td rowspan=1 colspan=1>close socket</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 05₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>reserved by this document</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Required action</td><td rowspan=1 colspan=1>Support</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>incorrect pattern format</td><td rowspan=1 colspan=1>close socket</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1>unknown payload type</td><td rowspan=1 colspan=1>discard DoIP message</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>message too large</td><td rowspan=1 colspan=1>discard DoIP message</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 03₁₆ </td><td rowspan=1 colspan=1>out of memory</td><td rowspan=1 colspan=1>discard DoIP message</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 04₁₆ </td><td rowspan=1 colspan=1>invalid payload length</td><td rowspan=1 colspan=1>close socket</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 05₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>reserved by this document</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-19\">Table 19 — Generic DoIP header NACK codes</p>",
             "<table><tr><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>所需动作</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>模式格式不正确</td><td rowspan=1 colspan=1>关闭套接字</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1>未知负载类型</td><td rowspan=1 colspan=1>丢弃 DoIP 消息</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>消息过大</td><td rowspan=1 colspan=1>丢弃 DoIP 消息</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 03₁₆ </td><td rowspan=1 colspan=1>内存不足</td><td rowspan=1 colspan=1>丢弃 DoIP 消息</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 04₁₆ </td><td rowspan=1 colspan=1>负载长度无效</td><td rowspan=1 colspan=1>关闭套接字</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 05₁₆ 至 FF₁₆ </td><td rowspan=1 colspan=1>本文件保留</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr></table>"
           ],
           "state": "t",
-          "hash": "d3fd8040",
+          "hash": "5c8fe465",
           "file": "09.md"
         },
         {
           "key": "9.2#31",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-041 AL - DoIP entity does not match generic DoIP header structure</td></tr><tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  00₁₆  if the protocol version or inverse protocol version (synchronization pattern) does not match the format specified in Table 16.</td></tr><tr><td>REQ</td><td>7.DoIP-042 AL - DoIP entity NACK code set to  01₁₆ </td></tr><tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  01₁₆ if  the payload type is not supported by the DoIP entity.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-041 AL - DoIP entity does not match generic DoIP header structure</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  00₁₆  if the protocol version or inverse protocol version (synchronization pattern) does not match the format specified in Table 16.</td></tr>",
+            "<tr><td>REQ</td><td>7.DoIP-042 AL - DoIP entity NACK code set to  01₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  01₁₆ if  the payload type is not supported by the DoIP entity.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-041 AL——DoIP 实体协议版本与通用 DoIP 报文头结构不匹配</td></tr><tr><td colspan=\"2\">若协议版本或反转协议版本（同步模式）与<a class=\"xref\" data-ref=\"table:16\">表 16</a> 规定的格式不匹配，则每个 DoIP 实体应发送 NACK 代码设为 00₁₆ 的通用 DoIP 报文头否定确认消息。</td></tr><tr><td>REQ</td><td>7.DoIP-042 AL——DoIP 实体 NACK 代码设为 01₁₆ </td></tr><tr><td colspan=\"2\">若负载类型不受该 DoIP 实体支持，则每个 DoIP 实体应发送 NACK 代码设为 01₁₆ 的通用 DoIP 报文头否定确认消息。</td></tr></table>",
           "state": "t",
-          "hash": "5d780548",
+          "hash": "b7503afa",
           "file": "09.md"
         },
         {"page": 53},
         {
           "key": "9.2#33",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-043 AL - DoIP entity NACK code set to  02₁₆ </td></tr><tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  02₁₆ if  the payload length (DoIP message request without the DoIP header) exceeds the maximum DoIP maximum data size (MDS) supported by the DoIP entity regardless of the current memory utilization.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-043 AL - DoIP entity NACK code set to  02₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  02₁₆ if  the payload length (DoIP message request without the DoIP header) exceeds the maximum DoIP maximum data size (MDS) supported by the DoIP entity regardless of the current memory utilization.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-043 AL——DoIP 实体 NACK 代码设为 02₁₆ </td></tr><tr><td colspan=\"2\">若负载长度（不含 DoIP 报文头的 DoIP 消息请求）超过该 DoIP 实体所支持的最大 DoIP 数据大小（MDS）——不论当前内存利用率如何——则每个 DoIP 实体应发送 NACK 代码设为 02₁₆ 的通用 DoIP 报文头否定确认消息。</td></tr></table>",
           "state": "t",
-          "hash": "ced8cf53",
+          "hash": "9e9f54e1",
           "file": "09.md"
         },
         {
           "key": "9.2#34",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-044 AL - DoIP entity NACK code set to  03₁₆ </td></tr><tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  03₁₆ if  the payload length exceeds the currently available DoIP protocol handler memory of the DoIP entity.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-044 AL - DoIP entity NACK code set to  03₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  03₁₆ if  the payload length exceeds the currently available DoIP protocol handler memory of the DoIP entity.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-044 AL——DoIP 实体 NACK 代码设为 03₁₆ </td></tr><tr><td colspan=\"2\">若负载长度超过该 DoIP 实体当前可用的 DoIP 协议处理器内存，则每个 DoIP 实体应发送 NACK 代码设为 03₁₆ 的通用 DoIP 报文头否定确认消息。</td></tr></table>",
           "state": "t",
-          "hash": "c3c3caf0",
+          "hash": "37f2e2f2",
           "file": "09.md"
         },
         {
           "key": "9.2#35",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-045 AL – DoIP entity NACK code set to  04₁₆ </td></tr><tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  04₁₆ if  the payload length parameter does not match the expected length for the specific payload type. This includes payload-type-specific minimum length, fixed length and maximum length checks.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-045 AL – DoIP entity NACK code set to  04₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send a generic DoIP header negative acknowledge message with NACK code set to  04₁₆ if  the payload length parameter does not match the expected length for the specific payload type. This includes payload-type-specific minimum length, fixed length and maximum length checks.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-045 AL——DoIP 实体 NACK 代码设为 04₁₆ </td></tr><tr><td colspan=\"2\">若负载长度参数与该特定负载类型所期望的长度不符，则每个 DoIP 实体应发送 NACK 代码设为 04₁₆ 的通用 DoIP 报文头否定确认消息。这包括负载类型专用的最小长度、固定长度和最大长度检查。</td></tr></table>",
           "state": "t",
-          "hash": "1174329d",
+          "hash": "f743db34",
           "file": "09.md"
         }
       ],
@@ -860,10 +1025,15 @@
         },
         {
           "key": "9.3#3",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-122 AL - One DoIP message per UDP datagram</td></tr><tr><td colspan=\"2\">Only one DoIP message shall be transmitted by any DoIP entity per UDP datagram.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-122 AL - One DoIP message per UDP datagram</td></tr>",
+            "<tr><td colspan=\"2\">Only one DoIP message shall be transmitted by any DoIP entity per UDP datagram.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-122 AL——每个 UDP 数据报一条 DoIP 消息</td></tr><tr><td colspan=\"2\">任何 DoIP 实体每个 UDP 数据报应只发送一条 DoIP 消息。</td></tr></table>",
           "state": "t",
-          "hash": "f9d0fe2e",
+          "hash": "809e9f01",
           "file": "09.md"
         }
       ]
@@ -892,14 +1062,21 @@
           "key": "9.4#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-20\">Table 20 — UDP and TCP port usage</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">Use case</td><td colspan=\"1\" rowspan=\"1\">Payload type</td><td colspan=\"1\" rowspan=\"1\">Sender</td><td colspan=\"1\" rowspan=\"1\">Source port</td><td colspan=\"1\" rowspan=\"1\">Receiver</td><td colspan=\"1\" rowspan=\"1\">Destina-tion port</td><td colspan=\"1\" rowspan=\"1\">Pro-tocol</td><td colspan=\"1\" rowspan=\"1\">Address-ing</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Vehicle discovery</td><td colspan=\"1\" rowspan=\"1\">Vehicleidentificationrequest</td><td colspan=\"1\" rowspan=\"1\">Client DoIP entity</td><td colspan=\"1\" rowspan=\"1\">UDP_TESTEQUIPMENT_REQUEST</td><td colspan=\"1\" rowspan=\"1\">DoIP entity</td><td colspan=\"1\" rowspan=\"1\">UDPDISCOVERY</td><td colspan=\"1\" rowspan=\"1\">UDP</td><td colspan=\"1\" rowspan=\"1\">Multi- or unicast</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Vehicle discovery</td><td colspan=\"1\" rowspan=\"1\">Vehicleidentificationresponse</td><td colspan=\"1\" rowspan=\"1\">DoIP entity</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERYordynamiçallyassigned</td><td colspan=\"1\" rowspan=\"1\">client DoIP entity</td><td colspan=\"1\" rowspan=\"1\">UDP_TEST_EQUIPMENTREQUEST</td><td colspan=\"1\" rowspan=\"1\">UDP</td><td colspan=\"1\" rowspan=\"1\">Unicast</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Vehicle discovery</td><td colspan=\"1\" rowspan=\"1\">Vehicle announce-ment</td><td colspan=\"1\" rowspan=\"1\">DoIP entity</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERYordynamicallyassigned</td><td colspan=\"1\" rowspan=\"1\">client DoIP entity</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td><td colspan=\"1\" rowspan=\"1\">UDP</td><td colspan=\"1\" rowspan=\"1\">Multicast</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Data trans-mission</td><td colspan=\"1\" rowspan=\"1\">e.g. Routingactivationrequest</td><td colspan=\"1\" rowspan=\"1\">Client DoIP entity</td><td colspan=\"1\" rowspan=\"1\">Dynamically assigned</td><td colspan=\"1\" rowspan=\"1\">DoIP entity</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td><td colspan=\"1\" rowspan=\"1\">TCPTLS</td><td colspan=\"1\" rowspan=\"1\">Unicast</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Data trans-mission</td><td colspan=\"1\" rowspan=\"1\">e.g. Routingactivationresponse</td><td colspan=\"1\" rowspan=\"1\">DoIP entity</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td><td colspan=\"1\" rowspan=\"1\">client DoIP entity</td><td colspan=\"1\" rowspan=\"1\">dynamically assigned</td><td colspan=\"1\" rowspan=\"1\">TCPTLS</td><td colspan=\"1\" rowspan=\"1\">Unicast</td></tr></table>"
+            "<table>",
+            "<tr><td>Use case</td><td>Payload type</td><td>Sender</td><td>Source port</td><td>Receiver</td><td>Destination port</td><td>Protocol</td><td>Addressing</td></tr>",
+            "<tr><td>Vehicle discovery</td><td>Vehicle identification request</td><td>Client DoIP entity</td><td>UDP_TEST_EQUIPMENT_REQUEST</td><td>DoIP entity</td><td>UDP_DISCOVERY</td><td>UDP</td><td>Multi- or unicast</td></tr>",
+            "<tr><td>Vehicle discovery</td><td>Vehicle identification response</td><td>DoIP entity</td><td>UDP_DISCOVERY or dynamically assigned</td><td>client DoIP entity</td><td>UDP_TEST_EQUIPMENT_REQUEST</td><td>UDP</td><td>Unicast</td></tr>",
+            "<tr><td>Vehicle discovery</td><td>Vehicle announcement</td><td>DoIP entity</td><td>UDP_DISCOVERY or dynamically assigned</td><td>client DoIP entity</td><td>UDP_DISCOVERY</td><td>UDP</td><td>Multicast</td></tr>",
+            "<tr><td>Data transmission</td><td>e.g. Routing activation request</td><td>Client DoIP entity</td><td>Dynamically assigned</td><td>DoIP entity</td><td>TCP_DATA</td><td>TCP<br>TLS</td><td>Unicast</td></tr>",
+            "<tr><td>Data transmission</td><td>e.g. Routing activation response</td><td>DoIP entity</td><td>TCP_DATA</td><td>client DoIP entity</td><td>dynamically assigned</td><td>TCP<br>TLS</td><td>Unicast</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-20\">Table 20 — UDP and TCP port usage</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">用例</td><td colspan=\"1\" rowspan=\"1\">负载类型</td><td colspan=\"1\" rowspan=\"1\">发送方</td><td colspan=\"1\" rowspan=\"1\">源端口</td><td colspan=\"1\" rowspan=\"1\">接收方</td><td colspan=\"1\" rowspan=\"1\">目的端口</td><td colspan=\"1\" rowspan=\"1\">协议</td><td colspan=\"1\" rowspan=\"1\">寻址</td></tr><tr><td colspan=\"1\" rowspan=\"1\">车辆发现</td><td colspan=\"1\" rowspan=\"1\">车辆识别请求</td><td colspan=\"1\" rowspan=\"1\">客户端 DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">UDP_TEST EQUIPMENT_REQUEST</td><td colspan=\"1\" rowspan=\"1\">DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">UDP DISCOVERY</td><td colspan=\"1\" rowspan=\"1\">UDP</td><td colspan=\"1\" rowspan=\"1\">组播或单播</td></tr><tr><td colspan=\"1\" rowspan=\"1\">车辆发现</td><td colspan=\"1\" rowspan=\"1\">车辆识别响应</td><td colspan=\"1\" rowspan=\"1\">DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY 或动态分配</td><td colspan=\"1\" rowspan=\"1\">客户端 DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">UDP_TEST_EQUIPMENT REQUEST</td><td colspan=\"1\" rowspan=\"1\">UDP</td><td colspan=\"1\" rowspan=\"1\">单播</td></tr><tr><td colspan=\"1\" rowspan=\"1\">车辆发现</td><td colspan=\"1\" rowspan=\"1\">车辆声明</td><td colspan=\"1\" rowspan=\"1\">DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY 或动态分配</td><td colspan=\"1\" rowspan=\"1\">客户端 DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">UDP_DISCOVERY</td><td colspan=\"1\" rowspan=\"1\">UDP</td><td colspan=\"1\" rowspan=\"1\">组播</td></tr><tr><td colspan=\"1\" rowspan=\"1\">数据传输</td><td colspan=\"1\" rowspan=\"1\">例如路由激活请求</td><td colspan=\"1\" rowspan=\"1\">客户端 DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">动态分配</td><td colspan=\"1\" rowspan=\"1\">DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td><td colspan=\"1\" rowspan=\"1\">TCP TLS</td><td colspan=\"1\" rowspan=\"1\">单播</td></tr><tr><td colspan=\"1\" rowspan=\"1\">数据传输</td><td colspan=\"1\" rowspan=\"1\">例如路由激活响应</td><td colspan=\"1\" rowspan=\"1\">DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">TCP_DATA</td><td colspan=\"1\" rowspan=\"1\">客户端 DoIP 实体</td><td colspan=\"1\" rowspan=\"1\">动态分配</td><td colspan=\"1\" rowspan=\"1\">TCP TLS</td><td colspan=\"1\" rowspan=\"1\">单播</td></tr></table>"
+            "<table><tr><td>用例</td><td>负载类型</td><td>发送方</td><td>源端口</td><td>接收方</td><td>目的端口</td><td>协议</td><td>寻址</td></tr><tr><td>车辆发现</td><td>车辆识别请求</td><td>客户端 DoIP 实体</td><td>UDP_TEST_EQUIPMENT_REQUEST</td><td>DoIP 实体</td><td>UDP_DISCOVERY</td><td>UDP</td><td>组播或单播</td></tr><tr><td>车辆发现</td><td>车辆识别响应</td><td>DoIP 实体</td><td>UDP_DISCOVERY 或动态分配</td><td>客户端 DoIP 实体</td><td>UDP_TEST_EQUIPMENT_REQUEST</td><td>UDP</td><td>单播</td></tr><tr><td>车辆发现</td><td>车辆声明</td><td>DoIP 实体</td><td>UDP_DISCOVERY 或动态分配</td><td>客户端 DoIP 实体</td><td>UDP_DISCOVERY</td><td>UDP</td><td>组播</td></tr><tr><td>数据传输</td><td>例如路由激活请求</td><td>客户端 DoIP 实体</td><td>动态分配</td><td>DoIP 实体</td><td>TCP_DATA</td><td>TCP<br>TLS</td><td>单播</td></tr><tr><td>数据传输</td><td>例如路由激活响应</td><td>DoIP 实体</td><td>TCP_DATA</td><td>客户端 DoIP 实体</td><td>动态分配</td><td>TCP<br>TLS</td><td>单播</td></tr></table>"
           ],
           "state": "t",
-          "hash": "29dceaeb",
+          "hash": "044e1b4f",
           "file": "09.md"
         },
         {"page": 54},
@@ -954,32 +1131,47 @@
         },
         {
           "key": "9.5#2",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-064 AL - DoIP entity diagnostic message structure</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic message structure as specified in Table 21 for incoming</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-064 AL - DoIP entity diagnostic message structure</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic message structure as specified in Table 21 for incoming</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-064 AL——DoIP 实体诊断消息结构</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应对入向消息支持<a class=\"xref\" data-ref=\"table:21\">表 21</a> 规定的诊断消息结构。</td></tr></table>",
           "state": "t",
-          "hash": "6f37c93b",
+          "hash": "72e798ff",
           "file": "09.md"
         },
         {
           "key": "9.5#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-21\">Table 21 — Payload type diagnostic message structure</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=1>Source address(SA)</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>Contains the logical address of the sender of a diagnostic message (e.g. the client DoIP entity address).</td><td rowspan=1 colspan=1>See Table 13.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>Target address(TA)</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>Contains the logical address of the receiver of a diagnostic message (e.g. a specific serverDoIP entity on the vehicle&#x27;s networks).</td><td rowspan=1 colspan=1>See Table 13.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>User data(UD)</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>d- 4</td><td rowspan=1 colspan=1>Contains the actual diagnostic data (e.g. aISO 14229-1 diagnostic request), which shall be routed to the destination (e.g. the ECM).</td><td rowspan=1 colspan=1>See Table 22 for an example.</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td><b>Support</b><br>condition</td></tr>",
+            "<tr><td>Source address (SA)</td><td>0</td><td>2</td><td>Contains the logical address of the sender of a diagnostic message (e.g. the client DoIP entity address).</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>Target address (TA)</td><td>2</td><td>2</td><td>Contains the logical address of the receiver of a diagnostic message (e.g. a specific server DoIP entity on the vehicle’s networks).</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>User data (UD)</td><td>4</td><td>d - 4</td><td>Contains the actual diagnostic data (e.g. a ISO 14229-1 diagnostic request), which shall be routed to the destination (e.g. the ECM).</td><td>See Table 22 for an example.</td><td>mandatory</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-21\">Table 21 — Payload type diagnostic message structure</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持条件</td></tr><tr><td rowspan=1 colspan=1>Source address（SA）</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>包含诊断消息发送方的逻辑地址（例如客户端 DoIP 实体地址）。</td><td rowspan=1 colspan=1\">见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>Target address（TA）</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>包含诊断消息接收方的逻辑地址（例如车辆网络上某个特定的服务端 DoIP 实体）。</td><td rowspan=1 colspan=1\">见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>User data（UD）</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>d-4</td><td rowspan=1 colspan=1>包含实际诊断数据（例如 ISO 14229-1 诊断请求），应被路由到目的地（例如 ECM）。</td><td rowspan=1 colspan=1\">示例见<a class=\"xref\" data-ref=\"table:22\">表 22</a>。</td><td rowspan=1 colspan=1>强制</td></tr></table>"
           ],
           "state": "t",
-          "hash": "26478680",
+          "hash": "076a013f",
           "file": "09.md"
         },
         {
           "key": "9.5#4",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-065 AL - DoIP entity diagnostic messages on TCP_DATA sockets</td></tr><tr><td colspan=\"2\">Each DoIP entity shall receive and process diagnostic messages on its TCP_DATA sockets in the order specified in Figure 22.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-065 AL - DoIP entity diagnostic messages on TCP_DATA sockets</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall receive and process diagnostic messages on its TCP_DATA sockets in the order specified in Figure 22.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-065 AL——DoIP 实体在 TCP_DATA 套接字上的诊断消息</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应按照<a class=\"xref\" data-ref=\"figure:22\">图 22</a> 规定的顺序，在其 TCP_DATA 套接字上接收并处理诊断消息。</td></tr></table>",
           "state": "t",
-          "hash": "1c8b7c0d",
+          "hash": "58e3acbc",
           "file": "09.md"
         },
         {
@@ -995,14 +1187,33 @@
           "key": "9.5#7",
           "en": [
             "<p class=\"caption\" id=\"tbl-22\">Table 22 — Example of ISO 27145-3 request message transported by a DoIP message frame</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction:</td><td rowspan=1 colspan=3>client → vehicle</td></tr><tr><td rowspan=1 colspan=2>Message type:</td><td rowspan=1 colspan=3>Functionally addressed request message (read protocol identification InfoType identifier)</td></tr><tr><td rowspan=1 colspan=1>Data byte</td><td rowspan=1 colspan=2>Description</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=2>The ISO 13400 series – protocol version</td><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=2>The ISO 13400 series – inverse protocol version</td><td rowspan=1 colspan=1> FE₁₆ </td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=2>The ISO 13400 series – payload type</td><td rowspan=2 colspan=1> 8001₁₆ </td><td rowspan=1 colspan=1>GH_PT</td></tr><tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=2>The ISO 13400 series – payload type</td><td rowspan=1 colspan=1>GH_PT</td></tr><tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=2>The ISO 13400 series – payload length</td><td rowspan=4 colspan=1>7</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=2>The ISO 13400 series – payload length</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=2>The ISO 13400 series – payload length</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=2>The ISO 13400 series – payload length</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=2>The ISO 13400 series – source address</td><td rowspan=2 colspan=1>e.g.  0E00₁₆ </td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>9</td><td rowspan=1 colspan=2>The ISO 13400 series – source address</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>10</td><td rowspan=1 colspan=2>The ISO 13400 series – target address</td><td rowspan=2 colspan=1> E000₁₆ </td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>11</td><td rowspan=1 colspan=2>The ISO 13400 series – target address</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>12</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – ReadData-ByIdentifier request SID</td><td rowspan=1 colspan=1> 22₁₆ </td><td rowspan=1 colspan=1>UD /RDBI</td></tr><tr><td rowspan=1 colspan=1>13</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – DataIdenti-fier #1(HB) = ITID = protocol identification</td><td rowspan=1 colspan=1> F8₁₆ </td><td rowspan=1 colspan=1>UD / DID_HB</td></tr><tr><td rowspan=1 colspan=1>14</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – DataIdenti-fier #1(LB) = ITID = protocol identification</td><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>UD / DID_LB</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=2>Message direction:</td><td rowspan=1 colspan=3>client → vehicle</td></tr>",
+            "<tr><td rowspan=1 colspan=2>Message type:</td><td rowspan=1 colspan=3>Functionally addressed request message (read protocol identification InfoType identifier)</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Data byte</td><td rowspan=1 colspan=2>Description</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=2>The ISO 13400 series – protocol version</td><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1></td></tr>",
+            "<tr><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=2>The ISO 13400 series – inverse protocol version</td><td rowspan=1 colspan=1> FE₁₆ </td><td rowspan=1 colspan=1></td></tr>",
+            "<tr><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=2>The ISO 13400 series – payload type</td><td rowspan=2 colspan=1> 8001₁₆ </td><td rowspan=1 colspan=1>GH_PT</td></tr>",
+            "<tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=2>The ISO 13400 series – payload type</td><td rowspan=1 colspan=1>GH_PT</td></tr>",
+            "<tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=2>The ISO 13400 series – payload length</td><td rowspan=4 colspan=1>7</td><td rowspan=1 colspan=1>GH_PL</td></tr>",
+            "<tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=2>The ISO 13400 series – payload length</td><td rowspan=1 colspan=1>GH_PL</td></tr>",
+            "<tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=2>The ISO 13400 series – payload length</td><td rowspan=1 colspan=1>GH_PL</td></tr>",
+            "<tr><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=2>The ISO 13400 series – payload length</td><td rowspan=1 colspan=1>GH_PL</td></tr>",
+            "<tr><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=2>The ISO 13400 series – source address</td><td rowspan=2 colspan=1>e.g.  0E00₁₆ </td><td rowspan=1 colspan=1>SA</td></tr>",
+            "<tr><td rowspan=1 colspan=1>9</td><td rowspan=1 colspan=2>The ISO 13400 series – source address</td><td rowspan=1 colspan=1>SA</td></tr>",
+            "<tr><td rowspan=1 colspan=1>10</td><td rowspan=1 colspan=2>The ISO 13400 series – target address</td><td rowspan=2 colspan=1> E000₁₆ </td><td rowspan=1 colspan=1>TA</td></tr>",
+            "<tr><td rowspan=1 colspan=1>11</td><td rowspan=1 colspan=2>The ISO 13400 series – target address</td><td rowspan=1 colspan=1>TA</td></tr>",
+            "<tr><td rowspan=1 colspan=1>12</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – ReadData-ByIdentifier request SID</td><td rowspan=1 colspan=1> 22₁₆ </td><td rowspan=1 colspan=1>UD /RDBI</td></tr>",
+            "<tr><td rowspan=1 colspan=1>13</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – DataIdenti-fier #1(HB) = ITID = protocol identification</td><td rowspan=1 colspan=1> F8₁₆ </td><td rowspan=1 colspan=1>UD / DID_HB</td></tr>",
+            "<tr><td rowspan=1 colspan=1>14</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – DataIdenti-fier #1(LB) = ITID = protocol identification</td><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>UD / DID_LB</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-22\">Table 22 — Example of ISO 27145-3 request message transported by a DoIP message frame</p>",
             "<table><tr><td rowspan=1 colspan=2>消息方向：</td><td rowspan=1 colspan=3>客户端 → 车辆</td></tr><tr><td rowspan=1 colspan=2>消息类型：</td><td rowspan=1 colspan=3>功能寻址的请求消息（读取协议标识 InfoType 标识符）</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=2>ISO 13400 系列——协议版本</td><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=2>ISO 13400 系列——反转协议版本</td><td rowspan=1 colspan=1> FE₁₆ </td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=2>ISO 13400 系列——负载类型</td><td rowspan=2 colspan=1> 8001₁₆ </td><td rowspan=1 colspan=1>GH_PT</td></tr><tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=2>ISO 13400 系列——负载类型</td><td rowspan=1 colspan=1>GH_PT</td></tr><tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=2>ISO 13400 系列——负载长度</td><td rowspan=4 colspan=1>7</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=2>ISO 13400 系列——负载长度</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=2>ISO 13400 系列——负载长度</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=2>ISO 13400 系列——负载长度</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=2>ISO 13400 系列——源地址</td><td rowspan=2 colspan=1>例如 0E00₁₆ </td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>9</td><td rowspan=1 colspan=2>ISO 13400 系列——源地址</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>10</td><td rowspan=1 colspan=2>ISO 13400 系列——目标地址</td><td rowspan=2 colspan=1> E000₁₆ </td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>11</td><td rowspan=1 colspan=2>ISO 13400 系列——目标地址</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>12</td><td rowspan=1 colspan=2>ISO 13400 系列——用户数据 / ISO 27145-3——ReadDataByIdentifier 请求 SID</td><td rowspan=1 colspan=1> 22₁₆ </td><td rowspan=1 colspan=1>UD /RDBI</td></tr><tr><td rowspan=1 colspan=1>13</td><td rowspan=1 colspan=2>ISO 13400 系列——用户数据 / ISO 27145-3——数据标识符 #1（HB）= ITID = 协议标识</td><td rowspan=1 colspan=1> F8₁₆ </td><td rowspan=1 colspan=1>UD / DID_HB</td></tr><tr><td rowspan=1 colspan=1>14</td><td rowspan=1 colspan=2>ISO 13400 系列——用户数据 / ISO 27145-3——数据标识符 #1（LB）= ITID = 协议标识</td><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>UD / DID_LB</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ceb8363f",
+          "hash": "a1a2ddbf",
           "file": "09.md"
         },
         {
@@ -1022,28 +1233,37 @@
           "key": "9.5#11",
           "en": [
             "<p class=\"caption\" id=\"fig-17\">Figure 17 — DoIP diagnostic message handler</p>",
-            "<table><tr><td>REQ</td><td>7.DoIP-066 AL – DoIP entity diagnostic message positive acknowledgement</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic message positive acknowledgement as specified in Table 23.</td></tr></table>"
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-066 AL – DoIP entity diagnostic message positive acknowledgement</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic message positive acknowledgement as specified in Table 23.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"fig-17\">Figure 17 — DoIP diagnostic message handler</p>",
             "<table><tr><td>REQ</td><td>7.DoIP-066 AL——DoIP 实体诊断消息肯定确认</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:23\">表 23</a> 规定的诊断消息肯定确认。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "a461bfa6",
+          "hash": "4b386a28",
           "file": "09.md"
         },
         {
           "key": "9.5#12",
           "en": [
             "<p class=\"caption\" id=\"tbl-23\">Table 23 — Payload type diagnostic message positive acknowledgment structure</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">Item</td><td colspan=\"1\" rowspan=\"1\">Pos.</td><td colspan=\"1\" rowspan=\"1\">Len.</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Values</td><td colspan=\"1\" rowspan=\"1\">Support</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Source address(SA)</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">Contains the logical address of the (intended)receiver of the previous diagnostic message(e.g. a specific server DoIP entity on the vehi-cle's networks).</td><td colspan=\"1\" rowspan=\"1\">See Table 13.</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Target address(TA)</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">Contains the logical address of the sender of the previous diagnostic message (i.e. the client DoIP entity address).</td><td colspan=\"1\" rowspan=\"1\">See Table 13.</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ACK code</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">Contains the diagnostic message positive acknowledge code.</td><td colspan=\"1\" rowspan=\"1\">See Table 24.</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Previousdiagnosticmessagedata</td><td colspan=\"1\" rowspan=\"1\">5</td><td colspan=\"1\" rowspan=\"1\">0 to&lt;d - 5&gt;</td><td colspan=\"1\" rowspan=\"1\">May contain a copy of up to &lt;d - 5&gt; bytes of the diagnostic message (max. size &lt;d - 4&gt;)that is currently acknowledged. This may aid in troubleshooting communication problems.</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">optional</td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td>Support</td></tr>",
+            "<tr><td>Source address (SA)</td><td>0</td><td>2</td><td>Contains the logical address of the (intended) receiver of the previous diagnostic message (e.g. a specific server DoIP entity on the vehicle’s networks).</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>Target address (TA)</td><td>2</td><td>2</td><td>Contains the logical address of the sender of the previous diagnostic message (i.e. the client DoIP entity address).</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>ACK code</td><td>4</td><td>1</td><td>Contains the diagnostic message positive acknowledge code.</td><td>See Table 24.</td><td>mandatory</td></tr>",
+            "<tr><td>Previous diagnostic message data</td><td>5</td><td>0 to &lt;d - 5&gt;</td><td>May contain a copy of up to &lt;d - 5&gt; bytes of the diagnostic message (max. size &lt;d - 4&gt;) that is currently acknowledged. This may aid in troubleshooting communication problems.</td><td>—</td><td>optional</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-23\">Table 23 — Payload type diagnostic message positive acknowledgment structure</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">项</td><td colspan=\"1\" rowspan=\"1\">位置</td><td colspan=\"1\" rowspan=\"1\">长度</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">取值</td><td colspan=\"1\" rowspan=\"1\">支持</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Source address（SA）</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">包含先前那条诊断消息的（预期）接收方的逻辑地址（例如车辆网络上某个特定的服务端 DoIP 实体）。</td><td colspan=\"1\" rowspan=\"1\">见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Target address（TA）</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">包含先前那条诊断消息发送方的逻辑地址（即客户端 DoIP 实体地址）。</td><td colspan=\"1\" rowspan=\"1\">见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">ACK code</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">包含诊断消息肯定确认代码。</td><td colspan=\"1\" rowspan=\"1\">见<a class=\"xref\" data-ref=\"table:24\">表 24</a>。</td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">先前诊断消息数据</td><td colspan=\"1\" rowspan=\"1\">5</td><td colspan=\"1\" rowspan=\"1\">0 至 &lt;d - 5&gt;</td><td colspan=\"1\" rowspan=\"1\">可包含当前被确认的诊断消息最多 &lt;d - 5&gt; 字节（最大尺寸 &lt;d - 4&gt;）的副本。这有助于排查通信问题。</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">可选</td></tr></table>"
           ],
           "state": "t",
-          "hash": "7e822c01",
+          "hash": "f21c7b6e",
           "file": "09.md"
         },
         {"page": 57},
@@ -1051,53 +1271,78 @@
           "key": "9.5#14",
           "en": [
             "<p class=\"caption\" id=\"tbl-24\">Table 24 — Diagnostic message positive acknowledge codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>Routing confirmation acknowledge (ACK) message indicates a correctly received diagnostic message, which is processed and put into the transmission buffer of the destination network.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>01₁₆ to FF₁₆</td><td rowspan=1 colspan=1>Reserved by this document.</td><td rowspan=1 colspan=1></td></tr></table>"
+            "<table>",
+            "<tr><td>Value</td><td>Description</td><td>Support</td></tr>",
+            "<tr><td>00₁₆</td><td>Routing confirmation acknowledge (ACK) message indicates a correctly received diagnostic message, which is processed and put into the transmission buffer of the destination network.</td><td>mandatory</td></tr>",
+            "<tr><td>01₁₆ to FF₁₆</td><td>Reserved by this document.</td><td>—</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-24\">Table 24 — Diagnostic message positive acknowledge codes</p>",
             "<table><tr><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>路由确认肯定应答（ACK）消息表示已正确收到诊断消息，该消息已被处理并放入目的网络的发送缓冲区。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>01₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>本文件保留。</td><td rowspan=1 colspan=1></td></tr></table>"
           ],
           "state": "t",
-          "hash": "99c2a38f",
+          "hash": "9512707d",
           "file": "09.md"
         },
         {
           "key": "9.5#15",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-067 AL - DoIP entity diagnostic message positive ACK code set to  00₁₆ </td></tr><tr><td colspan=\"2\">Each DoIP entity shall send the diagnostic message positive acknowledgement with ACK code set to  00₁₆  (see Table 24) immediately after the diagnostic message has been correctly processed and copied into the destination network transmission buffer.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-067 AL - DoIP entity diagnostic message positive ACK code set to  00₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send the diagnostic message positive acknowledgement with ACK code set to  00₁₆  (see Table 24) immediately after the diagnostic message has been correctly processed and copied into the destination network transmission buffer.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-067 AL——DoIP 实体诊断消息肯定 ACK 代码设为 00₁₆ </td></tr><tr><td colspan=\"2\">诊断消息被正确处理并复制到目的网络发送缓冲区之后，每个 DoIP 实体应立即发送 ACK 代码设为 00₁₆（见<a class=\"xref\" data-ref=\"table:24\">表 24</a>）的诊断消息肯定确认。</td></tr></table>",
           "state": "t",
-          "hash": "c20b0977",
+          "hash": "e978d4c2",
           "file": "09.md"
         },
         {
           "key": "9.5#16",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-068 AL – DoIP entity diagnostic message negative acknowledgement structure</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic message negative acknowledgement as specified in Table 25.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-068 AL – DoIP entity diagnostic message negative acknowledgement structure</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic message negative acknowledgement as specified in Table 25.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-068 AL——DoIP 实体诊断消息否定确认结构</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:25\">表 25</a> 规定的诊断消息否定确认。</td></tr></table>",
           "state": "t",
-          "hash": "2a0f0b5a",
+          "hash": "e7514010",
           "file": "09.md"
         },
         {
           "key": "9.5#17",
           "en": [
             "<p class=\"caption\" id=\"tbl-25\">Table 25 — Payload type diagnostic message negative acknowledgment structure</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1>Source address(SA)</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>Contains the logical address of the (intended)receiver of the previous diagnostic message(e.g. a specific server DoIP entity on the vehi-cle&#x27;s networks).</td><td rowspan=1 colspan=1>See Table 13.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>Target address(TA)</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>Contains the logical address of the sender of the previous diagnostic message (i.e. the client DoIP entity address).</td><td rowspan=1 colspan=1>See Table 13.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>NACK code</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>Contains the diagnostic message negative acknowledge code.</td><td rowspan=1 colspan=1>See Table 26.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>Previousdiagnosticmessagedata</td><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>0 to&lt;d - 5&gt;</td><td rowspan=1 colspan=1>May contain a copy of up to &lt;d - 5&gt; bytes(only limited by the maximum supportedDoIP message size) of the diagnostic message that is currently acknowledged. This may aid in troubleshooting communication problems and is up to the manufacturer to select a fea-sible number of bytes to repeat.</td><td rowspan=1 colspan=1>HEX</td><td rowspan=1 colspan=1>optional</td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td>Support</td></tr>",
+            "<tr><td>Source address (SA)</td><td>0</td><td>2</td><td>Contains the logical address of the (intended) receiver of the previous diagnostic message (e.g. a specific server DoIP entity on the vehicle’s networks).</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>Target address (TA)</td><td>2</td><td>2</td><td>Contains the logical address of the sender of the previous diagnostic message (i.e. the client DoIP entity address).</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>NACK code</td><td>4</td><td>1</td><td>Contains the diagnostic message negative acknowledge code.</td><td>See Table 26.</td><td>mandatory</td></tr>",
+            "<tr><td>Previous diagnostic message data</td><td>5</td><td>0 to &lt;d - 5&gt;</td><td>May contain a copy of up to &lt;d - 5&gt; bytes (only limited by the maximum supported DoIP message size) of the diagnostic message that is currently acknowledged. This may aid in troubleshooting communication problems and is up to the manufacturer to select a feasible number of bytes to repeat.</td><td>HEX</td><td>optional</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-25\">Table 25 — Payload type diagnostic message negative acknowledgment structure</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1>Source address（SA）</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>包含先前那条诊断消息的（预期）接收方的逻辑地址（例如车辆网络上某个特定的服务端 DoIP 实体）。</td><td rowspan=1 colspan=1>见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>Target address（TA）</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>包含先前那条诊断消息发送方的逻辑地址（即客户端 DoIP 实体地址）。</td><td rowspan=1 colspan=1>见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>NACK code</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>包含诊断消息否定确认代码。</td><td rowspan=1 colspan=1>见<a class=\"xref\" data-ref=\"table:26\">表 26</a>。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>先前诊断消息数据</td><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>0 至 &lt;d - 5&gt;</td><td rowspan=1 colspan=1>可包含当前被确认的诊断消息最多 &lt;d - 5&gt; 字节（仅受所支持的最大 DoIP 消息尺寸限制）的副本。这有助于排查通信问题，重复字节数以选择可行数量由制造商决定。</td><td rowspan=1 colspan=1>HEX</td><td rowspan=1 colspan=1>可选</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ec24e108",
+          "hash": "28306d21",
           "file": "09.md"
         },
         {"page": 58},
         {
           "key": "9.5#19",
-          "en": "<table><tr><td>REQ 7.DoIP-070 AL – DoIP entity diagnostic message NACK code set to  02₁₆ </td></tr><tr><td>Each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  02₁₆  (see Table 26) and close the TCP_DATA socket when the diagnostic message contains a source address which is not activated on the TCP_DATA socket on which the diagnostic message is received.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-070 AL – DoIP entity diagnostic message NACK code set to 02₁₆</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to 02₁₆ (see Table 26) and close the TCP_DATA socket when the diagnostic message contains a source address which is not activated on the TCP_DATA socket on which the diagnostic message is received.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ 7.DoIP-070 AL——DoIP 实体诊断消息 NACK 代码设为 02₁₆ </td></tr><tr><td>当诊断消息所含源地址在接收该诊断消息的 TCP_DATA 套接字上未被激活时，每个 DoIP 实体应发送 NACK 代码设为 02₁₆（见<a class=\"xref\" data-ref=\"table:26\">表 26</a>）的诊断消息否定确认，并关闭该 TCP_DATA 套接字。</td></tr></table>",
           "state": "t",
-          "hash": "57830d28",
+          "hash": "917cce81",
           "file": "09.md"
         },
         {
@@ -1118,10 +1363,15 @@
         },
         {
           "key": "9.5#21",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-072 AL – DoIP entity diagnostic message NACK code set to  04₁₆ </td></tr><tr><td colspan=\"2\">Each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  04₁₆  (see Table 26) when the diagnostic message exceeds the maximum supported length of the transport protocol of the target network or target server DoIP entity (e.g. messages larger than 4095 bytes on CAN or when an server DoIP entity-specific message size limit is exceeded).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-072 AL – DoIP entity diagnostic message NACK code set to  04₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  04₁₆  (see Table 26) when the diagnostic message exceeds the maximum supported length of the transport protocol of the target network or target server DoIP entity (e.g. messages larger than 4095 bytes on CAN or when an server DoIP entity-specific message size limit is exceeded).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-072 AL——DoIP 实体诊断消息 NACK 代码设为 04₁₆ </td></tr><tr><td colspan=\"2\">当诊断消息超过目标网络或目标服务端 DoIP 实体传输协议所支持的最大长度时（例如 CAN 上大于 4095 字节的消息，或超过某服务端 DoIP 实体专用的消息尺寸限制），每个 DoIP 实体应发送 NACK 代码设为 04₁₆（见<a class=\"xref\" data-ref=\"table:26\">表 26</a>）的诊断消息否定确认。</td></tr></table>",
           "state": "t",
-          "hash": "5f1b6b0c",
+          "hash": "baa806a7",
           "file": "09.md"
         },
         {
@@ -1142,10 +1392,15 @@
         },
         {
           "key": "9.5#24",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-073 AL - DoIP entity diagnostic message NACK code set to  05₁₆ </td></tr><tr><td colspan=\"2\">Each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  05₁₆  (see Table 26) when the diagnostic message is too large to be copied into the destination buffer (e.g. the transport protocol refuses the request to provide the necessary buffer).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-073 AL - DoIP entity diagnostic message NACK code set to  05₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  05₁₆  (see Table 26) when the diagnostic message is too large to be copied into the destination buffer (e.g. the transport protocol refuses the request to provide the necessary buffer).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-073 AL——DoIP 实体诊断消息 NACK 代码设为 05₁₆ </td></tr><tr><td colspan=\"2\">当诊断消息过大、无法复制到目的缓冲区时（例如传输协议拒绝提供所需缓冲区的请求），每个 DoIP 实体应发送 NACK 代码设为 05₁₆（见<a class=\"xref\" data-ref=\"table:26\">表 26</a>）的诊断消息否定确认。</td></tr></table>",
           "state": "t",
-          "hash": "f9d3957c",
+          "hash": "4def7615",
           "file": "09.md"
         },
         {
@@ -1160,47 +1415,77 @@
           "key": "9.5#26",
           "en": [
             "<p class=\"caption\" id=\"tbl-26\">Table 26 — Diagnostic message negative acknowledge codes</p>",
-            "<table><tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ to 01₁₆ </td><td rowspan=1 colspan=1>Reserved by this document</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>Invalid source address</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 03₁₆ </td><td rowspan=1 colspan=1>Unknown target address</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 04₁₆ </td><td rowspan=1 colspan=1>Diagnostic message too large</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 05₁₆ </td><td rowspan=1 colspan=1>Out of memory</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 06₁₆ </td><td rowspan=1 colspan=1>Target unreachable</td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1> 07₁₆ </td><td rowspan=1 colspan=1>Unknown network</td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1> 08₁₆ </td><td rowspan=1 colspan=1>Transport protocol error</td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1> 09₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>Reserved by this document</td><td rowspan=1 colspan=1></td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 00₁₆ to 01₁₆ </td><td rowspan=1 colspan=1>Reserved by this document</td><td rowspan=1 colspan=1></td></tr>",
+            "<tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>Invalid source address</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 03₁₆ </td><td rowspan=1 colspan=1>Unknown target address</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 04₁₆ </td><td rowspan=1 colspan=1>Diagnostic message too large</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 05₁₆ </td><td rowspan=1 colspan=1>Out of memory</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 06₁₆ </td><td rowspan=1 colspan=1>Target unreachable</td><td rowspan=1 colspan=1>optional</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 07₁₆ </td><td rowspan=1 colspan=1>Unknown network</td><td rowspan=1 colspan=1>optional</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 08₁₆ </td><td rowspan=1 colspan=1>Transport protocol error</td><td rowspan=1 colspan=1>optional</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 09₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>Reserved by this document</td><td rowspan=1 colspan=1></td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-26\">Table 26 — Diagnostic message negative acknowledge codes</p>",
             "<table><tr><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ 至 01₁₆ </td><td rowspan=1 colspan=1>本文件保留</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>无效源地址</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 03₁₆ </td><td rowspan=1 colspan=1>未知目标地址</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 04₁₆ </td><td rowspan=1 colspan=1>诊断消息过大</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 05₁₆ </td><td rowspan=1 colspan=1>内存不足</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 06₁₆ </td><td rowspan=1 colspan=1>目标不可达</td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1> 07₁₆ </td><td rowspan=1 colspan=1>未知网络</td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1> 08₁₆ </td><td rowspan=1 colspan=1>传输协议错误</td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1> 09₁₆ 至 FF₁₆ </td><td rowspan=1 colspan=1>本文件保留</td><td rowspan=1 colspan=1></td></tr></table>"
           ],
           "state": "t",
-          "hash": "b6d3ce65",
+          "hash": "8304b2bf",
           "file": "09.md"
         },
         {"page": 59},
         {
           "key": "9.5#28",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-103 AL - DoIP entity diagnostic message NACK code set to  06₁₆ </td></tr><tr><td colspan=\"2\">If supported, each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  06₁₆  (see Table 26) when the target address points to a device that cannot currently be reached.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-103 AL - DoIP entity diagnostic message NACK code set to  06₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">If supported, each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  06₁₆  (see Table 26) when the target address points to a device that cannot currently be reached.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-103 AL——DoIP 实体诊断消息 NACK 代码设为 06₁₆ </td></tr><tr><td colspan=\"2\">若支持，当目标地址指向当前无法到达的设备时，每个 DoIP 实体应发送 NACK 代码设为 06₁₆（见<a class=\"xref\" data-ref=\"table:26\">表 26</a>）的诊断消息否定确认。</td></tr></table>",
           "state": "t",
-          "hash": "c8d748d5",
+          "hash": "79b26bab",
           "file": "09.md"
         },
         {
           "key": "9.5#29",
-          "en": "<table><tr><td>NOTE 3 This can be due to an unavailable destination network (e.g. temporary network reorganization or physical fault).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>NOTE 3 This can be due to an unavailable destination network (e.g. temporary network reorganization or physical fault).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>注 3：这可能是由于目的网络不可用（例如临时网络重组或物理故障）。</td></tr></table>",
           "state": "t",
-          "hash": "bd8908e5",
+          "hash": "b9b14b71",
           "file": "09.md"
         },
         {
           "key": "9.5#30",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-107 AL – DoIP entity diagnostic message NACK code set to  07₁₆  or  08₁₆ </td></tr><tr><td colspan=\"2\">If supported and if an unknown target network or transport protocol error occurs that is not covered by the previous NACK codes, the DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  07₁₆  or  08₁₆  (see Table 26).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-107 AL – DoIP entity diagnostic message NACK code set to  07₁₆  or  08₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">If supported and if an unknown target network or transport protocol error occurs that is not covered by the previous NACK codes, the DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  07₁₆  or  08₁₆  (see Table 26).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-107 AL——DoIP 实体诊断消息 NACK 代码设为 07₁₆ 或 08₁₆ </td></tr><tr><td colspan=\"2\">若支持，且出现先前 NACK 代码未涵盖的未知目标网络或传输协议错误，则 DoIP 实体应发送 NACK 代码设为 07₁₆ 或 08₁₆（见<a class=\"xref\" data-ref=\"table:26\">表 26</a>）的诊断消息否定确认。</td></tr></table>",
           "state": "t",
-          "hash": "6172653f",
+          "hash": "62ad03da",
           "file": "09.md"
         },
         {
           "key": "9.5#31",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-074 AL - DoIP entity discard the received diagnostic message</td></tr><tr><td colspan=\"2\">Each DoIP entity shall discard the received diagnostic message if any of the aforementioned diagnostic message negative acknowledgement conditions (requirement DoIP-071 to DoIP-073, DoIP-103, DoIP-107) applies.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-074 AL - DoIP entity discard the received diagnostic message</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall discard the received diagnostic message if any of the aforementioned diagnostic message negative acknowledgement conditions (requirement DoIP-071 to DoIP-073, DoIP-103, DoIP-107) applies.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-074 AL——DoIP 实体丢弃收到的诊断消息</td></tr><tr><td colspan=\"2\">若出现上述任一诊断消息否定确认条件（要求 DoIP-071 至 DoIP-073、DoIP-103、DoIP-107），则每个 DoIP 实体应丢弃收到的诊断消息。</td></tr></table>",
           "state": "t",
-          "hash": "70c18d12",
+          "hash": "dcce0024",
           "file": "09.md"
         }
       ],
@@ -1238,63 +1523,89 @@
         },
         {
           "key": "9.6#2",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-075 AL – DoIP entity alive check request structure</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the alive check request as specified in Table 27.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-075 AL – DoIP entity alive check request structure</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the alive check request as specified in Table 27.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-075 AL——DoIP 实体存活检查请求结构</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:27\">表 27</a> 规定的存活检查请求。</td></tr></table>",
           "state": "t",
-          "hash": "89b9cab7",
+          "hash": "7783f75f",
           "file": "09.md"
         },
         {
           "key": "9.6#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-27\">Table 27 — Payload type alive check request structure</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=6>No additional message element</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr>",
+            "<tr><td rowspan=1 colspan=6>No additional message element</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-27\">Table 27 — Payload type alive check request structure</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=6>无附加消息元素</td></tr></table>"
           ],
           "state": "t",
-          "hash": "53cd55b5",
+          "hash": "8e162c23",
           "file": "09.md"
         },
         {
           "key": "9.6#4",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-076 AL – DoIP entity alive check request message</td></tr><tr><td colspan=\"2\">Each DoIP entity shall send an alive check request according to the requirements in <a class=\"xref\" data-ref=\"node:12.6.4\">12.6.4</a>.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-076 AL – DoIP entity alive check request message</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send an alive check request according to the requirements in <a class=\"xref\" data-ref=\"node:12.6.4\">12.6.4</a>.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-076 AL——DoIP 实体存活检查请求消息</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应按照<a class=\"xref\" data-ref=\"node:12.6.4\">12.6.4</a> 中的要求发送存活检查请求。</td></tr></table>",
           "state": "t",
-          "hash": "ecc8ddba",
+          "hash": "f70d5aba",
           "file": "09.md"
         },
         {
           "key": "9.6#5",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-077 AL – DoIP entity alive check response structure</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the alive check response as specified in Table 28</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-077 AL – DoIP entity alive check response structure</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the alive check response as specified in Table 28</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-077 AL——DoIP 实体存活检查响应结构</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:28\">表 28</a> 规定的存活检查响应。</td></tr></table>",
           "state": "t",
-          "hash": "0ede5401",
+          "hash": "6b9a8707",
           "file": "09.md"
         },
         {
           "key": "9.6#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-28\">Table 28 — Payload type alive check response structure</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1>Source address(SA)</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>Contains the logical address of the client DoIP entity that is currently active on thisTCP_DATA socket.</td><td rowspan=1 colspan=1>See Table 13.</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Source address(SA)</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>Contains the logical address of the client DoIP entity that is currently active on thisTCP_DATA socket.</td><td rowspan=1 colspan=1>See Table 13.</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-28\">Table 28 — Payload type alive check response structure</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1>Source address（SA）</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>包含当前在该 TCP_DATA 套接字上处于活动状态的客户端 DoIP 实体的逻辑地址。</td><td rowspan=1 colspan=1\">见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td rowspan=1 colspan=1>强制</td></tr></table>"
           ],
           "state": "t",
-          "hash": "97aa792f",
+          "hash": "657ea263",
           "file": "09.md"
         },
         {"page": 60},
         {
           "key": "9.6#8",
-          "en": "<table><tr><td>REQ</td><td>7.DoIP-078 AL – DoIP entity alive check response message</td></tr><tr><td colspan=\"2\">Each DoIP entity shall receive and process alive check response messages according to the requirements in <a class=\"xref\" data-ref=\"node:12.6.4\">12.6.4</a>.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>7.DoIP-078 AL – DoIP entity alive check response message</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall receive and process alive check response messages according to the requirements in <a class=\"xref\" data-ref=\"node:12.6.4\">12.6.4</a>.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>7.DoIP-078 AL——DoIP 实体存活检查响应消息</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应按照<a class=\"xref\" data-ref=\"node:12.6.4\">12.6.4</a> 中的要求接收并处理存活检查响应消息。</td></tr></table>",
           "state": "t",
-          "hash": "b0c3eb73",
+          "hash": "68e3c97a",
           "file": "09.md"
         },
         {

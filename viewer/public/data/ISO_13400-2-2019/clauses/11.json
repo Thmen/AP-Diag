@@ -48,54 +48,84 @@
           "key": "11.1#4",
           "en": [
             "<p class=\"caption\" id=\"tbl-38\">Table 38 — TCP on OSI layers</p>",
-            "<table><tr><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr><tr><td rowspan=1 colspan=1>Transport</td><td rowspan=1 colspan=1>TCP, TLS</td></tr><tr><td rowspan=1 colspan=1>Network</td><td rowspan=1 colspan=1>IP (IPv4, IPv6)</td></tr><tr><td rowspan=1 colspan=1>Data link/Physical</td><td rowspan=1 colspan=1>e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Transport</td><td rowspan=1 colspan=1>TCP, TLS</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Network</td><td rowspan=1 colspan=1>IP (IPv4, IPv6)</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Data link/Physical</td><td rowspan=1 colspan=1>e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-38\">Table 38 — TCP on OSI layers</p>",
             "<table><tr><td rowspan=1 colspan=1>OSI 层</td><td rowspan=1 colspan=1>协议</td></tr><tr><td rowspan=1 colspan=1>传输层</td><td rowspan=1 colspan=1>TCP、TLS</td></tr><tr><td rowspan=1 colspan=1>网络层</td><td rowspan=1 colspan=1>IP（IPv4、IPv6）</td></tr><tr><td rowspan=1 colspan=1>数据链路/物理层</td><td rowspan=1 colspan=1>例如以太网（ISO/IEC/IEEE 8802-3）</td></tr></table>"
           ],
           "state": "t",
-          "hash": "14176b09",
+          "hash": "ecdd7791",
           "file": "11.md"
         },
         {
           "key": "11.1#5",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-114 TL – IPv4 and IPv6 TCP IETF RFC 793</td></tr><tr><td colspan=\"2\">Each IPv4 and IPv6 DoIP entity shall implement TCP as specified in IETF RFC 793.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-114 TL – IPv4 and IPv6 TCP IETF RFC 793</td></tr>",
+            "<tr><td colspan=\"2\">Each IPv4 and IPv6 DoIP entity shall implement TCP as specified in IETF RFC 793.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-114 TL——IPv4 与 IPv6 的 TCP IETF RFC 793</td></tr><tr><td colspan=\"2\">每个 IPv4 和 IPv6 DoIP 实体都应实现 IETF RFC 793 规定的 TCP。</td></tr></table>",
           "state": "t",
-          "hash": "2987f6dc",
+          "hash": "e3f06819",
           "file": "11.md"
         },
         {
           "key": "11.1#6",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-115 TL - IPv4 and IPv6 TCP IETF RFC 1122</td></tr><tr><td colspan=\"2\">Each IPv4 and IPv6 DoIP entity shall implement the TCP-related requirements specified in IETF RFC 1122.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-115 TL - IPv4 and IPv6 TCP IETF RFC 1122</td></tr>",
+            "<tr><td colspan=\"2\">Each IPv4 and IPv6 DoIP entity shall implement the TCP-related requirements specified in IETF RFC 1122.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-115 TL——IPv4 与 IPv6 的 TCP IETF RFC 1122</td></tr><tr><td colspan=\"2\">每个 IPv4 和 IPv6 DoIP 实体都应实现 IETF RFC 1122 规定的与 TCP 相关的要求。</td></tr></table>",
           "state": "t",
-          "hash": "f27ad4cc",
+          "hash": "e574580c",
           "file": "11.md"
         },
         {
           "key": "11.1#7",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-145 TL - IPv6 TCP retransmission timer computation</td></tr><tr><td colspan=\"2\">Each IPv6 DoIP entity shall implement the TCP retransmission timer computation defined in IETF RFC 6298.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-145 TL - IPv6 TCP retransmission timer computation</td></tr>",
+            "<tr><td colspan=\"2\">Each IPv6 DoIP entity shall implement the TCP retransmission timer computation defined in IETF RFC 6298.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-145 TL——IPv6 TCP 重传定时器计算</td></tr><tr><td colspan=\"2\">每个 IPv6 DoIP 实体都应实现 IETF RFC 6298 规定的 TCP 重传定时器计算。</td></tr></table>",
           "state": "t",
-          "hash": "0084763d",
+          "hash": "683ecf69",
           "file": "11.md"
         },
         {
           "key": "11.1#8",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-157 TL – DoIP entity IPv4 and IPv6 TCP TLS</td></tr><tr><td colspan=\"2\">Each IPv4 and IPv6 DoIP entity that supports secured TCP communication shall implement TLS as specified in Clause 10.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-157 TL – DoIP entity IPv4 and IPv6 TCP TLS</td></tr>",
+            "<tr><td colspan=\"2\">Each IPv4 and IPv6 DoIP entity that supports secured TCP communication shall implement TLS as specified in Clause 10.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-157 TL——DoIP 实体的 IPv4 与 IPv6 TCP TLS</td></tr><tr><td colspan=\"2\">每个支持安全 TCP 通信的 IPv4 和 IPv6 DoIP 实体都应实现第 10 章规定的 TLS。</td></tr></table>",
           "state": "t",
-          "hash": "e4da303b",
+          "hash": "9772174a",
           "file": "11.md"
         },
         {
           "key": "11.1#9",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-162 TL – Client DoIP entity IPv4 and IPv6 TCP TLS</td></tr><tr><td colspan=\"2\">In order to setup a DoIP session with a DoIP entity that supports secured TCP communication, the client DoIP entity shall implement TLS as specified in Clause 10.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-162 TL – Client DoIP entity IPv4 and IPv6 TCP TLS</td></tr>",
+            "<tr><td colspan=\"2\">In order to setup a DoIP session with a DoIP entity that supports secured TCP communication, the client DoIP entity shall implement TLS as specified in Clause 10.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-162 TL——客户端 DoIP 实体的 IPv4 与 IPv6 TCP TLS</td></tr><tr><td colspan=\"2\">为与支持安全 TCP 通信的 DoIP 实体建立 DoIP 会话，客户端 DoIP 实体应实现第 10 章规定的 TLS。</td></tr></table>",
           "state": "t",
-          "hash": "f17fe124",
+          "hash": "7c73db51",
           "file": "11.md"
         },
         {
@@ -110,14 +140,17 @@
           "key": "11.1#11",
           "en": [
             "<p class=\"caption\" id=\"tbl-39\">Table 39 — Supported TCP ports</p>",
-            "<table><tr><td rowspan=1 colspan=1>Name</td><td rowspan=1 colspan=1>Protocol</td><td rowspan=1 colspan=1>Port number</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=1>TCP_DATA</td><td rowspan=1 colspan=1>TCP(unicast)</td><td rowspan=1 colspan=1>13400 for unsecuredcommunication3496 for secured (TLS)communication(see [10] for further information)</td><td rowspan=1 colspan=1>DoIP routing messages from the client DoIP entity to the vehicle servers (e.g. diagnostic requests) and vice versa (e.g. diagnostic responses)</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
+            "<table>",
+            "<tr><td>Name</td><td>Protocol</td><td>Port number</td><td>Description</td><td><b>Support</b><br>condition</td></tr>",
+            "<tr><td>TCP_DATA</td><td>TCP (unicast)</td><td>13400 for unsecured communication<br>3496 for secured (TLS) communication<br>(see [10] for further information)</td><td>DoIP routing messages from the client DoIP entity to the vehicle servers (e.g. diagnostic requests) and vice versa (e.g. diagnostic responses)</td><td>mandatory</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-39\">Table 39 — Supported TCP ports</p>",
             "<table><tr><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>协议</td><td rowspan=1 colspan=1>端口号</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>支持条件</td></tr><tr><td rowspan=1 colspan=1>TCP_DATA</td><td rowspan=1 colspan=1>TCP（单播）</td><td rowspan=1 colspan=1>非安全通信为 13400；安全（TLS）通信为 3496（更多信息见 [10]）</td><td rowspan=1 colspan=1>将客户端 DoIP 实体的 DoIP 路由消息发往车辆服务端（例如诊断请求），以及反向发送（例如诊断响应）</td><td rowspan=1 colspan=1>强制</td></tr></table>"
           ],
           "state": "t",
-          "hash": "e495b65b",
+          "hash": "a16faba4",
           "file": "11.md"
         },
         {"page": 66},
@@ -283,31 +316,48 @@
           "key": "11.2#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-40\">Table 40 — UDP on OSI layers</p>",
-            "<table><tr><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr><tr><td rowspan=1 colspan=1>Transport</td><td rowspan=1 colspan=1>UDP (IETF RFC 768)</td></tr><tr><td rowspan=1 colspan=1>Network</td><td rowspan=1 colspan=1>IP (IPv4, IPv6)</td></tr><tr><td rowspan=1 colspan=1>Data link/Physical</td><td rowspan=1 colspan=1>e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Transport</td><td rowspan=1 colspan=1>UDP (IETF RFC 768)</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Network</td><td rowspan=1 colspan=1>IP (IPv4, IPv6)</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Data link/Physical</td><td rowspan=1 colspan=1>e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-40\">Table 40 — UDP on OSI layers</p>",
             "<table><tr><td rowspan=1 colspan=1>OSI 层</td><td rowspan=1 colspan=1>协议</td></tr><tr><td rowspan=1 colspan=1>传输层</td><td rowspan=1 colspan=1>UDP（IETF RFC 768）</td></tr><tr><td rowspan=1 colspan=1>网络层</td><td rowspan=1 colspan=1>IP（IPv4、IPv6）</td></tr><tr><td rowspan=1 colspan=1>数据链路/物理层</td><td rowspan=1 colspan=1>例如以太网（ISO/IEC/IEEE 8802-3）</td></tr></table>"
           ],
           "state": "t",
-          "hash": "43e863e8",
+          "hash": "d8ca1623",
           "file": "11.md"
         },
         {
           "key": "11.2#3",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-006 TL – DoIP entity UDP IETF RFC 768</td></tr><tr><td colspan=\"2\">Each DoIP entity shall implement UDP as specified in IETF RFC 768.</td></tr><tr><td>REQ</td><td>4.DoIP-007 TL – DoIP entity UDP IETF RFC 1122</td></tr><tr><td colspan=\"2\">Each DoIP entity shall implement the UDP-related requirements in IETF RFC 1122.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-006 TL – DoIP entity UDP IETF RFC 768</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall implement UDP as specified in IETF RFC 768.</td></tr>",
+            "<tr><td>REQ</td><td>4.DoIP-007 TL – DoIP entity UDP IETF RFC 1122</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall implement the UDP-related requirements in IETF RFC 1122.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-006 TL——DoIP 实体 UDP IETF RFC 768</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应实现 IETF RFC 768 规定的 UDP。</td></tr><tr><td>REQ</td><td>4.DoIP-007 TL——DoIP 实体 UDP IETF RFC 1122</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应实现 IETF RFC 1122 中与 UDP 相关的要求。</td></tr></table>",
           "state": "t",
-          "hash": "bb458077",
+          "hash": "50fce45c",
           "file": "11.md"
         },
         {"page": 68},
         {
           "key": "11.2#5",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-161 TL - Unsecured UDP DoIP communication</td></tr><tr><td colspan=\"2\">UDP protocol based DoIP communication shall not be secured.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-161 TL - Unsecured UDP DoIP communication</td></tr>",
+            "<tr><td colspan=\"2\">UDP protocol based DoIP communication shall not be secured.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-161 TL——非安全 UDP DoIP 通信</td></tr><tr><td colspan=\"2\">基于 UDP 协议的 DoIP 通信不应加以保护。</td></tr></table>",
           "state": "t",
-          "hash": "f5f4ef91",
+          "hash": "048c35d3",
           "file": "11.md"
         },
         {
@@ -322,14 +372,18 @@
           "key": "11.2#7",
           "en": [
             "<p class=\"caption\" id=\"tbl-41\">Table 41 — UDP ports</p>",
-            "<table><tr><td rowspan=1 colspan=1>Name</td><td rowspan=1 colspan=1>Protocol</td><td rowspan=1 colspan=1>Port number</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=1>UDP_DISCOVERY</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>13400(see [10] for further informa-tion)</td><td rowspan=1 colspan=1>Used for vehicle information requests and control commands from the client DoIP entity to the vehicle&#x27;s DoIP entities. This port is used as the destination port in UDP packets sent by the client DoIP entity.Used for UDP packets sent by the DoIP entities without having received a request(e.g. vehicle announcement message). This port is used as the destination port in theseUDP packets. The source port for these UDP packets may be UDP_DISCOVERY but can also be assigned dynamically.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>UDP TEST EQUIP-MENT_REQUEST</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>Dynamically assigned</td><td rowspan=1 colspan=1>This port is assigned dynamically by the client DoIP entity and used as the source port in UDP packets when transmitting messages (destination port set toUDP_DISCOVERY) to DoIP entities. This port is used as the destination port inUDP packets sent by the DoIP entities as response to the corresponding message. The source port for these UDP packets is set toUDP_DISCOVERY but can also be assigned dynamically.</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
+            "<table>",
+            "<tr><td>Name</td><td>Protocol</td><td>Port number</td><td>Description</td><td><b>Support</b><br>condition</td></tr>",
+            "<tr><td>UDP_DISCOVERY</td><td>UDP</td><td>13400<br>(see [10] for further information)</td><td>Used for vehicle information requests and control commands from the client DoIP entity to the vehicle's DoIP entities. This port is used as the destination port in UDP packets sent by the client DoIP entity.<br>Used for UDP packets sent by the DoIP entities without having received a request (e.g. vehicle announcement message). This port is used as the destination port in these UDP packets. The source port for these UDP packets may be UDP_DISCOVERY but can also be assigned dynamically.</td><td>mandatory</td></tr>",
+            "<tr><td>UDP_TEST_EQUIPMENT_REQUEST</td><td>UDP</td><td>Dynamically assigned</td><td>This port is assigned dynamically by the client DoIP entity and used as the source port in UDP packets when transmitting messages (destination port set to UDP_DISCOVERY) to DoIP entities.<br>This port is used as the destination port in UDP packets sent by the DoIP entities as response to the corresponding message. The source port for these UDP packets is set to UDP_DISCOVERY but can also be assigned dynamically.</td><td>mandatory</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-41\">Table 41 — UDP ports</p>",
             "<table><tr><td rowspan=1 colspan=1>名称</td><td rowspan=1 colspan=1>协议</td><td rowspan=1 colspan=1>端口号</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>支持条件</td></tr><tr><td rowspan=1 colspan=1>UDP_DISCOVERY</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>13400（更多信息见 [10]）</td><td rowspan=1 colspan=1>用于客户端 DoIP 实体向车辆各 DoIP 实体发送的车辆信息请求与控制命令。该端口用作客户端 DoIP 实体所发 UDP 报文的目的端口。也用于 DoIP 实体在未收到请求的情况下所发的 UDP 报文（例如车辆声明消息）。该端口用作这些 UDP 报文的目的端口。这些 UDP 报文的源端口可为 UDP_DISCOVERY，也可动态分配。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>UDP TEST EQUIP-MENT_REQUEST</td><td rowspan=1 colspan=1>UDP</td><td rowspan=1 colspan=1>动态分配</td><td rowspan=1 colspan=1>该端口由客户端 DoIP 实体动态分配，在向 DoIP 实体发送消息（目的端口设为 UDP_DISCOVERY）时用作 UDP 报文的源端口。该端口用作 DoIP 实体为响应相应消息而发送的 UDP 报文的目的端口。这些 UDP 报文的源端口设为 UDP_DISCOVERY，但也可动态分配。</td><td rowspan=1 colspan=1>强制</td></tr></table>"
           ],
           "state": "t",
-          "hash": "f9ec896b",
+          "hash": "f6d65384",
           "file": "11.md"
         },
         {
@@ -342,18 +396,28 @@
         },
         {
           "key": "11.2#9",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-008 TL - Server DoIP entity listens on port UDP_DISCOVERY</td></tr><tr><td colspan=\"2\">Each server DoIP entity shall listen to port UDP_DISCOVERY as specified in Table 41</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-008 TL - Server DoIP entity listens on port UDP_DISCOVERY</td></tr>",
+            "<tr><td colspan=\"2\">Each server DoIP entity shall listen to port UDP_DISCOVERY as specified in Table 41</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-008 TL——服务端 DoIP 实体侦听端口 UDP_DISCOVERY</td></tr><tr><td colspan=\"2\">每个服务端 DoIP 实体都应侦听<a class=\"xref\" data-ref=\"table:41\">表 41</a> 规定的端口 UDP_DISCOVERY。</td></tr></table>",
           "state": "t",
-          "hash": "8175bbad",
+          "hash": "ee1a47e2",
           "file": "11.md"
         },
         {
           "key": "11.2#10",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-009 TL - Server DoIP entity transmits on port UDP_DISCOVERY</td></tr><tr><td colspan=\"2\">Each server DoIP entity shall transmit UDP messages with the destination port set to UDP_DISCOVERY as specified in Table 41 in order to send unsolicited DoIP messages (e.g. vehicle announcement message).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-009 TL - Server DoIP entity transmits on port UDP_DISCOVERY</td></tr>",
+            "<tr><td colspan=\"2\">Each server DoIP entity shall transmit UDP messages with the destination port set to UDP_DISCOVERY as specified in Table 41 in order to send unsolicited DoIP messages (e.g. vehicle announcement message).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-009 TL——服务端 DoIP 实体在端口 UDP_DISCOVERY 上发送</td></tr><tr><td colspan=\"2\">为发送主动提供的 DoIP 消息（例如车辆声明消息），每个服务端 DoIP 实体都应发送目的端口设为<a class=\"xref\" data-ref=\"table:41\">表 41</a> 规定的 UDP_DISCOVERY 的 UDP 消息。</td></tr></table>",
           "state": "t",
-          "hash": "0467b964",
+          "hash": "976e6179",
           "file": "11.md"
         },
         {"page": 69},
@@ -511,10 +575,15 @@
         },
         {
           "key": "11.3#2",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-122 TL - DoIP entity transmits one DoIP message per UDP datagram</td></tr><tr><td>A DoIP entity shall only transmit one DoIP message per UDP datagram.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-122 TL - DoIP entity transmits one DoIP message per UDP datagram</td></tr>",
+            "<tr><td>A DoIP entity shall only transmit one DoIP message per UDP datagram.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-122 TL——DoIP 实体每个 UDP 数据报只发送一条 DoIP 消息</td></tr><tr><td>DoIP 实体每个 UDP 数据报应只发送一条 DoIP 消息。</td></tr></table>",
           "state": "t",
-          "hash": "4f549712",
+          "hash": "506b701e",
           "file": "11.md"
         }
       ]

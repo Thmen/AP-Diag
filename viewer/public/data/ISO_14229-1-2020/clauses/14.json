@@ -395,14 +395,20 @@
           "key": "14.2.2.1#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-425\">Table 425 — Request message definition</p>",
-            "<table><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1><b>RoutineControl</b><br>Request SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 31₁₆ </td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=1>SubFunction = [routineControlType ]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>LEV_RCTP_</td></tr><tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=1>routineIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]</td><td rowspan=1 colspan=1>MM</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td rowspan=1 colspan=1>RI_B1B2</td></tr><tr><td rowspan=1 colspan=1>#5：#n</td><td rowspan=1 colspan=1>routineControlOptionRecord[] = [routineControlOption#1:routineControlOption#m ]</td><td rowspan=1 colspan=1>U:U</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>RCEOR_RCO_RCO_</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1><b>RoutineControl</b><br>Request SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 31₁₆ </td><td rowspan=1 colspan=1>RC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=1>SubFunction = [routineControlType ]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>LEV_RCTP_</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=1>routineIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]</td><td rowspan=1 colspan=1>MM</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td rowspan=1 colspan=1>RI_B1B2</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#5：#n</td><td rowspan=1 colspan=1>routineControlOptionRecord[] = [routineControlOption#1:routineControlOption#m ]</td><td rowspan=1 colspan=1>U:U</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>RCEOR_RCO_RCO_</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-425\">Table 425 — Request message definition</p>",
             "<table><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=1>SubFunction = [ routineControlType ]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>LEV_RCTP_</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=1>routineIdentifier [] = [<br>byte#1（MSB）<br>byte#2（LSB） ]</td><td rowspan=1 colspan=1>M<br>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>RI_<br>B1<br>B2</td></tr><tr><td rowspan=1 colspan=1>#5<br>:<br>#n</td><td rowspan=1 colspan=1>routineControlOptionRecord[] = [<br>routineControlOption#1<br>:<br>routineControlOption#m ]</td><td rowspan=1 colspan=1>U<br>:<br>U</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>RCEOR_<br>RCO_<br>:<br>RCO_</td></tr></table>"
           ],
           "state": "t",
-          "hash": "02ac671c",
+          "hash": "d5c2d9f3",
           "file": "14.md"
         }
       ]
@@ -431,14 +437,21 @@
           "key": "14.2.2.2#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-426\">Table 426 — Request message SubFunction definition</p>",
-            "<table><tr><td rowspan=1 colspan=1>Bits 6 to 0</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1><b>startRoutine</b><br>This parameter specifies that the server shall start the routine specified by the routineIdentifier.<td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>STR</td></tr><tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1><b>stopRoutine</b><br>This parameter specifies that the server shall stop the routine specified by the routineIdentifier.<td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>STPR</td></tr><tr><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1><b>requestRoutineResults</b><br>This parameter specifies that the server shall return result values of the routine specified by the routineIdentifier.<td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>RRR</td></tr><tr><td rowspan=1 colspan=1>04₁₆ to 7F₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Bits 6 to 0</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1><b>startRoutine</b><br>This parameter specifies that the server shall start the routine specified by the routineIdentifier.<td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>STR</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1><b>stopRoutine</b><br>This parameter specifies that the server shall stop the routine specified by the routineIdentifier.<td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>STPR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1><b>requestRoutineResults</b><br>This parameter specifies that the server shall return result values of the routine specified by the routineIdentifier.<td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>RRR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>04₁₆ to 7F₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>This value is reserved by this document for future definition.</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-426\">Table 426 — Request message SubFunction definition</p>",
             "<table><tr><td rowspan=1 colspan=1>位 6–0</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>本文件保留该值，供将来定义。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1><b>startRoutine</b><br>该参数规定服务端应启动由 routineIdentifier 指定的例程。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>STR</td></tr><tr><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1><b>stopRoutine</b><br>该参数规定服务端应停止由 routineIdentifier 指定的例程。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>STPR</td></tr><tr><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1><b>requestRoutineResults</b><br>该参数规定服务端应返回由 routineIdentifier 指定的例程的结果值。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>RRR</td></tr><tr><td rowspan=1 colspan=1>04₁₆ 至 7F₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>本文件保留该取值，供将来定义。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr></table>"
           ],
           "state": "t",
-          "hash": "d038b0c6",
+          "hash": "e055170c",
           "file": "14.md"
         }
       ]
@@ -468,14 +481,18 @@
           "key": "14.2.2.3#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-427\">Table 427 — Request message data-parameter definition</p>",
-            "<table><tr><td>Definition</td></tr><tr><td><b>routineIdentifier</b><br>This parameter shall identify a server local routine and be out of the range of the defined dataIdentifiers</td></tr><tr><td>specified in Table F.1.</td></tr><tr><td>routineControlOptionRecord</td></tr><tr><td>This parameter record contains either: routine entry option parameters, which optionally specify start conditions of the routine (e.g. timeToRun,</td></tr><tr><td>startUpVariables, etc.), or routine exit option parameters which optionally specify stop conditions of the routine(e.g.</td></tr><tr><td>timeToExpireBeforeRoutineStops, variables, etc.), or request Routine Results option parameters.</td></tr></table>"
+            "<table>",
+            "<tr><td>Definition</td></tr>",
+            "<tr><td><b>routineIdentifier</b><br>This parameter shall identify a server local routine and be out of the range of the defined dataIdentifiers specified in Table F.1.</td></tr>",
+            "<tr><td><b>routineControlOptionRecord</b><br>This parameter record contains either:<br>— routine entry option parameters, which optionally specify start conditions of the routine (e.g. timeToRun, startUpVariables, etc.), or<br>— routine exit option parameters which optionally specify stop conditions of the routine(e.g. timeToExpireBeforeRoutineStops, variables, etc.), or<br>— request Routine Results option parameters.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-427\">Table 427 — Request message data-parameter definition</p>",
             "<table><tr><td>定义</td></tr><tr><td><b>routineIdentifier</b><br>该参数应标识服务端本地的一个例程，且应在<a class=\"xref\" data-ref=\"table:F.1\">表 F.1</a> 所规定的已定义 dataIdentifier 范围之外。</td></tr><tr><td><b>routineControlOptionRecord</b></td></tr><tr><td>该参数记录包含以下之一：<br>— 例程进入选项参数，可选地规定例程的启动条件（例如 timeToRun、startUpVariables 等）；或<br>— 例程退出选项参数，可选地规定例程的停止条件（例如 timeToExpireBeforeRoutineStops、variables 等）；或<br>— 请求例程结果选项参数。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "2db85ba9",
+          "hash": "00fe3890",
           "file": "14.md"
         }
       ]
@@ -518,14 +535,22 @@
           "key": "14.2.3.1#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-428\">Table 428 — Positive response message definition</p>",
-            "<table><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>RoutineControl Response SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>71₁₆</td><td rowspan=1 colspan=1>RCPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=1>routineControlType</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ to 7F₁₆</td><td rowspan=1 colspan=1>RCTP_</td></tr><tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=1>routineIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]</td><td rowspan=1 colspan=1>MM</td><td rowspan=1 colspan=1>00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td rowspan=1 colspan=1>RI_B1B2</td></tr><tr><td rowspan=1 colspan=1>#5</td><td rowspan=1 colspan=1>routineInfo</td><td rowspan=1 colspan=1>C1</td><td rowspan=1 colspan=1>00₁₆ to FF₁₆</td><td rowspan=1 colspan=1>RINF</td></tr><tr><td rowspan=1 colspan=1>#6:#n</td><td rowspan=1 colspan=1>routineStatusRecord[] = [routineStatus#1routineStatus#m ]</td><td rowspan=1 colspan=1>U:U</td><td rowspan=1 colspan=1>00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td rowspan=1 colspan=1>RSR_RS_:RS</td></tr><tr><td rowspan=1 colspan=5>C1: The RoutineInfo byte specifies a scheme (e.g. StartRoutine, StopRoutine, RequestRoutineResults), to allow for generic external test equipment handling of any routine. This parameter is mandatory for any routine where the routineStatusRecord is defined by the ISO/SAE specifications (e.g. ISO 27145-3, SAE J1979-DA, ISO 26021) even if the ISO/SAE defined size of the routineStatusRecord equals &quot;0&quot; data bytes. For routines where the routineStatusRecord is completely defined by the vehicle manufacturer, the support of this parameter is optional. The definition of this byte shall be left to the vehicle manufacturer.U: The RoutineStatusByte #m shall only be included in the routineStatusRecord[] if specified for the routineIdentifier (RID)by the vehicle manufacturer.</td></tr></table>"
+            "<table>",
+            "<tr><td>A_Data byte</td><td>Parameter Name</td><td>Cvt</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td>RoutineControl Response SID</td><td>M</td><td>71₁₆</td><td>RCPR</td></tr>",
+            "<tr><td>#2</td><td>routineControlType</td><td>M</td><td>00₁₆ to 7F₁₆</td><td>RCTP_</td></tr>",
+            "<tr><td>#3<br>#4</td><td><b>routineIdentifier [] = [</b><br>byte#1 (MSB)<br>byte#2 (LSB) ]<td>M<br>M</td><td>00₁₆ to FF₁₆<br>00₁₆ to FF₁₆</td><td>RI_<br>B1<br>B2</td></tr>",
+            "<tr><td>#5</td><td>routineInfo</td><td>C1</td><td>00₁₆ to FF₁₆</td><td>RINF_</td></tr>",
+            "<tr><td>#6<br>:<br>#n</td><td>routineStatusRecord[] = [<br>routineStatus#1<br>:<br>routineStatus#m ]</td><td>U<br>:<br>U</td><td>00₁₆ to FF₁₆<br>:<br>00₁₆ to FF₁₆</td><td>RSR_<br>RS_<br>:<br>RS _</td></tr>",
+            "<tr><td colspan=\"5\">C1: The RoutineInfo byte specifies a scheme (e.g. StartRoutine, StopRoutine, RequestRoutineResults), to allow for generic external test equipment handling of any routine. This parameter is mandatory for any routine where the routineStatusRecord is defined by the ISO/SAE specifications (e.g. ISO 27145-3, SAE J1979-DA, ISO 26021) even if the ISO/SAE defined size of the routineStatusRecord equals \"0\" data bytes. For routines where the routineStatusRecord is completely defined by the vehicle manufacturer, the support of this parameter is optional. The definition of this byte shall be left to the vehicle manufacturer.<br>U: The RoutineStatusByte #m shall only be included in the routineStatusRecord[] if specified for the routineIdentifier (RID) by the vehicle manufacturer.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-428\">Table 428 — Positive response message definition</p>",
             "<table><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>RoutineControl 响应 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>71₁₆</td><td rowspan=1 colspan=1>RCPR</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=1>routineControlType</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 7F₁₆</td><td rowspan=1 colspan=1>RCTP_</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=1>routineIdentifier [] = [<br>byte#1（MSB）<br>byte#2（LSB） ]</td><td rowspan=1 colspan=1>M<br>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>RI_<br>B1<br>B2</td></tr><tr><td rowspan=1 colspan=1>#5</td><td rowspan=1 colspan=1>routineInfo</td><td rowspan=1 colspan=1>C1</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>RINF</td></tr><tr><td rowspan=1 colspan=1>#6<br>:<br>#n</td><td rowspan=1 colspan=1>routineStatusRecord[] = [<br>routineStatus#1<br>:<br>routineStatus#m ]</td><td rowspan=1 colspan=1>U<br>:<br>U</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>RSR_<br>RS_<br>:<br>RS_</td></tr><tr><td rowspan=1 colspan=5>C1：RoutineInfo 字节规定一种方案（例如 StartRoutine、StopRoutine、RequestRoutineResults），以使通用外部测试设备能够处理任何例程。对于 routineStatusRecord 由 ISO/SAE 规范（例如 ISO 27145-3、SAE J1979-DA、ISO 26021）定义的任何例程，即使 ISO/SAE 定义的 routineStatusRecord 大小等于“0”个数据字节，该参数也是必选的。对于 routineStatusRecord 完全由车辆制造商定义的例程，该参数的支持是可选的。该字节的定义应留给车辆制造商。<br>U：仅当车辆制造商为该 routineIdentifier（RID）作了规定时，RoutineStatusByte #m 才应包含在 routineStatusRecord[] 中。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "31893fef",
+          "hash": "1a358431",
           "file": "14.md"
         }
       ]
@@ -555,14 +580,20 @@
           "key": "14.2.3.2#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-429\">Table 429 — Response message data-parameter definition</p>",
-            "<table><tr><td>Definition</td></tr><tr><td>routineControlType</td></tr><tr><td>This parameter is an echo of bits 6 - 0 of the SubFunction parameter from the request message.</td></tr><tr><td>routineIdentifier</td></tr><tr><td>This parameter is an echo of the routineIdentifier from the request message.</td></tr><tr><td>routineInfo</td></tr><tr><td>The RoutineInfo byte encoding is vehicle manufacuter specific and provides a mechanism for the vehicle manufacturer to support generic external test equipment handling of all implemented routines (e.g. if stopRoutine or requestRoutineResults are required) based upon this returned value.</td></tr><tr><td>routineStatusRecord</td></tr><tr><td>This parameter record is used to give to the client either: additional information about the status of the server following the start of the routine, or additional information about the status of the server after the routine has been stopped (e.g. total run time,</td></tr><tr><td>results generated by the routine before stopped, etc.), or results (exit status information) of the routine, which has been stopped previously in the server.</td></tr></table>"
+            "<table>",
+            "<tr><td>Definition</td></tr>",
+            "<tr><td><b>routineControlType</b><br>This parameter is an echo of bits 6 - 0 of the SubFunction parameter from the request message.</td></tr>",
+            "<tr><td><b>routineIdentifier</b><br>This parameter is an echo of the routineIdentifier from the request message.</td></tr>",
+            "<tr><td><b>routineInfo</b><br>The RoutineInfo byte encoding is vehicle manufacuter specific and provides a mechanism for the vehicle manufacturer to support generic external test equipment handling of all implemented routines (e.g. if stopRoutine or requestRoutineResults are required) based upon this returned value.</td></tr>",
+            "<tr><td><b>routineStatusRecord</b><br>This parameter record is used to give to the client either:<br>— additional information about the status of the server following the start of the routine, or<br>— additional information about the status of the server after the routine has been stopped (e.g. total run time, results generated by the routine before stopped, etc.), or<br>— results (exit status information) of the routine, which has been stopped previously in the server.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-429\">Table 429 — Response message data-parameter definition</p>",
             "<table><tr><td>定义</td></tr><tr><td><b>routineControlType</b></td></tr><tr><td>该参数是请求消息中子服务参数位 6–0 的回显。</td></tr><tr><td><b>routineIdentifier</b></td></tr><tr><td>该参数是请求消息中 routineIdentifier 的回显。</td></tr><tr><td><b>routineInfo</b></td></tr><tr><td>RoutineInfo 字节的编码由车辆制造商规定，它为车辆制造商提供一种机制，使通用外部测试设备能够根据该返回值处理所有已实现的例程（例如是否需要 stopRoutine 或 requestRoutineResults）。</td></tr><tr><td><b>routineStatusRecord</b></td></tr><tr><td>该参数记录用于向客户端提供以下之一：<br>— 例程启动后服务端状态的附加信息；或<br>— 例程停止后服务端状态的附加信息（例如总运行时间、例程停止前生成的结果等）；或<br>— 先前已在服务端中停止的例程的结果（退出状态信息）。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "7cbf41d4",
+          "hash": "4e1c8a52",
           "file": "14.md"
         }
       ]
@@ -591,14 +622,23 @@
           "key": "14.2.4#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-430\">Table 430 — Supported negative response codes</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">NRC</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">12₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SubFunctionNotSupported</b><br>This NRC shall be sent if the requested SubFunction is either generally not supported or is not supported for the requested RoutineIdentifier.</td><td colspan=\"1\" rowspan=\"1\">SFNS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">13₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>incorrectMessageLengthOrInvalidFormat</b><br>This NRC shall be sent if the length of the message is wrong.</td><td colspan=\"1\" rowspan=\"1\">IMLOIF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">22₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>conditionsNotCorrect</b><br>This NRC shall be returned if the criteria for the request RoutineControl are not met.</td><td colspan=\"1\" rowspan=\"1\">CNC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">24₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestSequenceError</b><br>This NRC shall be returned if:the routine is currently active and can not be restarted when the &#x27;startRoutine&#x27;SubFunction is received (it is up to the vehicle manufacturer whether a given routine can be restarted while active),the routine is not currently active when the &#x27;stopRoutine&#x27; SubFunction is received,routine results are not available when the &#x27;requestRoutineResults&#x27; SubFunction is received (e.g. the requested routineIdentifier has never been started).</td><td colspan=\"1\" rowspan=\"1\">RSE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">31₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestOutOfRange</b><br>This NRC shall be returned if:the server does not support the requested routineIdentifier,the user optional routineControlOptionRecord contains invalid data for the requested routineIdentifier.</td><td colspan=\"1\" rowspan=\"1\">ROOR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>securityAccessDenied</b><br>This NRC shall be sent if a client sends a request with a valid secure routineIdentifier and the server&#x27;s security feature is currently active.</td><td colspan=\"1\" rowspan=\"1\">SAD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">72₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>GeneralProgrammingFailure</b><br>This NRC shall be returned if the server detects an error when performing a routine,which accesses server internal memory. An example is when the routine erases or programs a certain memory location in the permanent memory device (e.g. FlashMemory) and the access to that memory location fails.</td><td colspan=\"1\" rowspan=\"1\">GPF</td></tr></table>"
+            "<table>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">NRC</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">12₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SubFunctionNotSupported</b><br>This NRC shall be sent if the requested SubFunction is either generally not supported or is not supported for the requested RoutineIdentifier.</td><td colspan=\"1\" rowspan=\"1\">SFNS</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">13₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>incorrectMessageLengthOrInvalidFormat</b><br>This NRC shall be sent if the length of the message is wrong.</td><td colspan=\"1\" rowspan=\"1\">IMLOIF</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">22₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>conditionsNotCorrect</b><br>This NRC shall be returned if the criteria for the request RoutineControl are not met.</td><td colspan=\"1\" rowspan=\"1\">CNC</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">24₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestSequenceError</b><br>This NRC shall be returned if:the routine is currently active and can not be restarted when the &#x27;startRoutine&#x27;SubFunction is received (it is up to the vehicle manufacturer whether a given routine can be restarted while active),the routine is not currently active when the &#x27;stopRoutine&#x27; SubFunction is received,routine results are not available when the &#x27;requestRoutineResults&#x27; SubFunction is received (e.g. the requested routineIdentifier has never been started).</td><td colspan=\"1\" rowspan=\"1\">RSE</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">31₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestOutOfRange</b><br>This NRC shall be returned if:the server does not support the requested routineIdentifier,the user optional routineControlOptionRecord contains invalid data for the requested routineIdentifier.</td><td colspan=\"1\" rowspan=\"1\">ROOR</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>securityAccessDenied</b><br>This NRC shall be sent if a client sends a request with a valid secure routineIdentifier and the server&#x27;s security feature is currently active.</td><td colspan=\"1\" rowspan=\"1\">SAD</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">72₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>GeneralProgrammingFailure</b><br>This NRC shall be returned if the server detects an error when performing a routine,which accesses server internal memory. An example is when the routine erases or programs a certain memory location in the permanent memory device (e.g. FlashMemory) and the access to that memory location fails.</td><td colspan=\"1\" rowspan=\"1\">GPF</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-430\">Table 430 — Supported negative response codes</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">NRC</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">12₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>SubFunctionNotSupported</b><br>如果所请求的子服务普遍不受支持，或对所请求的 RoutineIdentifier 不受支持，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">SFNS</td></tr><tr><td colspan=\"1\" rowspan=\"1\">13₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>incorrectMessageLengthOrInvalidFormat</b><br>如果消息长度错误，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">IMLOIF</td></tr><tr><td colspan=\"1\" rowspan=\"1\">22₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>conditionsNotCorrect</b><br>如果不满足 RoutineControl 请求的判定条件，应返回此 NRC。</td><td colspan=\"1\" rowspan=\"1\">CNC</td></tr><tr><td colspan=\"1\" rowspan=\"1\">24₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestSequenceError</b><br>在以下情况应返回此 NRC：<br>— 收到 'startRoutine' 子服务时，该例程当前处于活动状态且不能重新启动（给定例程在活动时能否重新启动由车辆制造商决定）；<br>— 收到 'stopRoutine' 子服务时，该例程当前未处于活动状态；<br>— 收到 'requestRoutineResults' 子服务时，例程结果不可用（例如所请求的 routineIdentifier 从未被启动过）。</td><td colspan=\"1\" rowspan=\"1\">RSE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">31₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>requestOutOfRange</b><br>在以下情况应返回此 NRC：<br>— 服务端不支持所请求的 routineIdentifier；<br>— 用户可选的 routineControlOptionRecord 对所请求的 routineIdentifier 包含无效数据。</td><td colspan=\"1\" rowspan=\"1\">ROOR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">33₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>securityAccessDenied</b><br>如果客户端发送的请求带有有效的受保护 routineIdentifier，而服务端的安全功能当前处于激活状态，应发送此 NRC。</td><td colspan=\"1\" rowspan=\"1\">SAD</td></tr><tr><td colspan=\"1\" rowspan=\"1\">72₁₆</td><td colspan=\"1\" rowspan=\"1\"><b>GeneralProgrammingFailure</b><br>如果服务端在执行访问服务端内部存储器的例程时检测到错误，应返回此 NRC。例如，例程擦除或编程永久存储器件（例如闪存）中的某个存储器位置，而对该存储器位置的访问失败。</td><td colspan=\"1\" rowspan=\"1\">GPF</td></tr></table>"
           ],
           "state": "t",
-          "hash": "4fa91a47",
+          "hash": "634f7148",
           "file": "14.md"
         },
         {"page": 328},
@@ -695,14 +735,21 @@
           "key": "14.2.5.1#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-431\">Table 431 — RoutineControl request message flow - example #1</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl Request SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>LEV_STR</td></tr><tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ] (MSB)routineIdentifier [ byte#2] (LSB)</td><td rowspan=1 colspan=1>02₁₆ 01₁₆</td><td rowspan=1 colspan=1>RI_B1RI_B2</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr>",
+            "<tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr>",
+            "<tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl Request SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>LEV_STR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ] (MSB)routineIdentifier [ byte#2] (LSB)</td><td rowspan=1 colspan=1>02₁₆ 01₁₆</td><td rowspan=1 colspan=1>RI_B1RI_B2</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-431\">Table 431 — RoutineControl request message flow - example #1</p>",
             "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>LEV_STR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr></table>"
           ],
           "state": "t",
-          "hash": "00bde5c6",
+          "hash": "d16c38d1",
           "file": "14.md"
         },
         {
@@ -789,14 +836,21 @@
           "key": "14.2.5.2#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-433\">Table 433 — RoutineControl request message flow - example #2</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl Request SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = stopRoutine,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1>SPR</td></tr><tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ] (MSB)routineIdentifier [ byte#2] (LSB)</td><td rowspan=1 colspan=1>02₁₆ 01₁₆</td><td rowspan=1 colspan=1>RI_B1RI_B2</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr>",
+            "<tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr>",
+            "<tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl Request SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = stopRoutine,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1>SPR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ] (MSB)routineIdentifier [ byte#2] (LSB)</td><td rowspan=1 colspan=1>02₁₆ 01₁₆</td><td rowspan=1 colspan=1>RI_B1RI_B2</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-433\">Table 433 — RoutineControl request message flow - example #2</p>",
             "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = stopRoutine，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>02₁₆</td><td rowspan=1 colspan=1>SPR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr></table>"
           ],
           "state": "t",
-          "hash": "79450e16",
+          "hash": "2d51070e",
           "file": "14.md"
         },
         {
@@ -811,14 +865,23 @@
           "key": "14.2.5.2#8",
           "en": [
             "<p class=\"caption\" id=\"tbl-434\">Table 434 — RoutineControl positive response message flow - example #2</p>",
-            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"4\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">StopRoutine Response SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = stopRoutine</td><td>02₁₆</td><td>SPR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ] (MSB)</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ] (LSB]</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = vehicle manufactuer specific</td><td>30₁₆</td><td>RRS_</td></tr></table>"
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"4\">Response</td></tr>",
+            "<tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td colspan=\"2\">StopRoutine Response SID</td><td>71₁₆</td><td>RCPR</td></tr>",
+            "<tr><td>#2</td><td colspan=\"2\">routineControlType = stopRoutine</td><td>02₁₆</td><td>SPR</td></tr>",
+            "<tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ] (MSB)</td><td>02₁₆</td><td>RI_B1</td></tr>",
+            "<tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ] (LSB]</td><td>01₁₆</td><td>RI_B2</td></tr>",
+            "<tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = vehicle manufactuer specific</td><td>30₁₆</td><td>RRS_</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-434\">Table 434 — RoutineControl positive response message flow - example #2</p>",
             "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">StopRoutine 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = stopRoutine</td><td>02₁₆</td><td>SPR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>30₁₆</td><td>RRS_</td></tr></table>"
           ],
           "state": "t",
-          "hash": "59e04d8a",
+          "hash": "130ce958",
           "file": "14.md"
         }
       ]
@@ -871,14 +934,21 @@
           "key": "14.2.5.3#5",
           "en": [
             "<p class=\"caption\" id=\"tbl-435\">Table 435 — RequestRoutineResults request message flow – example #3</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl Request SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = requestRoutineResults,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1>RRR</td></tr><tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1] (MSB)routineIdentifier [ byte#2] (LSB)</td><td rowspan=1 colspan=1>02₁₆ 01₁₆</td><td rowspan=1 colspan=1>RI_B1RI_B2</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr>",
+            "<tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr>",
+            "<tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl Request SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = requestRoutineResults,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1>RRR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1] (MSB)routineIdentifier [ byte#2] (LSB)</td><td rowspan=1 colspan=1>02₁₆ 01₁₆</td><td rowspan=1 colspan=1>RI_B1RI_B2</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-435\">Table 435 — RequestRoutineResults request message flow – example #3</p>",
             "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = requestRoutineResults，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>03₁₆</td><td rowspan=1 colspan=1>RRR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr></table>"
           ],
           "state": "t",
-          "hash": "263937dd",
+          "hash": "9fff6043",
           "file": "14.md"
         },
         {"page": 332},
@@ -894,14 +964,25 @@
           "key": "14.2.5.3#8",
           "en": [
             "<p class=\"caption\" id=\"tbl-436\">Table 436 — RequestRoutineResults positive response message flow - example #3</p>",
-            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl Response SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = requestRoutineResults</td><td>03₁₆</td><td>RRR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ] (MSB)</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4 #5</td><td colspan=\"2\">routineIdentifier [ byte#2 ] (LSB)</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td></td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 1 = vehicle manufactuer- specific</td><td>30₁₆</td><td>RRS_</td></tr><tr><td>#6</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2] = inputSignal#1 • </td><td>33₁₆</td><td>RRS_</td></tr><tr><td>: #n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ] = inputSignal#m</td><td>: 8F₁₆</td><td>RRS_</td></tr></table>"
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr>",
+            "<tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td colspan=\"2\">RoutineControl Response SID</td><td>71₁₆</td><td>RCPR</td></tr>",
+            "<tr><td>#2</td><td colspan=\"2\">routineControlType = requestRoutineResults</td><td>03₁₆</td><td>RRR</td></tr>",
+            "<tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ] (MSB)</td><td>02₁₆</td><td>RI_B1</td></tr>",
+            "<tr><td>#4 #5</td><td colspan=\"2\">routineIdentifier [ byte#2 ] (LSB)</td><td>01₁₆</td><td>RI_B2</td></tr>",
+            "<tr><td></td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 1 = vehicle manufactuer- specific</td><td>30₁₆</td><td>RRS_</td></tr>",
+            "<tr><td>#6</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2] = inputSignal#1 • </td><td>33₁₆</td><td>RRS_</td></tr>",
+            "<tr><td>: #n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ] = inputSignal#m</td><td>: 8F₁₆</td><td>RRS_</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-436\">Table 436 — RequestRoutineResults positive response message flow - example #3</p>",
             "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = requestRoutineResults</td><td>03₁₆</td><td>RRR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>01₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>30₁₆</td><td>RRS_</td></tr><tr><td>#6</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2 ] = inputSignal#1</td><td>33₁₆</td><td>RRS_</td></tr><tr><td>:</td><td colspan=\"2\">:</td><td>:</td><td>:</td></tr><tr><td>#n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ] = inputSignal#m</td><td>8F₁₆</td><td>RRS_</td></tr></table>"
           ],
           "state": "t",
-          "hash": "4c83acca",
+          "hash": "796ce143",
           "file": "14.md"
         }
       ]
@@ -954,14 +1035,22 @@
           "key": "14.2.5.4#5",
           "en": [
             "<p class=\"caption\" id=\"tbl-437\">Table 437 — RoutineControl request message flow - example #4</p>",
-            "<table><tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr><tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl Request SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>STR</td></tr><tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ] (MSB)routineIdentifier [ byte#2 ] (LSB)</td><td rowspan=1 colspan=1>02₁₆ 02₁₆</td><td rowspan=1 colspan=1>RI_B1RI_B2</td></tr><tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=2>routineControlOption#1 [ selected gear ] = vehicle manufacturer-specificroutineControlOption#2 [test condition ]</td><td rowspan=1 colspan=1>06₁₆ 01₁₆</td><td rowspan=1 colspan=1>RCO_RCO_</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=2>Message direction</td><td rowspan=1 colspan=3>client → server</td></tr>",
+            "<tr><td rowspan=1 colspan=2>Message type</td><td rowspan=1 colspan=3>Request</td></tr>",
+            "<tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Description (all values are in hexadecimal)</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl Request SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine,suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>STR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#3#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ] (MSB)routineIdentifier [ byte#2 ] (LSB)</td><td rowspan=1 colspan=1>02₁₆ 02₁₆</td><td rowspan=1 colspan=1>RI_B1RI_B2</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=2>routineControlOption#1 [ selected gear ] = vehicle manufacturer-specificroutineControlOption#2 [test condition ]</td><td rowspan=1 colspan=1>06₁₆ 01₁₆</td><td rowspan=1 colspan=1>RCO_RCO_</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-437\">Table 437 — RoutineControl request message flow - example #4</p>",
             "<table><tr><td rowspan=1 colspan=2>消息方向</td><td rowspan=1 colspan=3>客户端 → 服务端</td></tr><tr><td rowspan=1 colspan=2>消息类型</td><td rowspan=1 colspan=3>请求</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述（所有值均为十六进制）</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>RoutineControl 请求 SID</td><td rowspan=1 colspan=1>31₁₆</td><td rowspan=1 colspan=1>RC</td></tr><tr><td rowspan=1 colspan=1>#2</td><td rowspan=1 colspan=2>SubFunction = startRoutine，suppressPosRspMsgIndicationBit = FALSE</td><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>STR</td></tr><tr><td rowspan=1 colspan=1>#3<br>#4</td><td rowspan=1 colspan=2>routineIdentifier [ byte#1 ]（MSB）<br>routineIdentifier [ byte#2 ]（LSB）</td><td rowspan=1 colspan=1>02₁₆<br>02₁₆</td><td rowspan=1 colspan=1>RI_B1<br>RI_B2</td></tr><tr><td rowspan=1 colspan=1>#5<br>#6</td><td rowspan=1 colspan=2>routineControlOption#1 [ 所选挡位 ] = 车辆制造商专用<br>routineControlOption#2 [ 测试条件 ]</td><td rowspan=1 colspan=1>06₁₆<br>01₁₆</td><td rowspan=1 colspan=1>RCO_<br>RCO_</td></tr></table>"
           ],
           "state": "t",
-          "hash": "d691fbfc",
+          "hash": "ffc374c1",
           "file": "14.md"
         },
         {
@@ -977,14 +1066,25 @@
           "key": "14.2.5.4#8",
           "en": [
             "<p class=\"caption\" id=\"tbl-438\">Table 438 — RoutineControl positive response message flow - example #4</p>",
-            "<table><tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr><tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr><tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl Response SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = startRoutine</td><td> 01₁₆ </td><td>STR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ] (MSB)</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ] (LSB)</td><td> 02₁₆ </td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = vehicle manufacturer- specific</td><td> 32₁₆ </td><td>RRS_</td></tr><tr><td>#6 :</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2 ]= response time :</td><td> 33₁₆ </td><td>RRS_</td></tr><tr><td>#n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ]= inputSignal#m</td><td>8F₁₆</td><td>RRS_</td></tr></table>"
+            "<table>",
+            "<tr><td colspan=\"2\">Message direction</td><td colspan=\"3\">server → client</td></tr>",
+            "<tr><td colspan=\"2\">Message type</td><td colspan=\"3\">Response</td></tr>",
+            "<tr><td>A_Data byte</td><td colspan=\"2\">Description (all values are in hexadecimal)</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td colspan=\"2\">RoutineControl Response SID</td><td>71₁₆</td><td>RCPR</td></tr>",
+            "<tr><td>#2</td><td colspan=\"2\">routineControlType = startRoutine</td><td> 01₁₆ </td><td>STR</td></tr>",
+            "<tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ] (MSB)</td><td>02₁₆</td><td>RI_B1</td></tr>",
+            "<tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ] (LSB)</td><td> 02₁₆ </td><td>RI_B2</td></tr>",
+            "<tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = vehicle manufacturer- specific</td><td> 32₁₆ </td><td>RRS_</td></tr>",
+            "<tr><td>#6 :</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2 ]= response time :</td><td> 33₁₆ </td><td>RRS_</td></tr>",
+            "<tr><td>#n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ]= inputSignal#m</td><td>8F₁₆</td><td>RRS_</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-438\">Table 438 — RoutineControl positive response message flow - example #4</p>",
             "<table><tr><td colspan=\"2\">消息方向</td><td colspan=\"3\">服务端 → 客户端</td></tr><tr><td colspan=\"2\">消息类型</td><td colspan=\"3\">响应</td></tr><tr><td>A_Data 字节</td><td colspan=\"2\">描述（所有值均为十六进制）</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td colspan=\"2\">RoutineControl 响应 SID</td><td>71₁₆</td><td>RCPR</td></tr><tr><td>#2</td><td colspan=\"2\">routineControlType = startRoutine</td><td>01₁₆</td><td>STR</td></tr><tr><td>#3</td><td colspan=\"2\">routineIdentifier [ byte#1 ]（MSB）</td><td>02₁₆</td><td>RI_B1</td></tr><tr><td>#4</td><td colspan=\"2\">routineIdentifier [ byte#2 ]（LSB）</td><td>02₁₆</td><td>RI_B2</td></tr><tr><td>#5</td><td colspan=\"2\">routineStatusRecord [ routineStatus#1 ] = 车辆制造商专用</td><td>32₁₆</td><td>RRS_</td></tr><tr><td>#6</td><td colspan=\"2\">routineStatusRecord [ routineStatus#2 ] = 响应时间</td><td>33₁₆</td><td>RRS_</td></tr><tr><td>:</td><td colspan=\"2\">:</td><td>:</td><td>:</td></tr><tr><td>#n</td><td colspan=\"2\">routineStatusRecord [ routineStatus#m ] = inputSignal#m</td><td>8F₁₆</td><td>RRS_</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ac664eac",
+          "hash": "b847d0a4",
           "file": "14.md"
         }
       ]

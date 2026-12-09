@@ -27,6 +27,7 @@ import html
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 from iso_markdown_clean import SUB16, fix_sentence_space, hexify
 
@@ -197,17 +198,22 @@ class PdfTable:
     continued: bool = False
     closed: bool = True
     index: int = 0
+    caption: str = ""  # "table 25" — the PDF caption line above the table, if one is on this page
+    _text: str | None = field(default=None, repr=False, compare=False)
 
     @property
     def key(self) -> str:
         return _key(self.columns)
 
     def text(self) -> str:
-        bits = [" ".join(self.columns)]
-        bits += [f"{a} {b}" for a, b in self.bands]
-        bits += [" ".join(re.sub(r"<[^>]+>", " ", c) for c in row) for row in self.rows]
-        bits += self.preamble
-        return "\n".join(bits)
+        """Comparable form of the whole table, built once: alignment scores this repeatedly."""
+        if self._text is None:
+            bits = [" ".join(self.columns)]
+            bits += [f"{a} {b}" for a, b in self.bands]
+            bits += [" ".join(re.sub(r"<[^>]+>", " ", c) for c in row) for row in self.rows]
+            bits += self.preamble
+            self._text = "\n".join(bits)
+        return self._text
 
     def html(self) -> str:
         span = len(self.columns)
@@ -228,7 +234,8 @@ class PdfTable:
 
 
 def _key(cells: list[str]) -> str:
-    return re.sub(r"[^a-z0-9]", "", " ".join(cells).lower())
+    """Comparable header: markup and case do not matter (`<b>Support</b>` is `support`)."""
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"<[^>]+>", " ", " ".join(cells)).lower())
 
 
 def _row_soon(lines: list[str], i: int) -> bool:
@@ -503,6 +510,48 @@ def _parse_traces(lines: list[str], page: int) -> list[PdfTable]:
     return tables
 
 
+def parse_document(pages: list[str], pdf_path=None, geometry: bool = False) -> list[PdfTable]:
+    """All tables of a document, read from the PDF text layer.
+
+    A definition table prints one row per line, and that is the only reading this build trusts: it
+    is exact and it is what every rebuilt table has been verified against. `geometry=True` adds the
+    ruling-line reader, which is a review aid only — where a table wraps one column across several
+    drawn rows it can attach a description to the neighbouring row, so its output is never applied
+    automatically.
+    """
+    found = parse_pages(pages)
+    if pdf_path is None or not geometry:
+        return found
+    from iso_pdf_table_geometry import read_tables
+
+    extra = [t for t in read_tables(pdf_path) if t.rows]
+    seen = {(t.caption, t.page) for t in found if t.caption}
+    for i, table in enumerate(extra):
+        table.index = 10_000 + i
+        if table.caption and (table.caption, table.page) in seen:
+            continue
+        found.append(table)
+    found.sort(key=lambda t: (t.page, t.index))
+    return found
+
+
+def _caption_above(lines: list[str], at: int) -> str:
+    """`table 25` for the nearest caption line above a header line, if it is still that table's."""
+    for line in reversed(lines[max(0, at - 6) : at]):
+        s = line.strip()
+        if not s:
+            continue
+        m = _CAPTION_KEY.match(s)
+        if m:
+            return f"table {m.group(1)}"
+        if _STOP.match(s) or _header_of(s):
+            return ""
+    return ""
+
+
+_CAPTION_KEY = re.compile(r"^Table\s+((?:[A-J]\.)?\d+)\s+[—–-]")
+
+
 def parse_pages(pages: list[str]) -> list[PdfTable]:
     """Every table the text layer lays out as one logical row per line, in reading order."""
     found: list[PdfTable] = []
@@ -519,6 +568,7 @@ def parse_pages(pages: list[str]) -> list[PdfTable]:
             continued = first_header and _continuation(lines, i)
             first_header = False
             at = i
+            caption = _caption_above(lines, i)
             bands = _bands_before(lines, i)
             i += 1
             if kind == "message":
@@ -528,7 +578,9 @@ def parse_pages(pages: list[str]) -> list[PdfTable]:
             # Anything left on the page means this table ended; running off the page may continue.
             closed = i < len(lines)
             if rows or preamble:
-                found.append(PdfTable(page_no, kind, columns, rows, preamble, bands, continued, closed, at))
+                table = PdfTable(page_no, kind, columns, rows, preamble, bands, continued, closed, at)
+                table.caption = caption
+                found.append(table)
         for trace in _parse_traces(lines, page_no):
             found.append(trace)
     found.sort(key=lambda t: (t.page, t.index))
@@ -576,15 +628,28 @@ _TR = re.compile(r"<tr\b[\s\S]*?</tr>", re.I)
 _TD = re.compile(r"<t[dh]\b[^>]*>([\s\S]*?)</t[dh]>", re.I)
 
 
+@lru_cache(maxsize=4096)
+def _counter_of(text: str) -> Counter:
+    """Word frequency of one table's text, cached.
+
+    Alignment scores every Markdown/PDF table pair that shares a header, and a large annex table
+    runs to tens of thousands of characters; re-tokenising it for each pairing turns a linear pass
+    into minutes of work.
+    """
+    return Counter(_tokens(text))
+
+
 def _tokens(s: str) -> list[str]:
+    """Word list for comparison: strip tags first, then unescape, so a table that prints
+    `&lt;Service Name&gt;` keeps those words instead of losing them to a tag match."""
     s = s.replace(SUB16, "16")
-    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
     return re.findall(r"[a-z0-9]{2,}", s.lower())
 
 
 def _recall(md_text: str, pdf_text: str) -> float:
-    have = Counter(_tokens(md_text))
-    want = Counter(_tokens(pdf_text))
+    have = _counter_of(md_text)
+    want = _counter_of(pdf_text)
     total = sum(have.values())
     if not total:
         return 0.0
@@ -672,10 +737,31 @@ class MdTable:
     start: int
     end: int
     text: str
+    caption: str = ""  # "table 25" — the caption line directly above, if there is one
+    _key_cache: str | None = field(default=None, repr=False, compare=False)
 
     @property
     def key(self) -> str:
-        return _md_header_key(self.text)
+        # Alignment asks for this for every candidate pair; parsing the matrix each time costs more
+        # than the scoring it feeds.
+        if self._key_cache is None:
+            self._key_cache = _md_header_key(self.text)
+        return self._key_cache
+
+
+_MD_CAPTION = re.compile(r"^Table\s+((?:[A-J]\.)?\d+)\s+[—–-]", re.M)
+
+
+def _caption_before(md: str, start: int) -> str:
+    """`table 25` when the nearest non-empty line above the table is its caption."""
+    head = md[max(0, start - 400) : start]
+    for line in reversed(head.splitlines()):
+        line = line.strip()
+        if not line:
+            continue
+        m = _MD_CAPTION.match(line)
+        return f"table {m.group(1)}" if m else ""
+    return ""
 
 
 def find_md_tables(md: str) -> list[MdTable]:
@@ -688,13 +774,30 @@ def find_md_tables(md: str) -> list[MdTable]:
     for table in found:
         if table.start < last:
             continue
+        table.caption = _caption_before(md, table.start)
         kept.append(table)
         last = table.end
     return kept
 
 
+def _header_words(key: str) -> set[str]:
+    return set(re.findall(r"[a-z]+", key))
+
+
+def _keys_match(md_key: str, pdf_key: str) -> bool:
+    """Headers agree when one names the same columns, allowing a trailing `Support condition`."""
+    if not md_key or not pdf_key:
+        return False
+    if md_key == pdf_key or md_key.startswith(pdf_key) or pdf_key.startswith(md_key):
+        return True
+    a, b = _header_words(md_key), _header_words(pdf_key)
+    if not a or not b:
+        return False
+    return len(a & b) / len(a | b) >= 0.75
+
+
 def _acceptable(md: MdTable, pdf: PdfTable) -> bool:
-    if md.key != pdf.key or len(pdf.rows) < 1:
+    if not pdf.rows or not _keys_match(md.key, pdf.key):
         return False
     recall = _recall(md.text, pdf.text())
     md_tokens = _tokens(md.text)
@@ -735,18 +838,97 @@ def _scan(md_tables: list[MdTable], pdf_tables: list[PdfTable], md_ids: list[int
 
 
 def align_tables(md_tables: list[MdTable], pdf_tables: list[PdfTable]) -> list[tuple[int, int]]:
-    """Pair MinerU tables with PDF tables in reading order.
+    """Pair MinerU tables with PDF tables: by caption first, then a monotonic best alignment.
 
-    The first pass stays in lockstep. A second pass pairs what that pass stepped over
-    (a trace table between two definition tables, for example) so those are not dropped.
+    The caption above a table (`Table 25 — …`) names it in both files, so it is the one anchor that
+    does not depend on the converted text being right — which is exactly what a broken table does not
+    give us. Whatever is left is aligned by content, order-preserving, so a table that fails to match
+    is skipped instead of dragging every later pair onto the wrong neighbour.
     """
-    everything = list(range(len(md_tables)))
-    pdf_ids = list(range(len(pdf_tables)))
-    pairs, missed, used = _scan(md_tables, pdf_tables, everything, pdf_ids, 12)
-    if missed:
-        left = [j for j in pdf_ids if j not in used]
-        more, _, _ = _scan(md_tables, pdf_tables, missed, left, max(len(left), 1))
-        pairs.extend(more)
+    pairs: list[tuple[int, int]] = []
+    used_md: set[int] = set()
+    used_pdf: set[int] = set()
+
+    by_cap_md: dict[str, list[int]] = {}
+    for i, t in enumerate(md_tables):
+        if t.caption:
+            by_cap_md.setdefault(t.caption, []).append(i)
+    by_cap_pdf: dict[str, list[int]] = {}
+    for j, t in enumerate(pdf_tables):
+        if t.caption:
+            by_cap_pdf.setdefault(t.caption, []).append(j)
+
+    for caption, md_ids in by_cap_md.items():
+        pdf_ids = by_cap_pdf.get(caption)
+        if not pdf_ids:
+            continue
+        if len(md_ids) == 1 and len(pdf_ids) == 1:
+            i, j = md_ids[0], pdf_ids[0]
+            # Same caption is strong evidence, but a grossly different table is still refused.
+            if _acceptable(md_tables[i], pdf_tables[j]) or (
+                _keys_match(md_tables[i].key, pdf_tables[j].key) and _recall(md_tables[i].text, pdf_tables[j].text()) >= 0.5
+            ):
+                pairs.append((i, j))
+                used_md.add(i)
+                used_pdf.add(j)
+        elif len(md_ids) == len(pdf_ids):
+            for i, j in zip(md_ids, pdf_ids):
+                if _acceptable(md_tables[i], pdf_tables[j]):
+                    pairs.append((i, j))
+                    used_md.add(i)
+                    used_pdf.add(j)
+
+    rest_md = [i for i in range(len(md_tables)) if i not in used_md]
+    rest_pdf = [j for j in range(len(pdf_tables)) if j not in used_pdf]
+    pairs.extend(_best_alignment(md_tables, pdf_tables, rest_md, rest_pdf))
+    pairs.sort()
+    return pairs
+
+
+def _best_alignment(
+    md_tables: list[MdTable], pdf_tables: list[PdfTable], md_ids: list[int], pdf_ids: list[int]
+) -> list[tuple[int, int]]:
+    """Order-preserving alignment of two index lists by summed content score."""
+    n, m = len(md_ids), len(pdf_ids)
+    if not n or not m:
+        return []
+    score: dict[tuple[int, int], float] = {}
+    for a, i in enumerate(md_ids):
+        md = md_tables[i]
+        for b, j in enumerate(pdf_ids):
+            pdf = pdf_tables[j]
+            if not _keys_match(md.key, pdf.key):
+                continue
+            if not _acceptable(md, pdf):
+                continue
+            score[(a, b)] = _recall(md.text, pdf.text())
+
+    best = [[0.0] * (m + 1) for _ in range(n + 1)]
+    take = [[False] * (m + 1) for _ in range(n + 1)]
+    for a in range(1, n + 1):
+        row, prev = best[a], best[a - 1]
+        for b in range(1, m + 1):
+            value = max(row[b - 1], prev[b])
+            s = score.get((a - 1, b - 1))
+            if s is not None:
+                joined = prev[b - 1] + s
+                if joined > value:
+                    value = joined
+                    take[a][b] = True
+            row[b] = value
+
+    pairs: list[tuple[int, int]] = []
+    a, b = n, m
+    while a > 0 and b > 0:
+        if take[a][b]:
+            pairs.append((md_ids[a - 1], pdf_ids[b - 1]))
+            a -= 1
+            b -= 1
+        elif best[a][b] == best[a - 1][b]:
+            a -= 1
+        else:
+            b -= 1
+    pairs.reverse()
     return pairs
 
 
@@ -795,9 +977,9 @@ def prettify_html_tables(md: str) -> tuple[str, int]:
     return _HTML_TABLE.sub(one, md), wrapped
 
 
-def rebuild_markdown(md: str, pages: list[str]) -> tuple[str, RebuildStats]:
+def rebuild_markdown(md: str, pages: list[str], pdf_path=None, geometry: bool = False) -> tuple[str, RebuildStats]:
     """Replace MinerU tables with the text-layer table wherever the two can be shown to be the same one."""
-    pdf_tables = parse_pages(pages)
+    pdf_tables = parse_document(pages, pdf_path, geometry)
     md_tables = find_md_tables(md)
     stats = RebuildStats(len(pdf_tables), len(md_tables))
     pairs = align_tables(md_tables, pdf_tables)
@@ -871,6 +1053,11 @@ def main(argv=None) -> int:
     ap.add_argument("spec", nargs="*", help="document id; default both ISO specs")
     ap.add_argument("--apply", action="store_true", help="write the rebuilt tables into <stem>.revised.md")
     ap.add_argument("--prettify", action="store_true", help="only wrap one-line HTML tables; do not re-read the PDF")
+    ap.add_argument(
+        "--geometry",
+        action="store_true",
+        help="also read tables from the PDF's ruling lines (a review aid; row attribution can slip)",
+    )
     args = ap.parse_args(argv)
     _self_check()
     if args.prettify:
@@ -911,7 +1098,7 @@ def main(argv=None) -> int:
         reader = PdfReader(str(pdf_path))
         pages = [strip_header_footer(p.extract_text() or "") for p in reader.pages]
         original = md_path.read_text(encoding="utf-8")
-        rebuilt, stats = rebuild_markdown(original, pages)
+        rebuilt, stats = rebuild_markdown(original, pages, pdf_path, geometry=args.geometry)
         print(
             f"{spec}: pdf tables {stats.pdf_tables}, markdown tables {stats.md_tables}, "
             f"replaced {stats.replaced} ({', '.join(f'{k}={v}' for k, v in sorted(stats.by_kind.items()))})"

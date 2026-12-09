@@ -137,6 +137,60 @@ FIXES: list[tuple[str, str, str, str]] = [
         "that it is possible by the used diagnostic communication.\n\n"
         "Table 328 specifies the positive response message format of the SubFunction parameter.",
     ),
+    # --- Corrections to the document's own misprints -------------------------------------------
+    # The PDF prints these words misspelt. The errata list in
+    # `autosar/dm/analysis/ISO_14229-1-2020_Errata.md` records each one with the page it is on; the
+    # correction is applied here so a re-conversion cannot bring the misspelling back.
+    (
+        "ISO_14229-1-2020",
+        "errata: 'paramters' → 'parameters' (Table A.1, printed p391)",
+        "the format of the paramters do not match",
+        "the format of the parameters do not match",
+    ),
+    (
+        "ISO_14229-1-2020",
+        "errata: 'SubFuction' → 'SubFunction' (Table A.1, printed p392)",
+        "requestSeed and sendKey as SubFuction in the request messages",
+        "requestSeed and sendKey as SubFunction in the request messages",
+    ),
+    (
+        "ISO_14229-1-2020",
+        "errata: 'temporality not available' → 'temporarily not available' (Table A.1, printed p399)",
+        "the requested information is temporality not available",
+        "the requested information is temporarily not available",
+    ),
+    (
+        "ISO_14229-1-2020",
+        "errata: 'byt #n' → 'byte #n' (Table 81, printed p81)",
+        "neededAdditionalParameter [] = [<br>byte#1<br>:<br>byt #n ]",
+        "neededAdditionalParameter [] = [<br>byte#1<br>:<br>byte #n ]",
+    ),
+    (
+        "ISO_14229-1-2020",
+        "errata: 'verifyWithSpecifcBaudrate' → 'verifyWithSpecificBaudrate' (Table 505, printed p381)",
+        "verifyWithSpecifcBaudrate (02₁₆)",
+        "verifyWithSpecificBaudrate (02₁₆)",
+    ),
+    (
+        "ISO_14229-1-2020",
+        "errata: 'adress' → 'address' (Table C.1, printed p411)",
+        "report EDR device adress information",
+        "report EDR device address information",
+    ),
+    # The misspelling occurs twice with near-identical surroundings; the `rowspan` on the preceding
+    # cell is what distinguishes the two tables, so each replacement carries it.
+    (
+        "ISO_14229-1-2020",
+        "errata: 'occured' → 'occurred' (Table 4, physical p38 / printed p26)",
+        '<td rowspan="3">NegRsp</td><td>NRC=XX₁₆</td><td>Server sends negative response because error occured',
+        '<td rowspan="3">NegRsp</td><td>NRC=XX₁₆</td><td>Server sends negative response because error occurred',
+    ),
+    (
+        "ISO_14229-1-2020",
+        "errata: 'occured' → 'occurred' (Table 6, physical p38 / printed p26)",
+        "<td>NegRsp</td><td>NRC=XX₁₆</td><td>Server sends negative response because error occured",
+        "<td>NegRsp</td><td>NRC=XX₁₆</td><td>Server sends negative response because error occurred",
+    ),
 ]
 
 

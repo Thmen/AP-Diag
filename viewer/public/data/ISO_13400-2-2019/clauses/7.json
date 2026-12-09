@@ -29,10 +29,15 @@
         {"page": 24},
         {
           "key": "7.1#1",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-108 APP - This document&#x27;s implementation</td></tr><tr><td colspan=\"2\">Each DoIP entity on a vehicle network shall implement the protocol requirements as specified in this document.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-108 APP - This document&#x27;s implementation</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity on a vehicle network shall implement the protocol requirements as specified in this document.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-108 APP——本文件的实施</td></tr><tr><td colspan=\"2\">车辆网络上的每个 DoIP 实体都应实现本文件规定的协议要求。</td></tr></table>",
           "state": "t",
-          "hash": "f7f74fba",
+          "hash": "817352ba",
           "file": "07.md"
         }
       ]
@@ -51,10 +56,15 @@
         {"page": 24},
         {
           "key": "7.2#1",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-147 APP - Big-endian network byte order</td></tr><tr><td colspan=\"2\">The big-endian network byte order of IP shall be used for DoIP messages in accordance with IETF RFC 791:1981 , Annex B.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-147 APP - Big-endian network byte order</td></tr>",
+            "<tr><td colspan=\"2\">The big-endian network byte order of IP shall be used for DoIP messages in accordance with IETF RFC 791:1981 , Annex B.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-147 APP——大端网络字节序</td></tr><tr><td colspan=\"2\">DoIP 消息应按照 IETF RFC 791:1981 附录 B 使用 IP 的大端网络字节序。</td></tr></table>",
           "state": "t",
-          "hash": "0fa6ca3e",
+          "hash": "1e084b40",
           "file": "07.md"
         }
       ]
@@ -98,10 +108,15 @@
         },
         {
           "key": "7.3#5",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-143 APP - DoIP entity synchronization of a vehicle&#x27;s GID</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the synchronization of a vehicle&#x27;s GID if more than one DoIP entity is present withi the vehicle and if the availability of a valid VIN cannot always be guaranteed to be configured for every DoIP entity.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-143 APP - DoIP entity synchronization of a vehicle&#x27;s GID</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the synchronization of a vehicle&#x27;s GID if more than one DoIP entity is present withi the vehicle and if the availability of a valid VIN cannot always be guaranteed to be configured for every DoIP entity.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-143 APP——DoIP 实体对车辆 GID 的同步</td></tr><tr><td colspan=\"2\">若车辆内存在多个 DoIP 实体，且无法始终保证每个 DoIP 实体都配置了有效 VIN，则每个 DoIP 实体都应支持车辆 GID 的同步。</td></tr></table>",
           "state": "t",
-          "hash": "ea03c5b6",
+          "hash": "812a0515",
           "file": "07.md"
         },
         {
@@ -139,14 +154,20 @@
           "key": "7.3#10",
           "en": [
             "<p class=\"caption\" id=\"tbl-1\">Table 1 — Vehicle identification parameter values (value not set)</p>",
-            "<table><tr><td rowspan=1 colspan=1>Parameter</td><td rowspan=1 colspan=1>Length</td><td rowspan=1 colspan=1>Values</td></tr><tr><td rowspan=1 colspan=1>VIN</td><td rowspan=1 colspan=1>17</td><td rowspan=1 colspan=1> 00₁₆ or FF₁₆ </td></tr><tr><td rowspan=1 colspan=1>Logical address</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1> 0000₁₆ or FFFF₁₆ </td></tr><tr><td rowspan=1 colspan=1>Entity ID (EID)</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1> 00₁₆ or FF₁₆ </td></tr><tr><td rowspan=1 colspan=1>Group ID (GID)</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1> 00₁₆ or FF₁₆ </td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Parameter</td><td rowspan=1 colspan=1>Length</td><td rowspan=1 colspan=1>Values</td></tr>",
+            "<tr><td rowspan=1 colspan=1>VIN</td><td rowspan=1 colspan=1>17</td><td rowspan=1 colspan=1> 00₁₆ or FF₁₆ </td></tr>",
+            "<tr><td rowspan=1 colspan=1>Logical address</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1> 0000₁₆ or FFFF₁₆ </td></tr>",
+            "<tr><td rowspan=1 colspan=1>Entity ID (EID)</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1> 00₁₆ or FF₁₆ </td></tr>",
+            "<tr><td rowspan=1 colspan=1>Group ID (GID)</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1> 00₁₆ or FF₁₆ </td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-1\">Table 1 — Vehicle identification parameter values (value not set)</p>",
             "<table><tr><td rowspan=1 colspan=1>参数</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>取值</td></tr><tr><td rowspan=1 colspan=1>VIN</td><td rowspan=1 colspan=1>17</td><td rowspan=1 colspan=1> 00₁₆ 或 FF₁₆ </td></tr><tr><td rowspan=1 colspan=1>逻辑地址</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1> 0000₁₆ 或 FFFF₁₆ </td></tr><tr><td rowspan=1 colspan=1>实体 ID（EID）</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1> 00₁₆ 或 FF₁₆ </td></tr><tr><td rowspan=1 colspan=1>组 ID（GID）</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1> 00₁₆ 或 FF₁₆ </td></tr></table>"
           ],
           "state": "t",
-          "hash": "00d65e04",
+          "hash": "b8ab0cfc",
           "file": "07.md"
         },
         {
@@ -295,64 +316,90 @@
         },
         {
           "key": "7.4#16",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-046 APP – DoIP entity vehicle identification request message</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the vehicle identification request message as specified in Table 2.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-046 APP – DoIP entity vehicle identification request message</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the vehicle identification request message as specified in Table 2.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-046 APP——DoIP 实体车辆识别请求消息</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:2\">表 2</a> 规定的车辆识别请求消息。</td></tr></table>",
           "state": "t",
-          "hash": "7228ab35",
+          "hash": "82672407",
           "file": "07.md"
         },
         {
           "key": "7.4#17",
           "en": [
             "<p class=\"caption\" id=\"tbl-2\">Table 2 — Payload type vehicle identification request message — No message parameters</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=6>No message parameters</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support condition</td></tr>",
+            "<tr><td rowspan=1 colspan=6>No message parameters</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-2\">Table 2 — Payload type vehicle identification request message — No message parameters</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持条件</td></tr><tr><td rowspan=1 colspan=6>无消息参数</td></tr></table>"
           ],
           "state": "t",
-          "hash": "711f1fee",
+          "hash": "5e87a31e",
           "file": "07.md"
         },
         {
           "key": "7.4#18",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-047 APP - DoIP entity vehicle identification request message with EID</td></tr><tr><td colspan=\"2\">If supported each DoIP entity shall implement the vehicle identification request message with additional EID parameter as specified in Table 3.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-047 APP - DoIP entity vehicle identification request message with EID</td></tr>",
+            "<tr><td colspan=\"2\">If supported each DoIP entity shall implement the vehicle identification request message with additional EID parameter as specified in Table 3.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-047 APP——带 EID 的 DoIP 实体车辆识别请求消息</td></tr><tr><td colspan=\"2\">若支持，每个 DoIP 实体都应实现<a class=\"xref\" data-ref=\"table:3\">表 3</a> 规定的带附加 EID 参数的车辆识别请求消息。</td></tr></table>",
           "state": "t",
-          "hash": "9884b34b",
+          "hash": "5e320556",
           "file": "07.md"
         },
         {
           "key": "7.4#19",
           "en": [
             "<p class=\"caption\" id=\"tbl-3\">Table 3 — Payload type vehicle identification request message with EID</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=1>EID</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>This is the DoIP entity&#x27;s unique ID (e.g. network interface&#x27;s MAC address) that shall respond to the vehicle identification request message.</td><td rowspan=1 colspan=1>If MAC address is used, it shall be in accordance with IEEE EUI-48.</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td><b>Support</b><br>condition</td></tr>",
+            "<tr><td>EID</td><td>0</td><td>6</td><td>This is the DoIP entity's unique ID (e.g. network interface's MAC address) that shall respond to the vehicle identification request message.</td><td>If MAC address is used, it shall be in accordance with IEEE EUI-48.</td><td>mandatory</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-3\">Table 3 — Payload type vehicle identification request message with EID</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持条件</td></tr><tr><td rowspan=1 colspan=1>EID</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>这是应响应该车辆识别请求消息的 DoIP 实体的唯一 ID（例如网络接口的 MAC 地址）。</td><td rowspan=1 colspan=1>若使用 MAC 地址，应符合 IEEE EUI-48。</td><td rowspan=1 colspan=1>强制</td></tr></table>"
           ],
           "state": "t",
-          "hash": "a73b3209",
+          "hash": "e7353a2f",
           "file": "07.md"
         },
         {"page": 31},
         {
           "key": "7.4#21",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-048 APP - DoIP entity vehicle identification request message with VIN</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the vehicle identification request message with an additional VIN parameter as specified in Table 4.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-048 APP - DoIP entity vehicle identification request message with VIN</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the vehicle identification request message with an additional VIN parameter as specified in Table 4.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-048 APP——带 VIN 的 DoIP 实体车辆识别请求消息</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:4\">表 4</a> 规定的带附加 VIN 参数的车辆识别请求消息。</td></tr></table>",
           "state": "t",
-          "hash": "01e5ea6b",
+          "hash": "87a2f873",
           "file": "07.md"
         },
         {
           "key": "7.4#22",
           "en": [
             "<p class=\"caption\" id=\"tbl-4\">Table 4 — Payload type vehicle identification request message with VIN</p>",
-            "| Item | Pos. | Len. | Description | Values | Support condition |",
-            "| --- | --- | --- | --- | --- | --- |",
-            "| VIN | 0 | 17 | This is the vehicle's identification number as specified in ISO 3779. This parameter is only present if the client DoIP entity intends to identify the DoIP entities of an individual vehicle, the VIN of which is known to the client DoIP entity. | ASCII | mandatory |"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td><b>Support</b><br>condition</td></tr>",
+            "<tr><td>VIN</td><td>0</td><td>17</td><td>This is the vehicle’s identification number as specified in ISO 3779. This parameter is only present if the client DoIP entity intends to identify the DoIP entities of an individual vehicle, the VIN of which is known to the client DoIP entity.</td><td>ASCII</td><td>mandatory</td></tr>",
+            "</table>",
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-049 APP - DoIP entity vehicle announcement/identification response</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the vehicle announcement/identification response message as specified in Table 5.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-4\">Table 4 — Payload type vehicle identification request message with VIN</p>",
@@ -361,48 +408,52 @@
             "| VIN | 0 | 17 | 这是 ISO 3779 规定的车辆识别号。仅当客户端 DoIP 实体意图识别某台具体车辆的 DoIP 实体、且该车辆的 VIN 对客户端 DoIP 实体已知时，才存在此参数。 | ASCII | 强制 |"
           ],
           "state": "t",
-          "hash": "6dc2e689",
+          "hash": "8ab2ff0f",
           "file": "07.md"
         },
         {
           "key": "7.4#23",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-049 APP - DoIP entity vehicle announcement/identification response</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the vehicle announcement/identification response message as specified in Table 5.</td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-049 APP——DoIP 实体车辆声明/识别响应</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定的车辆声明/识别响应消息。</td></tr></table>",
-          "state": "t",
-          "hash": "5941292b",
-          "file": "07.md"
-        },
-        {
-          "key": "7.4#24",
           "en": [
             "<p class=\"caption\" id=\"tbl-5\">Table 5 — Payload type vehicle announcement/identification response message</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">Item</td><td colspan=\"1\" rowspan=\"1\">Pos.</td><td colspan=\"1\" rowspan=\"1\">Len.</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Values</td><td colspan=\"1\" rowspan=\"1\">Support condition</td></tr><tr><td colspan=\"1\" rowspan=\"1\">VIN</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">17</td><td colspan=\"1\" rowspan=\"1\">This is the vehicle's VIN as specified inISO 3779.If the VIN is not configured at the time of transmission of this message, this should be indicated using the invalidity value specified inTable 1. In this case, the GID is used to associateDoIP nodes with a certain vehicle (see <a class=\"xref\" data-ref=\"node:6.3.1\">6.3.1</a>).</td><td colspan=\"1\" rowspan=\"1\">ASCII<br>See Table 1.</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">LogicalAddress</td><td colspan=\"1\" rowspan=\"1\">17</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">This is the logical address that is assigned to the responding DoIP entity (see <a class=\"xref\" data-ref=\"node:7.8\">7.8</a> for further details). The logical address can be used, for example, to address diagnostic requests directly to the DoIP entity.</td><td colspan=\"1\" rowspan=\"1\">See Table 13</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">EID</td><td colspan=\"1\" rowspan=\"1\">19</td><td colspan=\"1\" rowspan=\"1\">6</td><td colspan=\"1\" rowspan=\"1\">This is a unique identification of the DoIP entities in order to separate their responses even before the VIN is programmed to or recognized by the DoIP devices (e.g. during the vehicle assembly process). It is recommended that the MAC address information of the DoIP entity's network interface be used (one of the interfaces if multiple network interfaces are implemented).</td><td colspan=\"1\" rowspan=\"1\">If MAC address is used, it shall be in accordance with IEEE EUI-48.</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">GID</td><td colspan=\"1\" rowspan=\"1\">25</td><td colspan=\"1\" rowspan=\"1\">6</td><td colspan=\"1\" rowspan=\"1\">This is a unique identification of a group of DoIP entities within the same vehicle in the case that a VIN is not configured for that vehicle. TheVIN/GID synchronization process between DoIP nodes of a vehicle is defined in <a class=\"xref\" data-ref=\"node:6.3.1\">6.3.1</a>.If the GID is not available at the time of transmission of this message, this shall be indicated using the specific invalidity value as specified in Table 1.</td><td colspan=\"1\" rowspan=\"1\">See Table 1.</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td>Further action required</td><td>31</td><td>1</td><td>This is the additional information to notify the client DoIP entity that there are either DoiP entities with no initial connectivity or that a centralized security approach is used.</td><td>See Table 6.</td><td>mandatory</td></tr><tr><td>VIN/GID sync. status</td><td>32</td><td>1</td><td>This is the additional information to notify the client DoIP entity that all DoIP entities have synchronized their information about the VIN or GID of the vehicle.</td><td>See Table 7.</td><td>optional</td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td><b>Support</b><br>condition</td></tr>",
+            "<tr><td>VIN</td><td>0</td><td>17</td><td>This is the vehicle’s VIN as specified in ISO 3779.<br>If the VIN is not configured at the time of transmission of this message, this should be indicated using the invalidity value specified in Table 1. In this case, the GID is used to associate DoIP nodes with a certain vehicle (see <a class=\"xref\" data-ref=\"node:6.3.1\">6.3.1</a>).</td><td>ASCII<br>See Table 1.</td><td>mandatory</td></tr>",
+            "<tr><td>Logical Address</td><td>17</td><td>2</td><td>This is the logical address that is assigned to the responding DoIP entity (see <a class=\"xref\" data-ref=\"node:7.8\">7.8</a> for further details). The logical address can be used, for example, to address diagnostic requests directly to the DoIP entity.</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>EID</td><td>19</td><td>6</td><td>This is a unique identification of the DoIP entities in order to separate their responses even before the VIN is programmed to or recognized by the DoIP devices (e.g. during the vehicle assembly process). It is recommended that the MAC address information of the DoIP entity's network interface be used (one of the interfaces if multiple network interfaces are implemented).</td><td>If MAC address is used, it shall be in accordance with IEEE EUI-48.</td><td>mandatory</td></tr>",
+            "<tr><td>GID</td><td>25</td><td>6</td><td>This is a unique identification of a group of DoIP entities within the same vehicle in the case that a VIN is not configured for that vehicle. The VIN/GID synchronization process between DoIP nodes of a vehicle is defined in <a class=\"xref\" data-ref=\"node:6.3.1\">6.3.1</a>.<br>If the GID is not available at the time of transmission of this message, this shall be indicated using the specific invalidity value as specified in Table 1.</td><td>See Table 1.</td><td>mandatory</td></tr>",
+            "<tr><td>Further action required</td><td>31</td><td>1</td><td>This is the additional information to notify the client DoIP entity that there are either DoIP entities with no initial connectivity or that a centralized security approach is used.</td><td>See Table 6.</td><td>mandatory</td></tr>",
+            "<tr><td>VIN/GID sync. status</td><td>32</td><td>1</td><td>This is the additional information to notify the client DoIP entity that all DoIP entities have synchronized their information about the VIN or GID of the vehicle.</td><td>See Table 7.</td><td>optional</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-5\">Table 5 — Payload type vehicle announcement/identification response message</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">项</td><td colspan=\"1\" rowspan=\"1\">位置</td><td colspan=\"1\" rowspan=\"1\">长度</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">取值</td><td colspan=\"1\" rowspan=\"1\">支持条件</td></tr><tr><td colspan=\"1\" rowspan=\"1\">VIN</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">17</td><td colspan=\"1\" rowspan=\"1\">这是 ISO 3779 规定的车辆 VIN。若发送本消息时尚未配置 VIN，宜使用<a class=\"xref\" data-ref=\"table:1\">表 1</a> 规定的无效值加以指示。此时使用 GID 将 DoIP 节点与某台车辆关联（见<a class=\"xref\" data-ref=\"node:6.3.1\">6.3.1</a>）。</td><td colspan=\"1\" rowspan=\"1\">ASCII<br>见<a class=\"xref\" data-ref=\"table:1\">表 1</a>。</td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">LogicalAddress</td><td colspan=\"1\" rowspan=\"1\">17</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">这是分配给作出响应的 DoIP 实体的逻辑地址（详见<a class=\"xref\" data-ref=\"node:7.8\">7.8</a>）。逻辑地址例如可用于将诊断请求直接寻址到该 DoIP 实体。</td><td colspan=\"1\" rowspan=\"1\">见<a class=\"xref\" data-ref=\"table:13\">表 13</a></td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">EID</td><td colspan=\"1\" rowspan=\"1\">19</td><td colspan=\"1\" rowspan=\"1\">6</td><td colspan=\"1\" rowspan=\"1\">这是 DoIP 实体的唯一标识，用于在 VIN 尚未写入 DoIP 设备或尚不能被其识别之前（例如车辆装配过程中）区分各自的响应。建议使用 DoIP 实体网络接口的 MAC 地址信息（若实现了多个网络接口，则使用其中之一）。</td><td colspan=\"1\" rowspan=\"1\">若使用 MAC 地址，应符合 IEEE EUI-48。</td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">GID</td><td colspan=\"1\" rowspan=\"1\">25</td><td colspan=\"1\" rowspan=\"1\">6</td><td colspan=\"1\" rowspan=\"1\">在车辆未配置 VIN 的情况下，这是同一车辆内一组 DoIP 实体的唯一标识。车辆各 DoIP 节点之间的 VIN/GID 同步过程见<a class=\"xref\" data-ref=\"node:6.3.1\">6.3.1</a>。若发送本消息时 GID 不可用，应使用<a class=\"xref\" data-ref=\"table:1\">表 1</a> 规定的特定无效值加以指示。</td><td colspan=\"1\" rowspan=\"1\">见<a class=\"xref\" data-ref=\"table:1\">表 1</a>。</td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td>Further action required</td><td>31</td><td>1</td><td>该附加信息用于通知客户端 DoIP 实体：存在尚无初始连接的 DoIP 实体，或采用了集中式安全方案。</td><td>见<a class=\"xref\" data-ref=\"table:6\">表 6</a>。</td><td>强制</td></tr><tr><td>VIN/GID sync. status</td><td>32</td><td>1</td><td>该附加信息用于通知客户端 DoIP 实体：所有 DoIP 实体已同步关于车辆 VIN 或 GID 的信息。</td><td>见<a class=\"xref\" data-ref=\"table:7\">表 7</a>。</td><td>可选</td></tr></table>"
           ],
           "state": "t",
-          "hash": "7dc1d7ca",
+          "hash": "748a1757",
           "file": "07.md"
         },
         {"page": 32},
         {
-          "key": "7.4#26",
+          "key": "7.4#25",
           "en": [
             "NOTE 1 The information that indicates whether further actions are required can be used to signal that certain in-vehicle synchronization procedures have not yet finished and/or additional steps are required (e.g. security measures) in order to allow all DoIP nodes to announce their presence on the network.",
-            "<table><tr><td>REQ</td><td>8.DoIP-050 APP - DoIP entity vehicle announcement message</td></tr><tr><td colspan=\"2\">Each DoIP entity shall send the vehicle announcement message as specified in Table 5 A_DoIP_Announce_Num times with A_DoIP_Announce_Interval seconds inter-message time between each transmission starting immediately after configuration of a valid IP address.</td></tr></table>"
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-050 APP - DoIP entity vehicle announcement message</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send the vehicle announcement message as specified in Table 5 A_DoIP_Announce_Num times with A_DoIP_Announce_Interval seconds inter-message time between each transmission starting immediately after configuration of a valid IP address.</td></tr>",
+            "</table>"
           ],
           "zh": [
-            "注 1：指示是否需要进一步动作的信息，可用于表示某些车内同步过程尚未完成，和/或为使所有 DoIP 节点能在网络上宣告自身存在还需要额外步骤（例如安全措施）。",
-            "<table><tr><td>REQ</td><td>8.DoIP-050 APP——DoIP 实体车辆声明消息</td></tr><tr><td colspan=\"2\">在配置了有效 IP 地址之后，每个 DoIP 实体应立即开始按<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定发送车辆声明消息 A_DoIP_Announce_Num 次，每次发送之间间隔 A_DoIP_Announce_Interval 秒。</td></tr></table>"
+            "注 1：指示是否需要进一步动作的信息，可用于表明车内某些同步过程尚未完成，和/或需要附加步骤（例如安全措施），以便允许所有 DoIP 节点在网络上宣告自身存在。",
+            "",
+            "<table><tr><td>REQ</td><td>8.DoIP-050 APP——DoIP 实体车辆声明消息</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应在配置了有效 IP 地址之后立即开始发送车辆声明消息，发送次数为 A_DoIP_Announce_Num，各次发送之间的报文间隔为 A_DoIP_Announce_Interval 秒；消息格式按<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "0e3fb875",
+          "hash": "737d1857",
           "file": "07.md"
         },
         {
-          "key": "7.4#27",
+          "key": "7.4#26",
           "en": "NOTE 2 The reason for transmitting this message multiple times is to compensate for the fact that there is no guarantee that the message is delivered correctly over the network, due to the use of UDP. Multiple transmissions increase the probability that at least one message is received correctly by the client DoIP entity.",
           "zh": "注 2：多次发送该消息的原因在于：由于使用 UDP，无法保证消息在网络上正确送达。多次发送可提高至少有一条消息被客户端 DoIP 实体正确接收的概率。",
           "state": "t",
@@ -410,7 +461,7 @@
           "file": "07.md"
         },
         {
-          "key": "7.4#28",
+          "key": "7.4#27",
           "en": "Table 6 defines the further action code values.",
           "zh": "<a class=\"xref\" data-ref=\"table:6\">表 6</a> 定义进一步动作代码的取值。",
           "state": "t",
@@ -418,21 +469,27 @@
           "file": "07.md"
         },
         {
-          "key": "7.4#29",
+          "key": "7.4#28",
           "en": [
             "<p class=\"caption\" id=\"tbl-6\">Table 6 — Definition of further action code values</p>",
-            "<table><tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>no further action required</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 01₁₆ to 0F₁₆ </td><td rowspan=1 colspan=1>reserved by this document</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>routing activation required to initiate central security</td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1> 11₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>available for additional VM-specific use</td><td rowspan=1 colspan=1>optional</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>no further action required</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 01₁₆ to 0F₁₆ </td><td rowspan=1 colspan=1>reserved by this document</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>routing activation required to initiate central security</td><td rowspan=1 colspan=1>optional</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 11₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>available for additional VM-specific use</td><td rowspan=1 colspan=1>optional</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-6\">Table 6 — Definition of further action code values</p>",
             "<table><tr><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>无需进一步动作</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 01₁₆ 至 0F₁₆ </td><td rowspan=1 colspan=1>本文件保留</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>需要路由激活以启动集中式安全</td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1> 11₁₆ 至 FF₁₆ </td><td rowspan=1 colspan=1>可供 VM 专用扩展使用</td><td rowspan=1 colspan=1>可选</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ef0b7edd",
+          "hash": "6ed21630",
           "file": "07.md"
         },
         {
-          "key": "7.4#30",
+          "key": "7.4#29",
           "en": [
             "| REQ | 8.DoIP-144 APP – DoIP entity vehicle announcement/identification response message action code of 10₁₆ |",
             "| --- | --- |",
@@ -448,7 +505,7 @@
           "file": "07.md"
         },
         {
-          "key": "7.4#31",
+          "key": "7.4#30",
           "en": "Table 7 defines the VIN/GID synchronization status code values.",
           "zh": "<a class=\"xref\" data-ref=\"table:7\">表 7</a> 定义 VIN/GID 同步状态代码的取值。",
           "state": "t",
@@ -456,54 +513,80 @@
           "file": "07.md"
         },
         {
-          "key": "7.4#32",
+          "key": "7.4#31",
           "en": [
             "<p class=\"caption\" id=\"tbl-7\">Table 7 — Definition of VIN/GID synchronization status code values</p>",
-            "<table><tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>VIN and/or GID are synchronized</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 01₁₆ to 0F₁₆ </td><td rowspan=1 colspan=1>reserved by this document</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>incomplete: VIN and GID are not synchronized</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 11₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>reserved by this document</td><td rowspan=1 colspan=1>mandatory</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Support</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>VIN and/or GID are synchronized</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 01₁₆ to 0F₁₆ </td><td rowspan=1 colspan=1>reserved by this document</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>incomplete: VIN and GID are not synchronized</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1> 11₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>reserved by this document</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-7\">Table 7 — Definition of VIN/GID synchronization status code values</p>",
             "<table><tr><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>VIN 和/或 GID 已同步</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 01₁₆ 至 0F₁₆ </td><td rowspan=1 colspan=1>本文件保留</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>不完整：VIN 和 GID 未同步</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 11₁₆ 至 FF₁₆ </td><td rowspan=1 colspan=1>本文件保留</td><td rowspan=1 colspan=1>强制</td></tr></table>"
           ],
           "state": "t",
-          "hash": "4a5016fd",
+          "hash": "4ca48ca0",
           "file": "07.md"
         },
         {"page": 33},
         {
-          "key": "7.4#34",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-125 APP - DoIP entity vehicle announcement UDP target IPv4 address</td></tr><tr><td colspan=\"2\">In the case of a vehicle announcement (not the vehicle identification response), the UDP message shall always be sent with the target IPv4 address set to the limited broadcast address.</td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-125 APP——DoIP 实体车辆声明的 UDP 目标 IPv4 地址</td></tr><tr><td colspan=\"2\">在车辆声明（而非车辆识别响应）的情形下，UDP 消息的目标 IPv4 地址应始终设为受限广播地址。</td></tr></table>",
+          "key": "7.4#33",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-125 APP - DoIP entity vehicle announcement UDP target IPv4 address</td></tr>",
+            "<tr><td colspan=\"2\">In the case of a vehicle announcement (not the vehicle identification response), the UDP message shall always be sent with the target IPv4 address set to the limited broadcast address.</td></tr>",
+            "</table>"
+          ],
+          "zh": "<table><tr><td>REQ</td><td>8.DoIP-125 APP——DoIP 实体车辆声明的 UDP 目标 IPv4 地址</td></tr><tr><td colspan=\"2\">在车辆声明（而非车辆识别响应）的情形下，UDP 消息的目标 IPv4 地址应始终设为有限广播地址。</td></tr></table>",
           "state": "t",
-          "hash": "e5dd6067",
+          "hash": "64e5346a",
+          "file": "07.md"
+        },
+        {
+          "key": "7.4#34",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-155 APP - DoIP entity vehicle announcement UDP target IPv6 address</td></tr>",
+            "<tr><td colspan=\"2\">In the case of a vehicle announcement (not the vehicle identification response), the UDP message shall always be sent with the target IPv6 address set to the link-local scope multicast address (FF02₁₆::1) as described in IETF RFC 2375.</td></tr>",
+            "</table>"
+          ],
+          "zh": "<table><tr><td>REQ</td><td>8.DoIP-155 APP——DoIP 实体车辆声明的 UDP 目标 IPv6 地址</td></tr><tr><td colspan=\"2\">在车辆声明（而非车辆识别响应）的情形下，UDP 消息的目标 IPv6 地址应始终设为 IETF RFC 2375 所述的链路本地范围组播地址（FF02₁₆::1）。</td></tr></table>",
+          "state": "t",
+          "hash": "28e3d3d5",
           "file": "07.md"
         },
         {
           "key": "7.4#35",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-155 APP - DoIP entity vehicle announcement UDP target IPv6 address</td></tr><tr><td colspan=\"2\">In the case of a vehicle announcement (not the vehicle identification response), the UDP message shall always be sent with the target IPv6 address set to the link-local scope multicast address (FF02₁₆::1) as described in IETF RFC 2375.</td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-155 APP——DoIP 实体车辆声明的 UDP 目标 IPv6 地址</td></tr><tr><td colspan=\"2\">在车辆声明（而非车辆识别响应）的情形下，UDP 消息的目标 IPv6 地址应始终设为 IETF RFC 2375 所述的链路本地范围组播地址（FF02₁₆::1）。</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-123 APP - DoIP entity identifiable by VIN, the EID or both</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall be uniquely identifiable by either the VIN, the EID or both at any time.</td></tr>",
+            "</table>"
+          ],
+          "zh": "<table><tr><td>REQ</td><td>8.DoIP-123 APP——DoIP 实体可通过 VIN、EID 或两者识别</td></tr><tr><td colspan=\"2\">每个 DoIP 实体在任何时刻都应可通过 VIN、EID 或两者唯一识别。</td></tr></table>",
           "state": "t",
-          "hash": "5bc71b43",
+          "hash": "6b8f2006",
           "file": "07.md"
         },
         {
           "key": "7.4#36",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-123 APP - DoIP entity identifiable by VIN, the EID or both</td></tr><tr><td colspan=\"2\">Each DoIP entity shall be uniquely identifiable by either the VIN, the EID or both at any time.</td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-123 APP——DoIP 实体可通过 VIN、EID 或两者识别</td></tr><tr><td colspan=\"2\">每个 DoIP 实体在任何时刻都应可通过 VIN、EID 或两者唯一识别。</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-142 APP - DoIP entity identifiable at least by EID and GID</td></tr>",
+            "<tr><td colspan=\"2\">If it cannot be guaranteed that a vehicle can be identified by the VIN at any time, support for EID and GID shall be provided.</td></tr>",
+            "</table>"
+          ],
+          "zh": "<table><tr><td>REQ</td><td>8.DoIP-142 APP——DoIP 实体至少可通过 EID 和 GID 识别</td></tr><tr><td colspan=\"2\">若无法保证车辆在任何时刻都能通过 VIN 识别，则应提供对 EID 和 GID 的支持。</td></tr></table>",
           "state": "t",
-          "hash": "3a553931",
+          "hash": "9954dca3",
           "file": "07.md"
         },
         {
           "key": "7.4#37",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-142 APP - DoIP entity identifiable at least by EID and GID</td></tr><tr><td colspan=\"2\">If it cannot be guaranteed that a vehicle can be identified by the VIN at any time, support for EID and GID shall be provided.</td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-142 APP——DoIP 实体至少可通过 EID 和 GID 识别</td></tr><tr><td colspan=\"2\">若无法保证车辆在任何时刻都能通过 VIN 识别，则应提供对 EID 和 GID 的支持。</td></tr></table>",
-          "state": "t",
-          "hash": "924283cb",
-          "file": "07.md"
-        },
-        {
-          "key": "7.4#38",
           "en": "Figure 13 shows the generation of vehicle identification response messages, depending on the payload type of the vehicle identification request.",
           "zh": "<a class=\"xref\" data-ref=\"figure:13\">图 13</a> 给出车辆识别响应消息的生成方式，它取决于车辆识别请求的负载类型。",
           "state": "t",
@@ -511,7 +594,7 @@
           "file": "07.md"
         },
         {
-          "key": "7.4#39",
+          "key": "7.4#38",
           "en": [
             "![](./images/c01_73728161e0e4d677a89067b312e5707d0886d197a585d760f9b62683013ba9ad.jpg)  ",
             "<p class=\"caption\" id=\"fig-13\">Figure 13 — Vehicle identification request handler</p>"
@@ -519,15 +602,20 @@
         },
         {"page": 34},
         {
-          "key": "7.4#41",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-051 APP - DoIP entity A_DoIP_Announce_Wait</td></tr><tr><td colspan=\"2\">Each DoIP entity shall send a delayed (A_DoIP_Announce_Wait as specified in Table 12) vehicle identification response message as specified in Table 5 after receipt of a vehicle identification request message as specified in Table 2.</td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-051 APP——DoIP 实体 A_DoIP_Announce_Wait</td></tr><tr><td colspan=\"2\">每个 DoIP 实体在收到<a class=\"xref\" data-ref=\"table:2\">表 2</a> 规定的车辆识别请求消息后，应发送一条按<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定的、延迟（A_DoIP_Announce_Wait，见<a class=\"xref\" data-ref=\"table:12\">表 12</a>）的车辆识别响应消息。</td></tr></table>",
+          "key": "7.4#40",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-051 APP - DoIP entity A_DoIP_Announce_Wait</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send a delayed (A_DoIP_Announce_Wait as specified in Table 12) vehicle identification response message as specified in Table 5 after receipt of a vehicle identification request message as specified in Table 2.</td></tr>",
+            "</table>"
+          ],
+          "zh": "<table><tr><td>REQ</td><td>8.DoIP-051 APP——DoIP 实体 A_DoIP_Announce_Wait</td></tr><tr><td colspan=\"2\">每个 DoIP 实体在收到<a class=\"xref\" data-ref=\"table:2\">表 2</a> 规定的车辆识别请求消息后，都应发送一条经延迟的车辆识别响应消息（延迟时间为<a class=\"xref\" data-ref=\"table:12\">表 12</a> 规定的 A_DoIP_Announce_Wait），响应消息按<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定。</td></tr></table>",
           "state": "t",
-          "hash": "47d6378a",
+          "hash": "d08b5e26",
           "file": "07.md"
         },
         {
-          "key": "7.4#42",
+          "key": "7.4#41",
           "en": "NOTE 3 The additional delay before responding to a vehicle identification request is necessary in order to avoid UDP packet bursts on the network if many DoIP entities are connected to the same network. In such a case, the random delay of the vehicle identification announcement response allows for UDP packets that were dropped due to high network utilization to reach the client DoIP entity on subsequent vehicle identification request broadcasts.",
           "zh": "注 3：对车辆识别请求作响应前引入附加延迟是必要的，可避免在多个 DoIP 实体连接到同一网络时网络上出现 UDP 报文突发。此时，车辆识别声明响应的随机延迟可使因网络利用率过高而丢弃的 UDP 报文，在后续车辆识别请求广播中得到送达客户端 DoIP 实体的机会。",
           "state": "t",
@@ -535,30 +623,40 @@
           "file": "07.md"
         },
         {
-          "key": "7.4#43",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-052 APP - DoIP entity vehicle identification response after receipt of VIN</td></tr><tr><td colspan=\"2\">Each DoIP entity shall send the vehicle identification response message as specified in Table 5 after receipt of a vehicle identification request message with VIN (seeTable 4), if the VIN from the request message matches the DoIP entity&#x27;s programmed VIN.</td></tr></table>",
+          "key": "7.4#42",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-052 APP - DoIP entity vehicle identification response after receipt of VIN</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send the vehicle identification response message as specified in Table 5 after receipt of a vehicle identification request message with VIN (seeTable 4), if the VIN from the request message matches the DoIP entity&#x27;s programmed VIN.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-052 APP——收到 VIN 后 DoIP 实体的车辆识别响应</td></tr><tr><td colspan=\"2\">若车辆识别请求消息（见<a class=\"xref\" data-ref=\"table:4\">表 4</a>）中的 VIN 与该 DoIP 实体已编程的 VIN 一致，则每个 DoIP 实体应在收到该消息后发送按<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定的车辆识别响应消息。</td></tr></table>",
           "state": "t",
-          "hash": "19a57850",
+          "hash": "2b16f203",
           "file": "07.md"
         },
         {
-          "key": "7.4#44",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-053 APP - DoIP entity vehicle identification response after receipt of EID</td></tr><tr><td colspan=\"2\">Each DoIP entity shall send the vehicle identification response message as specified in Table 5 after receipt of a vehicle identification request message with EID (see Table 3), if the EID from the request message matches the DoIP entity&#x27;s EID (e.g. one of the MAC addresses, if the DoIP entity implements multiple network interfaces).</td></tr></table>",
+          "key": "7.4#43",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-053 APP - DoIP entity vehicle identification response after receipt of EID</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send the vehicle identification response message as specified in Table 5 after receipt of a vehicle identification request message with EID (see Table 3), if the EID from the request message matches the DoIP entity&#x27;s EID (e.g. one of the MAC addresses, if the DoIP entity implements multiple network interfaces).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-053 APP——收到 EID 后 DoIP 实体的车辆识别响应</td></tr><tr><td colspan=\"2\">若车辆识别请求消息（见<a class=\"xref\" data-ref=\"table:3\">表 3</a>）中的 EID 与该 DoIP 实体的 EID（例如该 DoIP 实体实现多个网络接口时，其中之一 MAC 地址）一致，则每个 DoIP 实体应在收到该消息后发送按<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定的车辆识别响应消息。</td></tr></table>",
           "state": "t",
-          "hash": "d5311c98",
+          "hash": "22d43d3e",
           "file": "07.md"
         }
       ],
       "tablePages": {
-        "24": [
+        "23": [
           [0, "itemposlendescriptionvaluessupportcondit", 31],
           [5, "furtheractionrequired311thisistheadditio", 32]
         ]
       },
       "contNotes": {
-        "24": [
+        "23": [
           [32, "Table 5 (continued)"]
         ]
       }
@@ -585,54 +683,77 @@
         },
         {
           "key": "7.5#2",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-116 APP - DoIP entity diagnostic power mode information request</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic power mode information request as specified in Table 8.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-116 APP - DoIP entity diagnostic power mode information request</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic power mode information request as specified in Table 8.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-116 APP——DoIP 实体诊断电源模式信息请求</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:8\">表 8</a> 规定的诊断电源模式信息请求。</td></tr></table>",
           "state": "t",
-          "hash": "4bb5ca3a",
+          "hash": "1d02df12",
           "file": "07.md"
         },
         {
           "key": "7.5#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-8\">Table 8 — Diagnostic power mode information request</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=6>No additional message element</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr>",
+            "<tr><td rowspan=1 colspan=6>No additional message element</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-8\">Table 8 — Diagnostic power mode information request</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=6>无附加消息元素</td></tr></table>"
           ],
           "state": "t",
-          "hash": "737acad3",
+          "hash": "e00d984e",
           "file": "07.md"
         },
         {
           "key": "7.5#4",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-117 APP - DoIP entity diagnostic power mode information response</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic power mode information response as specified in Table 9.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-117 APP - DoIP entity diagnostic power mode information response</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the diagnostic power mode information response as specified in Table 9.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-117 APP——DoIP 实体诊断电源模式信息响应</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:9\">表 9</a> 规定的诊断电源模式信息响应。</td></tr></table>",
           "state": "t",
-          "hash": "f1efa55e",
+          "hash": "74e8ecf8",
           "file": "07.md"
         },
         {
           "key": "7.5#5",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-118 APP - DoIP entity diagnostic power mode information response within A_DoIP_Ctrl</td></tr><tr><td colspan=\"2\">A DoIP entity shall respond with a diagnostic power mode information response within A_DoIP_Ctrl (see Table 12) after having received a previous diagnostic power mode information request.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-118 APP - DoIP entity diagnostic power mode information response within A_DoIP_Ctrl</td></tr>",
+            "<tr><td colspan=\"2\">A DoIP entity shall respond with a diagnostic power mode information response within A_DoIP_Ctrl (see Table 12) after having received a previous diagnostic power mode information request.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-118 APP——DoIP 实体在 A_DoIP_Ctrl 内给出诊断电源模式信息响应</td></tr><tr><td colspan=\"2\">DoIP 实体在收到先前的诊断电源模式信息请求后，应在 A_DoIP_Ctrl（见<a class=\"xref\" data-ref=\"table:12\">表 12</a>）内给出诊断电源模式信息响应。</td></tr></table>",
           "state": "t",
-          "hash": "22453573",
+          "hash": "8d842837",
           "file": "07.md"
         },
         {
           "key": "7.5#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-9\">Table 9 — Diagnostic power mode information response</p>",
-            "<table><tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td>Support</td></tr><tr><td rowspan=\"3\">Diagnostic power mode</td><td rowspan=\"3\">0</td><td rowspan=\"3\">1</td><td rowspan=\"3\">Identifies whether or not the vehicle is in diagnostic power mode and ready to perform reliable diagnostics.</td><td> 00₁₆:  not ready</td><td>mandatory</td></tr><tr><td> 01₁₆:  ready</td><td></td></tr><tr><td> 02₁₆: not supported 03₁₆ to FF₁₆: reserved by this document</td><td></td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td>Support</td></tr>",
+            "<tr><td rowspan=\"3\">Diagnostic power mode</td><td rowspan=\"3\">0</td><td rowspan=\"3\">1</td><td rowspan=\"3\">Identifies whether or not the vehicle is in diagnostic power mode and ready to perform reliable diagnostics.</td><td> 00₁₆:  not ready</td><td>mandatory</td></tr>",
+            "<tr><td> 01₁₆:  ready</td><td></td></tr>",
+            "<tr><td> 02₁₆: not supported 03₁₆ to FF₁₆: reserved by this document</td><td></td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-9\">Table 9 — Diagnostic power mode information response</p>",
             "<table><tr><td>项</td><td>位置</td><td>长度</td><td>描述</td><td>取值</td><td>支持</td></tr><tr><td rowspan=\"3\">Diagnostic power mode</td><td rowspan=\"3\">0</td><td rowspan=\"3\">1</td><td rowspan=\"3\">标识车辆是否处于诊断电源模式并已准备好执行可靠的诊断。</td><td> 00₁₆：未就绪</td><td>强制</td></tr><tr><td> 01₁₆：就绪</td><td></td></tr><tr><td> 02₁₆：不支持 03₁₆ 至 FF₁₆：本文件保留</td><td></td></tr></table>"
           ],
           "state": "t",
-          "hash": "fcb5c3db",
+          "hash": "34df7325",
           "file": "07.md"
         }
       ]
@@ -659,54 +780,78 @@
         },
         {
           "key": "7.6#2",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-119 APP - DoIP entity status request</td></tr><tr><td colspan=\"2\">If supported, a DoIP entity shall implement the DoIP entity status request as specified in Table 10.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-119 APP - DoIP entity status request</td></tr>",
+            "<tr><td colspan=\"2\">If supported, a DoIP entity shall implement the DoIP entity status request as specified in Table 10.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-119 APP——DoIP 实体状态请求</td></tr><tr><td colspan=\"2\">若支持，DoIP 实体应实现<a class=\"xref\" data-ref=\"table:10\">表 10</a> 规定的 DoIP 实体状态请求。</td></tr></table>",
           "state": "t",
-          "hash": "ac7e212e",
+          "hash": "3f1f4773",
           "file": "07.md"
         },
         {
           "key": "7.6#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-10\">Table 10 — DoIP entity status request</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=6>No additional message element</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr>",
+            "<tr><td rowspan=1 colspan=6>No additional message element</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-10\">Table 10 — DoIP entity status request</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=6>无附加消息元素</td></tr></table>"
           ],
           "state": "t",
-          "hash": "78aaad68",
+          "hash": "d06be4a3",
           "file": "07.md"
         },
         {
           "key": "7.6#4",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-120 APP - DoIP entity status response</td></tr><tr><td colspan=\"2\">If supported, a DoIP entity shall implement the DoIP entity status response as specified in Table 11.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-120 APP - DoIP entity status response</td></tr>",
+            "<tr><td colspan=\"2\">If supported, a DoIP entity shall implement the DoIP entity status response as specified in Table 11.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-120 APP——DoIP 实体状态响应</td></tr><tr><td colspan=\"2\">若支持，DoIP 实体应实现<a class=\"xref\" data-ref=\"table:11\">表 11</a> 规定的 DoIP 实体状态响应。</td></tr></table>",
           "state": "t",
-          "hash": "2918b078",
+          "hash": "a0b3cc29",
           "file": "07.md"
         },
         {
           "key": "7.6#5",
-          "en": "<table><tr><td>REQ</td><td>8.DoIP-121 APP - DoIP entity status response within A_DoIP_Ctrl</td></tr><tr><td colspan=\"2\">If supported, a DoIP entity shall respond with a DoIP entity status response within A_DoIP_Ctrl (see Table 12) after having received a previous DoIP entity status request.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>8.DoIP-121 APP - DoIP entity status response within A_DoIP_Ctrl</td></tr>",
+            "<tr><td colspan=\"2\">If supported, a DoIP entity shall respond with a DoIP entity status response within A_DoIP_Ctrl (see Table 12) after having received a previous DoIP entity status request.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>8.DoIP-121 APP——DoIP 实体在 A_DoIP_Ctrl 内给出 DoIP 实体状态响应</td></tr><tr><td colspan=\"2\">若支持，DoIP 实体在收到先前的 DoIP 实体状态请求后，应在 A_DoIP_Ctrl（见<a class=\"xref\" data-ref=\"table:12\">表 12</a>）内给出 DoIP 实体状态响应。</td></tr></table>",
           "state": "t",
-          "hash": "ca882aec",
+          "hash": "ce00b335",
           "file": "07.md"
         },
         {
           "key": "7.6#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-11\">Table 11 — DoIP entity status response</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1>Node type(NT)</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>Identifies whether the contacted DoIP instance is either a DoIP node or a DoIP gateway.</td><td rowspan=1 colspan=1> 00₁₆: DoIP gateway 01₁₆: DoIP node 02₁₆ to FF₁₆: reserved by this document</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>Max.concurrentTCP_DATAsockets(MCTS)</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>Represents the maximum number of concurrent TCP_DATA sockets allowed with this DoIP entity, excluding the reserve socket required for socket handling.</td><td rowspan=1 colspan=1>1 to 255</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>CurrentlyopenTCP_DATAsockets(NCTS)</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>Number of currently established sockets.</td><td rowspan=1 colspan=1>0 to 255</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>Max. data size (MDS)</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>Maximum size of one logical request that this DoIP entity can process.</td><td rowspan=1 colspan=1>0 to 4 GB</td><td rowspan=1 colspan=1>optional</td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td>Support</td></tr>",
+            "<tr><td>Node type (NT)</td><td>0</td><td>1</td><td>Identifies whether the contacted DoIP instance is either a DoIP node or a DoIP gateway.</td><td>00₁₆: DoIP gateway<br>01₁₆: DoIP node<br>02₁₆ to FF₁₆: reserved by this document</td><td>mandatory</td></tr>",
+            "<tr><td>Max. concurrent TCP_DATA sockets (MCTS)</td><td>1</td><td>1</td><td>Represents the maximum number of concurrent TCP_DATA sockets allowed with this DoIP entity, excluding the reserve socket required for socket handling.</td><td>1 to 255</td><td>mandatory</td></tr>",
+            "<tr><td>Currently open TCP_DATA sockets (NCTS)</td><td>2</td><td>1</td><td>Number of currently established sockets.</td><td>0 to 255</td><td>mandatory</td></tr>",
+            "<tr><td>Max. data size (MDS)</td><td>3</td><td>4</td><td>Maximum size of one logical request that this DoIP entity can process.</td><td>0 to 4 GB</td><td>optional</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-11\">Table 11 — DoIP entity status response</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1>节点类型（NT）</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>标识所联系的 DoIP 实例是 DoIP 节点还是 DoIP 网关。</td><td rowspan=1 colspan=1> 00₁₆：DoIP 网关 01₁₆：DoIP 节点 02₁₆ 至 FF₁₆：本文件保留</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>最大并发 TCP_DATA 套接字（MCTS）</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>表示该 DoIP 实体允许的最大并发 TCP_DATA 套接字数，不含套接字处理所需的保留套接字。</td><td rowspan=1 colspan=1>1 至 255</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>当前打开的 TCP_DATA 套接字（NCTS）</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>当前已建立的套接字数量。</td><td rowspan=1 colspan=1>0 至 255</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>最大数据大小（MDS）</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>该 DoIP 实体能处理的一条逻辑请求的最大大小。</td><td rowspan=1 colspan=1>0 至 4 GB</td><td rowspan=1 colspan=1>可选</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ebec68a3",
+          "hash": "726b7e36",
           "file": "07.md"
         }
       ]
@@ -736,14 +881,26 @@
           "key": "7.7#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-12\">Table 12 — DoIP timing and communication parameters</p>",
-            "<table><tr><td rowspan=1 colspan=1>Timing parameter</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Parameter value</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Ctrl</td><td rowspan=1 colspan=1>This timeout specifies the maximum time that the clientDoIP entity waits for a response to a previously sentUDP message. This includes the maximum time to wait and collect multiple responses to a previous broadcast(UDP only).</td><td rowspan=1 colspan=1>Timeout: 2 s</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Wait</td><td rowspan=1 colspan=1>This timing parameter specifies the initial time that aDoIP entity waits until it responds to a vehicle identification request and the time that a DoIP entity waits until it transmits a vehicle announcement message after a valid IP address is configured. The value of this timing parameter shall be determined randomly between the minimum and the maximum value.</td><td rowspan=1 colspan=1>Random time:0 to 500 ms</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Interval</td><td rowspan=1 colspan=1>This timing parameter specifies the time between the vehicle announcement messages that are sent by the DoIP entities after a valid IP address has been configured.</td><td rowspan=1 colspan=1>Delay time: 500 ms</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Num</td><td rowspan=1 colspan=1>This parameter specifies the number of vehicle announcement messages, which are sent by the DoIP entity, after the configuration of a valid IP address.</td><td rowspan=1 colspan=1>Repetition: 3 times</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Diagnostic_Message</td><td rowspan=1 colspan=1>This is the time between receipt of the last byte of a DoIP diagnostic message and the transmission of the confirmation ACK or NACK.After the timeout has elapsed, the request or the response shall be considered lost and the request may be repeated.</td><td rowspan=1 colspan=1>ECU performance response time:50 msTimeout: 2 s</td></tr><tr><td rowspan=1 colspan=1>T_TCP_General_Inactivity</td><td rowspan=1 colspan=1>This timeout specifies the maximum time of inactivity on a TCP_DATA socket (no data received or sent) before it is closed by the DoIP entity.</td><td rowspan=1 colspan=1>Timeout: 5 min</td></tr><tr><td rowspan=1 colspan=1>T_TCP_Initial_Inactivity</td><td rowspan=1 colspan=1>This timeout specifies the maximum time of inactivity directly after a TCP_DATA socket is established. After the specified time without routing activation, the TCP_DATA socket is closed by the DoIP entity.</td><td rowspan=1 colspan=1>Timeout: 2 s</td></tr><tr><td rowspan=1 colspan=1>T TCP Alive Check</td><td rowspan=1 colspan=1>This timeout specifies the maximum time that a DoIP entity waits for an alive check response after having written an alive check request on the TCP_DATA socket.Thus, the timer elapses if the underlying TCP stack is unable to deliver the alive check request message.</td><td rowspan=1 colspan=1>Timeout: 500 ms</td></tr><tr><td rowspan=1 colspan=1>A_Processing_Time</td><td rowspan=1 colspan=1>This timeout is defined as the time between transmission from the client DoIP entity of DoIP messages that require no response message but may need some time to be processed. Thus, the client DoIP entity shall wait for at least A_Processing_Time before sending another request to the same DoIP entity.</td><td rowspan=1 colspan=1>Timeout: 2 s</td></tr><tr><td rowspan=1 colspan=1>A_Vehicle_Discovery_Timer</td><td rowspan=1 colspan=1>This is a per vehicle offboard sided timer. This timer specifies the time a vehicle can take to perform the VIN/GID synchronization between all DoIP entities. The vehicle discovery timer may only be started when a vehicle announcement/vehicle identification response message containing a VIN/GID sync status code&quot;incomplete&quot; (10₁₆) and a valid VIN or GID is received by the client DoIP entity.</td><td rowspan=1 colspan=1>Timeout: 5 s</td></tr></table>"
+            "<table>",
+            "<tr><td>Timing parameter</td><td>Description</td><td>Parameter value</td></tr>",
+            "<tr><td>A_DoIP_Ctrl</td><td>This timeout specifies the maximum time that the client DoIP entity waits for a response to a previously sent UDP message. This includes the maximum time to wait and collect multiple responses to a previous broadcast (UDP only).</td><td>Timeout: 2 s</td></tr>",
+            "<tr><td>A_DoIP_Announce_Wait</td><td>This timing parameter specifies the initial time that a DoIP entity waits until it responds to a vehicle identification request and the time that a DoIP entity waits until it transmits a vehicle announcement message after a valid IP address is configured.<br>The value of this timing parameter shall be determined randomly between the minimum and the maximum value.</td><td>Random time: 0 to 500 ms</td></tr>",
+            "<tr><td>A_DoIP_Announce_Interval</td><td>This timing parameter specifies the time between the vehicle announcement messages that are sent by the DoIP entities after a valid IP address has been configured.</td><td>Delay time: 500 ms</td></tr>",
+            "<tr><td>A_DoIP_Announce_Num</td><td>This parameter specifies the number of vehicle announcement messages, which are sent by the DoIP entity, after the configuration of a valid IP address.</td><td>Repetition: 3 times</td></tr>",
+            "<tr><td>A_DoIP_Diagnostic_Message</td><td>This is the time between receipt of the last byte of a DoIP diagnostic message and the transmission of the confirmation ACK or NACK.<br>After the timeout has elapsed, the request or the response shall be considered lost and the request may be repeated.</td><td>ECU performance response time: 50 ms<br>Timeout: 2 s</td></tr>",
+            "<tr><td>T_TCP_General_Inactivity</td><td>This timeout specifies the maximum time of inactivity on a TCP_DATA socket (no data received or sent) before it is closed by the DoIP entity.</td><td>Timeout: 5 min</td></tr>",
+            "<tr><td>T_TCP_Initial_Inactivity</td><td>This timeout specifies the maximum time of inactivity directly after a TCP_DATA socket is established. After the specified time without routing activation, the TCP_DATA socket is closed by the DoIP entity.</td><td>Timeout: 2 s</td></tr>",
+            "<tr><td>T_TCP_Alive_Check</td><td>This timeout specifies the maximum time that a DoIP entity waits for an alive check response after having written an alive check request on the TCP_DATA socket. Thus, the timer elapses if the underlying TCP stack is unable to deliver the alive check request message.</td><td>Timeout: 500 ms</td></tr>",
+            "<tr><td>A_Processing_Time</td><td>This timeout is defined as the time between transmission from the client DoIP entity of DoIP messages that require no response message but may need some time to be processed. Thus, the client DoIP entity shall wait for at least A_Processing_Time before sending another request to the same DoIP entity.</td><td>Timeout: 2 s</td></tr>",
+            "<tr><td>A_Vehicle_Discovery_Timer</td><td>This is a per vehicle offboard sided timer. This timer specifies the time a vehicle can take to perform the VIN/GID synchronization between all DoIP entities.<br>The vehicle discovery timer may only be started when a vehicle announcement/vehicle identification response message containing a VIN/GID sync status code “incomplete” (10₁₆) and a valid VIN or GID is received by the client DoIP entity.</td><td>Timeout: 5 s</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-12\">Table 12 — DoIP timing and communication parameters</p>",
             "<table><tr><td rowspan=1 colspan=1>定时参数</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>参数值</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Ctrl</td><td rowspan=1 colspan=1>该超时规定客户端 DoIP 实体等待先前所发 UDP 消息之响应的最长时间。其中包括等待并收集对先前广播的多条响应的最长时间（仅 UDP）。</td><td rowspan=1 colspan=1>超时：2 s</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Wait</td><td rowspan=1 colspan=1>该定时参数规定 DoIP 实体等待直至响应车辆识别请求的初始时间，以及 DoIP 实体在配置了有效 IP 地址之后等待直至发送车辆声明消息的时间。该定时参数的取值应在最小值与最大值之间随机确定。</td><td rowspan=1 colspan=1>随机时间：0 至 500 ms</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Interval</td><td rowspan=1 colspan=1>该定时参数规定在配置了有效 IP 地址之后，DoIP 实体所发送的各条车辆声明消息之间的时间。</td><td rowspan=1 colspan=1>延迟时间：500 ms</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Announce_Num</td><td rowspan=1 colspan=1>该参数规定在配置了有效 IP 地址之后，DoIP 实体所发送的车辆声明消息条数。</td><td rowspan=1 colspan=1>重复：3 次</td></tr><tr><td rowspan=1 colspan=1>A_DoIP_Diagnostic_Message</td><td rowspan=1 colspan=1>这是从收到 DoIP 诊断消息最后一个字节到发送确认 ACK 或 NACK 之间的时间。超时到期后，应认为该请求或响应已丢失，且该请求可以重发。</td><td rowspan=1 colspan=1>ECU 性能响应时间：50 ms 超时：2 s</td></tr><tr><td rowspan=1 colspan=1>T_TCP_General_Inactivity</td><td rowspan=1 colspan=1>该超时规定 TCP_DATA 套接字在由 DoIP 实体关闭之前的最长不活跃时间（未接收或发送数据）。</td><td rowspan=1 colspan=1>超时：5 min</td></tr><tr><td rowspan=1 colspan=1>T_TCP_Initial_Inactivity</td><td rowspan=1 colspan=1>该超时规定 TCP_DATA 套接字建立之后紧接着的最长不活跃时间。在指定时间内未进行路由激活，TCP_DATA 套接字即由 DoIP 实体关闭。</td><td rowspan=1 colspan=1>超时：2 s</td></tr><tr><td rowspan=1 colspan=1>T TCP Alive Check</td><td rowspan=1 colspan=1>该超时规定 DoIP 实体在 TCP_DATA 套接字上写入存活检查请求之后等待存活检查响应的最长时间。因此，若底层 TCP 栈无法送达存活检查请求消息，该定时器即到期。</td><td rowspan=1 colspan=1>超时：500 ms</td></tr><tr><td rowspan=1 colspan=1>A_Processing_Time</td><td rowspan=1 colspan=1>该超时定义为：从客户端 DoIP 实体发送无需响应消息、但可能需要一些时间处理的 DoIP 消息起算的时间。因此，客户端 DoIP 实体在向同一 DoIP 实体发送另一请求之前，应至少等待 A_Processing_Time。</td><td rowspan=1 colspan=1>超时：2 s</td></tr><tr><td rowspan=1 colspan=1>A_Vehicle_Discovery_Timer</td><td rowspan=1 colspan=1>这是车外一侧按车辆计时的定时器。该定时器规定车辆完成所有 DoIP 实体之间 VIN/GID 同步所能花费的时间。仅当客户端 DoIP 实体收到包含 VIN/GID 同步状态代码“不完整”（10₁₆）且带有有效 VIN 或 GID 的车辆声明/车辆识别响应消息时，才可启动车辆发现定时器。</td><td rowspan=1 colspan=1>超时：5 s</td></tr></table>"
           ],
           "state": "t",
-          "hash": "97321d46",
+          "hash": "cbbbc002",
           "file": "07.md"
         }
       ]
@@ -789,14 +946,30 @@
           "key": "7.8#5",
           "en": [
             "<p class=\"caption\" id=\"tbl-13\">Table 13 — Logical address overview</p>",
-            "<table><tr><td rowspan=1 colspan=1>Address</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1> 0000₁₆ </td><td rowspan=1 colspan=1>ISO/SAE reserved</td></tr><tr><td rowspan=1 colspan=1> 0001₁₆ to 0DFF₁₆ </td><td rowspan=1 colspan=1>VM specific</td></tr><tr><td rowspan=1 colspan=1> 0E00₁₆ to 0FFF₁₆ </td><td rowspan=1 colspan=1>reserved for addresses of client</td></tr><tr><td rowspan=1 colspan=1> 0E00₁₆   to   0E7F₁₆ </td><td rowspan=1 colspan=1>external legislated diagnostics test equipment (e.g. for emissions external test equipment)a</td></tr><tr><td rowspan=1 colspan=1> 0E80₁₆   to   0EFF₁₆ </td><td rowspan=1 colspan=1>external vehicle-manufacturer-/aftermarket-enhanced diagnostics test equipmentb</td></tr><tr><td rowspan=1 colspan=1> 0F00₁₆   to   0F7F₁₆ </td><td rowspan=1 colspan=1>internal data collection/on-board diagnostic equipment (for vehicle-manufacturer use only)c</td></tr><tr><td rowspan=1 colspan=1> 0F80₁₆   to   0FFF₁₆ </td><td rowspan=1 colspan=1>external prolonged data collection equipment (vehicle data recorders and loggers,e.g. used by insurance companies or to collect vehicle fleet data)d</td></tr><tr><td rowspan=1 colspan=1> 1000₁₆   to   7FFF₁₆ </td><td rowspan=1 colspan=1>VM specific</td></tr><tr><td rowspan=1 colspan=1> 8000₁₆   to   CFFF₁₆ </td><td rowspan=1 colspan=1>ISO/SAE reserved</td></tr><tr><td rowspan=1 colspan=1> D000₁₆ to DFFF₁₆ </td><td rowspan=1 colspan=1>Reserved for SAE Truck &amp; Bus Control and Communication Committee</td></tr><tr><td rowspan=1 colspan=1> E000₁₆ to E3FF₁₆ </td><td rowspan=1 colspan=1>Definition of logical address is specified in use case-specific standard(e.g. ISO 27145-1, ISO 20730-1).</td></tr><tr><td rowspan=1 colspan=1> E400₁₆ to EFFF₁₆ </td><td rowspan=1 colspan=1>vehicle-manufacturer-defined functional group logical addresses</td></tr><tr><td rowspan=1 colspan=1> F000₁₆ to FFFF₁₆ </td><td rowspan=1 colspan=1>ISO/SAE reserved</td></tr><tr><td rowspan=1 colspan=2>a  When using these addresses in the routing activation request other ongoing diagnostic communication in the vehicle may be interrupted and other normal functionality may be impaired (e.g. return to a failsafe behaviour).b   When using these addresses in the routing activation request and diagnostic messages the routing activation may be delayed initially due to other ongoing diagnostic communication, which may then be interrupted and other normal functionality may also be impaired (e.g. return to a failsafe behaviour).C   These addresses should not be used by client DoIP entity that is not designed as an integral part of the vehicle. This includes any plug-in equipment that performs diagnostic communication through the diagnostic connector.d  These addresses should be used by equipment that is installed in the vehicle and remains in the vehicle for periodic data retrieval by means of diagnostic communication. The DoIP entities may deny/delay accepting a routing activation request from this type of equipment in order to complete ongoing vehicle internal communication to avoid that normal operation of the vehicle may be impaired.</td></tr></table>"
+            "<table>",
+            "<tr><td>Address</td><td>Description</td></tr>",
+            "<tr><td>0000₁₆</td><td>ISO/SAE reserved</td></tr>",
+            "<tr><td>0001₁₆ to 0DFF₁₆</td><td>VM specific</td></tr>",
+            "<tr><td>0E00₁₆ to 0FFF₁₆</td><td>reserved for addresses of client</td></tr>",
+            "<tr><td>0E00₁₆ to 0E7F₁₆</td><td>external legislated diagnostics test equipment (e.g. for emissions external test equipment)<sup>a</sup></td></tr>",
+            "<tr><td>0E80₁₆ to 0EFF₁₆</td><td>external vehicle-manufacturer-/aftermarket-enhanced diagnostics test equipment<sup>b</sup></td></tr>",
+            "<tr><td>0F00₁₆ to 0F7F₁₆</td><td>internal data collection/on-board diagnostic equipment (for vehicle-manufacturer use only)<sup>c</sup></td></tr>",
+            "<tr><td>0F80₁₆ to 0FFF₁₆</td><td>external prolonged data collection equipment (vehicle data recorders and loggers, e.g. used by insurance companies or to collect vehicle fleet data)<sup>d</sup></td></tr>",
+            "<tr><td>1000₁₆ to 7FFF₁₆</td><td>VM specific</td></tr>",
+            "<tr><td>8000₁₆ to CFFF₁₆</td><td>ISO/SAE reserved</td></tr>",
+            "<tr><td>D000₁₆ to DFFF₁₆</td><td>Reserved for SAE Truck &amp; Bus Control and Communication Committee</td></tr>",
+            "<tr><td>E000₁₆ to E3FF₁₆</td><td>Definition of logical address is specified in use case-specific standard (e.g. ISO 27145-1, ISO 20730-1).</td></tr>",
+            "<tr><td>E400₁₆ to EFFF₁₆</td><td>vehicle-manufacturer-defined functional group logical addresses</td></tr>",
+            "<tr><td>F000₁₆ to FFFF₁₆</td><td>ISO/SAE reserved</td></tr>",
+            "<tr><td colspan=\"2\"><sup>a</sup> When using these addresses in the routing activation request other ongoing diagnostic communication in the vehicle may be interrupted and other normal functionality may be impaired (e.g. return to a failsafe behaviour).<br><sup>b</sup> When using these addresses in the routing activation request and diagnostic messages the routing activation may be delayed initially due to other ongoing diagnostic communication, which may then be interrupted and other normal functionality may also be impaired (e.g. return to a failsafe behaviour).<br><sup>c</sup> These addresses should not be used by client DoIP entity that is not designed as an integral part of the vehicle. This includes any plug-in equipment that performs diagnostic communication through the diagnostic connector.<br><sup>d</sup> These addresses should be used by equipment that is installed in the vehicle and remains in the vehicle for periodic data retrieval by means of diagnostic communication. The DoIP entities may deny/delay accepting a routing activation request from this type of equipment in order to complete ongoing vehicle internal communication to avoid that normal operation of the vehicle may be impaired.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-13\">Table 13 — Logical address overview</p>",
             "<table><tr><td rowspan=1 colspan=1>地址</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1> 0000₁₆ </td><td rowspan=1 colspan=1>ISO/SAE 保留</td></tr><tr><td rowspan=1 colspan=1> 0001₁₆ 至 0DFF₁₆ </td><td rowspan=1 colspan=1>VM 专用</td></tr><tr><td rowspan=1 colspan=1> 0E00₁₆ 至 0FFF₁₆ </td><td rowspan=1 colspan=1>保留用于客户端地址</td></tr><tr><td rowspan=1 colspan=1> 0E00₁₆ 至 0E7F₁₆ </td><td rowspan=1 colspan=1>外部法规诊断测试设备（例如用于排放检测的外部测试设备）a</td></tr><tr><td rowspan=1 colspan=1> 0E80₁₆ 至 0EFF₁₆ </td><td rowspan=1 colspan=1>外部车辆制造商/售后增强型诊断测试设备b</td></tr><tr><td rowspan=1 colspan=1> 0F00₁₆ 至 0F7F₁₆ </td><td rowspan=1 colspan=1>内部数据采集/车载诊断设备（仅供车辆制造商使用）c</td></tr><tr><td rowspan=1 colspan=1> 0F80₁₆ 至 0FFF₁₆ </td><td rowspan=1 colspan=1>外部长期数据采集设备（车辆数据记录仪和记录器，例如供保险公司使用或用于采集车队数据）d</td></tr><tr><td rowspan=1 colspan=1> 1000₁₆ 至 7FFF₁₆ </td><td rowspan=1 colspan=1>VM 专用</td></tr><tr><td rowspan=1 colspan=1> 8000₁₆ 至 CFFF₁₆ </td><td rowspan=1 colspan=1>ISO/SAE 保留</td></tr><tr><td rowspan=1 colspan=1> D000₁₆ 至 DFFF₁₆ </td><td rowspan=1 colspan=1>保留给 SAE 卡车与客车控制及通信委员会</td></tr><tr><td rowspan=1 colspan=1> E000₁₆ 至 E3FF₁₆ </td><td rowspan=1 colspan=1>逻辑地址的定义在用例专用标准中规定（例如 ISO 27145-1、ISO 20730-1）。</td></tr><tr><td rowspan=1 colspan=1> E400₁₆ 至 EFFF₁₆ </td><td rowspan=1 colspan=1>车辆制造商定义的功能组逻辑地址</td></tr><tr><td rowspan=1 colspan=1> F000₁₆ 至 FFFF₁₆ </td><td rowspan=1 colspan=1>ISO/SAE 保留</td></tr><tr><td rowspan=1 colspan=2>a  在路由激活请求中使用这些地址时，车辆内其他正在进行的诊断通信可能被中断，其他正常功能也可能受损（例如转入失效保护行为）。b  在路由激活请求和诊断消息中使用这些地址时，路由激活最初可能因其他正在进行的诊断通信而延迟，这些通信随后可能被中断，其他正常功能也可能受损（例如转入失效保护行为）。c  非作为车辆固有组成部分设计的客户端 DoIP 实体不宜使用这些地址。这包括通过诊断连接器执行诊断通信的任何外插式设备。d  这些地址宜由安装在车辆内、并长期留在车辆中以通过诊断通信周期性获取数据的设备使用。DoIP 实体可以拒绝或延迟接受此类设备的路由激活请求，以便完成正在进行的车辆内部通信，避免车辆正常运行受损。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "d457119c",
+          "hash": "6c0b03f2",
           "file": "07.md"
         }
       ]

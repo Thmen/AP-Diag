@@ -7,7 +7,7 @@ communicationType 是 1 字节值。该字节按位编码的低半字节表示�
 @@ B.1#2 6da70ef0
 表 B.1 规定了 communicationType 和 subnetNumber 字节。
 
-@@ B.1#3 868b6ee1
+@@ B.1#3 6e4fee40
 <table><tr><td rowspan=1 colspan=1>位编码</td><td rowspan=1 colspan=1>值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=4 colspan=1>0 至 1</td><td rowspan=1 colspan=1>0₁₆</td><td rowspan=1 colspan=1>ISOSAEReserved</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>1₁₆</td><td rowspan=1 colspan=1>normalCommunicationMessages<br>该值指所有与应用相关的通信（多个车载服务端之间的应用间信号交换）。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>NCM</td></tr><tr><td rowspan=1 colspan=1>2₁₆</td><td rowspan=1 colspan=1>networkManagementCommunicationMessages<br>该值指所有与网络管理相关的通信。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>NWMCM</td></tr><tr><td rowspan=1 colspan=1>3₁₆</td><td rowspan=1 colspan=1>networkManagementCommunicationMessages and normalCommunicationMessages<br>该值指所有网络管理通信以及与应用相关的通信。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>NWMCM-NCM</td></tr><tr><td rowspan=1 colspan=1>2 至 3</td><td rowspan=1 colspan=1>0₁₆ 至 3₁₆</td><td rowspan=1 colspan=1>ISOSAEReserved</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=3 colspan=1>4 至 7</td><td rowspan=1 colspan=1>0₁₆</td><td rowspan=1 colspan=1>Disable/Enable specified communicationType（禁用/启用指定的 communicationType）<br>见位 0 至位 1 的编码。作用于接收节点，包括其与所有相连网络之间的通信。这只禁用该节点向相连网络的通信，而不禁用网络上其他节点的通信（即接收节点不负责禁用网络中每个节点的通信）。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>DISENSCT</td></tr><tr><td rowspan=1 colspan=1>1₁₆ 至 E₁₆</td><td rowspan=1 colspan=1>禁用/启用由子网编号标识的特定子网</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>DISENSSIVSN</td></tr><tr><td rowspan=1 colspan=1>F₁₆</td><td rowspan=1 colspan=1>禁用/启用接收到该请求的网络［接收节点（服务端）］。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>DENWRIRO</td></tr></table>
 
 @@ B.2#1 b2c65553
@@ -42,4 +42,3 @@ nodeIdentificationNumber 是 2 字节值，表示连接在车辆某一网络上�
 
 @@ B.5#4 b56c62b5
 注：可根据应向客户端提供多少信息，单独使用 authenticationReturnParameter（例如，开发阶段可使用具体的 authenticationReturnParameter，投产后可使用笼统的 authenticationReturnParameter）。
-

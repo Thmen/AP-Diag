@@ -59,7 +59,7 @@ AP-DM/
 │   ├── KB_SERVICE_DESIGN.md           # 规范查询服务（REST + MCP）设计、接口与评测基线
 │   └── data/                          # 批注库 annotations.sqlite*、annotation-token.txt，查询服务 kb.sqlite、kb-token.txt（运行时生成；gitignore，勿提交）
 ├── scripts/                           # 唯一 Python 项目根（勿在仓库顶层再建 .venv）
-│   ├── pyproject.toml / uv.lock       # uv 依赖锁（pypdf；可选分组 kb = fastapi/uvicorn/mcp；dev 分组 = pytest）
+│   ├── pyproject.toml / uv.lock       # uv 依赖锁（pypdf + pdfplumber；可选分组 kb = fastapi/uvicorn/mcp；dev 分组 = pytest）
 │   ├── .venv/                         # 本地环境（gitignore；由 uv sync 生成）
 │   ├── mineru_batch_convert.ps1       # PDF → Markdown 批量转换
 │   ├── pack_markdown_images.py        # images/ → images.tar.xz（增量，xz-6）
@@ -74,6 +74,8 @@ AP-DM/
 │   ├── normalize_iso_markdown.py      # 就地清洗 ISO Markdown，并写 <stem>.normalize.md 噪声记录
 │   ├── repair_iso_markdown.py         # 补回 MinerU 整段丢失的正文（按 PDF 原文，幂等）
 │   ├── iso_pdf_tables.py              # 用 PDF 文本层重排 MinerU 表格（定义表/报文表/轨迹表）；build 也会调用
+│   ├── iso_pdf_table_geometry.py      # 文本层排不出的表按 PDF 框线取格子（DoIP 这类按列折行的表）
+│   ├── iso_table_work.py              # 表格整改工作台：列出缺陷表、单表对照 PDF、校验并写回补丁
 │   ├── audit_iso_viewer.py            # viewer 数据集 ↔ PDF 比对审计（8 类检查）
 │   ├── restamp_i18n.py                # 仅噪声级变化的译文指纹重打
 │   ├── build_iso_viewer_index.py      # PDF 书签 + Markdown → 数据集；参数为文档 id（默认 14229，可传 ISO_13400-2-2019）
@@ -225,6 +227,19 @@ cd viewer
 npx --yes pnpm@10 install   # 本机无全局 pnpm 时
 npx --yes pnpm@10 dev       # http://localhost:5180
 ```
+
+**表格整改（自动对不上时）**。`iso_pdf_tables.py` 只能替换「PDF 侧能与 Markdown 表逐字对上」的表；剩下的是转换器把格子重排到无法自动还原的表、以及 PDF 没画框线的表（DoIP 大量如此）。这类表用工作台逐张对照：
+
+```powershell
+# 1. 列出仍有缺陷的表（缺题注、标题粘连、丢空格、句子被截断），可按章节过滤
+uv run --project scripts scripts/iso_table_work.py list ISO_14229-1-2020 --chapter 10 --json
+# 2. 单表对照：当前 Markdown、该页 PDF 文本层、PDF 侧重排结果（--candidate）
+uv run --project scripts scripts/iso_table_work.py show ISO_14229-1-2020 "Table 43" --pages 1 --candidate
+# 3. 把审阅后的表写成补丁 JSON，校验后写回 revised.md
+uv run --project scripts scripts/iso_table_work.py apply ISO_14229-1-2020 .tmp_tables/fixes/10.json --dry-run
+```
+
+补丁格式 `{"fixes": [{"caption": "Table 43", "html": "<table>…</table>"}]}`；无题注的表用 `{"index": <序号>, "pages": [n], …}`。`apply` 有三道校验：新表用词必须在全篇 PDF 出现过、长单元格须落在声明页 ±1 内、文本不得缩到原表一半以下——所以「修好空格」能过、「编内容」过不了。工作台与补丁目录都在 gitignore 的 `.tmp_tables/`，不要提交；结论要落到 `revised.md`，再走构建。
 
 - 顶栏切换规范。数据集在 `viewer/public/data/<stem>/`，清单是 `catalog.json`。链接形如 `#/s/ISO_13400-2-2019/n/6.2`；没有 `/s/` 的旧链接仍打开 14229。
 - 目录以 PDF 书签为准，正文来自 MinerU Markdown；开发服务器把 `autosar/dm/**` 映射为 `/spec/**`，不复制 PDF。服务卡片和 NRC 矩阵只在抽到 UDS 服务的文档上出现。

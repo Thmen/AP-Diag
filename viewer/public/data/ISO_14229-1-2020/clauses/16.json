@@ -394,14 +394,24 @@
           "key": "16.2.2.1#4",
           "en": [
             "<p class=\"caption\" id=\"tbl-488\">Table 488 — Request message definition</p>",
-            "<table><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1><b>SecuredDataTransmission</b><br>Request SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 84₁₆ </td><td rowspan=1 colspan=1>SDT</td></tr><tr><td rowspan=1 colspan=1>#2#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=1>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1> 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=1>Internal Message Service Request ID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>INTMSGREQID</td></tr><tr><td rowspan=1 colspan=1>#9+n</td><td rowspan=1 colspan=1>Service Specific Parameters #1:Service Specific Parameters #n</td><td rowspan=1 colspan=1>UU</td><td rowspan=1 colspan=1>00₁₆ to FF₁₆:0016 to FF₁₆ </td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr><tr><td rowspan=1 colspan=1> 9+n+1  9+n+m </td><td rowspan=1 colspan=1>Signature/MAC Byte #1•.Signature/MAC Byte #m</td><td rowspan=1 colspan=1>UU</td><td rowspan=1 colspan=1>00₁₆ to FF₁₆•: 00₁₆ to FF₁₆ </td><td rowspan=1 colspan=1>SIGMACBYTE</td></tr></table>"
+            "<table>",
+            "<tr><td>A_Data byte</td><td>Parameter Name</td><td>Cvt</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>#1</td><td><b>SecuredDataTransmission</b><br>Request SID</td><td>M</td><td>84₁₆</td><td>SDT</td></tr>",
+            "<tr><td>#2<br>#3</td><td>Apar - Administrative Parameter = [<br>byte#1 (MSB)<br>byte#2 ]</td><td>M</td><td>00₁₆ to FF₁₆<br>00₁₆ to FF₁₆</td><td>APAR</td></tr>",
+            "<tr><td>#4</td><td>Signature/Encryption Calculation</td><td>M</td><td>00₁₆ to FF₁₆</td><td>SIGENCRYPT</td></tr>",
+            "<tr><td>#5<br>#6</td><td>Signature Length = [<br>byte#1 (MSB)<br>byte#2 ]</td><td>M</td><td>00₁₆ to FF₁₆<br>00₁₆ to FF₁₆</td><td>SIGLEN</td></tr>",
+            "<tr><td>#7<br>#8</td><td>Anti-replay Counter = [<br>byte#1 (MSB)<br>byte#2 ]</td><td></td><td>00₁₆ to FF₁₆<br>00₁₆ to FF₁₆</td><td>ANTIREPLAYCNT</td></tr>",
+            "<tr><td>#9</td><td>Internal Message Service Request ID</td><td>M</td><td>00₁₆ to FF₁₆</td><td>INTMSGREQID</td></tr>",
+            "<tr><td>.<br>.<br>#9+n</td><td>Service Specific Parameters #1<br>:<br>:<br>Service Specific Parameters #n</td><td>U<br>.<br>.<br>U</td><td>00₁₆ to FF₁₆<br>:<br>:<br>00₁₆ to FF₁₆</td><td>SRVSPECPARAM</td></tr>",
+            "<tr><td>#9+n+1<br>.<br>.<br>#9+n+m</td><td>Signature/MAC Byte #1<br>:<br>:<br>Signature/MAC Byte #m</td><td>U<br>.<br>.<br>U</td><td>00₁₆ to FF₁₆<br>:<br>:<br>00₁₆ to FF₁₆</td><td>SIGMACBYTE</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-488\">Table 488 — Request message definition</p>",
             "<table><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission 请求 SID</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>84₁₆</td><td rowspan=1 colspan=1>SDT</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter（管理参数） = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation（签名/加密计算）</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5<br>#6</td><td rowspan=1 colspan=1>Signature Length（签名长度） = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7<br>#8</td><td rowspan=1 colspan=1>Anti-replay Counter（防重放计数器） = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=1>Internal Message Service Request ID（内部消息服务请求 ID）</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>INTMSGREQID</td></tr><tr><td rowspan=1 colspan=1>.<br>.<br>#9+n</td><td rowspan=1 colspan=1>Service Specific Parameters #1（服务专用参数）<br>:<br>Service Specific Parameters #n</td><td rowspan=1 colspan=1>U<br>:<br>U</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr><tr><td rowspan=1 colspan=1>#9+n+1<br>:<br>#9+n+m</td><td rowspan=1 colspan=1>Signature/MAC Byte #1（签名/MAC 字节）<br>:<br>Signature/MAC Byte #m</td><td rowspan=1 colspan=1>U<br>:<br>U</td><td rowspan=1 colspan=1>00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>SIGMACBYTE</td></tr></table>"
           ],
           "state": "t",
-          "hash": "2dbf376c",
+          "hash": "f33c763a",
           "file": "16.md"
         }
       ]
@@ -452,14 +462,23 @@
           "key": "16.2.2.3#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-489\">Table 489 — Request message data-parameter definition</p>",
-            "<table><tr><td>Definition</td></tr><tr><td>Administrative Parameter</td></tr><tr><td>This parameter identifies the features of security used in the message.</td></tr><tr><td>Signature/Encryption Calculation</td></tr><tr><td>This parameter contains an identifier for the algorithm used to sign or encrypt the message.</td></tr><tr><td>Signature Length</td></tr><tr><td>This parameter identifies the length of the signature portion of the message.</td></tr><tr><td><b>Anti-replay Counter</b><br>This parameter is an always incrementing counter to prevent a replay attack. It shall be reset to 0 after maximum limit value has been reached. The synchronisation and consistency mechanism between the client and the server(s) depend on the security algorithm and are manufacturer specific.</td></tr><tr><td><b>Internal Message Service Request ID</b><br>This parameter is the internal Service Request ID for the message being encapsulated.</td></tr><tr><td>Service Specific Parameters</td></tr><tr><td>This parameter contains any additional data required by the internal Service Request.</td></tr><tr><td><b>Signature/MAC Byte</b><br>This parameter contains the signature used to verify the message.</td></tr></table>"
+            "<table>",
+            "<tr><td>Definition</td></tr>",
+            "<tr><td><b>Administrative Parameter</b><br>This parameter identifies the features of security used in the message.</td></tr>",
+            "<tr><td><b>Signature/Encryption Calculation</b><br>This parameter contains an identifier for the algorithm used to sign or encrypt the message.</td></tr>",
+            "<tr><td><b>Signature Length</b><br>This parameter identifies the length of the signature portion of the message.</td></tr>",
+            "<tr><td><b>Anti-replay Counter</b><br>This parameter is an always incrementing counter to prevent a replay attack. It shall be reset to 0 after maximum limit value has been reached. The synchronisation and consistency mechanism between the client and the server(s) depend on the security algorithm and are manufacturer specific.</td></tr>",
+            "<tr><td><b>Internal Message Service Request ID</b><br>This parameter is the internal Service Request ID for the message being encapsulated.</td></tr>",
+            "<tr><td><b>Service Specific Parameters</b><br>This parameter contains any additional data required by the internal Service Request.</td></tr>",
+            "<tr><td><b>Signature/MAC Byte</b><br>This parameter contains the signature used to verify the message.<br>It shall be calculated using the Anti-replay Counter, the Internal Message Service and the Service Specific Parameters.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-489\">Table 489 — Request message data-parameter definition</p>",
             "<table><tr><td>定义</td></tr><tr><td><b>Administrative Parameter</b></td></tr><tr><td>该参数标识消息中所使用的安全特性。</td></tr><tr><td><b>Signature/Encryption Calculation</b></td></tr><tr><td>该参数包含用于对消息签名或加密的算法的标识符。</td></tr><tr><td><b>Signature Length</b></td></tr><tr><td>该参数标识消息中签名部分的长度。</td></tr><tr><td><b>Anti-replay Counter</b><br>该参数是一个始终递增的计数器，用于防止重放攻击。达到最大限值后应复位为 0。客户端与服务端之间的同步和一致性机制取决于安全算法，由制造商规定。</td></tr><tr><td><b>Internal Message Service Request ID</b><br>该参数是被封装消息的内部服务请求 ID。</td></tr><tr><td><b>Service Specific Parameters</b></td></tr><tr><td>该参数包含内部服务请求所需的任何附加数据。</td></tr><tr><td><b>Signature/MAC Byte</b></td></tr><tr><td>该参数包含用于校验消息的签名。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "7d73206d",
+          "hash": "9ae20a25",
           "file": "16.md"
         },
         {
@@ -474,14 +493,24 @@
           "key": "16.2.2.3#4",
           "en": [
             "<p class=\"caption\" id=\"tbl-490\">Table 490 — Definition of Administrative Parameter</p>",
-            "<table><tr><td rowspan=1 colspan=1>Bit number</td><td rowspan=1 colspan=1>Meaning</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>Message is request message. (If not, it is a response message.)</td></tr><tr><td rowspan=1 colspan=1>1 to 2</td><td rowspan=1 colspan=1>ISO Reserved – Backwards Compatibility</td></tr><tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>A pre-established key is used. (If not, a key established in a secured link setup is used.)</td></tr><tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>Message is encrypted.</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>Message is signed.</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>Signature on the response is requested.</td></tr><tr><td rowspan=1 colspan=1>7 to 10</td><td rowspan=1 colspan=1>ISO reserved – Backwards compatibility</td></tr><tr><td rowspan=1 colspan=1>11 to 15</td><td rowspan=1 colspan=1>ISO reserved</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Bit number</td><td rowspan=1 colspan=1>Meaning</td></tr>",
+            "<tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>Message is request message. (If not, it is a response message.)</td></tr>",
+            "<tr><td rowspan=1 colspan=1>1 to 2</td><td rowspan=1 colspan=1>ISO Reserved – Backwards Compatibility</td></tr>",
+            "<tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>A pre-established key is used. (If not, a key established in a secured link setup is used.)</td></tr>",
+            "<tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>Message is encrypted.</td></tr>",
+            "<tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>Message is signed.</td></tr>",
+            "<tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>Signature on the response is requested.</td></tr>",
+            "<tr><td rowspan=1 colspan=1>7 to 10</td><td rowspan=1 colspan=1>ISO reserved – Backwards compatibility</td></tr>",
+            "<tr><td rowspan=1 colspan=1>11 to 15</td><td rowspan=1 colspan=1>ISO reserved</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-490\">Table 490 — Definition of Administrative Parameter</p>",
             "<table><tr><td rowspan=1 colspan=1>位号</td><td rowspan=1 colspan=1>含义</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>消息为请求消息。（否则为响应消息。）</td></tr><tr><td rowspan=1 colspan=1>1 至 2</td><td rowspan=1 colspan=1>ISO 保留——向后兼容</td></tr><tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>使用预先建立的密钥。（否则使用在受保护链路建立过程中建立的密钥。）</td></tr><tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>消息已加密。</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>消息已签名。</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>请求对响应签名。</td></tr><tr><td rowspan=1 colspan=1>7 至 10</td><td rowspan=1 colspan=1>ISO 保留——向后兼容</td></tr><tr><td rowspan=1 colspan=1>11 至 15</td><td rowspan=1 colspan=1>ISO 保留</td></tr></table>"
           ],
           "state": "t",
-          "hash": "29c70c0d",
+          "hash": "06fa3852",
           "file": "16.md"
         },
         {"page": 372},
@@ -497,14 +526,19 @@
           "key": "16.2.2.3#7",
           "en": [
             "<p class=\"caption\" id=\"tbl-491\">Table 491 — Definition of Signature/Encryption calculation parameter</p>",
-            "<table><tr><td rowspan=1 colspan=1>Range</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>00₁₆ to 7F₁₆</td><td rowspan=1 colspan=1><b>VehicleManufacturerSpecific</b><br>This range of values shall be used to reference vehicle manufacturer specific signature/encryption calculation parameter.</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1> 80₁₆ to 8F₁₆ </td><td rowspan=1 colspan=1><b>SystemSupplier</b><br>This range of values shall be used to reference system supplier specific signature/encryption calculation parameter.</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>SSS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ to FF₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>This range of values shall be reserved by this document for future definition.</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr></table>"
+            "<table>",
+            "<tr><td>Range</td><td>Description</td><td>Cvt</td><td>Mnemonic</td></tr>",
+            "<tr><td>00₁₆ to 7F₁₆</td><td><b>VehicleManufacturerSpecific</b><br>This range of values shall be used to reference vehicle manufacturer specific signature/encryption calculation parameter.</td><td>U</td><td>VMS</td></tr>",
+            "<tr><td>80₁₆ to 8F₁₆</td><td><b>SystemSupplier</b><br>This range of values shall be used to reference system supplier specific signature/encryption calculation parameter.</td><td>U</td><td>SSS</td></tr>",
+            "<tr><td>90₁₆ to FF₁₆</td><td><b>ISOSAEReserved</b><br>This range of values shall be reserved by this document for future definition.</td><td>U</td><td>ISOSAERESRVD</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-491\">Table 491 — Definition of Signature/Encryption calculation parameter</p>",
             "<table><tr><td rowspan=1 colspan=1>范围</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆ 至 7F₁₆</td><td rowspan=1 colspan=1><b>VehicleManufacturerSpecific</b><br>该取值范围应用于引用车辆制造商专用的签名/加密计算参数。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1>80₁₆ 至 8F₁₆</td><td rowspan=1 colspan=1><b>SystemSupplier</b><br>该取值范围应用于引用系统供应商专用的签名/加密计算参数。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>SSS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>本文件应保留该取值范围，供将来定义。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr></table>"
           ],
           "state": "t",
-          "hash": "eca6b8dc",
+          "hash": "bf50cd81",
           "file": "16.md"
         }
       ]
@@ -599,14 +633,40 @@
           "key": "16.2.3.2#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-493\">Table 493 — Response message data-parameter definition</p>",
-            "<table><tr><td>Definition</td></tr><tr><td>Administrative Parameter</td></tr><tr><td>This parameter identifies the features of security used in the message.</td></tr><tr><td>Signature/Encryption Calculation</td></tr><tr><td>This parameter contains an identifier for the algorithm used to sign or encrypt the message.</td></tr><tr><td><b>Signature Length</b><br>This parameter identifies the length of the signature portion of the message.</td></tr><tr><td>Anti-replay Counter</td></tr><tr><td>This parameter is an always incrementing counter to prevent a replay attack. In this response message it is an echo of the Anti-replay Counter value used in the request message.</td></tr><tr><td><b>Internal Message Service Response ID</b><br>This parameter is the internal Service Response ID for the message being encapsulated. Response Specific Parameters</td></tr><tr><td><b>Response Specific Parameters</b><br>This parameter contains any additional data required by the internal Service Request.</td></tr><tr><td><b>Signature/MAC Byte</b><br>This parameter contains the signature used to verify the message.</td></tr></table>"
+            "<table>",
+            "<tr><td>Definition</td></tr>",
+            "<tr><td>Administrative Parameter</td></tr>",
+            "<tr><td>This parameter identifies the features of security used in the message.</td></tr>",
+            "<tr><td>Signature/Encryption Calculation</td></tr>",
+            "<tr><td>This parameter contains an identifier for the algorithm used to sign or encrypt the message.</td></tr>",
+            "<tr><td><b>Signature Length</b><br>This parameter identifies the length of the signature portion of the message.</td></tr>",
+            "<tr><td>Anti-replay Counter</td></tr>",
+            "<tr><td>This parameter is an always incrementing counter to prevent a replay attack. In this response message it is an echo of the Anti-replay Counter value used in the request message.</td></tr>",
+            "<tr><td><b>Internal Message Service Response ID</b><br>This parameter is the internal Service Response ID for the message being encapsulated. Response Specific Parameters</td></tr>",
+            "<tr><td><b>Response Specific Parameters</b><br>This parameter contains any additional data required by the internal Service Request.</td></tr>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-493\">Table 493 — Response message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>Administrative Parameter</b></td></tr><tr><td>该参数标识消息中所使用的安全特性。</td></tr><tr><td><b>Signature/Encryption Calculation</b></td></tr><tr><td>该参数包含用于对消息签名或加密的算法的标识符。</td></tr><tr><td><b>Signature Length</b></td></tr><tr><td>该参数标识消息中签名部分的长度。</td></tr><tr><td><b>Anti-replay Counter</b></td></tr><tr><td>该参数是一个始终递增的计数器，用于防止重放攻击。在本响应消息中，它是请求消息所用 Anti-replay Counter 值的回显。</td></tr><tr><td><b>Internal Message Service Response ID</b></td></tr><tr><td>该参数是被封装消息的内部服务响应 ID。</td></tr><tr><td><b>Response Specific Parameters</b></td></tr><tr><td>该参数包含内部服务请求所需的任何附加数据。</td></tr><tr><td><b>Signature/MAC Byte</b><br>该参数包含用于校验消息的签名。（转换文本截断，详见 PDF）</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>Administrative Parameter</b></td></tr><tr><td>该参数标识消息中所使用的安全特性。</td></tr><tr><td><b>Signature/Encryption Calculation</b></td></tr><tr><td>该参数包含用于对消息签名或加密的算法的标识符。</td></tr><tr><td><b>Signature Length</b></td></tr><tr><td>该参数标识消息中签名部分的长度。</td></tr><tr><td><b>Anti-replay Counter</b></td></tr><tr><td>该参数是一个始终递增的计数器，用于防止重放攻击。在本响应消息中，它是请求消息所用 Anti-replay Counter 值的回显。</td></tr><tr><td><b>Internal Message Service Response ID</b></td></tr><tr><td>该参数是被封装消息的内部服务响应 ID。</td></tr><tr><td><b>Response Specific Parameters</b></td></tr><tr><td>该参数包含内部服务请求所需的任何附加数据。</td></tr>",
+            "</table>"
           ],
           "state": "t",
-          "hash": "c357e193",
+          "hash": "3f949326",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.3.2#3",
+          "en": [
+            "<tr><td><b>Signature/MAC Byte</b><br>This parameter contains the signature used to verify the message.<br>It shall be calculated using the Anti-replay Counter, the Internal Message Service and the Service Specific Parameters.</td></tr>",
+            "</table>"
+          ],
+          "zh": [
+            "Signature/MAC Byte",
+            "",
+            "该参数包含用于校验消息的签名。它应使用 Anti-replay Counter、Internal Message Service 和 Service Specific Parameters 计算。"
+          ],
+          "state": "t",
+          "hash": "77844b3f",
           "file": "16.md"
         }
       ]
@@ -635,14 +695,25 @@
           "key": "16.2.3.3#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-494\">Table 494 — Positive response message definition</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"1\" rowspan=\"1\">Parameter Name</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">SecuredDataTransmission Response SID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> C4₁₆ </td><td colspan=\"1\" rowspan=\"1\">SDTPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2#3</td><td colspan=\"1\" rowspan=\"1\">Apar - Administrative Parameter = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆  00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">APAR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"1\" rowspan=\"1\">Signature/Encryption Calculation</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGENCRYPT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#5#6</td><td colspan=\"1\" rowspan=\"1\">Signature Length = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆ 00₁₆ to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGLEN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#7#8</td><td colspan=\"1\" rowspan=\"1\">Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆ 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">ANTIREPLAYCNT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9</td><td colspan=\"1\" rowspan=\"1\">Internal Message Negative Response SID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 7F₁₆ </td><td colspan=\"1\" rowspan=\"1\">INTMSGNRSPID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#10</td><td colspan=\"1\" rowspan=\"1\">Internal Message Service Request ID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGREQID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#11</td><td colspan=\"1\" rowspan=\"1\">Internal Message responseCode</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ to FF₁₆ </td><td colspan=\"1\" rowspan=\"1\">INTMSGRSPCODE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#12• #12+m</td><td colspan=\"1\" rowspan=\"1\">Signature/MAC Byte #1:Signature/MAC Byte #m</td><td colspan=\"1\" rowspan=\"1\">U:• U</td><td colspan=\"1\" rowspan=\"1\">00₁₆ to FF₁₆:0016 to FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGMACBYTE</td></tr></table>"
+            "<table>",
+            "<tr><td>A_Data byte</td><td>Parameter Name</td><td>Cvt</td><td>Byte value</td><td>Mnemonic</td></tr>",
+            "<tr><td>1</td><td>SecuredDataTransmission Response SID</td><td>M</td><td>C4₁₆</td><td>SDTPR</td></tr>",
+            "<tr><td>#2<br>#3</td><td>Apar - Administrative Parameter = [<br>byte#1 (MSB)<br>byte#2 ]</td><td>M</td><td>00₁₆ to FF₁₆<br>00₁₆ to FF₁₆</td><td>APAR</td></tr>",
+            "<tr><td>#4</td><td>Signature/Encryption Calculation</td><td>M</td><td>00₁₆ to FF₁₆</td><td>SIGENCRYPT</td></tr>",
+            "<tr><td>#5<br>#6</td><td>Signature Length = [<br>byte#1 (MSB)<br>byte#2 ]</td><td>M</td><td>00₁₆ to FF₁₆<br>00₁₆ to FF₁₆</td><td>SIGLEN</td></tr>",
+            "<tr><td>#7<br>#8</td><td>Anti-replay Counter = [<br>byte#1 (MSB)<br>byte#2 ]</td><td>M</td><td>00₁₆ to FF₁₆<br>00₁₆ to FF₁₆</td><td>ANTIREPLAYCNT</td></tr>",
+            "<tr><td>#9</td><td>Internal Message Negative Response SID</td><td>M</td><td>7F₁₆</td><td>INTMSGNRSPID</td></tr>",
+            "<tr><td>#10</td><td>Internal Message Service Request ID</td><td>M</td><td>00₁₆ to FF₁₆</td><td>INTMSGREQID</td></tr>",
+            "<tr><td>#11</td><td>Internal Message responseCode</td><td>M</td><td>00₁₆ to FF₁₆</td><td>INTMSGRSPCODE</td></tr>",
+            "<tr><td>#12<br>:<br>:<br>#12+m</td><td>Signature/MAC Byte #1<br>:<br>:<br>Signature/MAC Byte #m</td><td>U<br>:<br>:<br>U</td><td>00₁₆ to FF₁₆<br>:<br>:<br>00₁₆ to FF₁₆</td><td>SIGMACBYTE</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-494\">Table 494 — Positive response message definition</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data 字节</td><td colspan=\"1\" rowspan=\"1\">参数名</td><td colspan=\"1\" rowspan=\"1\">Cvt</td><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">SecuredDataTransmission 响应 SID</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">C4₁₆</td><td colspan=\"1\" rowspan=\"1\">SDTPR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2<br>#3</td><td colspan=\"1\" rowspan=\"1\">Apar - Administrative Parameter（管理参数） = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">APAR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"1\" rowspan=\"1\">Signature/Encryption Calculation（签名/加密计算）</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGENCRYPT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#5<br>#6</td><td colspan=\"1\" rowspan=\"1\">Signature Length（签名长度） = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGLEN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#7<br>#8</td><td colspan=\"1\" rowspan=\"1\">Anti-replay Counter（防重放计数器） = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆<br>00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">ANTIREPLAYCNT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9</td><td colspan=\"1\" rowspan=\"1\">Internal Message Negative Response SID（内部消息负响应 SID）</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">7F₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGNRSPID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#10</td><td colspan=\"1\" rowspan=\"1\">Internal Message Service Request ID（内部消息服务请求 ID）</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGREQID</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#11</td><td colspan=\"1\" rowspan=\"1\">Internal Message responseCode（内部消息响应码）</td><td colspan=\"1\" rowspan=\"1\">M</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGRSPCODE</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#12<br>:<br>#12+m</td><td colspan=\"1\" rowspan=\"1\">Signature/MAC Byte #1（签名/MAC 字节）<br>:<br>Signature/MAC Byte #m</td><td colspan=\"1\" rowspan=\"1\">U<br>:<br>U</td><td colspan=\"1\" rowspan=\"1\">00₁₆ 至 FF₁₆<br>:<br>00₁₆ 至 FF₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGMACBYTE</td></tr></table>"
           ],
           "state": "t",
-          "hash": "e725a92d",
+          "hash": "8c8fc1c6",
           "file": "16.md"
         }
       ],
@@ -677,14 +748,21 @@
           "key": "16.2.3.4#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-495\">Table 495 — Response message data-parameter definition</p>",
-            "<table><tr><td>Definition</td></tr><tr><td>Administrative Parameter</td></tr><tr><td>This parameter identifies the features of security used in the message.</td></tr><tr><td>Signature/Encryption Calculation</td></tr><tr><td>This parameter contains an identifier for the algorithm used to sign or encrypt the message.</td></tr><tr><td>Signature Length</td></tr><tr><td>This parameter identifies the length of the signature portion of the message.</td></tr><tr><td><b>Anti-replay Counter</b><br>This parameter is an always incrementing counter to prevent a replay attack. It shall be reset to 0 after maximum limit value has been reached. The synchronisation and consistency mechanism between the client and the server(s) depend on the security algorithm and are manufacturer-specific.</td></tr><tr><td>Signature/MAC Byte</td></tr><tr><td>This parameter contains the signature used to verify the message. It shall be calculated using the Anti-replay Counter, the Internal Message Service and the Service Specific</td></tr></table>"
+            "<table>",
+            "<tr><td>Definition</td></tr>",
+            "<tr><td><b>Administrative Parameter</b><br>This parameter identifies the features of security used in the message.</td></tr>",
+            "<tr><td><b>Signature/Encryption Calculation</b><br>This parameter contains an identifier for the algorithm used to sign or encrypt the message.</td></tr>",
+            "<tr><td><b>Signature Length</b><br>This parameter identifies the length of the signature portion of the message.</td></tr>",
+            "<tr><td><b>Anti-replay Counter</b><br>This parameter is an always incrementing counter to prevent a replay attack. It shall be reset to 0 after maximum limit value has been reached. The synchronisation and consistency mechanism between the client and the server(s) depend on the security algorithm and are manufacturer-specific.</td></tr>",
+            "<tr><td><b>Signature/MAC Byte</b><br>This parameter contains the signature used to verify the message.<br>It shall be calculated using the Anti-replay Counter, the Internal Message Service and the Service Specific Parameters.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-495\">Table 495 — Response message data-parameter definition</p>",
-            "<table><tr><td>定义</td></tr><tr><td><b>Administrative Parameter</b></td></tr><tr><td>该参数标识消息中所使用的安全特性。</td></tr><tr><td><b>Signature/Encryption Calculation</b></td></tr><tr><td>该参数包含用于对消息签名或加密的算法的标识符。</td></tr><tr><td><b>Signature Length</b></td></tr><tr><td>该参数标识消息中签名部分的长度。</td></tr><tr><td><b>Anti-replay Counter</b><br>该参数是一个始终递增的计数器，用于防止重放攻击。达到最大限值后应复位为 0。客户端与服务端之间的同步和一致性机制取决于安全算法，由制造商规定。</td></tr><tr><td><b>Signature/MAC Byte</b></td></tr><tr><td>该参数包含用于校验消息的签名。它应使用 Anti-replay Counter、Internal Message Service 和 Service Specific Parameters 计算。（转换文本截断，详见 PDF）</td></tr></table>"
+            "<table><tr><td>定义</td></tr><tr><td><b>Administrative Parameter</b></td></tr><tr><td>该参数标识消息中所使用的安全特性。</td></tr><tr><td><b>Signature/Encryption Calculation</b></td></tr><tr><td>该参数包含用于对消息签名或加密的算法的标识符。</td></tr><tr><td><b>Signature Length</b></td></tr><tr><td>该参数标识消息中签名部分的长度。</td></tr><tr><td><b>Anti-replay Counter</b><br>该参数是一个始终递增的计数器，用于防止重放攻击。达到最大限值后应复位为 0。客户端与服务端之间的同步和一致性机制取决于安全算法，由制造商规定。</td></tr><tr><td><b>Signature/MAC Byte</b></td></tr><tr><td>该参数包含用于校验消息的签名。它应使用 Anti-replay Counter、Internal Message Service 和 Service Specific Parameters 计算。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "4a39c134",
+          "hash": "79e45545",
           "file": "16.md"
         }
       ]
@@ -814,14 +892,32 @@
           "key": "16.2.5.2#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-497\">Table 497 — SecuredDataTransmission request message flow example #1</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"1\" rowspan=\"1\">Parameter Name</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"1\" rowspan=\"1\">SecuredDataTransmission Request SID</td><td colspan=\"1\" rowspan=\"1\"> 84₁₆ </td><td colspan=\"1\" rowspan=\"1\">SDT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2#3</td><td colspan=\"1\" rowspan=\"1\">Apar - Administrative Parameter = Message is a RequestMessage, Message is signed, Signature on the response is requested</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆  61₁₆ </td><td colspan=\"1\" rowspan=\"1\">APAR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"1\" rowspan=\"1\">Signature/Encryption Calculation</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ </td><td colspan=\"1\" rowspan=\"1\">SIGENCRYPT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#5#6</td><td colspan=\"1\" rowspan=\"1\">Signature Length = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆  06₁₆ </td><td colspan=\"1\" rowspan=\"1\">SIGLEN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#7#8</td><td colspan=\"1\" rowspan=\"1\">Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\"> 01₁₆  24₁₆ </td><td colspan=\"1\" rowspan=\"1\">ANTIREPLAYCNT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9</td><td colspan=\"1\" rowspan=\"1\">Internal Message Service Request ID</td><td colspan=\"1\" rowspan=\"1\"> 2E₁₆ </td><td colspan=\"1\" rowspan=\"1\">INTMSGREQID</td></tr><tr><td>#10</td><td>Service Specific Parameters #1 – DID MSB</td><td> F1₁₆ </td><td>SRVSPECPARAM</td></tr><tr><td>#11</td><td>Service Specific Parameters #2 – DID LSB</td><td> 23₁₆ </td><td></td></tr><tr><td>#12</td><td>Service Specific Parameters #3 – Data</td><td> AA₁₆ </td><td></td></tr><tr><td>#13</td><td>Service Specific Parameters #4 – Data</td><td> 55₁₆ </td><td>SIGMACBYTE</td></tr><tr><td>#14</td><td>Signature/MAC Byte #1</td><td> DB₁₆ </td><td></td></tr><tr><td>#15</td><td>Signature/MAC Byte #2</td><td> D1₁₆ </td><td></td></tr><tr><td>#16</td><td>Signature/MAC Byte #3</td><td> 0E₁₆ </td><td></td></tr><tr><td>#17</td><td>Signature/MAC Byte #4</td><td> DC₁₆ </td><td></td></tr><tr><td>#18</td><td>Signature/MAC Byte #5</td><td> 55₁₆ </td><td></td></tr><tr><td>#19</td><td>Signature/MAC Byte #6</td><td> AA₁₆ </td><td></td></tr></table>"
+            "<table>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">A_Data byte</td><td colspan=\"1\" rowspan=\"1\">Parameter Name</td><td colspan=\"1\" rowspan=\"1\">Byte value</td><td colspan=\"1\" rowspan=\"1\">Mnemonic</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"1\" rowspan=\"1\">SecuredDataTransmission Request SID</td><td colspan=\"1\" rowspan=\"1\"> 84₁₆ </td><td colspan=\"1\" rowspan=\"1\">SDT</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">#2#3</td><td colspan=\"1\" rowspan=\"1\">Apar - Administrative Parameter = Message is a RequestMessage, Message is signed, Signature on the response is requested</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆  61₁₆ </td><td colspan=\"1\" rowspan=\"1\">APAR</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"1\" rowspan=\"1\">Signature/Encryption Calculation</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆ </td><td colspan=\"1\" rowspan=\"1\">SIGENCRYPT</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">#5#6</td><td colspan=\"1\" rowspan=\"1\">Signature Length = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\"> 00₁₆  06₁₆ </td><td colspan=\"1\" rowspan=\"1\">SIGLEN</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">#7#8</td><td colspan=\"1\" rowspan=\"1\">Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td colspan=\"1\" rowspan=\"1\"> 01₁₆  24₁₆ </td><td colspan=\"1\" rowspan=\"1\">ANTIREPLAYCNT</td></tr>",
+            "<tr><td colspan=\"1\" rowspan=\"1\">#9</td><td colspan=\"1\" rowspan=\"1\">Internal Message Service Request ID</td><td colspan=\"1\" rowspan=\"1\"> 2E₁₆ </td><td colspan=\"1\" rowspan=\"1\">INTMSGREQID</td></tr>",
+            "<tr><td>#10</td><td>Service Specific Parameters #1 – DID MSB</td><td> F1₁₆ </td><td>SRVSPECPARAM</td></tr>",
+            "<tr><td>#11</td><td>Service Specific Parameters #2 – DID LSB</td><td> 23₁₆ </td><td></td></tr>",
+            "<tr><td>#12</td><td>Service Specific Parameters #3 – Data</td><td> AA₁₆ </td><td></td></tr>",
+            "<tr><td>#13</td><td>Service Specific Parameters #4 – Data</td><td> 55₁₆ </td><td>SIGMACBYTE</td></tr>",
+            "<tr><td>#14</td><td>Signature/MAC Byte #1</td><td> DB₁₆ </td><td></td></tr>",
+            "<tr><td>#15</td><td>Signature/MAC Byte #2</td><td> D1₁₆ </td><td></td></tr>",
+            "<tr><td>#16</td><td>Signature/MAC Byte #3</td><td> 0E₁₆ </td><td></td></tr>",
+            "<tr><td>#17</td><td>Signature/MAC Byte #4</td><td> DC₁₆ </td><td></td></tr>",
+            "<tr><td>#18</td><td>Signature/MAC Byte #5</td><td> 55₁₆ </td><td></td></tr>",
+            "<tr><td>#19</td><td>Signature/MAC Byte #6</td><td> AA₁₆ </td><td></td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-497\">Table 497 — SecuredDataTransmission request message flow example #1</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">A_Data 字节</td><td colspan=\"1\" rowspan=\"1\">参数名</td><td colspan=\"1\" rowspan=\"1\">字节值</td><td colspan=\"1\" rowspan=\"1\">助记符</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#1</td><td colspan=\"1\" rowspan=\"1\">SecuredDataTransmission 请求 SID</td><td colspan=\"1\" rowspan=\"1\">84₁₆</td><td colspan=\"1\" rowspan=\"1\">SDT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#2<br>#3</td><td colspan=\"1\" rowspan=\"1\">Apar - Administrative Parameter = 消息为请求消息，消息已签名，请求对响应签名</td><td colspan=\"1\" rowspan=\"1\">00₁₆<br>61₁₆</td><td colspan=\"1\" rowspan=\"1\">APAR</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#4</td><td colspan=\"1\" rowspan=\"1\">Signature/Encryption Calculation</td><td colspan=\"1\" rowspan=\"1\">00₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGENCRYPT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#5<br>#6</td><td colspan=\"1\" rowspan=\"1\">Signature Length = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">00₁₆<br>06₁₆</td><td colspan=\"1\" rowspan=\"1\">SIGLEN</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#7<br>#8</td><td colspan=\"1\" rowspan=\"1\">Anti-replay Counter = [<br>byte#1（MSB）<br>byte#2 ]</td><td colspan=\"1\" rowspan=\"1\">01₁₆<br>24₁₆</td><td colspan=\"1\" rowspan=\"1\">ANTIREPLAYCNT</td></tr><tr><td colspan=\"1\" rowspan=\"1\">#9</td><td colspan=\"1\" rowspan=\"1\">Internal Message Service Request ID</td><td colspan=\"1\" rowspan=\"1\">2E₁₆</td><td colspan=\"1\" rowspan=\"1\">INTMSGREQID</td></tr><tr><td>#10<br>#11<br>#12<br>#13</td><td>Service Specific Parameters #1 – DID MSB<br>Service Specific Parameters #2 – DID LSB<br>Service Specific Parameters #3 – 数据<br>Service Specific Parameters #4 – 数据</td><td>F1₁₆<br>23₁₆<br>AA₁₆<br>55₁₆</td><td>SRVSPECPARAM</td></tr><tr><td>#14<br>#15<br>#16<br>#17<br>#18<br>#19</td><td>Signature/MAC Byte #1<br>Signature/MAC Byte #2<br>Signature/MAC Byte #3<br>Signature/MAC Byte #4<br>Signature/MAC Byte #5<br>Signature/MAC Byte #6</td><td>DB₁₆<br>D1₁₆<br>0E₁₆<br>DC₁₆<br>55₁₆<br>AA₁₆</td><td>SIGMACBYTE</td></tr></table>"
           ],
           "state": "t",
-          "hash": "032902bf",
+          "hash": "78011b9e",
           "file": "16.md"
         },
         {"page": 376},
@@ -837,15 +933,30 @@
           "key": "16.2.5.2#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-498\">Table 498 — SecuredDataTransmission response message flow example #1</p>",
-            "<table><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Parameter Name</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1> C4₁₆ </td><td rowspan=1 colspan=1>SDTPR</td></tr><tr><td rowspan=1 colspan=1>#2#3</td><td rowspan=1 colspan=2>Apar - Administrative Parameter Message is signed</td><td rowspan=1 colspan=1> 00₁₆  20₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>Signature/Encryption Calculation</td><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=2>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 00₁₆  06₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7#8</td><td rowspan=1 colspan=2>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 01₁₆  24₁₆ </td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=2>Internal Message Service Response ID</td><td rowspan=1 colspan=1> 6E₁₆ </td><td rowspan=1 colspan=1>INTMSGRSPID</td></tr><tr><td rowspan=1 colspan=1>#10#11</td><td rowspan=1 colspan=2>Service Specific Parameters #1Service Specific Parameters #2</td><td rowspan=1 colspan=1> F1₁₆  23₁₆ </td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr><tr><td rowspan=3 colspan=1>#12#13#14#15#16#17</td><td rowspan=3 colspan=2>Signature/MAC Byte #1Signature/MAC Byte #2Signature/MAC Byte #3Signature/MAC Byte #4Signature/MAC Byte #5Signature/MAC Byte #6</td><td rowspan=2 colspan=1> FE₁₆  DB₁₆  91₁₆  0E₁₆  DC₁₆ </td><td rowspan=3 colspan=1>SIGMACBYTE</td></tr><tr><td rowspan=1 colspan=1> FF₁₆ </td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=2>Parameter Name</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=2>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1> C4₁₆ </td><td rowspan=1 colspan=1>SDTPR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#2#3</td><td rowspan=1 colspan=2>Apar - Administrative Parameter Message is signed</td><td rowspan=1 colspan=1> 00₁₆  20₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=2>Signature/Encryption Calculation</td><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=2>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 00₁₆  06₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#7#8</td><td rowspan=1 colspan=2>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 01₁₆  24₁₆ </td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#9</td><td rowspan=1 colspan=2>Internal Message Service Response ID</td><td rowspan=1 colspan=1> 6E₁₆ </td><td rowspan=1 colspan=1>INTMSGRSPID</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#10#11</td><td rowspan=1 colspan=2>Service Specific Parameters #1Service Specific Parameters #2</td><td rowspan=1 colspan=1> F1₁₆  23₁₆ </td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr>",
+            "<tr><td rowspan=3 colspan=1>#12#13#14#15#16#17</td><td rowspan=3 colspan=2>Signature/MAC Byte #1Signature/MAC Byte #2Signature/MAC Byte #3Signature/MAC Byte #4Signature/MAC Byte #5Signature/MAC Byte #6</td><td rowspan=2 colspan=1> FE₁₆  DB₁₆  91₁₆  0E₁₆  DC₁₆ </td><td rowspan=3 colspan=1>SIGMACBYTE</td></tr>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-498\">Table 498 — SecuredDataTransmission response message flow example #1</p>",
             "<table><tr><td>A_Data 字节</td><td>参数名</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>SecuredDataTransmission 请求 SID</td><td>C4₁₆</td><td>SDTPR</td></tr><tr><td>#2<br>#3</td><td>Apar - Administrative Parameter：消息已签名</td><td>00₁₆<br>20₁₆</td><td>APAR</td></tr><tr><td>#4</td><td>Signature/Encryption Calculation</td><td>00₁₆</td><td>SIGENCRYPT</td></tr><tr><td>#5<br>#6</td><td>Signature Length = [<br>byte#1（MSB）<br>byte#2 ]</td><td>00₁₆<br>06₁₆</td><td>SIGLEN</td></tr><tr><td>#7<br>#8</td><td>Anti-replay Counter = [<br>byte#1（MSB）<br>byte#2 ]</td><td>01₁₆<br>24₁₆</td><td>ANTIREPLAYCNT</td></tr><tr><td>#9</td><td>Internal Message Service Response ID</td><td>6E₁₆</td><td>INTMSGRSPID</td></tr><tr><td>#10<br>#11</td><td>Service Specific Parameters #1<br>Service Specific Parameters #2</td><td>F1₁₆<br>23₁₆</td><td>SRVSPECPARAM</td></tr><tr><td>#12<br>#13<br>#14<br>#15<br>#16<br>#17</td><td>Signature/MAC Byte #1<br>Signature/MAC Byte #2<br>Signature/MAC Byte #3<br>Signature/MAC Byte #4<br>Signature/MAC Byte #5<br>Signature/MAC Byte #6</td><td>FE₁₆<br>DB₁₆<br>91₁₆<br>0E₁₆<br>DC₁₆<br>FF₁₆</td><td>SIGMACBYTE</td></tr></table>"
           ],
           "state": "t",
-          "hash": "939d143e",
+          "hash": "ab773f46",
           "file": "16.md"
+        },
+        {
+          "key": "16.2.5.2#7",
+          "en": ["<tr><td rowspan=1 colspan=1> FF₁₆ </td></tr>", "</table>"],
+          "state": "s",
+          "hash": "259de34a"
         }
       ],
       "tablePages": {
@@ -888,18 +999,41 @@
           "key": "16.2.5.3#4",
           "en": [
             "<p class=\"caption\" id=\"tbl-499\">Table 499 — SecuredDataTransmission request message flow example #2</p>",
-            "<table><tr><td rowspan=1 colspan=3>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=3>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1> 84₁₆ </td><td rowspan=1 colspan=1>SDT</td></tr><tr><td rowspan=1 colspan=3>#2#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter = Message is RequestMessage, Message is signed, Signature on the response is requested</td><td rowspan=1 colspan=1> 00₁₆  61₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=3>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=3>#5#6</td><td rowspan=1 colspan=1>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 00₁₆  06₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=3>#7#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 01₁₆  36₁₆ </td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=3>#9</td><td rowspan=1 colspan=1>Internal Message Service Request ID</td><td rowspan=1 colspan=1> 2E₁₆ </td><td rowspan=1 colspan=1>INTMSGREQID</td></tr><tr><td rowspan=1 colspan=3>#10#11#12#13</td><td rowspan=1 colspan=1>Service Specific Parameters #1 – DID MSBService Specific Parameters #2 – DID LSBService Specific Parameters #3 – DataService Specific Parameters #4 – Data</td><td rowspan=1 colspan=1> F1₁₆  90₁₆  57₁₆  30₁₆ </td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr><tr><td rowspan=6 colspan=3>#14#15#16#17#18#19</td><td rowspan=4 colspan=1>Signature/MAC Byte #1Signature/MAC Byte #2Signature/MAC Byte #3Signature/MAC Byte #4</td><td rowspan=1 colspan=1> C9₁₆  D1₁₆ </td><td rowspan=6 colspan=1>SIGMACBYTE</td></tr><tr><td rowspan=3 colspan=2></td><td rowspan=1 colspan=1> 0E₁₆ </td></tr><tr><td rowspan=2 colspan=1> 6F₁₆ </td></tr><tr><td rowspan=1 colspan=1>Signature/MAC Byte #5</td><td rowspan=1 colspan=1> A8₁₆ </td></tr><tr><td rowspan=1 colspan=1>Signature/MAC Byte #6</td><td rowspan=1 colspan=1> CF₁₆ </td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=3>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=3>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1> 84₁₆ </td><td rowspan=1 colspan=1>SDT</td></tr>",
+            "<tr><td rowspan=1 colspan=3>#2#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter = Message is RequestMessage, Message is signed, Signature on the response is requested</td><td rowspan=1 colspan=1> 00₁₆  61₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr>",
+            "<tr><td rowspan=1 colspan=3>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr>",
+            "<tr><td rowspan=1 colspan=3>#5#6</td><td rowspan=1 colspan=1>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 00₁₆  06₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr>",
+            "<tr><td rowspan=1 colspan=3>#7#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 01₁₆  36₁₆ </td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr>",
+            "<tr><td rowspan=1 colspan=3>#9</td><td rowspan=1 colspan=1>Internal Message Service Request ID</td><td rowspan=1 colspan=1> 2E₁₆ </td><td rowspan=1 colspan=1>INTMSGREQID</td></tr>",
+            "<tr><td rowspan=1 colspan=3>#10#11#12#13</td><td rowspan=1 colspan=1>Service Specific Parameters #1 – DID MSBService Specific Parameters #2 – DID LSBService Specific Parameters #3 – DataService Specific Parameters #4 – Data</td><td rowspan=1 colspan=1> F1₁₆  90₁₆  57₁₆  30₁₆ </td><td rowspan=1 colspan=1>SRVSPECPARAM</td></tr>",
+            "<tr><td rowspan=6 colspan=3>#14#15#16#17#18#19</td><td rowspan=4 colspan=1>Signature/MAC Byte #1Signature/MAC Byte #2Signature/MAC Byte #3Signature/MAC Byte #4</td><td rowspan=1 colspan=1> C9₁₆  D1₁₆ </td><td rowspan=6 colspan=1>SIGMACBYTE</td></tr>",
+            "<tr><td rowspan=3 colspan=2></td><td rowspan=1 colspan=1> 0E₁₆ </td></tr>",
+            "<tr><td rowspan=2 colspan=1> 6F₁₆ </td></tr>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-499\">Table 499 — SecuredDataTransmission request message flow example #2</p>",
             "<table><tr><td>A_Data 字节</td><td>参数名</td><td>字节值</td><td>助记符</td></tr><tr><td>#1</td><td>SecuredDataTransmission 请求 SID</td><td>84₁₆</td><td>SDT</td></tr><tr><td>#2<br>#3</td><td>Apar - Administrative Parameter = 消息为请求消息，消息已签名，请求对响应签名</td><td>00₁₆<br>61₁₆</td><td>APAR</td></tr><tr><td>#4</td><td>Signature/Encryption Calculation</td><td>00₁₆</td><td>SIGENCRYPT</td></tr><tr><td>#5<br>#6</td><td>Signature Length = [<br>byte#1（MSB）<br>byte#2 ]</td><td>00₁₆<br>06₁₆</td><td>SIGLEN</td></tr><tr><td>#7<br>#8</td><td>Anti-replay Counter = [<br>byte#1（MSB）<br>byte#2 ]</td><td>01₁₆<br>36₁₆</td><td>ANTIREPLAYCNT</td></tr><tr><td>#9</td><td>Internal Message Service Request ID</td><td>2E₁₆</td><td>INTMSGREQID</td></tr><tr><td>#10<br>#11<br>#12<br>#13</td><td>Service Specific Parameters #1 – DID MSB<br>Service Specific Parameters #2 – DID LSB<br>Service Specific Parameters #3 – 数据<br>Service Specific Parameters #4 – 数据</td><td>F1₁₆<br>90₁₆<br>57₁₆<br>30₁₆</td><td>SRVSPECPARAM</td></tr><tr><td>#14<br>#15<br>#16<br>#17<br>#18<br>#19</td><td>Signature/MAC Byte #1<br>Signature/MAC Byte #2<br>Signature/MAC Byte #3<br>Signature/MAC Byte #4<br>Signature/MAC Byte #5<br>Signature/MAC Byte #6</td><td>C9₁₆<br>D1₁₆<br>0E₁₆<br>6F₁₆<br>A8₁₆<br>CF₁₆</td><td>SIGMACBYTE</td></tr></table>"
           ],
           "state": "t",
-          "hash": "1b7d108d",
+          "hash": "76ed74b5",
           "file": "16.md"
         },
         {
           "key": "16.2.5.3#5",
+          "en": [
+            "<tr><td rowspan=1 colspan=1>Signature/MAC Byte #5</td><td rowspan=1 colspan=1> A8₁₆ </td></tr>",
+            "<tr><td rowspan=1 colspan=1>Signature/MAC Byte #6</td><td rowspan=1 colspan=1> CF₁₆ </td></tr>",
+            "</table>"
+          ],
+          "zh": "<table><tr><td>Signature/MAC Byte #5</td><td>A8₁₆</td></tr><tr><td>Signature/MAC Byte #6</td><td>CF₁₆</td></tr></table>",
+          "state": "t",
+          "hash": "15f9720f",
+          "file": "16.md"
+        },
+        {
+          "key": "16.2.5.3#6",
           "en": "<a class=\"xref\" data-ref=\"table:500\">Table 500</a> specifies the SecuredDataTransmission positive response message flow example #2.",
           "zh": "<a class=\"xref\" data-ref=\"table:500\">表 500</a> 规定了 SecuredDataTransmission 正响应消息流示例 #2。",
           "state": "t",
@@ -908,17 +1042,26 @@
         },
         {"page": 378},
         {
-          "key": "16.2.5.3#7",
+          "key": "16.2.5.3#8",
           "en": [
             "<p class=\"caption\" id=\"tbl-500\">Table 500 — SecuredDataTransmission response message flow example #2</p>",
-            "<table><tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1> C4₁₆ </td><td rowspan=1 colspan=1>SDTPR</td></tr><tr><td rowspan=1 colspan=1>#2#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter Message is signed</td><td rowspan=1 colspan=1> 00₁₆  20₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=1>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 00₁₆  06₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 01₁₆  36.6₁₆ </td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9#10#11</td><td rowspan=1 colspan=1>Internal Message Negative Response IDInternal Message Negative Request IDInternal Message Negative Response Code</td><td rowspan=1 colspan=1>7F₁₆ 2E₁₆  13₁₆ </td><td rowspan=1 colspan=1>INTMSGNRSPID</td></tr><tr><td rowspan=1 colspan=1>#12#13#14#15#16#17</td><td rowspan=1 colspan=1>Signature/MAC Byte #1Signature/MAC Byte #2Signature/MAC Byte #3Signature/MAC Byte #4Signature/MAC Byte #5Signature/MAC Byte #6</td><td rowspan=1 colspan=1>FE₁₆ C9₁₆ A1168016EC16FF16</td><td rowspan=1 colspan=1>SIGMACBYTE</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>A_Data byte</td><td rowspan=1 colspan=1>Parameter Name</td><td rowspan=1 colspan=1>Byte value</td><td rowspan=1 colspan=1>Mnemonic</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission Request SID</td><td rowspan=1 colspan=1> C4₁₆ </td><td rowspan=1 colspan=1>SDTPR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#2#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter Message is signed</td><td rowspan=1 colspan=1> 00₁₆  20₁₆ </td><td rowspan=1 colspan=1>APAR</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#5#6</td><td rowspan=1 colspan=1>Signature Length = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 00₁₆  06₁₆ </td><td rowspan=1 colspan=1>SIGLEN</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#7#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [byte#1 (MSB)byte#2]</td><td rowspan=1 colspan=1> 01₁₆  36.6₁₆ </td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#9#10#11</td><td rowspan=1 colspan=1>Internal Message Negative Response IDInternal Message Negative Request IDInternal Message Negative Response Code</td><td rowspan=1 colspan=1>7F₁₆ 2E₁₆  13₁₆ </td><td rowspan=1 colspan=1>INTMSGNRSPID</td></tr>",
+            "<tr><td rowspan=1 colspan=1>#12#13#14#15#16#17</td><td rowspan=1 colspan=1>Signature/MAC Byte #1Signature/MAC Byte #2Signature/MAC Byte #3Signature/MAC Byte #4Signature/MAC Byte #5Signature/MAC Byte #6</td><td rowspan=1 colspan=1>FE₁₆ C9₁₆ A1168016EC16FF16</td><td rowspan=1 colspan=1>SIGMACBYTE</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-500\">Table 500 — SecuredDataTransmission response message flow example #2</p>",
             "<table><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=1>参数名</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>#1</td><td rowspan=1 colspan=1>SecuredDataTransmission 请求 SID</td><td rowspan=1 colspan=1>C4₁₆</td><td rowspan=1 colspan=1>SDTPR</td></tr><tr><td rowspan=1 colspan=1>#2<br>#3</td><td rowspan=1 colspan=1>Apar - Administrative Parameter：消息已签名</td><td rowspan=1 colspan=1>00₁₆<br>20₁₆</td><td rowspan=1 colspan=1>APAR</td></tr><tr><td rowspan=1 colspan=1>#4</td><td rowspan=1 colspan=1>Signature/Encryption Calculation</td><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>SIGENCRYPT</td></tr><tr><td rowspan=1 colspan=1>#5<br>#6</td><td rowspan=1 colspan=1>Signature Length = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1>00₁₆<br>06₁₆</td><td rowspan=1 colspan=1>SIGLEN</td></tr><tr><td rowspan=1 colspan=1>#7<br>#8</td><td rowspan=1 colspan=1>Anti-replay Counter = [<br>byte#1（MSB）<br>byte#2 ]</td><td rowspan=1 colspan=1>01₁₆<br>36₁₆</td><td rowspan=1 colspan=1>ANTIREPLAYCNT</td></tr><tr><td rowspan=1 colspan=1>#9<br>#10<br>#11</td><td rowspan=1 colspan=1>Internal Message Negative Response ID（内部消息负响应 ID）<br>Internal Message Negative Request ID（内部消息负请求 ID）<br>Internal Message Negative Response Code（内部消息负响应码）</td><td rowspan=1 colspan=1>7F₁₆<br>2E₁₆<br>13₁₆</td><td rowspan=1 colspan=1>INTMSGNRSPID</td></tr><tr><td rowspan=1 colspan=1>#12<br>#13<br>#14<br>#15<br>#16<br>#17</td><td rowspan=1 colspan=1>Signature/MAC Byte #1<br>Signature/MAC Byte #2<br>Signature/MAC Byte #3<br>Signature/MAC Byte #4<br>Signature/MAC Byte #5<br>Signature/MAC Byte #6</td><td rowspan=1 colspan=1>FE₁₆<br>C9₁₆<br>A1₁₆<br>80₁₆<br>EC₁₆<br>FF₁₆</td><td rowspan=1 colspan=1>SIGMACBYTE</td></tr></table>"
           ],
           "state": "t",
-          "hash": "112a8561",
+          "hash": "f5acca93",
           "file": "16.md"
         }
       ]

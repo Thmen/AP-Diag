@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import sys
 import unicodedata
@@ -49,7 +50,7 @@ from iso_markdown_clean import (  # text-level cleaning, shared with normalize_i
     norm,
     strip_header_footer,
 )
-from iso_pdf_tables import rebuild_markdown
+from iso_pdf_tables import RebuildStats, rebuild_markdown
 from iso_viewer_dataset import FORMAT, PAGE_MARK_RE, REPO, Dataset, dump, encode_blocks
 
 DEFAULT_PDF = REPO / "autosar/dm/iso/ISO 14229-1-2020.pdf"
@@ -389,53 +390,64 @@ def merge_split_cells(md: str) -> tuple[str, int]:
     def fix_table(m: re.Match) -> str:
         nonlocal merged
         table = m.group(0)
-        changed = True
-        while changed:
-            changed = False
-            rows = ROW_RE.findall(table)
-            for i in range(len(rows) - 1):
-                a_cells = CELL_RE.findall(rows[i])
+        rows = ROW_RE.findall(table)
+        if len(rows) < 2:
+            return table
+
+        before = merged  # this table's own count, so an untouched table is returned unchanged
+        out: list[str] = []
+        i = 0
+        while i < len(rows):
+            row = rows[i]
+            # Try to absorb following rows into this one. A merged row is re-examined against the
+            # next row, which is what the old outer `while changed` loop did — but by walking the
+            # rows once instead of rescanning the whole table after every join, which is quadratic
+            # and made a long annex table take minutes.
+            while i + 1 < len(rows):
+                a_cells = CELL_RE.findall(row)
                 b_cells = CELL_RE.findall(rows[i + 1])
                 if not a_cells or not b_cells:
-                    continue
+                    break
                 a_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", a_cells[-1][1])).strip()
                 b_texts = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c[1])).strip() for c in b_cells]
                 head = b_texts[0] if b_texts else ""
-                # A row with a single cell continues the *description* column of a rowspan row above
-                # it; it does not need to start lower-case and it does not start mid-sentence.
-                if len(b_cells) == 1 and re.search(r'rowspan="?[2-9]', rows[i]):
-                    # The continuation belongs to the spanned cell that has no explicit rowspan —
-                    # the description column, not the trailing mnemonic.
-                    spans = [int(x or 1) for x in re.findall(r'rowspan="?(\d+)', rows[i])]
+
+                if len(b_cells) == 1 and re.search(r'rowspan="?[2-9]', row):
                     target = None
                     for idx_cell, (attrs, _c) in enumerate(a_cells):
                         if "rowspan" not in attrs:
                             target = idx_cell
                     if target is None:
-                        continue
-                    joined = rows[i].replace(
+                        break
+                    joined = row.replace(
                         a_cells[target][1],
                         f"{a_cells[target][1].rstrip()} {b_cells[0][1].lstrip()}", 1)
                     # After the join this row holds the complete description, so no cell in it may
                     # still span the rows below (that is what shifted the columns).
-                    joined = re.sub(r'\s*rowspan="?\d+"?', "", joined)
-                    table = table.replace(rows[i] + rows[i + 1], joined, 1)
+                    row = re.sub(r'\s*rowspan="?\d+"?', "", joined)
                     merged += 1
-                    changed = True
-                    break
-                if not TRUNC_TAIL.search(a_text) or not head or not head[0].islower():
+                    i += 1
                     continue
+
+                if not TRUNC_TAIL.search(a_text) or not head or not head[0].islower():
+                    break
                 # Only a single-cell row is a plain continuation; leaving it in place is better than
                 # inventing a cell layout the PDF does not have.
                 if len(b_cells) != 1:
-                    continue
-                joined = rows[i].replace(
+                    break
+                row = row.replace(
                     a_cells[-1][1], f"{a_cells[-1][1].rstrip()} {b_cells[0][1].lstrip()}", 1)
-                table = table.replace(rows[i] + rows[i + 1], joined, 1)
                 merged += 1
-                changed = True
-                break
-        return table
+                i += 1
+            out.append(row)
+            i += 1
+
+        if merged == before:
+            return table
+        # Rebuild the table from the rows, keeping anything outside them untouched.
+        head = table[: table.find(rows[0])]
+        tail = table[table.rfind(rows[-1]) + len(rows[-1]) :]
+        return head + "\n".join(out) + tail
 
     return re.sub(r"<table>[\s\S]*?</table>", fix_table, md), merged
 
@@ -457,13 +469,36 @@ def drop_empty_rows(md: str) -> tuple[str, int]:
     return re.sub(r"<table>[\s\S]*?</table>", fix_table, md), dropped
 
 
+def _bold_cache_path(pdf: Path) -> Path | None:
+    """Where the per-page bold phrases of one PDF are cached.
+
+    Keyed by the file's size and modification time, so an updated PDF misses the cache instead of
+    being read from stale data.
+    """
+    try:
+        stat = pdf.stat()
+    except OSError:
+        return None
+    key = f"{pdf.stem}-{stat.st_size}-{int(stat.st_mtime)}"
+    return REPO / ".tmp_cache" / f"bold-{key}.json"
+
+
 def read_bold_text(pdf, pages: list[str]) -> list[set[str]]:
     """Bold phrase per page, read from the font of each text run in the PDF text layer.
 
     A cell's parameter name is set in a bold face (`Cambria-Bold`) and its prose in a regular one
     (`Cambria`). MinerU drops that distinction, so it is recovered here. A phrase is a run of
     consecutive bold fragments; whitespace and case are folded by `norm`.
+
+    Reading the font of every run over 480 pages is the slowest step of a build (pypdf re-parses
+    each page's content stream). The result depends on the PDF alone, so it is cached on disk and
+    only recomputed when the file changes.
     """
+    if isinstance(pdf, (str, Path)):
+        cached = _bold_cache_path(Path(pdf))
+        if cached and cached.exists():
+            raw = json.loads(cached.read_text(encoding="utf-8"))
+            return [set(page) for page in raw]
     reader = pdf if hasattr(pdf, "pages") else PdfReader(str(pdf))
     out: list[set[str]] = []
     for page in reader.pages:
@@ -491,6 +526,13 @@ def read_bold_text(pdf, pages: list[str]) -> list[set[str]]:
                         phrases.add(phrase[:cut])
                 buf = []
         out.append(phrases)
+    if isinstance(pdf, (str, Path)):
+        cached = _bold_cache_path(Path(pdf))
+        if cached:
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            cached.write_text(
+                json.dumps([sorted(p) for p in out], ensure_ascii=False), encoding="utf-8"
+            )
     return out
 
 
@@ -554,26 +596,31 @@ def bold_title_lines(md: str, bold: list[set[str]], page: int, end: int | None =
         text = html.unescape(re.sub(r"<[^>]+>", " ", inner))
         # Shape 1: the bold name ran straight into the sentence (`requestOutOfRangeThis NRC …`),
         # so there is no space to split on — match a known bold phrase as a prefix instead.
-        for phrase in sorted(candidates, key=len, reverse=True):
-            if len(phrase) < 8 or not re.match(r"[A-Za-z]", text):
-                continue
-            flat = norm(text)
-            if not flat.startswith(phrase):
-                continue
-            # Recover the original spelling and the character position where the phrase ends.
-            consumed = 0
-            pos = 0
-            for pos, ch in enumerate(text):
-                if ch.isalnum():
-                    consumed += 1
-                if consumed >= len(phrase):
+        # The candidate set holds every prefix of every bold run (thousands of entries), so it is
+        # searched by walking the cell's own prefixes and testing membership: scanning the set per
+        # cell instead makes a large annex table take minutes.
+        flat = norm(text)
+        if re.match(r"[A-Za-z]", text):
+            longest = 0
+            for length in range(min(len(flat), 160), 7, -1):
+                if flat[:length] in candidates:
+                    longest = length
                     break
-            raw_head = text[: pos + 1]
-            rest = text[pos + 1 :].strip()
-            if not rest or not re.match(r"(?:The|This|A|An|It|In)\b", rest):
-                continue
-            fixed += 1
-            return f"<td{attrs}><b>{html.escape(raw_head.strip())}</b><br>{html.escape(rest)}</td>"
+            if longest:
+                phrase = flat[:longest]
+                # Recover the original spelling and the character position where the phrase ends.
+                consumed = 0
+                pos = 0
+                for pos, ch in enumerate(text):
+                    if ch.isalnum():
+                        consumed += 1
+                    if consumed >= len(phrase):
+                        break
+                raw_head = text[: pos + 1]
+                rest = text[pos + 1 :].strip()
+                if rest and re.match(r"(?:The|This|A|An|It|In)\b", rest):
+                    fixed += 1
+                    return f"<td{attrs}><b>{html.escape(raw_head.strip())}</b><br>{html.escape(rest)}</td>"
         words = text.split()
         # Try the longest bold phrase first: the PDF marks exactly the parameter name.
         for cut in range(min(9, len(words) - 1), 0, -1):
@@ -625,6 +672,10 @@ def repair_table_cells(md: str, pages: list[str], page: int) -> tuple[str, int]:
     for p in range(max(1, page), min(len(pages), page + 2) + 1):
         page_norm, page_idx = _norm_with_index(re.sub(r"\s+", " ", pages[p - 1]))
         window.append((p, page_norm, page_idx))
+    # Normalising the whole block once: doing it per candidate cell made the pass quadratic, which
+    # is what turned a long table into a multi-minute build.
+    md_flat = re.sub(r"\s+", " ", md)
+    md_norm, _ = _norm_with_index(md_flat)
 
     def fix_cell(m: re.Match) -> str:
         nonlocal fixed
@@ -648,7 +699,7 @@ def repair_table_cells(md: str, pages: list[str], page: int) -> tuple[str, int]:
             extra = re.sub(r"^[\s.,;:]+", "", extra)
             if not extra or len(extra) > 200:
                 continue
-            if _norm_with_index(extra)[0] in _norm_with_index(re.sub(r"\s+", " ", md))[0]:
+            if _norm_with_index(extra)[0] in md_norm:
                 return m.group(0)  # the continuation is already rendered somewhere in this block
             fixed += 1
             glue = "" if re.match(r"^[.,;:)\]]", extra) or inner.rstrip().endswith((" ", "(", "[", "/")) else " "
@@ -1265,6 +1316,11 @@ def main(argv=None) -> int:
     ap.add_argument("--md", type=Path, help="override the Markdown path")
     ap.add_argument("--out", type=Path, help="dataset directory (default: viewer/public/data/<spec>)")
     ap.add_argument("--no-zh", action="store_true", help="skip merging the translation memory in viewer/i18n/<spec>/")
+    ap.add_argument(
+        "--rebuild-tables",
+        action="store_true",
+        help="re-read tables from the PDF before building (overrides reviewed tables in the Markdown)",
+    )
     args = ap.parse_args(argv)
     doc = DOCUMENTS[args.spec]
     pdf = args.pdf or doc["pdf"]
@@ -1279,7 +1335,14 @@ def main(argv=None) -> int:
     pages_fixed = correct_pages(nodes, captions, pages)
     bold = read_bold_text(reader, pages)
 
-    md_text, table_stats = rebuild_markdown(md_path.read_text(encoding="utf-8"), pages)
+    # The Markdown is read as it stands. Rebuilding tables from the PDF here would undo the
+    # reviewed passes: those patches are already in the file, and the automatic reader cannot know
+    # about a hand-checked cell. Run `iso_pdf_tables.py --apply` as its own step instead.
+    md_text = md_path.read_text(encoding="utf-8")
+    if args.rebuild_tables:
+        md_text, table_stats = rebuild_markdown(md_text, pages, pdf)
+    else:
+        table_stats = RebuildStats()
     md_lines = md_text.splitlines()
     aligned = align_markdown(nodes, order, md_lines)
 

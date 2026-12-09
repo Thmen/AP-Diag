@@ -74,34 +74,54 @@
         {"page": 61},
         {
           "key": "10.1#7",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-163 TL - Client DoIP entity is TLS client</td></tr><tr><td colspan=\"2\">The client DoIP entity shall act as a TLS client DoIP entity when initiating the TLS handshake.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-163 TL - Client DoIP entity is TLS client</td></tr>",
+            "<tr><td colspan=\"2\">The client DoIP entity shall act as a TLS client DoIP entity when initiating the TLS handshake.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-163 TL——客户端 DoIP 实体为 TLS 客户端</td></tr><tr><td colspan=\"2\">客户端 DoIP 实体在发起 TLS 握手时应充当 TLS 客户端 DoIP 实体。</td></tr></table>",
           "state": "t",
-          "hash": "ed541c25",
+          "hash": "a2416a15",
           "file": "10.md"
         },
         {
           "key": "10.1#8",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-164 TL – Server DoIP entity is TLS server</td></tr><tr><td colspan=\"2\">The server DoIP entity shall act as a TLS server when performing the TLS handshake.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-164 TL – Server DoIP entity is TLS server</td></tr>",
+            "<tr><td colspan=\"2\">The server DoIP entity shall act as a TLS server when performing the TLS handshake.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-164 TL——服务端 DoIP 实体为 TLS 服务端</td></tr><tr><td colspan=\"2\">服务端 DoIP 实体在执行 TLS 握手时应充当 TLS 服务端。</td></tr></table>",
           "state": "t",
-          "hash": "71416940",
+          "hash": "7975e0f9",
           "file": "10.md"
         },
         {
           "key": "10.1#9",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-165 TL – Server DoIP entity supports one TLS version</td></tr><tr><td colspan=\"2\">Each DoIP entity shall at least support one TLS version specified in the TLS DoIP application profile (see <a class=\"xref\" data-ref=\"node:10.2\">10.2</a>).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-165 TL – Server DoIP entity supports one TLS version</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall at least support one TLS version specified in the TLS DoIP application profile (see <a class=\"xref\" data-ref=\"node:10.2\">10.2</a>).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-165 TL——服务端 DoIP 实体支持一种 TLS 版本</td></tr><tr><td colspan=\"2\">每个 DoIP 实体应至少支持 TLS DoIP 应用配置（见<a class=\"xref\" data-ref=\"node:10.2\">10.2</a>）中规定的一种 TLS 版本。</td></tr></table>",
           "state": "t",
-          "hash": "4fc422d5",
+          "hash": "5154ba03",
           "file": "10.md"
         },
         {
           "key": "10.1#10",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-166 TL – Client DoIP entity supports several TLS versions</td></tr><tr><td colspan=\"2\">The client DoIP entity shall support several TLS versions specified in the TLS DoIP application profile (see <a class=\"xref\" data-ref=\"node:10.2\">10.2</a>)</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-166 TL – Client DoIP entity supports several TLS versions</td></tr>",
+            "<tr><td colspan=\"2\">The client DoIP entity shall support several TLS versions specified in the TLS DoIP application profile (see <a class=\"xref\" data-ref=\"node:10.2\">10.2</a>)</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-166 TL——客户端 DoIP 实体支持多种 TLS 版本</td></tr><tr><td colspan=\"2\">客户端 DoIP 实体应支持 TLS DoIP 应用配置（见<a class=\"xref\" data-ref=\"node:10.2\">10.2</a>）中规定的多种 TLS 版本。</td></tr></table>",
           "state": "t",
-          "hash": "049b5355",
+          "hash": "fbe3f690",
           "file": "10.md"
         },
         {
@@ -172,39 +192,58 @@
           "key": "10.1#17",
           "en": [
             "<p class=\"caption\" id=\"tbl-29\">Table 29 — TLS authentication type</p>",
-            "<table><tr><td rowspan=1 colspan=1>TLS authentication</td><td rowspan=1 colspan=1>Requirements to client DoIP entity</td><td rowspan=1 colspan=1>Requirements to DoIP entity</td></tr><tr><td rowspan=1 colspan=1>Server authentication</td><td rowspan=1 colspan=1>At least the availability of the certificate of the CA which issued the DoIP entity certificate to check the authenticity of the DoIP entity.</td><td rowspan=1 colspan=1>At least the DoIP entity certificate with the corresponding private key. FurtherIntermediate certificates can be sent to the client DoIP entity in order to verify the complete chain of certificates.</td></tr><tr><td rowspan=1 colspan=1>Client authentication(optional for DoIP)</td><td rowspan=1 colspan=1>Additionally to server DoIP entity authentication requirements, the clientDoIP entity requires the personal certificate issued by the intermediateCA and the corresponding private key.</td><td rowspan=1 colspan=1>Additionally to server DoIP entity authentication requirements, the DoIP entity requires the intermediate certificate of the CA which issued the client DoIP entity certificate.</td></tr></table>"
+            "<table>",
+            "<tr><td>TLS authentication</td><td>Requirements to client DoIP entity</td><td>Requirements to DoIP entity</td></tr>",
+            "<tr><td>Server authentication</td><td>At least the availability of the certificate of the CA which issued the DoIP entity certificate to check the authenticity of the DoIP entity.</td><td>At least the DoIP entity certificate with the corresponding private key. Further Intermediate certificates can be sent to the client DoIP entity in order to verify the complete chain of certificates.</td></tr>",
+            "<tr><td>Client authentication (optional for DoIP)</td><td>Additionally to server DoIP entity authentication requirements, the client DoIP entity requires the personal certificate issued by the intermediate CA and the corresponding private key.</td><td>Additionally to server DoIP entity authentication requirements, the DoIP entity requires the intermediate certificate of the CA which issued the client DoIP entity certificate.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-29\">Table 29 — TLS authentication type</p>",
             "<table><tr><td rowspan=1 colspan=1>TLS 认证</td><td rowspan=1 colspan=1>对客户端 DoIP 实体的要求</td><td rowspan=1 colspan=1>对 DoIP 实体的要求</td></tr><tr><td rowspan=1 colspan=1>服务端认证</td><td rowspan=1 colspan=1>至少具备签发该 DoIP 实体证书之 CA 的证书，以检查该 DoIP 实体的真实性。</td><td rowspan=1 colspan=1>至少具备 DoIP 实体证书及相应私钥。可向客户端 DoIP 实体发送更多中间证书，以验证完整的证书链。</td></tr><tr><td rowspan=1 colspan=1>客户端认证（对 DoIP 为可选）</td><td rowspan=1 colspan=1>除服务端 DoIP 实体认证的要求外，客户端 DoIP 实体还需具备由中间 CA 签发的个人证书及相应私钥。</td><td rowspan=1 colspan=1>除服务端 DoIP 实体认证的要求外，DoIP 实体还需具备签发该客户端 DoIP 实体证书之 CA 的中间证书。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "bf4e2cfa",
+          "hash": "c4a2e978",
           "file": "10.md"
         },
         {"page": 62},
         {
           "key": "10.1#19",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-169 TL – Client DoIP entity supports server authentication</td></tr><tr><td colspan=\"2\">The client DoIP entity shall execute server authentication according to the DoIP server&#x27;s implemented TLS version, which is supported by each server DoIP entity.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-169 TL – Client DoIP entity supports server authentication</td></tr>",
+            "<tr><td colspan=\"2\">The client DoIP entity shall execute server authentication according to the DoIP server&#x27;s implemented TLS version, which is supported by each server DoIP entity.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-169 TL——客户端 DoIP 实体支持服务端认证</td></tr><tr><td colspan=\"2\">客户端 DoIP 实体应按照各服务端 DoIP 实体所支持的、该 DoIP 服务端所实现的 TLS 版本执行服务端认证。</td></tr></table>",
           "state": "t",
-          "hash": "8b386024",
+          "hash": "05f8ddf4",
           "file": "10.md"
         },
         {
           "key": "10.1#20",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-170 TL - Server DoIP entity certificate</td></tr><tr><td colspan=\"2\">Each server DoIP entity shall require at least the own DoIP entity certificate with the corresponding private key.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-170 TL - Server DoIP entity certificate</td></tr>",
+            "<tr><td colspan=\"2\">Each server DoIP entity shall require at least the own DoIP entity certificate with the corresponding private key.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-170 TL——服务端 DoIP 实体证书</td></tr><tr><td colspan=\"2\">每个服务端 DoIP 实体应至少要求自身的 DoIP 实体证书及相应私钥。</td></tr></table>",
           "state": "t",
-          "hash": "549dac32",
+          "hash": "0cecc58c",
           "file": "10.md"
         },
         {
           "key": "10.1#21",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-172 TL - Server DoIP entity TLS handshake</td></tr><tr><td colspan=\"2\">Within the TLS handshake, the server DoIP entity shall send the DoIP entity certificate. The root certificate shall not be transmitted.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-172 TL - Server DoIP entity TLS handshake</td></tr>",
+            "<tr><td colspan=\"2\">Within the TLS handshake, the server DoIP entity shall send the DoIP entity certificate. The root certificate shall not be transmitted.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-172 TL——服务端 DoIP 实体 TLS 握手</td></tr><tr><td colspan=\"2\">在 TLS 握手过程中，服务端 DoIP 实体应发送 DoIP 实体证书。不应传输根证书。</td></tr></table>",
           "state": "t",
-          "hash": "0d5f61e4",
+          "hash": "d5da55d2",
           "file": "10.md"
         },
         {
@@ -217,10 +256,15 @@
         },
         {
           "key": "10.1#23",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-173 TL - Client DoIP entity TLS handshake</td></tr><tr><td colspan=\"2\">The client DoIP entity shall authenticate the server DoIP entity by verifying the DoIP entity certificate and the certificate chain of trust if provided within the TLS handshake.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-173 TL - Client DoIP entity TLS handshake</td></tr>",
+            "<tr><td colspan=\"2\">The client DoIP entity shall authenticate the server DoIP entity by verifying the DoIP entity certificate and the certificate chain of trust if provided within the TLS handshake.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-173 TL——客户端 DoIP 实体 TLS 握手</td></tr><tr><td colspan=\"2\">客户端 DoIP 实体应通过验证 TLS 握手过程中所提供的 DoIP 实体证书和信任证书链，来认证服务端 DoIP 实体。</td></tr></table>",
           "state": "t",
-          "hash": "0b17a025",
+          "hash": "6262a58e",
           "file": "10.md"
         }
       ]
@@ -275,10 +319,17 @@
         {"page": 62},
         {
           "key": "10.2.2#1",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-175 TL – Accepted TLS versions</td></tr><tr><td colspan=\"2\">Accepted TLS versions for DoIP shall be:</td></tr><tr><td colspan=\"2\">TLS 1.2 as specified in IETF RFC 5246</td></tr><tr><td colspan=\"2\">TLS 1.3 as specified in IETF RFC 8446</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-175 TL – Accepted TLS versions</td></tr>",
+            "<tr><td colspan=\"2\">Accepted TLS versions for DoIP shall be:</td></tr>",
+            "<tr><td colspan=\"2\">TLS 1.2 as specified in IETF RFC 5246</td></tr>",
+            "<tr><td colspan=\"2\">TLS 1.3 as specified in IETF RFC 8446</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-175 TL——可接受的 TLS 版本</td></tr><tr><td colspan=\"2\">DoIP 可接受的 TLS 版本应为：</td></tr><tr><td colspan=\"2\">IETF RFC 5246 规定的 TLS 1.2</td></tr><tr><td colspan=\"2\">IETF RFC 8446 规定的 TLS 1.3</td></tr></table>",
           "state": "t",
-          "hash": "11fd1d41",
+          "hash": "ddd7a05c",
           "file": "10.md"
         }
       ]
@@ -297,10 +348,15 @@
         {"page": 62},
         {
           "key": "10.2.3#1",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-176 TL – Accepted TLS 1.2 cipher suites</td></tr><tr><td colspan=\"2\">For TLS 1.2 version the cipher suites specified in Table 30 shall be accepted.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-176 TL – Accepted TLS 1.2 cipher suites</td></tr>",
+            "<tr><td colspan=\"2\">For TLS 1.2 version the cipher suites specified in Table 30 shall be accepted.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-176 TL——可接受的 TLS 1.2 密码套件</td></tr><tr><td colspan=\"2\">对于 TLS 1.2 版本，应接受<a class=\"xref\" data-ref=\"table:30\">表 30</a> 规定的密码套件。</td></tr></table>",
           "state": "t",
-          "hash": "2a384304",
+          "hash": "508c755f",
           "file": "10.md"
         },
         {"page": 63},
@@ -308,14 +364,24 @@
           "key": "10.2.3#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-30\">Table 30 — TLS 1.2 version cipher suites</p>",
-            "<table><tr><td rowspan=1 colspan=1>Cipher suite</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>TLS ECDHE ECDSA WITH AES 128 GCM SHA256</td><td rowspan=1 colspan=1>IETF RFC 5289</td></tr><tr><td rowspan=1 colspan=1>TLS ECDHE ECDSA WITH AES 256 GCM SHA384</td><td rowspan=1 colspan=1>IETF RFC 5289</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256</td><td rowspan=1 colspan=1>IETF RFC 7905</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CCM</td><td rowspan=1 colspan=1>IETF RFC 7251</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8</td><td rowspan=1 colspan=1>IETF RFC 7251</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256</td><td rowspan=1 colspan=1>IETF RFC 4492</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA384</td><td rowspan=1 colspan=1>IETF RFC 5289</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_NULL_SHA</td><td rowspan=1 colspan=1>IETF RFC 4492</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Cipher suite</td><td rowspan=1 colspan=1>RFC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS ECDHE ECDSA WITH AES 128 GCM SHA256</td><td rowspan=1 colspan=1>IETF RFC 5289</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS ECDHE ECDSA WITH AES 256 GCM SHA384</td><td rowspan=1 colspan=1>IETF RFC 5289</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256</td><td rowspan=1 colspan=1>IETF RFC 7905</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CCM</td><td rowspan=1 colspan=1>IETF RFC 7251</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8</td><td rowspan=1 colspan=1>IETF RFC 7251</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256</td><td rowspan=1 colspan=1>IETF RFC 4492</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA384</td><td rowspan=1 colspan=1>IETF RFC 5289</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_NULL_SHA</td><td rowspan=1 colspan=1>IETF RFC 4492</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-30\">Table 30 — TLS 1.2 version cipher suites</p>",
             "<table><tr><td rowspan=1 colspan=1>密码套件</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>TLS ECDHE ECDSA WITH AES 128 GCM SHA256</td><td rowspan=1 colspan=1>IETF RFC 5289</td></tr><tr><td rowspan=1 colspan=1>TLS ECDHE ECDSA WITH AES 256 GCM SHA384</td><td rowspan=1 colspan=1>IETF RFC 5289</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256</td><td rowspan=1 colspan=1>IETF RFC 7905</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CCM</td><td rowspan=1 colspan=1>IETF RFC 7251</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8</td><td rowspan=1 colspan=1>IETF RFC 7251</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256</td><td rowspan=1 colspan=1>IETF RFC 4492</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA384</td><td rowspan=1 colspan=1>IETF RFC 5289</td></tr><tr><td rowspan=1 colspan=1>TLS_ECDHE_ECDSA_WITH_NULL_SHA</td><td rowspan=1 colspan=1>IETF RFC 4492</td></tr></table>"
           ],
           "state": "t",
-          "hash": "e4448ce6",
+          "hash": "d39fad45",
           "file": "10.md"
         },
         {
@@ -328,24 +394,36 @@
         },
         {
           "key": "10.2.3#5",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-177 TL – Accepted TLS 1.3 cipher suites</td></tr><tr><td colspan=\"2\">For TLS 1.3 version the cipher suites specified in Table 31 shall be accepted.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-177 TL – Accepted TLS 1.3 cipher suites</td></tr>",
+            "<tr><td colspan=\"2\">For TLS 1.3 version the cipher suites specified in Table 31 shall be accepted.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-177 TL——可接受的 TLS 1.3 密码套件</td></tr><tr><td colspan=\"2\">对于 TLS 1.3 版本，应接受<a class=\"xref\" data-ref=\"table:31\">表 31</a> 规定的密码套件。</td></tr></table>",
           "state": "t",
-          "hash": "5943524d",
+          "hash": "611b6343",
           "file": "10.md"
         },
         {
           "key": "10.2.3#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-31\">Table 31 — TLS 1.3 version cipher suites</p>",
-            "<table><tr><td rowspan=1 colspan=1>Cipher suite</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>TLS_AES_128_GCM_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>TLS_AES_256_GCM_SHA384</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>TLS_CHACHA20_POLY1305_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>TLS_AES_128_CCM_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>TLS_AES_128_CCM_8_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Cipher suite</td><td rowspan=1 colspan=1>RFC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_AES_128_GCM_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_AES_256_GCM_SHA384</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_CHACHA20_POLY1305_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_AES_128_CCM_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr>",
+            "<tr><td rowspan=1 colspan=1>TLS_AES_128_CCM_8_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-31\">Table 31 — TLS 1.3 version cipher suites</p>",
             "<table><tr><td rowspan=1 colspan=1>密码套件</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>TLS_AES_128_GCM_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>TLS_AES_256_GCM_SHA384</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>TLS_CHACHA20_POLY1305_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>TLS_AES_128_CCM_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>TLS_AES_128_CCM_8_SHA256</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr></table>"
           ],
           "state": "t",
-          "hash": "1b4a50ab",
+          "hash": "47d533c8",
           "file": "10.md"
         }
       ]
@@ -364,10 +442,15 @@
         {"page": 63},
         {
           "key": "10.2.4#1",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-178 TL - Supported TLS 1.2 extensions</td></tr><tr><td>Table 32 specifies TLS 1.2 version extensions, which shall be supported.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-178 TL - Supported TLS 1.2 extensions</td></tr>",
+            "<tr><td>Table 32 specifies TLS 1.2 version extensions, which shall be supported.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-178 TL——支持的 TLS 1.2 扩展</td></tr><tr><td><a class=\"xref\" data-ref=\"table:32\">表 32</a> 规定应支持的 TLS 1.2 版本扩展。</td></tr></table>",
           "state": "t",
-          "hash": "24c7cf18",
+          "hash": "bc5477ca",
           "file": "10.md"
         },
         {
@@ -400,14 +483,23 @@
           "key": "10.2.4#4",
           "en": [
             "<p class=\"caption\" id=\"tbl-33\">Table 33 — TLS 1.2 version optional TLS extensions</p>",
-            "<table><tr><td>TLS extension</td><td>RFC</td></tr><tr><td>Encrypt_then_MAC: Mandatory for ciphersuites using CBC mode. Not applicable for AEAD.</td><td>IETF RFC 7366</td></tr><tr><td>server_name:</td><td></td></tr><tr><td>Server name with length 0 is allowed.</td><td>IETF RFC 6066</td></tr><tr><td>REQ</td><td>4.DoIP-179 TL – Not supported TLS 1.2 extensions</td></tr><tr><td>Table 34specifies TLS 1.2 version extensions, which shall not be supported.</td></tr></table>"
+            "<table>",
+            "<tr><td>TLS extension</td><td>RFC</td></tr>",
+            "<tr><td>Encrypt_then_MAC:<br>Mandatory for ciphersuites using CBC mode. Not applicable for AEAD.</td><td>IETF RFC 7366</td></tr>",
+            "<tr><td>server_name:<br>Server name with length 0 is allowed.</td><td>IETF RFC 6066</td></tr>",
+            "</table>",
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-179 TL – Not supported TLS 1.2 extensions</td></tr>",
+            "<tr><td colspan=\"2\">Table 34 specifies TLS 1.2 version extensions, which shall not be supported.</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-33\">Table 33 — TLS 1.2 version optional TLS extensions</p>",
-            "<table><tr><td>TLS 扩展</td><td>RFC</td></tr><tr><td>Encrypt_then_MAC：对使用 CBC 模式的密码套件为强制；对 AEAD 不适用。</td><td>IETF RFC 7366</td></tr><tr><td>server_name：</td><td></td></tr><tr><td>允许使用长度为 0 的服务端名称。</td><td>IETF RFC 6066</td></tr><tr><td>REQ</td><td>4.DoIP-179 TL——不支持的 TLS 1.2 扩展</td></tr><tr><td><a class=\"xref\" data-ref=\"table:34\">表 34</a> 规定不应支持的 TLS 1.2 版本扩展。</td></tr></table>"
+            "<table><tr><td>TLS 扩展</td><td>RFC</td></tr><tr><td>Encrypt_then_MAC：<br>对使用 CBC 模式的密码套件为强制。对 AEAD 不适用。</td><td>IETF RFC 7366</td></tr><tr><td>server_name：<br>允许使用长度为 0 的服务端名称。</td><td>IETF RFC 6066</td></tr></table>",
+            "<table><tr><td>REQ</td><td>4.DoIP-179 TL——不支持的 TLS 1.2 扩展</td></tr><tr><td colspan=\"2\"><a class=\"xref\" data-ref=\"table:34\">表 34</a> 规定不应支持的 TLS 1.2 版本扩展。</td></tr></table>"
           ],
           "state": "t",
-          "hash": "535a029a",
+          "hash": "f489fd79",
           "file": "10.md"
         },
         {"page": 64},
@@ -415,36 +507,55 @@
           "key": "10.2.4#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-34\">Table 34 — TLS 1.2 version not supported TLS extensions</p>",
-            "<table><tr><td rowspan=1 colspan=1>TLS extension</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>Client certificate URL</td><td rowspan=1 colspan=1>IETF RFC 6066</td></tr><tr><td rowspan=1 colspan=1>trusted_ca_keys</td><td rowspan=1 colspan=1>IETF RFC 6066</td></tr><tr><td rowspan=1 colspan=1>truncated_hmac</td><td rowspan=1 colspan=1>IETF RFC 6066</td></tr><tr><td rowspan=1 colspan=1>Renegotiation indication</td><td rowspan=1 colspan=1>IETF RFC 5746</td></tr><tr><td rowspan=1 colspan=1>Session hash and extended master secret extension</td><td rowspan=1 colspan=1>IETF RFC 7627</td></tr><tr><td rowspan=1 colspan=1>ClientHello padding extension</td><td rowspan=1 colspan=1>IETF RFC 7685</td></tr><tr><td rowspan=1 colspan=1>Data compression</td><td rowspan=1 colspan=1>IETF RFC 5246</td></tr><tr><td rowspan=1 colspan=1>Signature algorithms</td><td rowspan=1 colspan=1>IETF RFC 5246</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>TLS extension</td><td rowspan=1 colspan=1>RFC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Client certificate URL</td><td rowspan=1 colspan=1>IETF RFC 6066</td></tr>",
+            "<tr><td rowspan=1 colspan=1>trusted_ca_keys</td><td rowspan=1 colspan=1>IETF RFC 6066</td></tr>",
+            "<tr><td rowspan=1 colspan=1>truncated_hmac</td><td rowspan=1 colspan=1>IETF RFC 6066</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Renegotiation indication</td><td rowspan=1 colspan=1>IETF RFC 5746</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Session hash and extended master secret extension</td><td rowspan=1 colspan=1>IETF RFC 7627</td></tr>",
+            "<tr><td rowspan=1 colspan=1>ClientHello padding extension</td><td rowspan=1 colspan=1>IETF RFC 7685</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Data compression</td><td rowspan=1 colspan=1>IETF RFC 5246</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Signature algorithms</td><td rowspan=1 colspan=1>IETF RFC 5246</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-34\">Table 34 — TLS 1.2 version not supported TLS extensions</p>",
             "<table><tr><td rowspan=1 colspan=1>TLS 扩展</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>Client certificate URL</td><td rowspan=1 colspan=1>IETF RFC 6066</td></tr><tr><td rowspan=1 colspan=1>trusted_ca_keys</td><td rowspan=1 colspan=1>IETF RFC 6066</td></tr><tr><td rowspan=1 colspan=1>truncated_hmac</td><td rowspan=1 colspan=1>IETF RFC 6066</td></tr><tr><td rowspan=1 colspan=1>Renegotiation indication</td><td rowspan=1 colspan=1>IETF RFC 5746</td></tr><tr><td rowspan=1 colspan=1>Session hash and extended master secret extension</td><td rowspan=1 colspan=1>IETF RFC 7627</td></tr><tr><td rowspan=1 colspan=1>ClientHello padding extension</td><td rowspan=1 colspan=1>IETF RFC 7685</td></tr><tr><td rowspan=1 colspan=1>Data compression</td><td rowspan=1 colspan=1>IETF RFC 5246</td></tr><tr><td rowspan=1 colspan=1>Signature algorithms</td><td rowspan=1 colspan=1>IETF RFC 5246</td></tr></table>"
           ],
           "state": "t",
-          "hash": "66273d07",
+          "hash": "1f61f85e",
           "file": "10.md"
         },
         {
           "key": "10.2.4#7",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-180 TL - Supported TLS 1.3 extensions</td></tr><tr><td colspan=\"2\">Table 35 specifies TLS 1.3 version extensions, which shall be supported (see IETF RFC 8446:2018, 9.2).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-180 TL - Supported TLS 1.3 extensions</td></tr>",
+            "<tr><td colspan=\"2\">Table 35 specifies TLS 1.3 version extensions, which shall be supported (see IETF RFC 8446:2018, 9.2).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-180 TL——支持的 TLS 1.3 扩展</td></tr><tr><td colspan=\"2\"><a class=\"xref\" data-ref=\"table:35\">表 35</a> 规定应支持的 TLS 1.3 版本扩展（见 IETF RFC 8446:2018，9.2）。</td></tr></table>",
           "state": "t",
-          "hash": "998da55f",
+          "hash": "f211668e",
           "file": "10.md"
         },
         {
           "key": "10.2.4#8",
           "en": [
             "<p class=\"caption\" id=\"tbl-35\">Table 35 — TLS 1.3 version supported TLS extensions</p>",
-            "<table><tr><td rowspan=1 colspan=1>TLS extension</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>Record_size_limit</td><td rowspan=1 colspan=1>IETF RFC 8449</td></tr><tr><td rowspan=1 colspan=1>Supported_versions (only TLS 1.2)</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>TLS extension</td><td rowspan=1 colspan=1>RFC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Record_size_limit</td><td rowspan=1 colspan=1>IETF RFC 8449</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Supported_versions (only TLS 1.2)</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-35\">Table 35 — TLS 1.3 version supported TLS extensions</p>",
             "<table><tr><td rowspan=1 colspan=1>TLS 扩展</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>Record_size_limit</td><td rowspan=1 colspan=1>IETF RFC 8449</td></tr><tr><td rowspan=1 colspan=1>Supported_versions（仅 TLS 1.2）</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr></table>"
           ],
           "state": "t",
-          "hash": "bfc06063",
+          "hash": "30a3f0a3",
           "file": "10.md"
         },
         {
@@ -477,31 +588,40 @@
         },
         {
           "key": "10.2.4#11",
-          "en": "<table><tr><td>REQ</td><td>4.DoIP-181 TL – Not supported TLS 1.3 extensions</td></tr><tr><td>Table 37 specifies the TLS 1.3 version extensions, which shall not be supported.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>4.DoIP-181 TL – Not supported TLS 1.3 extensions</td></tr>",
+            "<tr><td>Table 37 specifies the TLS 1.3 version extensions, which shall not be supported.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>4.DoIP-181 TL——不支持的 TLS 1.3 扩展</td></tr><tr><td><a class=\"xref\" data-ref=\"table:37\">表 37</a> 规定不应支持的 TLS 1.3 版本扩展。</td></tr></table>",
           "state": "t",
-          "hash": "2ae2aa4b",
+          "hash": "3a9e034d",
           "file": "10.md"
         },
         {
           "key": "10.2.4#12",
           "en": [
             "<p class=\"caption\" id=\"tbl-37\">Table 37 — TLS 1.3 version not supported TLS extensions</p>",
-            "<table><tr><td rowspan=1 colspan=1>TLS extension</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>0-RTT</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>Cookies</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>TLS extension</td><td rowspan=1 colspan=1>RFC</td></tr>",
+            "<tr><td rowspan=1 colspan=1>0-RTT</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Cookies</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-37\">Table 37 — TLS 1.3 version not supported TLS extensions</p>",
             "<table><tr><td rowspan=1 colspan=1>TLS 扩展</td><td rowspan=1 colspan=1>RFC</td></tr><tr><td rowspan=1 colspan=1>0-RTT</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr><tr><td rowspan=1 colspan=1>Cookies</td><td rowspan=1 colspan=1>IETF RFC 8446</td></tr></table>"
           ],
           "state": "t",
-          "hash": "14a87bd5",
+          "hash": "3994b7ee",
           "file": "10.md"
         }
       ],
       "tablePages": {
         "4": [
           [0, "tlsextensionrfc", 63],
-          [4, "req4doip179tlnotsupportedtls12extensions", 64]
+          [3, "req4doip179tlnotsupportedtls12extensions", 64]
         ]
       }
     }

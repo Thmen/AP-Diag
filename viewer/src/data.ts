@@ -237,6 +237,13 @@ export class Spec {
     return Object.entries(z).some(([k, v]) => v !== src[Number(k)]);
   }
 
+  /** True when a block in this node is untranslated or its translation is stale. */
+  pendingZh(id: string): boolean {
+    const info = this.zh?.blockInfo[id];
+    if (!info) return false;
+    return Object.values(info).some((m) => m[3] === "u" || m[3] === "x");
+  }
+
   textZh(id: string): string {
     const z = this.zh?.blocks[id];
     return z ? plainText(this.zhCaption(Object.values(z).join("\n\n"), false)) : "";

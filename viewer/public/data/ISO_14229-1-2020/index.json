@@ -8,26 +8,26 @@
     "pdf": "autosar/dm/iso/ISO 14229-1-2020.pdf",
     "markdown": "autosar/dm/markdown/ISO_14229-1-2020/ISO_14229-1-2020.revised.md",
     "pageCount": 480,
-    "generated": "2026-12-07T12:07:15+00:00",
+    "generated": "2026-12-09T04:27:55+00:00",
     "stats": {
       "outlineEntries": 1300,
       "pagesCorrected": 186,
       "nodes": 684,
-      "alignedNodes": 661,
-      "tables": 556,
+      "alignedNodes": 684,
+      "tables": 566,
       "figures": 61,
-      "captionsInMarkdown": 584,
+      "captionsInMarkdown": 627,
       "services": 26,
       "nrcs": 74,
       "terms": 43,
       "glueFixes": 2831,
-      "blocks": 2718,
-      "blocksLocated": 2626,
-      "cellsRepaired": 121,
-      "boldTitles": 355,
-      "tablesRebuilt": 155,
+      "blocks": 2818,
+      "blocksLocated": 2726,
+      "cellsRepaired": 47,
+      "boldTitles": 174,
+      "tablesRebuilt": 0,
       "continuationNotes": 0,
-      "rowPageMaps": 73
+      "rowPageMaps": 71
     }
   },
   "zh": {
@@ -35,14 +35,14 @@
     "stats": {
       "titles": 684,
       "titlesMissing": 0,
-      "captions": 617,
+      "captions": 627,
       "captionsMissing": 0,
-      "blocks": 2765,
-      "blocksTotal": 2810,
-      "stale": 19,
+      "blocks": 2894,
+      "blocksTotal": 2894,
+      "stale": 0,
       "reviewed": 0,
       "duplicates": 0,
-      "nodesWithBlocks": 675
+      "nodesWithBlocks": 684
     }
   },
   "chapters": [
@@ -1196,7 +1196,7 @@
       "title": "Request message definition (linkControlType = verifyModeTransitionWithSpecificParameter)",
       "titleZh": "请求消息定义（linkControlType = verifyModeTransitionWithSpecificParameter）",
       "page": 159,
-      "node": "10.10.1",
+      "node": "10.10.2.1",
       "anchor": "tbl-169",
       "inMarkdown": true
     },
@@ -1209,7 +1209,7 @@
       "page": 159,
       "node": "10.10.2.1",
       "anchor": "tbl-170",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:171",
@@ -1218,9 +1218,9 @@
       "title": "Request message SubFunction parameter definition",
       "titleZh": "请求消息子服务参数定义",
       "page": 160,
-      "node": "10.10.2.3",
+      "node": "10.10.2.2",
       "anchor": "tbl-171",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:174",
@@ -1242,7 +1242,7 @@
       "page": 161,
       "node": "10.10.4",
       "anchor": "tbl-175",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:176",
@@ -1251,9 +1251,9 @@
       "title": "LinkControl request message flow example #1 - step #1",
       "titleZh": "LinkControl 请求消息流示例 #1——步骤 #1",
       "page": 162,
-      "node": "10.10.5.2.1",
+      "node": "10.10.5.1.1",
       "anchor": "tbl-176",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:177",
@@ -1262,9 +1262,9 @@
       "title": "LinkControl positive response message flow example #1 - step #1",
       "titleZh": "LinkControl 正响应消息流示例 #1——步骤 #1",
       "page": 162,
-      "node": "10.10.5.2.1",
+      "node": "10.10.5.1.1",
       "anchor": "tbl-177",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:178",
@@ -1273,9 +1273,9 @@
       "title": "LinkControl request message flow example #1 - step #2",
       "titleZh": "LinkControl 请求消息流示例 #1——步骤 #2",
       "page": 162,
-      "node": "10.10.5.2.1",
+      "node": "10.10.5.1.2",
       "anchor": "tbl-178",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:179",
@@ -1284,9 +1284,9 @@
       "title": "LinkControl request message flow example #2 - step #1",
       "titleZh": "LinkControl 请求消息流示例 #2——步骤 #1",
       "page": 163,
-      "node": "10.10.5.3.1",
+      "node": "10.10.5.2.1",
       "anchor": "tbl-179",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:180",
@@ -1295,9 +1295,9 @@
       "title": "LinkControl positive response message flow example #2 - step #1",
       "titleZh": "LinkControl 正响应消息流示例 #2——步骤 #1",
       "page": 163,
-      "node": "10.10.5.3.1",
+      "node": "10.10.5.2.1",
       "anchor": "tbl-180",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:181",
@@ -1306,9 +1306,9 @@
       "title": "LinkControl request message flow example #2 - step #2",
       "titleZh": "LinkControl 请求消息流示例 #2——步骤 #2",
       "page": 163,
-      "node": "10.10.5.3.1",
+      "node": "10.10.5.2.2",
       "anchor": "tbl-181",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:182",
@@ -1317,9 +1317,9 @@
       "title": "LinkControl request message flow example #3 - step #1",
       "titleZh": "LinkControl 请求消息流示例 #3——步骤 #1",
       "page": 164,
-      "node": "11.1",
+      "node": "10.10.5.3.1",
       "anchor": "tbl-182",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:183",
@@ -1328,9 +1328,9 @@
       "title": "LinkControl positive response message flow example #3 - step #1",
       "titleZh": "LinkControl 正响应消息流示例 #3——步骤 #1",
       "page": 164,
-      "node": "11.1",
+      "node": "10.10.5.3.1",
       "anchor": "tbl-183",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:184",
@@ -1339,9 +1339,9 @@
       "title": "LinkControl request message flow example #3 - step #2",
       "titleZh": "LinkControl 请求消息流示例 #3——步骤 #2",
       "page": 164,
-      "node": "11.1",
+      "node": "10.10.5.3.2",
       "anchor": "tbl-184",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:185",
@@ -1407,7 +1407,7 @@
       "page": 167,
       "node": "11.2.4",
       "anchor": "tbl-190",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "figure:20",
@@ -1528,7 +1528,7 @@
       "page": 180,
       "node": "11.4.4",
       "anchor": "tbl-210",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:211",
@@ -1616,7 +1616,7 @@
       "page": 188,
       "node": "11.5.3.1",
       "anchor": "tbl-220",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:221",
@@ -1649,7 +1649,7 @@
       "page": 190,
       "node": "11.5.4",
       "anchor": "tbl-223",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "figure:23",
@@ -1671,7 +1671,7 @@
       "page": 192,
       "node": "11.5.5.2.2",
       "anchor": "tbl-224",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:225",
@@ -1682,7 +1682,7 @@
       "page": 192,
       "node": "11.5.5.2.2",
       "anchor": "tbl-225",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:226",
@@ -1691,9 +1691,9 @@
       "title": "ReadDataByPeriodicIdentifier subsequent positive response message #1 flows – step #1",
       "titleZh": "ReadDataByPeriodicIdentifier 后续正响应消息 #1 流——步骤 #1",
       "page": 193,
-      "node": "11.5.5.2.3",
+      "node": "11.5.5.2.2",
       "anchor": "tbl-226",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:227",
@@ -1702,9 +1702,9 @@
       "title": "ReadDataByPeriodicIdentifier subsequent positive response message #2 flows – step #1",
       "titleZh": "ReadDataByPeriodicIdentifier 后续正响应消息 #2 流——步骤 #1",
       "page": 193,
-      "node": "11.5.5.2.3",
+      "node": "11.5.5.2.2",
       "anchor": "tbl-227",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:228",
@@ -1715,7 +1715,7 @@
       "page": 193,
       "node": "11.5.5.2.3",
       "anchor": "tbl-228",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:229",
@@ -1724,9 +1724,9 @@
       "title": "ReadDataByIdentifier positive response message flow example – step #2",
       "titleZh": "ReadDataByIdentifier 正响应消息流示例——步骤 #2",
       "page": 194,
-      "node": "11.5.5.3.2",
+      "node": "11.5.5.2.3",
       "anchor": "tbl-229",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:231",
@@ -1944,9 +1944,9 @@
       "title": "ReadDataByIdentifier positive response DDDDI F30216 message flow example #3",
       "titleZh": "ReadDataByIdentifier 正响应 DDDDI F302₁₆ 消息流示例 #3",
       "page": 216,
-      "node": "11.6.5.5",
+      "node": "11.6.5.4",
       "anchor": "tbl-258",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:259",
@@ -1979,7 +1979,7 @@
       "page": 218,
       "node": "11.6.5.5",
       "anchor": "tbl-262",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:263",
@@ -1990,7 +1990,7 @@
       "page": 218,
       "node": "11.6.5.5",
       "anchor": "tbl-263",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:264",
@@ -2001,7 +2001,7 @@
       "page": 218,
       "node": "11.6.5.5",
       "anchor": "tbl-264",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:265",
@@ -2329,9 +2329,9 @@
       "title": "WriteMemoryByAddress positive response message flow example #3",
       "titleZh": "WriteMemoryByAddress 正响应消息流示例 #3",
       "page": 235,
-      "node": "12.2.1",
+      "node": "11.8.5.4",
       "anchor": "tbl-294",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:295",
@@ -2364,7 +2364,7 @@
       "page": 237,
       "node": "12.2.4",
       "anchor": "tbl-299",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:301",
@@ -2681,7 +2681,7 @@
       "title": "ReadDTCInformation, SubFunction = reportDTCByStatusMask, request message flow example #2",
       "titleZh": "ReadDTCInformation，SubFunction = reportDTCByStatusMask，请求消息流示例 #2",
       "page": 280,
-      "node": "12.3.5.3.2",
+      "node": "12.3.5.3.3",
       "anchor": "tbl-345",
       "inMarkdown": true
     },
@@ -2692,7 +2692,7 @@
       "title": "ReadDTCInformation, SubFunction = reportDTCByStatusMask, positive response, example #2",
       "titleZh": "ReadDTCInformation，SubFunction = reportDTCByStatusMask，正响应，示例 #2",
       "page": 280,
-      "node": "12.3.5.3.2",
+      "node": "12.3.5.3.3",
       "anchor": "tbl-346",
       "inMarkdown": true
     },
@@ -2727,7 +2727,7 @@
       "page": 282,
       "node": "12.3.5.4.3",
       "anchor": "tbl-349",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:350",
@@ -2738,7 +2738,7 @@
       "page": 282,
       "node": "12.3.5.4.3",
       "anchor": "tbl-350",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:351",
@@ -2749,7 +2749,7 @@
       "page": 283,
       "node": "12.3.5.5.3",
       "anchor": "tbl-351",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:353",
@@ -2802,7 +2802,7 @@
       "title": "ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, request message flow example #6",
       "titleZh": "ReadDTCInformation，SubFunction = reportDTCStoredDataByRecordNumber，请求消息流示例 #6",
       "page": 287,
-      "node": "12.3.5.7.2",
+      "node": "12.3.5.7.3",
       "anchor": "tbl-357",
       "inMarkdown": true
     },
@@ -3068,7 +3068,7 @@
       "page": 299,
       "node": "12.3.5.15.3",
       "anchor": "tbl-382",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:384",
@@ -3880,9 +3880,9 @@
       "title": "RequestTransferExit positive response message flow example",
       "titleZh": "RequestTransferExit 正响应消息流示例",
       "page": 352,
-      "node": "15.5.5.2",
+      "node": "15.5.5.1.4",
       "anchor": "tbl-469",
-      "inMarkdown": false
+      "inMarkdown": true
     },
     {
       "id": "table:472",
@@ -5733,6 +5733,17 @@
       "inMarkdown": true
     },
     {
+      "id": "table:168",
+      "kind": "table",
+      "num": "168",
+      "title": "Request message definition (linkControlType = verifyModeTransitionWithFixedParameter)",
+      "titleZh": "请求消息定义（linkControlType = verifyModeTransitionWithFixedParameter）",
+      "page": 159,
+      "node": "10.10.2.1",
+      "anchor": "tbl-168",
+      "inMarkdown": true
+    },
+    {
       "id": "table:172",
       "kind": "table",
       "num": "172",
@@ -5741,6 +5752,17 @@
       "page": 160,
       "node": "10.10.2.3",
       "anchor": "tbl-172",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:173",
+      "kind": "table",
+      "num": "173",
+      "title": "Positive response message definition",
+      "titleZh": "正响应消息定义",
+      "page": 161,
+      "node": "10.10.3.1",
+      "anchor": "tbl-173",
       "inMarkdown": true
     },
     {
@@ -5810,6 +5832,17 @@
       "inMarkdown": true
     },
     {
+      "id": "table:200",
+      "kind": "table",
+      "num": "200",
+      "title": "ReadMemoryByAddress request message flow example #1",
+      "titleZh": "ReadMemoryByAddress 请求消息流示例 #1",
+      "page": 176,
+      "node": "11.3.5.2",
+      "anchor": "tbl-200",
+      "inMarkdown": true
+    },
+    {
       "id": "table:202",
       "kind": "table",
       "num": "202",
@@ -5818,6 +5851,39 @@
       "page": 176,
       "node": "11.3.5.3",
       "anchor": "tbl-202",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:203",
+      "kind": "table",
+      "num": "203",
+      "title": "ReadMemoryByAddress positive response message flow example #2",
+      "titleZh": "ReadMemoryByAddress 正响应消息流示例 #2",
+      "page": 177,
+      "node": "11.3.5.3",
+      "anchor": "tbl-203",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:204",
+      "kind": "table",
+      "num": "204",
+      "title": "ReadMemoryByAddress request message flow example #3",
+      "titleZh": "ReadMemoryByAddress 请求消息流示例 #3",
+      "page": 177,
+      "node": "11.3.5.4",
+      "anchor": "tbl-204",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:205",
+      "kind": "table",
+      "num": "205",
+      "title": "ReadMemoryByAddress first positive response message, example #3",
+      "titleZh": "ReadMemoryByAddress 首个正响应消息，示例 #3",
+      "page": 177,
+      "node": "11.3.5.4",
+      "anchor": "tbl-205",
       "inMarkdown": true
     },
     {
@@ -5975,6 +6041,17 @@
       "inMarkdown": true
     },
     {
+      "id": "table:261",
+      "kind": "table",
+      "num": "261",
+      "title": "ReadDataByPeriodicIdentifier request DDDDI F2E7₁₆ message flow example #4",
+      "titleZh": "ReadDataByPeriodicIdentifier 请求 DDDDI F2E7₁₆ 消息流示例 #4",
+      "page": 218,
+      "node": "11.6.5.5",
+      "anchor": "tbl-261",
+      "inMarkdown": true
+    },
+    {
       "id": "table:282",
       "kind": "table",
       "num": "282",
@@ -6005,6 +6082,17 @@
       "page": 236,
       "node": "12.2.2.1",
       "anchor": "tbl-296",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:298",
+      "kind": "table",
+      "num": "298",
+      "title": "Positive response message definition",
+      "titleZh": "正响应消息定义",
+      "page": 237,
+      "node": "12.2.3.1",
+      "anchor": "tbl-298",
       "inMarkdown": true
     },
     {
@@ -6211,8 +6299,8 @@
       "num": "352",
       "title": "ReadDTCInformation, SubFunction = reportDTCSnapshotIdentification, positive response, example #4",
       "titleZh": "ReadDTCInformation，SubFunction = reportDTCSnapshotIdentification，正响应，示例 #4",
-      "page": 283,
-      "node": "12.3.5.5.2",
+      "page": 284,
+      "node": "12.3.5.5.3",
       "anchor": "tbl-352",
       "inMarkdown": true
     },
@@ -6223,7 +6311,7 @@
       "title": "ReadDTCInformation, SubFunction = reportDTCStoredDataByRecordNumber, positive response, example #6",
       "titleZh": "ReadDTCInformation，SubFunction = reportDTCStoredDataByRecordNumber，正响应，示例 #6",
       "page": 287,
-      "node": "12.3.5.7.2",
+      "node": "12.3.5.7.3",
       "anchor": "tbl-358",
       "inMarkdown": true
     },
@@ -6234,7 +6322,7 @@
       "title": "ReadDTCInformation, SubFunction = reportDTCFaultDetectionCounter, positive response, example #14",
       "titleZh": "ReadDTCInformation，SubFunction = reportDTCFaultDetectionCounter，正响应，示例 #14",
       "page": 299,
-      "node": "12.3.5.15.1",
+      "node": "12.3.5.15.3",
       "anchor": "tbl-383",
       "inMarkdown": true
     },
@@ -6426,13 +6514,35 @@
       "inMarkdown": true
     },
     {
+      "id": "table:466",
+      "kind": "table",
+      "num": "466",
+      "title": "TransferData request message flow example",
+      "titleZh": "TransferData 请求消息流示例",
+      "page": 351,
+      "node": "15.5.5.1.3",
+      "anchor": "tbl-466",
+      "inMarkdown": true
+    },
+    {
+      "id": "table:470",
+      "kind": "table",
+      "num": "470",
+      "title": "Definition of transferRequestParameter values",
+      "titleZh": "transferRequestParameter 取值定义",
+      "page": 353,
+      "node": "15.5.5.2",
+      "anchor": "tbl-470",
+      "inMarkdown": true
+    },
+    {
       "id": "table:471",
       "kind": "table",
       "num": "471",
       "title": "Definition of transferResponseParameter value",
       "titleZh": "transferResponseParameter 取值定义",
-      "page": 352,
-      "node": "15.5.5.1.4",
+      "page": 353,
+      "node": "15.5.5.2",
       "anchor": "tbl-471",
       "inMarkdown": true
     },
@@ -6876,10 +6986,7 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22"],
       "rsid": "50",
-      "sessions": {
-        "default": {"state": "yes"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {
           "code": "00",
@@ -6972,10 +7079,7 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "33"],
       "rsid": "51",
-      "sessions": {
-        "default": {"state": "yes"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {
           "code": "00",
@@ -7057,10 +7161,7 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "24", "31", "35", "36", "37"],
       "rsid": "67",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {
           "code": "00",
@@ -7114,75 +7215,8 @@
         }
       ],
       "subfunctionNode": "10.4.2.2",
-      "requests": [
-        {
-          "caption": "Table 40 — Request message definition - SubFunction = requestSeed",
-          "table": "table:40",
-          "node": "10.4.2.1",
-          "rows": [
-            ["#1", "SecurityAcces Request SID", "M", "27₁₆", "SA"],
-            [
-              "#2",
-              "SubFunction = [securityAccessType = requestSeed ]",
-              "M",
-              "01₁₆, 03₁₆, 05₁₆, 07₁₆ to 7D₁₆",
-              "LEV_SAT_RSD"
-            ],
-            [
-              "#3：#n",
-              "securityAccessDataRecord[] = [parameter#1parameter#m ]",
-              "U：U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "SECACCDR_PARA1PARAm"
-            ]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 41 — Request message definition - SubFunction = sendKey",
-          "table": "table:41",
-          "node": "10.4.2.1",
-          "rows": [
-            ["#1", "SecurityAcces Request SID", "M", "27₁₆", "SA"],
-            [
-              "#2",
-              "SubFunction = [ securityAccessType = sendKey ]",
-              "M",
-              "02₁₆, 04₁₆, 06₁₆, 08₁₆ to 7E₁₆",
-              "LEV_SAT_SK"
-            ],
-            [
-              "#3：#n",
-              "securityKey[] = [key#1 (high byte)key#m (low byte) ]",
-              "M:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "SECKEY_KEY1HBKEYmLB"
-            ]
-          ],
-          "notes": []
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 44 — Positive response message definition",
-          "table": "table:44",
-          "node": "10.4.3.1",
-          "rows": [
-            ["#1", "SecurityAccess Response SID", "M", "67", "SAPR"],
-            ["#2", "SubFunction = [ securityAccessType ]", "M", "00-7F", "LEV_SAT_SK"],
-            [
-              "#3：#n",
-              "securitySeed[] = [seed#1 (high byte)seed#m (low byte) ]",
-              "C:C",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "SECSEEDSEED1HBSEEDmLB"
-            ]
-          ],
-          "notes": [
-            "C: The presence of this parameter depends on the securityAccessType parameter. It is mandatory to be present if the securityAccessType parameter indicates that the client wants to retrieve the seed from the server."
-          ]
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "28",
@@ -7193,10 +7227,7 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "31"],
       "rsid": "68",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {"code": "00", "end": null, "name": "enableRxAndTx", "cvt": "U", "mnemonic": "ERXTX", "codes": null},
         {
@@ -7285,10 +7316,7 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "24"],
       "rsid": "69",
-      "sessions": {
-        "default": {"state": "yes"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {"code": "00", "end": null, "name": "deAuthenticate", "cvt": "M", "mnemonic": "DA", "codes": null},
         {
@@ -7367,128 +7395,6 @@
       "subfunctionNode": "10.6.5.2",
       "requests": [
         {
-          "caption": "Table 66 — Request message definition - SubFunction = verifyCertificateUnidirectional",
-          "table": "table:66",
-          "node": "10.6.5.1",
-          "rows": [
-            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
-            [
-              "#2",
-              "SubFunction = [authenticationTask = verifyCertificateUnidirectional1",
-              "M",
-              "01₁₆",
-              "LEV_AT_VCU"
-            ],
-            ["#3", "communicationConfiguration [] = [ byte#1 ]", "M", "00₁₆ to FF₁₆", "COCO"],
-            [
-              "#4#5",
-              "lengthOfCertificateClient [] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LOCECL"
-            ],
-            ["#6#m+5", "certificateClient [] = [byte#1byte#m ]", "M1M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CECL"],
-            [
-              "m+6 #m+7",
-              "lengthOfChallengeClient [] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LOCHCL"
-            ],
-            ["#m+8:#n+m+7", "challengeClient [] = [byte#1byte#n]", "C•C", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CHCL"]
-          ],
-          "notes": [
-            "CThe presence of this parameter depends on the length information parameter of the lengthOfChallengeClient. If lengthOfChallengeClient is equal to 0000₁₆ then the parameter challengeClient will not be transmitted."
-          ]
-        },
-        {
-          "caption": "Table 67 — Request message definition - SubFunction = verifyCertificateBidirectional",
-          "table": "table:67",
-          "node": "10.6.5.1",
-          "rows": [
-            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
-            [
-              "#2",
-              "SubFunction = [authenticationTask =verifyCertificateBidirectional ]",
-              "M",
-              "02₁₆",
-              "LEV_AT_VCB"
-            ],
-            ["#3", "communicationConfiguration [] = [ byte#1 ]", "M", "00₁₆ to FF₁₆", "COCO"],
-            [
-              "#4#5",
-              "lengthOfCertificateClient [] = [byte#1 (MSB)byte#2 (LSB) ]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LOCECL"
-            ],
-            ["#6:#m+5", "certificateClient [] = [byte#1:byte#m ]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CECL"],
-            [
-              "m+6 #m+7",
-              "lengthOfChallengeClient [] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LOCHCL"
-            ],
-            ["m+8 #n+m+7", "challengeClient [] = [byte#1：byte#n]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CHCL"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 68 — Request message definition - SubFunction = proofOfOwnership",
-          "table": "table:68",
-          "node": "10.6.5.1",
-          "rows": [
-            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
-            ["#2", "SubFunction = [authenticationTask = proofOfOwnership ]", "M", "03₁₆", "LEV_AT_POWN"],
-            [
-              "#3#4",
-              "lengthOfProofOfOwnershipClient[] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LPOWNCL"
-            ],
-            [
-              "#5:#m+4",
-              "proofOfOwnershipClient [] = [byte#1•byte#m]",
-              "M:M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "POWNCL"
-            ],
-            [
-              "m+5 m+6",
-              "lengthOfEphemeralPublicKeyClient [] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LOEPKCL"
-            ],
-            ["#m+7", "ephemeralPublicKeyClient [] = [ byte#1", "C", "00₁₆ to FF₁₆", "EPKCL"],
-            ["#n+m+6", "", "• C", "00₁₆ to FF₁₆", ""]
-          ],
-          "notes": [
-            "byte#n] C The presence of this parameter depends on the length information parameter of the lengthOfEphemeralPublicKeyClient. If lengthOfEphemeralPublicKeyClient is equal to 0000₁₆ then the parameter ephemeralPublicKeyClient will not be transmitted."
-          ]
-        },
-        {
-          "caption": "Table 69 — Request message definition - SubFunction = transmitCertificate",
-          "table": "table:69",
-          "node": "10.6.5.1",
-          "rows": [
-            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
-            ["#2", "SubFunction = [authenticationTask = transmitCertificate ]", "M", "04₁₆", "LEV_AT_TC"],
-            ["#3#4", "certificateEvaluationId", "M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CEID"],
-            [
-              "#5#6",
-              "lengthOfCertificateData [] = [byte#1 (MSB)byte#2 (LSB) ]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LOCEDA"
-            ],
-            ["#7:#m+6", "certificateData [] = [byte#1:byte#m]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CEDA"]
-          ],
-          "notes": []
-        },
-        {
           "caption": "Table 70 — Request message definition - SubFunction = requestChallengeForAuthentication",
           "table": "table:70",
           "node": "10.6.5.1",
@@ -7507,112 +7413,6 @@
             ["#19", ":", "M", "00₁₆ to FF₁₆", ""]
           ],
           "notes": []
-        },
-        {
-          "caption": "Table 71 — Request message definition - SubFunction = verifyProofOfOwnershipUnidirectional",
-          "table": "table:71",
-          "node": "10.6.5.1",
-          "rows": [
-            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
-            ["#2", "SubFunction = [ authenticationTask =", "M", "06₁₆", "LEV_AT_VPOW NU"],
-            [
-              "#3",
-              "verifyProofOfOwnershipUnidirectional ] algorithmIndicator [] = [ byte#1",
-              "M",
-              "00₁₆ to FF₁₆",
-              "AI"
-            ],
-            ["#18", "byte#16]", ": M", "00₁₆ to FF₁₆", ""],
-            ["#19", "lengthOfProofOfOwnershipClient [] = [ byte#1 (MSB)", "M", "00₁₆ to FF₁₆", "LPOWNCL"],
-            ["#20", "byte#2 (LSB)] proofOfOwnershipClient [] = [", "M", "00₁₆ to FF₁₆", "POWNCL"],
-            ["#21 #m+20", "byte#1", "M :", "00₁₆ to FF₁₆", ""],
-            [
-              "#m+21",
-              "byte#m] lengthOfChallengeClient [] = [ byte#1 (MSB)",
-              "M M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LOCHCL"
-            ],
-            [
-              "#m+22 #m+23",
-              "byte#2 (LSB) ] challengeClient [] = [ byte#1",
-              "M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "CHCL"
-            ],
-            ["#n+m+22", "byte#n] lengthOfAdditionalParameter [] = [", "C1 : C1", ": 00₁₆ to FF₁₆", "LOAP"],
-            ["#n+m+23 #n+m+24", "byte#1(MSB) byte#2 (LSB) ]", "M M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", ""],
-            ["#n+m+25 #o+n+m+24", "", "", "", ""],
-            [
-              "C1 The presence of this parameter depends on the length information parameter of the lengthOfChallengeClient. If",
-              "additionalParameter [] = [ byte#1",
-              "C2",
-              "00₁₆ to FF₁₆",
-              "AP"
-            ]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 72 — Request message definition - SubFunction = verifyProofOfOwnershipBidirectional",
-          "table": "table:72",
-          "node": "10.6.5.1",
-          "rows": [
-            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
-            [
-              "#2",
-              "SubFunction = [authenticationTask =verifyProofOfOwnershipBidirectional]",
-              "M",
-              "07₁₆",
-              "LEV_AT_VPOWNB"
-            ],
-            ["#3:#18", "algorithmIndicator [] = [byte#1:byte#16]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "AI"],
-            [
-              "#19#20",
-              "lengthOfProofOfOwnershipClient [] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LPOWNCL"
-            ],
-            [
-              "#21#m+20",
-              "proofOfOwnershipClient [] = [byte#1byte#m ]",
-              "M:M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "POWNCL"
-            ],
-            [
-              "#m+21#m+22",
-              "lengthOfChallengeClient [] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LOCHCL"
-            ],
-            [
-              "#m+23:#n+m+22",
-              "challengeClient [] = [byte#1:byte#n]",
-              "M:M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "CHCL"
-            ],
-            [
-              "#n+m+23#n+m+24",
-              "lengthOfAdditionalParameter [] = [byte#1(MSB)byte#2 (LSB) ]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "LOAP"
-            ],
-            [
-              "#n+m+25#o+n+m+24",
-              "additionalParameter [] = [byte#1:byte#o]",
-              "C:C",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "AP"
-            ]
-          ],
-          "notes": [
-            "C The presence of this parameter depends on the length information parameter of the lengthOfAdditionalParameter. If lengthOfAdditionalParameter is equal to 0000₁₆ then the parameter additionalParameter will not be transmitted."
-          ]
         }
       ],
       "responses": []
@@ -7626,10 +7426,7 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13"],
       "rsid": "7E",
-      "sessions": {
-        "default": {"state": "yes"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {
           "code": "00",
@@ -7661,10 +7458,7 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "31"],
       "rsid": "C5",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {
           "code": "00",
@@ -7710,25 +7504,7 @@
         }
       ],
       "subfunctionNode": "10.8.2.2",
-      "requests": [
-        {
-          "caption": "Table 127 — Request message definition",
-          "table": "table:127",
-          "node": "10.8.2.1",
-          "rows": [
-            ["#1", "ControlDTCSetting Request SID", "M", "85₁₆", "CDTCS"],
-            ["#2", "SubFunction = [ DTCSettingType ]", "M", "00₁₆ to FF₁₆", "LEV_DTCSTP_"],
-            [
-              "#3：#n",
-              "DTCSettingControlOptionRecord [] = [parameter#1parameter#m",
-              "U:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DTCSCOR_PARA1PARAm"
-            ]
-          ],
-          "notes": []
-        }
-      ],
+      "requests": [],
       "responses": []
     },
     {
@@ -7740,13 +7516,7 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "31"],
       "rsid": "C6",
-      "sessions": {
-        "default": {
-          "state": "cond",
-          "note": "It is implementation specific whether the ResponseOnEvent service is also allowed during the defaultSession."
-        },
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {
           "code": "00",
@@ -7838,111 +7608,8 @@
         }
       ],
       "subfunctionNode": "10.9.2.2",
-      "requests": [
-        {
-          "caption": "Table 138 — Request message definition",
-          "table": "table:138",
-          "node": "10.9.2.1",
-          "rows": [
-            ["#1", "ResponseOnEvent Request SID", "M", "86₁₆", "ROE"],
-            ["#2", "SubFunction = [ eventType ]", "M", "00₁₆ to FF₁₆", "LEV_ETP"],
-            ["#3", "eventWindowTime", "M", "00₁₆ to FF₁₆", "EWT"],
-            [
-              "#4#(m-1)+4",
-              "eventTypeRecord[] = [eventTypeParameter 1eventTypeParameter m ]",
-              "C1：C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "ETR_ETP1ETPm"
-            ],
-            [
-              "#n-(r-1)-1#n-(r-1):#n",
-              "serviceToRespondToRecord[] = [serviceId serviceParameter 1serviceParameter r ]",
-              "C2C3:C3",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "STRTR_SISP1SPr"
-            ]
-          ],
-          "notes": [
-            "C1: Present if the eventType requires additional parameters to be specified for the event to respond to.C2: Mandatory to be present if the SubFunction parameter is not equal to reportActivatedEvents, stopResponseOnEvent,startResponseOnEvent, ClearResponseOnEvent.C3: Present if the service request of the service to respond to requires additional service parameters."
-          ]
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 145 — Positive response message definition for all SubFunctions but reportActivatedEvents",
-          "table": "table:145",
-          "node": "10.9.3.1",
-          "rows": [
-            ["#1", "ResponseOnEvent Response SID", "M", "C6₁₆", "ROEPR"],
-            ["#2", "eventType", "M", "00₁₆ to 7F₁₆", "ETP"],
-            ["#3", "numberOfIdentifiedEvents", "M", "00₁₆ to FF₁₆", "NOIE"],
-            ["#4", "eventWindowTime", "M", "00₁₆ to FF₁₆", "EWT"],
-            [
-              "#5#(m-1)+5",
-              "eventTypeRecord[] = [eventTypeParameter 1eventTypeParameter m ]",
-              "C1:C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "ETR_ETP1ETPm"
-            ],
-            [
-              "n-(r-1)-1 #n-(r-1)#n",
-              "serviceToRespondToRecord[] = [serviceId serviceParameter 1serviceParameter r]",
-              "MC2：C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆:0016 to FF₁₆",
-              "STRTR_SISP1SPr"
-            ]
-          ],
-          "notes": [
-            "C1: Present if the eventType required additional parameters to be specified for the event to respond to.C2: Present if the service request of the service to respond to required additional service parameters."
-          ]
-        },
-        {
-          "caption": "Table 146 — Positive response message definition for SubFunction = reportActivatedEvents",
-          "table": "table:146",
-          "node": "10.9.3.1",
-          "rows": [
-            ["#1", "ResponseOnEvent Response SID", "M", "C6₁₆", "ROEPR"],
-            ["#2", "eventType = reportActivatedEvents", "M", "04₁₆", "ETP_RAE"],
-            ["#3", "numberOfActivatedEvents", "M", "00₁₆ to FF₁₆", "NOIE"],
-            ["#4", "eventTypeOfActiveEvent#1", "C1", "00₁₆ to FF₁₆", "EVOAE"],
-            ["#5", "eventWindowTime#1", "C1", "00₁₆ to FF₁₆", "EWT"],
-            [
-              "#6: (m-1)+6",
-              "eventTypeRecord#1[] = [eventTypeParameter 1eventTypeParameter m ]",
-              "C2：C2",
-              "00₁₆ to FF₁₆: 00₁₆ to FF₁₆",
-              "ETR_ETP1ETPm"
-            ],
-            [
-              "p-(o-1)-1 p-(o-1) p",
-              "serviceToRespondToRecord#1[] = [serviceId serviceParameter 1serviceParameter o ]",
-              "C3C4：C4",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ ： 00₁₆ to FF₁₆",
-              "STRTR_SISP1• SPo"
-            ],
-            ["•", ".", "·", "·", "."],
-            ["#n-(r-1)-4-(q-1)", "eventTypeOfActiveEvent#k", "C1", "00₁₆ to FF₁₆", "EVOAE"],
-            ["#n-(r-1)-3-(q-1)", "eventWindowTime#k", "C1", "00₁₆ to FF₁₆", "EWT"],
-            [
-              "n-(r-1)-2-(q- 1) n-(r-1)-2",
-              "eventTypeRecord#k[] = [eventTypeParameter 1eventTypeParameter q ]",
-              "C2:C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "ETR_ETP1ETPm"
-            ],
-            [
-              "#n-(r-1)-1#n-(r-1)#n",
-              "serviceToRespondToRecord#k[] = [serviceId serviceParameter 1serviceParameter r ]",
-              "C3C4:C4",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "STRTRSISP1SPr"
-            ]
-          ],
-          "notes": [
-            "C1: Present if an active event is reported.C2: Present if the reported eventType of the active event (eventTypeOfActiveEvent) requires additional parameters to be specified for the event to respond to.C3: Mandatory to be present when reporting an active event.C4: Present if the reported service request of the service to respond to requires additional service parameters."
-          ]
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "87",
@@ -7953,10 +7620,7 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "24", "31"],
       "rsid": "C7",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {
           "code": "00",
@@ -8029,13 +7693,7 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "14", "22", "31", "33"],
       "rsid": "62",
-      "sessions": {
-        "default": {
-          "state": "cond",
-          "note": "Secured dataIdentifiers require a SecurityAccess service and therefore a non-default diagnostic session."
-        },
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "11.2.2.2",
       "requests": [
@@ -8056,40 +7714,7 @@
           "notes": []
         }
       ],
-      "responses": [
-        {
-          "caption": "Table 188 — Positive response message definition",
-          "table": "table:188",
-          "node": "11.2.3.1",
-          "rows": [
-            ["#1", "ReadDataByIdentifier Response SID", "M", "62₁₆", "RDBIPR"],
-            ["#2#3", "dataIdentifier[]#1 = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"],
-            [
-              "#4•#(k-1)+4",
-              "dataRecord[]#1 = [data#1data#k]",
-              "M1U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DREC_DATA_1DATA_k"
-            ],
-            ["", "•", "•", "", "•"],
-            [
-              "#n-(o-1)-2#n-(o-1)-1",
-              "dataIdentifier[]#m = [byte#1 (MSB)byte#2]",
-              "UU",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DID_HBLB"
-            ],
-            [
-              "#n-(o-1)#n",
-              "dataRecord[]#m = [data#1•data#o]",
-              "U:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DREC_DATA_1DATA_0"
-            ]
-          ],
-          "notes": []
-        }
-      ]
+      "responses": []
     },
     {
       "sid": "23",
@@ -8100,55 +7725,11 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "14", "22", "31", "33"],
       "rsid": "63",
-      "sessions": {
-        "default": {
-          "state": "cond",
-          "note": "Secured memory areas require a SecurityAccess service and therefore a non-default diagnostic session."
-        },
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "11.3.2.2",
-      "requests": [
-        {
-          "caption": "Table 195 — Request message definition",
-          "table": "table:195",
-          "node": "11.3.2.1",
-          "rows": [
-            ["#1", "ReadMemoryByAddress Request SID", "M", "23₁₆", "RMBA"],
-            ["#2", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
-            [
-              "#3:#(m-1)+3",
-              "memoryAddress[] = [byte#1 (MSB)byte#m]",
-              "M：C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MAB1Bm"
-            ],
-            [
-              "n-(k-1) :#n",
-              "memorySize[] = [byte#1 (MSB)byte#k]",
-              "M：C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MS_B1•Bk"
-            ]
-          ],
-          "notes": [
-            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
-          ]
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 197 — Positive response message definition",
-          "table": "table:197",
-          "node": "11.3.3.1",
-          "rows": [
-            ["#1", "ReadMemoryByAddress Response SID", "M", "63₁₆", "RMBAPR"],
-            ["#2：#n", "dataRecord[] = [data#1data#m]", "M:U", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DREC_DATA_1DATA_m"]
-          ],
-          "notes": []
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "24",
@@ -8159,64 +7740,11 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "22", "31", "33", "34"],
       "rsid": "64",
-      "sessions": {
-        "default": {
-          "state": "cond",
-          "note": "Secured dataIdentifiers require a SecurityAccess service and therefore a non-default diagnostic session."
-        },
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "11.4.2.2",
-      "requests": [
-        {
-          "caption": "Table 206 — Request message definition",
-          "table": "table:206",
-          "node": "11.4.2.1",
-          "rows": [
-            ["#1", "ReadScalingDataByIdentifier Request SID", "M", "24₁₆", "RSDBI"],
-            ["#2#3", "dataIdentifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"]
-          ],
-          "notes": []
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 208 — Positive response message definition",
-          "table": "table:208",
-          "node": "11.4.3.1",
-          "rows": [
-            ["#1", "ReadScalingDataByIdentifier Response SID", "M", "64₁₆", "RSDBIPR"],
-            [
-              "#2#3",
-              "dataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DID_HBLB"
-            ],
-            ["#4", "scalingByte#1", "M", "00₁₆ to FF₁₆", "SB_1"],
-            [
-              "#5 (p-1)+5",
-              "scalingByteExtension[]#1 = [scalingByteExtensionParameter#1scalingByteExtensionParameter#p1",
-              "C1:C1",
-              "00₁₆ to FF₁₆ : 00₁₆ to FF₁₆",
-              "SBE_PAR1 PARp"
-            ],
-            [":", "•", ":", "…", "•"],
-            ["n-r", "scalingByte#k", "C2", "00₁₆ to FF₁₆", "SB_k"],
-            [
-              "n-(r-1) n",
-              "scalingByteExtension[]#k = [scalingByteExtensionParameter#1scalingByteExtensionParameter#r一",
-              "C1:C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "SBE_PAR1PARr"
-            ]
-          ],
-          "notes": [
-            "C1: The presence of this parameter depends on the scalingByte high nibble. It is mandatory to be present if the scalingByte high nibble is encoded as formula, unit/format, or bitMappedReportedWithOutMask.C2: The presence of this parameter depends on whether the encoding of the scaling information requires more than one byte."
-          ]
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "2A",
@@ -8227,29 +7755,10 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "22", "31", "33"],
       "rsid": "6A",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "11.5.2.2",
-      "requests": [
-        {
-          "caption": "Table 218 — Request message definition",
-          "table": "table:218",
-          "node": "11.5.2.1",
-          "rows": [
-            ["#1", "ReadDataByPeriodicIdentifier Request SID", "M", "2A₁₆", "RDBPI"],
-            ["#2", "transmissionMode", "M", "00₁₆ to FF₁₆", "TM"],
-            ["#3", "periodicDataIdentifier[]#1", "C", "00₁₆ to FF₁₆", "PDID1"],
-            ["", ":", ":", "", ""],
-            ["#m+2", "periodicDataIdentifier[]#m", "U", "00₁₆ to FF₁₆", "PDIDm"]
-          ],
-          "notes": [
-            "C: The first periodicDataIdentifier is mandatory to be present in the request message if the transmissionMode is equal to sendAtSlowRate, sendAtMediumRate, or sendAtFastRate. In case the transmissionMode is equal to stopSending there can either be no periodicDataIdentifier present in order to stop all scheduled periodicDataIdentifier or the client can explicitly specify one or more periodicDataIdentifier(s) to be stopped."
-          ]
-        }
-      ],
+      "requests": [],
       "responses": []
     },
     {
@@ -8261,148 +7770,11 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["12", "13", "31", "33"],
       "rsid": "6C",
-      "sessions": {
-        "default": {
-          "state": "cond",
-          "note": "A dataIdentifier can be defined dynamically in the default and non-default diagnostic session."
-        },
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "11.6.2.2",
-      "requests": [
-        {
-          "caption": "Table 236 — Request message definition - SubFunction = defineByIdentifier",
-          "table": "table:236",
-          "node": "11.6.2.1",
-          "rows": [
-            ["#1", "DynamicallyDefineDataIdentifier Request SID", "M", "2C₁₆", "DDDI"],
-            ["#2", "SubFunction = [definitionType = defineByIdentifier ]", "M", "01₁₆", "LEV_DBID"],
-            [
-              "#3#4",
-              "dynamicallyDefinedDataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "F2₁₆/F3₁₆ 00₁₆ to FF₁₆",
-              "DDDDI_HBLB"
-            ],
-            [
-              "#5#6",
-              "sourceDataIdentifier[]#1 = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "SDI_HBLB"
-            ],
-            ["#7", "positionInSourceDataRecord#1", "M", "01₁₆ to FF₁₆", "PISDR#1"],
-            ["#8", "memorySize#1", "M", "01₁₆ to FF₁₆", "MS#1"],
-            ["：", "…", "·", "·", "·"],
-            [
-              "#n-3#n-2",
-              "sourceDataIdentifier[]#m = [byte#1 (MSB)byte#2 (LSB)]",
-              "UU",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "SDI_HBLB"
-            ],
-            ["#n-1", "positionInSourceDataRecord#m", "U", "01₁₆ to FF₁₆", "PISDR#m"],
-            ["#n", "memorySize#m", "U", "01₁₆ to FF₁₆", "MS#m"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 237 — Request message definition - SubFunction = defineByMemoryAddress",
-          "table": "table:237",
-          "node": "11.6.2.1",
-          "rows": [
-            ["#1", "DynamicallyDefineDataIdentifier Request SID", "M", "2C₁₆", "DDDI"],
-            ["#2", "SubFunction = [definitionType = defineByMemoryAddress ]", "M", "02₁₆", "LEV_DBMA"],
-            [
-              "#3#4",
-              "dynamicallyDefinedDataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "F2₁₆/F3₁₆ 00₁₆ to FF₁₆",
-              "DDDDI_HBLB"
-            ],
-            ["#5", "addressAndLengthFormatIdentifier", "M1", "00₁₆ to FF₁₆", "ALFID"],
-            [
-              "#6• (m-1)+6",
-              "memoryAddress[] = [byte#1 (MSB)byte#m]",
-              "M:C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MA_B1Bm"
-            ],
-            [
-              "m+6 m+6+(k-1)",
-              "memorySize[] = [byte#1 (MSB)byte#k]",
-              "M：C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MS_B1• Bk"
-            ],
-            ["", "•", "•", "", ":"],
-            [
-              "n-k-(m-1) #n-k",
-              "memoryAddress[] = [byte#1 (MSB)byte#m]",
-              "UU/C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MA_B1Bm"
-            ],
-            [
-              "n-(k-1) :#n",
-              "memorySize[] = [byte#1 (MSB)•byte#k]",
-              "U:U/C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MS_B1Bk"
-            ]
-          ],
-          "notes": [
-            "M1: The addressAndLengthFormatIdentifier parameter is only present once at the very beginning of the request message and specifies the length of the address and length information for each memory location reference throughout the whole request message.C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
-          ]
-        },
-        {
-          "caption": "Table 238 — Request message definition - SubFunction = clearDynamicallyDefinedDataIdentifier",
-          "table": "table:238",
-          "node": "11.6.2.1",
-          "rows": [
-            ["#1", "DynamicallyDefineDataIdentifier Request SID", "M", "2C₁₆", "DDDI"],
-            [
-              "#2",
-              "SubFunction = [definitionType = clearDynamicallyDefinedDataIdentifier ]",
-              "M",
-              "03₁₆",
-              "LEV_CDDDID"
-            ],
-            [
-              "#3#4",
-              "dynamicallyDefinedDataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
-              "CC",
-              "F2₁₆/F3₁₆ 00₁₆ to FF₁₆",
-              "DDDDI_HBLB"
-            ]
-          ],
-          "notes": [
-            "C: The presence of this parameter requires the server to clear the dynamicallyDefinedDataIdentifier included in byte#1 and byte#2. If the parameter is not present all dynamicallyDefinedDataIdentifier in the server shall be cleared."
-          ]
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 241 — Positive response message definition",
-          "table": "table:241",
-          "node": "11.6.3.1",
-          "rows": [
-            ["#1", "DynamicallyDefineDataIdentifier Response SID", "M", "6C₁₆", "DDDIPR"],
-            ["#2", "SubFunction = [ definitionType ]", "M", "00₁₆ to 7F₁₆", "DM"],
-            [
-              "#3#4",
-              "dynamicallyDefinedDataIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
-              "CC",
-              "F2₁₆/F3160016 to FF₁₆",
-              "DDDDI_HBLB"
-            ]
-          ],
-          "notes": [
-            "C: The presence of this parameter is required if the dynamicallyDefinedDataIdentifier parameter is present in the request message, otherwise the parameter shall not be included."
-          ]
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "2E",
@@ -8411,48 +7783,13 @@
       "page": 224,
       "unit": "11",
       "unitTitle": "Data transmission functional unit",
-      "nrcs": ["13", "22", "31", "33"],
+      "nrcs": ["13", "22", "31", "33", "72"],
       "rsid": "6E",
-      "sessions": {
-        "default": {
-          "state": "cond",
-          "note": "Secured dataIdentifiers require a SecurityAccess service and therefore a non-default diagnostic session."
-        },
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "11.7.2.2",
-      "requests": [
-        {
-          "caption": "Table 277 — Request message definition",
-          "table": "table:277",
-          "node": "11.7.2.1",
-          "rows": [
-            ["#1", "WriteDataByIdentifier Request SID", "M", "2E₁₆", "WDBI"],
-            ["#2#3", "dataIdentifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"],
-            [
-              "#4:#m+3",
-              "dataRecord[] = [data#1•data#m]",
-              "M：U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DREC_DATA_1DATA_m"
-            ]
-          ],
-          "notes": []
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 279 — Positive response message definition",
-          "table": "table:279",
-          "node": "11.7.3.1",
-          "rows": [
-            ["#1", "WriteDataByIdentifier Response SID", "M", "6E₁₆", "WDBIPR"],
-            ["#2#3", "dataIdentifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"]
-          ],
-          "notes": []
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "3D",
@@ -8463,78 +7800,11 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "22", "31", "33", "34", "72"],
       "rsid": "7D",
-      "sessions": {
-        "default": {
-          "state": "cond",
-          "note": "Secured memory areas require a SecurityAccess service and therefore a non-default diagnostic session."
-        },
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "11.8.2.2",
-      "requests": [
-        {
-          "caption": "Table 284 — Request message definition",
-          "table": "table:284",
-          "node": "11.8.2.1",
-          "rows": [
-            ["#1", "WriteMemoryByAddress Request SID", "M", "3D₁₆", "WMBA"],
-            ["#2", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
-            [
-              "#3•#m+2",
-              "memoryAddress[] = [byte#1 (MSB)byte#m]",
-              "M:C1",
-              "00₁₆ to FF₁₆ : 00₁₆ to FF₁₆",
-              "MA_B1•Bm"
-            ],
-            [
-              "n-r-2-(k-1) n--2",
-              "memorySize[] = [byte#1 (MSB)byte#k]",
-              "M:C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MS_B1Bk"
-            ],
-            [
-              "#n-(r-1):#n",
-              "dataRecord[] = [data#1data#r]",
-              "M:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DREC_DATA_1DATA_r"
-            ]
-          ],
-          "notes": [
-            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
-          ]
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 286 — Positive response message definition",
-          "table": "table:286",
-          "node": "11.8.3.1",
-          "rows": [
-            ["#1", "WriteMemoryByAddress Response SID", "M", "7D₁₆", "WMBAPR"],
-            ["#2", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
-            [
-              "#3: (m-1)+3",
-              "memoryAddress[] = [byte#1 (MSB)byte#m ]",
-              "M：C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MA_B1:Bm"
-            ],
-            [
-              "n-(k-1) #n",
-              "memorySize[] = [byte#1 (MSB)byte#k]",
-              "M:C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MS_B1:Bk"
-            ]
-          ],
-          "notes": [
-            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
-          ]
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "14",
@@ -8543,32 +7813,12 @@
       "page": 235,
       "unit": "12",
       "unitTitle": "Stored data transmission functional unit",
-      "nrcs": ["12", "13", "22", "24", "31", "33", "72"],
+      "nrcs": ["13", "22", "31", "72"],
       "rsid": "54",
-      "sessions": {
-        "default": {"state": "yes"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "12.2.2.2",
-      "requests": [
-        {
-          "caption": "Table 296 — Request message definition",
-          "table": "table:296",
-          "node": "12.2.2.1",
-          "rows": [
-            ["#1", "ClearDiagnosticInformation Request SID", "M", "14₁₆", "CDTCI"],
-            [
-              "#2#3#4#5",
-              "groupOfDTC[] = [groupOfDTCHighBytegroupOfDTCMiddleBytegroupOfDTCLowByte ]Memory Selection",
-              "MMMU",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "GODTC_HBMBLBMEMYS"
-            ]
-          ],
-          "notes": []
-        }
-      ],
+      "requests": [],
       "responses": []
     },
     {
@@ -8580,10 +7830,7 @@
       "unitTitle": "Stored data transmission functional unit",
       "nrcs": ["12", "13", "31"],
       "rsid": "59",
-      "sessions": {
-        "default": {"state": "yes"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {
           "code": "00",
@@ -8813,66 +8060,6 @@
       "subfunctionNode": "12.3.2.2",
       "requests": [
         {
-          "caption": "Table 302 — Request message definition - SubFunction = reportNumberOfDTCByStatusMask, reportDTCByStatusMask",
-          "table": "table:302",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportNumberOfDTCByStatusMask reportDTCByStatusMask",
-              "M",
-              "01₁₆ 02₁₆",
-              "LEV_RNODTCBSMRDTCBSM"
-            ],
-            ["#3", "DTCStatusMask", "M", "00₁₆ to FF₁₆", "DTCSM"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 303 — Request message definition - SubFunction = reportDTCSnapshotIdentification, reportDTCSnapshotRecordByDTCNumber",
-          "table": "table:303",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportDTCSnapshotIdentificationreportDTCSnapshotRecordByDTCNumber1",
-              "M",
-              "03₁₆ 04₁₆",
-              "LEV_RDTCSSIRDTCSSBDTC"
-            ],
-            [
-              "#3#4#5",
-              "DTCMaskRecord[] = [DTCHighByteDTCMiddleByteDTCLowByte ]",
-              "CCC",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DTCMREC_DTCHBDTCMBDTCLB"
-            ],
-            ["#6", "DTCSnapshotRecordNumber", "C", "00₁₆ to FF₁₆", "DTCSSRN"]
-          ],
-          "notes": [
-            "C: The DTCMaskRecord and DTCSnapshotRecordNumber parameters are only present in case the SubFunction parameter is equal to reportDTCSnapshotRecordByDTCNumber."
-          ]
-        },
-        {
-          "caption": "Table 304 — Request message definition - SubFunction = reportDTCStoredDataByRecordNumber",
-          "table": "table:304",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportDTCStoredDataByRecordNumber]",
-              "M",
-              "05₁₆",
-              "LEV_RDTCSDBRN"
-            ],
-            ["#3", "DTCStoredDataRecordNumber", "M", "00₁₆ to FF₁₆", "DTCSDRN"]
-          ],
-          "notes": []
-        },
-        {
           "caption": "Table 305 — Request message definition - SubFunction = reportDTCExtDataRecordByDTCNumber",
           "table": "table:305",
           "node": "12.3.2.1",
@@ -8892,205 +8079,6 @@
             ["#6", "DTCExtDataRecordNumber", "M", "00₁₆ to FF₁₆", "DTCEDRN"]
           ],
           "notes": []
-        },
-        {
-          "caption": "Table 306 — Request message definition - SubFunction = reportNumberOfDTCBySeverityMaskRecord, reportDTCSeverityInformation",
-          "table": "table:306",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportNumberOfDTCBySeverityMaskRecord reportDTCBySeverityMaskRecord ]",
-              "M",
-              "07₁₆ 08₁₆",
-              "LEV_RNODTCBSMRRDTCBSMR"
-            ],
-            [
-              "#3#4",
-              "DTCSeverityMaskRecord[] = [DTCSeverityMaskDTCStatusMask]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DTCSVMREC_DTCSVMDTCSM"
-            ]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 307 — Request message definition - SubFunction = reportSeverityInformationOfDTC",
-          "table": "table:307",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            ["#2", "SubFunction = [ reportType =reportSeverityInformationOfDTC]", "M", "09₁₆", "LEV_RSIODTC"],
-            [
-              "#3#4#5",
-              "DTCMaskRecord[] = [DTCHighByteDTCMiddleByteDTCLowByte ]",
-              "MMM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DTCMREC_DTCHBDTCMBDTCLB"
-            ]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 308 — Request message definition - SubFunction = reportSupportedDTC, reportFirstTestFailedDTC, reportFirstConfirmedDTC, reportMostRecentTestFailedDTC, reportMostRecentConfirmedDTC, reportDTCFaultDetectionCounter, reportDTCWithPermanentStatus",
-          "table": "table:308",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            ["#2", "SubFunction = [ reportType = reportSupportedDTC", "M", "0A₁₆ 0B₁₆", "LEV_ RSUPDTC RFTFDTC"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 309 — Request message definition - SubFunction = reportDTCExtDataRecordByRecordNumber",
-          "table": "table:309",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportDTCExtDataRecordByRecordNumber]",
-              "M",
-              "16.6₁₆",
-              "LEV_RDTCEDRBR"
-            ],
-            ["#3", "DTCExtDataRecordNumber", "M", "00₁₆ to EF₁₆", "DTCEDRN"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 310 — Request message definition - SubFunction = reportUserDefMemoryDTCByStatusMask",
-          "table": "table:310",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportUserDefMemoryDTCByStatusMask",
-              "M",
-              "17₁₆",
-              "LEV_RUDMDTCBSM"
-            ],
-            ["#3", "DTCStatusMask", "M", "00₁₆ to FF₁₆", "DTCSM"],
-            ["#4", "MemorySelection", "M", "00₁₆ to FF₁₆", "MEMYS"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 311 — Request message definition - SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber",
-          "table": "table:311",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportUserDefMemoryDTCSnapshotRecordByDTCNum[ber]",
-              "M",
-              "18₁₆",
-              "LEV_RUDMDTCSSBDTC"
-            ],
-            [
-              "#3#4#5",
-              "DTCMaskRecord[] = [DTCHighByteDTCMiddleByteDTCLowByte ]",
-              "MMM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DTCMREC_DTCHBDTCMBDTCLB"
-            ],
-            ["#6", "UserDefDTCSnapshotRecordNumber", "M", "00₁₆ to FF₁₆", "UDDTCSSRN"],
-            ["#7", "MemorySelection", "M", "00₁₆ to FF₁₆", "MEMYS"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 312 — Request message definition - SubFunction = reportUserDefMemoryDTCExtDataRecordByDTCNumber",
-          "table": "table:312",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportUserDefMemoryDTCExtDataRecordByDTCNumber]",
-              "M",
-              "19₁₆",
-              "LEV_RUDMDTCEDRBDN"
-            ],
-            [
-              "#3#4#5",
-              "DTCMaskRecord[] = [DTCHighByteDTCMiddleByteDTCLowByte]",
-              "MMM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DTCMREC_DTCHBDTCMBDTCLB"
-            ],
-            ["#6", "DTCExtDataRecordNumber", "M", "00₁₆ to FF₁₆", "DTCEDRN"],
-            ["#7", "MemorySelection", "M", "00₁₆ to FF₁₆", "MEMYS"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 313 — Request message definition - SubFunction = reportSupportedDTCExtDataRecord",
-          "table": "table:313",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            ["#2", "SubFunction = [ reportType =reportSupportedDTCExtDataRecord ]", "M", "1A₁₆", "LEV_RDTCEDI"],
-            ["#3", "DTCExtDataRecordNumber", "M", "01₁₆ to FD₁₆", "DTCEDRN"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 314 — Request message definition - SubFunction = reportWWHOBDDTCByMaskRecord",
-          "table": "table:314",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            ["#2", "SubFunction = [ reportType =reportWWHOBDDTCByMaskRecord]", "M", "42₁₆", "LEV_ROBDDTCBMR"],
-            ["#3", "FunctionalGroupIdentifier", "M", "00₁₆ to FE₁₆", "FGID"],
-            [
-              "#4#5",
-              "DTCSeverityMaskRecord[] = [DTCStatusMaskDTCSeverityMask]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "DTCSVMREC_DTCSMDTCSVM"
-            ]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 315 — Request message definition - SubFunction = reportWWHOBDDTCWithPermanentStatus",
-          "table": "table:315",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportWWHOBDDTCWithPermanentStatus]",
-              "M",
-              "55₁₆",
-              "LEV_RWWHOBDDTCWPS"
-            ],
-            ["#3", "FunctionalGroupIdentifier", "M", "00₁₆ to FE₁₆", "FGID"]
-          ],
-          "notes": []
-        },
-        {
-          "caption": "Table 316 — Request message definition - SubFunction = reportDTCInformationByDTCReadinessGroupIdentifier",
-          "table": "table:316",
-          "node": "12.3.2.1",
-          "rows": [
-            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
-            [
-              "#2",
-              "SubFunction = [ reportType =reportDTCInformationByDTCReadinessGroupIdentifie[r]",
-              "M",
-              "56₁₆",
-              "LEV_RDTCBRGI"
-            ],
-            ["#3", "FunctionalGroupIdentifier", "M", "00₁₆ to FE₁₆", "FGID"],
-            ["#4", "DTCReadinessGroupIdentifier", "M", "00₁₆ to FE₁₆", "DTCRGI"]
-          ],
-          "notes": []
         }
       ],
       "responses": []
@@ -9104,73 +8092,11 @@
       "unitTitle": "InputOutput control functional unit",
       "nrcs": ["13", "22", "31", "33", "34"],
       "rsid": "6F",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "13.2.2.2",
-      "requests": [
-        {
-          "caption": "Table 399 — Request message definition",
-          "table": "table:399",
-          "node": "13.2.2.1",
-          "rows": [
-            ["#1", "InputOutputControlByIdentifier Request SID", "M", "2F₁₆", "IOCBI"],
-            [
-              "#2#3",
-              "dataIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "I0I_B1B2"
-            ],
-            [
-              "#4: 4+(m-1)",
-              "controlOptionRecord [] = [inputOutputControlParameter controlState#1controlState#m ]",
-              "M1C1:C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "CSR_IOCPCS_CS_"
-            ],
-            [
-              "#4+m 4+m+(r-1)",
-              "controlEnableMaskRecord#1[] = [controlMask#1controlMask#r ]",
-              "C2:C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "CEM_CM_CM_"
-            ]
-          ],
-          "notes": [
-            "M₁: InputOutputControlParameter shall be implemented as defined in Table E.1.C1: The presence of this parameter depends on the dataIdentifier and the inputOutputControlParameter (see Table E.1).C2: If the controlEnableMask concept is supported by the vehicle manufacturer, this parameter shall be included if the dataIdentifier consists of more than one parameter (see controlEnableMaskRecord definition)."
-          ]
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 401 — Positive response message definition",
-          "table": "table:401",
-          "node": "13.2.3.1",
-          "rows": [
-            ["#1", "InputOutputControlByIdentifier Response SID", "M", "6F₁₆", "IOCBIPR"],
-            [
-              "#2#3",
-              "dataIdentifier [] = [byte#1 (MSB)byte#2 (LSB)]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "I0I_B1B2"
-            ],
-            [
-              "#4#5: 5+(m-1)",
-              "controlStatusRecord [] = [inputOutputControlParameter controlState#1controlState#m ]",
-              "MC1:C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "CSR_IOCP_CS_:CS_"
-            ]
-          ],
-          "notes": [
-            "C1: The presence of this parameter depends on the dataIdentifier and the inputOutputControlParameter (see Table E.1)."
-          ]
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "31",
@@ -9181,13 +8107,7 @@
       "unitTitle": "Routine functional unit",
       "nrcs": ["12", "13", "22", "24", "31", "33", "72"],
       "rsid": "71",
-      "sessions": {
-        "default": {
-          "state": "cond",
-          "note": "Secured routines require a SecurityAccess service and therefore a non-default diagnostic session. A routine that requires to be stopped actively by the client also requires a non-default session."
-        },
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [
         {
           "code": "00",
@@ -9217,61 +8137,8 @@
         }
       ],
       "subfunctionNode": "14.2.2.2",
-      "requests": [
-        {
-          "caption": "Table 425 — Request message definition",
-          "table": "table:425",
-          "node": "14.2.2.1",
-          "rows": [
-            ["#1", "RoutineControl Request SID", "M", "31₁₆", "RC"],
-            ["#2", "SubFunction = [routineControlType ]", "M", "00₁₆ to FF₁₆", "LEV_RCTP_"],
-            [
-              "#3#4",
-              "routineIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "RI_B1B2"
-            ],
-            [
-              "#5：#n",
-              "routineControlOptionRecord[] = [routineControlOption#1:routineControlOption#m ]",
-              "U:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "RCEOR_RCO_RCO_"
-            ]
-          ],
-          "notes": []
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 428 — Positive response message definition",
-          "table": "table:428",
-          "node": "14.2.3.1",
-          "rows": [
-            ["#1", "RoutineControl Response SID", "M", "71₁₆", "RCPR"],
-            ["#2", "routineControlType", "M", "00₁₆ to 7F₁₆", "RCTP_"],
-            [
-              "#3#4",
-              "routineIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
-              "MM",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "RI_B1B2"
-            ],
-            ["#5", "routineInfo", "C1", "00₁₆ to FF₁₆", "RINF"],
-            [
-              "#6:#n",
-              "routineStatusRecord[] = [routineStatus#1routineStatus#m ]",
-              "U:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "RSR_RS_:RS"
-            ]
-          ],
-          "notes": [
-            "C1: The RoutineInfo byte specifies a scheme (e.g. StartRoutine, StopRoutine, RequestRoutineResults), to allow for generic external test equipment handling of any routine. This parameter is mandatory for any routine where the routineStatusRecord is defined by the ISO/SAE specifications (e.g. ISO 27145-3, SAE J1979-DA, ISO 26021) even if the ISO/SAE defined size of the routineStatusRecord equals \"0\" data bytes. For routines where the routineStatusRecord is completely defined by the vehicle manufacturer, the support of this parameter is optional. The definition of this byte shall be left to the vehicle manufacturer.U: The RoutineStatusByte #m shall only be included in the routineStatusRecord[] if specified for the routineIdentifier (RID)by the vehicle manufacturer."
-          ]
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "34",
@@ -9282,60 +8149,11 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "22", "31", "33", "34", "70"],
       "rsid": "74",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "15.2.2.2",
-      "requests": [
-        {
-          "caption": "Table 440 — Request message definition",
-          "table": "table:440",
-          "node": "15.2.2.1",
-          "rows": [
-            ["#1", "RequestDownload Request SID", "M", "34₁₆", "RD"],
-            ["#2", "dataFormatIdentifier", "M", "00₁₆ to FF₁₆", "DFI_"],
-            ["#3", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
-            [
-              "#4: (m-1)+4",
-              "memoryAddress[] = [byte#1 (MSB)byte#m ]",
-              "M:C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MA_B1• Bm"
-            ],
-            [
-              "#n-(k-1)#n",
-              "memorySize[] = [byte#1 (MSB)byte#k]",
-              "M: C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MS_B1Bk"
-            ]
-          ],
-          "notes": [
-            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
-          ]
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 442 — Positive response message definition",
-          "table": "table:442",
-          "node": "15.2.3.1",
-          "rows": [
-            ["#1", "RequestDownload Response SID", "M", "74.₁₆", "RDPR"],
-            ["#2", "lengthFormatIdentifier", "M", "00₁₆ to FO16", "LFID"],
-            [
-              "#3：#n",
-              "maxNumberOfBlockLength = [byte#1 (MSB)byte#m ]",
-              "M：M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MNROB_B1Bm"
-            ]
-          ],
-          "notes": []
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "35",
@@ -9346,60 +8164,11 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "22", "31", "33", "34", "70"],
       "rsid": "75",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "15.3.2.2",
-      "requests": [
-        {
-          "caption": "Table 445 — Request message definition",
-          "table": "table:445",
-          "node": "15.3.2.1",
-          "rows": [
-            ["#1", "RequestUpload Request SID", "M", "35₁₆", "RU"],
-            ["#2", "dataFormatIdentifier", "M", "00₁₆ to FF₁₆", "DFI_"],
-            ["#3", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
-            [
-              "#4:#(m-1)+4",
-              "memoryAddress[] = [byte#1 (MSB)byte#m ]",
-              "M:C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MA_B1:Bm"
-            ],
-            [
-              "#n-(k-1)#n",
-              "memorySize[] = [byte#1 (MSB)byte#k]",
-              "M：C2",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MS_B1Bk"
-            ]
-          ],
-          "notes": [
-            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
-          ]
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 447 — Positive response message definition",
-          "table": "table:447",
-          "node": "15.3.3.1",
-          "rows": [
-            ["#1", "RequestUpload Response SID", "M", "75₁₆", "RUPR"],
-            ["#2", "lengthFormatIdentifier", "M", "00₁₆ to F0₁₆", "LFID"],
-            [
-              "#3：#n",
-              "maxNumberOfBlockLength = [byte#1 (MSB)byte#m]",
-              "M：M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "MNROB_B1Bm"
-            ]
-          ],
-          "notes": []
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "36",
@@ -9410,50 +8179,11 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "24", "31", "71", "72", "73"],
       "rsid": "76",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "15.4.2.2",
-      "requests": [
-        {
-          "caption": "Table 450 — Request message definition",
-          "table": "table:450",
-          "node": "15.4.2.1",
-          "rows": [
-            ["#1", "TransferData Request SID", "M", "36₁₆", "TD"],
-            ["#2", "blockSequenceCounter", "M", "00₁₆ to FF₁₆", "BSC"],
-            [
-              "#3:#n",
-              "transferRequestParameterRecord[] = [transferRequestParameter#1transferRequestParameter#m ]",
-              "C:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "TRPR_TRTP_TRTP_"
-            ]
-          ],
-          "notes": ["C = Conditional: this parameter is mandatory if a download is in progress."]
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 452 — Positive response message definition",
-          "table": "table:452",
-          "node": "15.4.3.1",
-          "rows": [
-            ["#1", "TransferData Response SID", "M", "76₁₆", "TDPR"],
-            ["#2", "blockSequenceCounter", "M", "00₁₆ to FF₁₆", "BSC"],
-            [
-              "#3:#n",
-              "transferResponseParameterRecord[] = [transferResponseParameter#1transferResponseParameter#m ]",
-              "C:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "TREPR_TREP_TREP"
-            ]
-          ],
-          "notes": ["C = Conditional: this parameter is mandatory if an upload is in progress."]
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "37",
@@ -9464,48 +8194,11 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "24", "31", "72"],
       "rsid": "77",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "15.5.2.2",
-      "requests": [
-        {
-          "caption": "Table 455 — Request message definition",
-          "table": "table:455",
-          "node": "15.5.2.1",
-          "rows": [
-            ["#1", "RequestTransferExit Request SID", "M", "37₁₆", "RTE"],
-            [
-              "#2:#n",
-              "transferRequestParameterRecord[] = [transferRequestParameter#1transferRequestParameter#m ]",
-              "U:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "TRPR_TRTP_TRTP"
-            ]
-          ],
-          "notes": []
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 457 — Positive response message definition",
-          "table": "table:457",
-          "node": "15.5.3.1",
-          "rows": [
-            ["#1", "RequestTransferExit Response SID", "M", "77₁₆", "RTEPR"],
-            [
-              "#2:#n",
-              "transferResponseParameterRecord[] = [transferResponseParameter#1transferResponseParameter#m]",
-              "U:U",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "TREPR_TREP_TREP"
-            ]
-          ],
-          "notes": []
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "38",
@@ -9516,99 +8209,11 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "22", "24", "31", "33", "34", "70"],
       "rsid": "78",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "15.6.2.2",
-      "requests": [
-        {
-          "caption": "Table 480 — Request message definition",
-          "table": "table:480",
-          "node": "15.6.2.1",
-          "rows": [
-            ["#1", "RequestFileTransfer Request SID", "M", "38₁₆", "RFT"],
-            ["#2", "modeOfOperation", "M", "01₁₆ to 06₁₆", "MOOP"],
-            ["#3", "filePathAndNameLength [ byte#1 (MSB)", "M", "00₁₆ to FF₁₆", "FPL_B1"],
-            ["#4", "byte#2] (LSB) filePathAndName = [", "M", "00₁₆ to FF₁₆", "FPL_B2"],
-            ["#5", "byte#1 (MSB)", "M :", "00₁₆ to FF₁₆", "FP_B1"],
-            ["： #5+n-1", "byte#n]", "C1", "： 00₁₆ to FF₁₆", ": FP_Bn"],
-            ["#5+n", "dataFormatIdentifier", "C2", "00₁₆ to FF₁₆", "DFI_"],
-            ["#5+n+1", "fileSizeParameterLength", "C2", "00₁₆ to FF₁₆", "FSL"],
-            [
-              "#5+n+2#5+n+2+k-1",
-              "fileSizeUnCompressed= [byte#1 (MSB)byte#k]",
-              "C2:C2,3",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "FSUC_B1FSUC_Bk"
-            ],
-            [
-              "#5+n+2+k#5+n+1+2k",
-              "fileSizeCompressed= [byte#1 (MSB)byte#k]",
-              "C2:C2,3",
-              "00₁₆ to FF₁₆• 00₁₆ to FF₁₆",
-              "FSC_B1FSC_Bk"
-            ]
-          ],
-          "notes": [
-            "C1: The length (number of bytes) of this message parameter is defined by the filePathAndNameLength parameter.C2: The presence of these parameters depends on the modeOfOperation parameter.C3: The length (number of bytes) of this message parameter is defined by the fileSizeParameterLength."
-          ]
-        }
-      ],
-      "responses": [
-        {
-          "caption": "Table 482 — Positive response message definition",
-          "table": "table:482",
-          "node": "15.6.3.1",
-          "rows": [
-            ["#1", "RequestFileTransfer Response SID", "M", "78₁₆", "RRFT"],
-            ["#2", "modeOfOperation", "M", "01₁₆ to 06₁₆", "MOOP"],
-            ["#3", "lengthFormatIdentifier", "C1", "00₁₆ to FF₁₆", "LFID"],
-            [
-              "#4: 4+(m-1)",
-              "maxNumberOfBlockLength = [byte#1 (MSB):byte#m]",
-              "C1,2 • C1,2",
-              "00₁₆ to FF₁₆ :0016 to FF₁₆",
-              "MNROB_B1.Bm"
-            ],
-            ["#4+m", "dataFormatIdentifier", "C1", "00₁₆ to FF₁₆", "DFI_"],
-            [
-              "#4+m+1#4+m+2",
-              "fileSizeOrDirInfoParameterLength [byte#1 (MSB)byte#2 (LSB)]",
-              "C1 C1",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "FSDIL_B1FSDIL_B2"
-            ],
-            [
-              "#4+m+3#4+m+3+k-1",
-              "fileSizeUncompressedOrDirInfoLength= [byte#1 (MSB):byte#k]",
-              "C1,3 C1,3",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "FSUDIL_B1•FSUDIL_Bk"
-            ],
-            [
-              "#4+m+3+k 4+m+3+2k-1",
-              "fileSizeCompressed= [byte#1 (MSB)byte#k]",
-              "C1,3 C1,3",
-              "00₁₆ to FF₁₆ •. 00₁₆ to FF₁₆",
-              "FSC_B1FSC_Bk"
-            ],
-            ["#4+m+4+2k", "filePosition[Byte1] (MSB)", "C1", "00₁₆ to FF₁₆", "FPOS_B1"],
-            ["#4+m+5+2k", "filePosition[Byte2]", "C1", "00₁₆ to FF₁₆", "FPOS_B2"],
-            ["#4+m+6+2k", "filePosition[Byte3]", "C1", "00₁₆ to FF₁₆", "FPOS_B3"],
-            ["#4+m+7+2k", "filePosition[Byte4]", "C1", "00₁₆ to FF₁₆", "FPOS_B4"],
-            ["#4+m+8+2k", "filePosition[Byte5]", "C1", "00₁₆ to FF₁₆", "FPOS_B5"],
-            ["#4+m+9+2k", "filePosition[Byte6]", "C1", "00₁₆ to FF₁₆", "FPOS_B6"],
-            ["#4+m+10+2k", "filePosition[Byte7]", "C1", "00₁₆ to FF₁₆", "FPOS_B7"],
-            ["#4+m+11+2k", "filePosition[Byte8] (LSB)", "C1", "00₁₆ to FF₁₆", "FPOS_B8"]
-          ],
-          "notes": [
-            "C1: The presence of these parameters depends on the modeOfOperation parameter.",
-            "C2: The length (number of bytes) of this message parameter is defined by the lengthFormatIdentifier parameter. C3: The length (number of bytes) of this message parameter is defined by the fileSizeOrDirInfoParameterLength parameter."
-          ]
-        }
-      ]
+      "requests": [],
+      "responses": []
     },
     {
       "sid": "84",
@@ -9619,54 +8224,10 @@
       "unitTitle": "Security sub-layer definition",
       "nrcs": ["13", "3A"],
       "rsid": "C4",
-      "sessions": {
-        "default": {"state": "no"},
-        "nonDefault": {"state": "yes"}
-      },
+      "sessions": null,
       "subfunctions": [],
       "subfunctionNode": "16.2.2.2",
-      "requests": [
-        {
-          "caption": "Table 488 — Request message definition",
-          "table": "table:488",
-          "node": "16.2.2.1",
-          "rows": [
-            ["#1", "SecuredDataTransmission Request SID", "M", "84₁₆", "SDT"],
-            [
-              "#2#3",
-              "Apar - Administrative Parameter = [byte#1 (MSB)byte#2]",
-              "M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "APAR"
-            ],
-            ["#4", "Signature/Encryption Calculation", "M", "00₁₆ to FF₁₆", "SIGENCRYPT"],
-            ["#5#6", "Signature Length = [byte#1 (MSB)byte#2]", "M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "SIGLEN"],
-            [
-              "#7#8",
-              "Anti-replay Counter = [byte#1 (MSB)byte#2]",
-              "",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "ANTIREPLAYCNT"
-            ],
-            ["#9", "Internal Message Service Request ID", "M", "00₁₆ to FF₁₆", "INTMSGREQID"],
-            [
-              "#9+n",
-              "Service Specific Parameters #1:Service Specific Parameters #n",
-              "UU",
-              "00₁₆ to FF₁₆:0016 to FF₁₆",
-              "SRVSPECPARAM"
-            ],
-            [
-              "9+n+1 9+n+m",
-              "Signature/MAC Byte #1•.Signature/MAC Byte #m",
-              "UU",
-              "00₁₆ to FF₁₆•: 00₁₆ to FF₁₆",
-              "SIGMACBYTE"
-            ]
-          ],
-          "notes": []
-        }
-      ],
+      "requests": [],
       "responses": [
         {
           "caption": "Table 492 — Positive response message definition",
@@ -9694,41 +8255,6 @@
             ["#9+n+m", "Signature/MAC Byte #m", "U", "00₁₆ to FF₁₆", ""]
           ],
           "notes": []
-        },
-        {
-          "caption": "Table 494 — Positive response message definition",
-          "table": "table:494",
-          "node": "16.2.3.3",
-          "rows": [
-            ["1", "SecuredDataTransmission Response SID", "M", "C4₁₆", "SDTPR"],
-            [
-              "#2#3",
-              "Apar - Administrative Parameter = [byte#1 (MSB)byte#2]",
-              "M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "APAR"
-            ],
-            ["#4", "Signature/Encryption Calculation", "M", "00₁₆ to FF₁₆", "SIGENCRYPT"],
-            ["#5#6", "Signature Length = [byte#1 (MSB)byte#2]", "M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "SIGLEN"],
-            [
-              "#7#8",
-              "Anti-replay Counter = [byte#1 (MSB)byte#2]",
-              "M",
-              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
-              "ANTIREPLAYCNT"
-            ],
-            ["#9", "Internal Message Negative Response SID", "M", "7F₁₆", "INTMSGNRSPID"],
-            ["#10", "Internal Message Service Request ID", "M", "00₁₆ to FF₁₆", "INTMSGREQID"],
-            ["#11", "Internal Message responseCode", "M", "00₁₆ to FF₁₆", "INTMSGRSPCODE"],
-            [
-              "#12• #12+m",
-              "Signature/MAC Byte #1:Signature/MAC Byte #m",
-              "U:• U",
-              "00₁₆ to FF₁₆:0016 to FF₁₆",
-              "SIGMACBYTE"
-            ]
-          ],
-          "notes": []
         }
       ]
     }
@@ -9740,7 +8266,7 @@
       "name": "positiveResponse",
       "nameZh": "正响应（仅供服务端内部实现）",
       "mnemonic": "PR",
-      "desc": "This NRC shall not be used in a negative response message. ThispositiveResponse parameter value is reserved for server internalimplementation. Refer to 8.7.5.",
+      "desc": "This NRC shall not be used in a negative response message. This positiveResponse parameter value is reserved for server internal implementation. Refer to 8.7.5.",
       "services": []
     },
     {
@@ -9757,7 +8283,7 @@
       "name": "generalReject",
       "nameZh": "一般拒绝",
       "mnemonic": "GR",
-      "desc": "This NRC indicates that the requested action has been rejected by the server. The generalReject response code shall only be implemented in the server ifnone of the negative response codes defined in this document meet the needsof the implementation. At no means shall this NRC be a general replacementfor the response codes defined in this document.",
+      "desc": "This NRC indicates that the requested action has been rejected by the server.The generalReject response code shall only be implemented in the server if none of the negative response codes defined in this document meet the needs of the implementation. At no means shall this NRC be a general replacement for the response codes defined in this document.",
       "services": []
     },
     {
@@ -9766,7 +8292,7 @@
       "name": "serviceNotSupported",
       "nameZh": "服务不支持",
       "mnemonic": "SNS",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver does not support the requested service. The server shall send this NRC in case the client has sent a request messagewith a service identifier which is unknown, not supported by the server, or isspecified as a response service identifier. Therefore this negative responsecode is not shown in the list of negative response codes to be supported for adiagnostic service, because this negative response code is not applicable forsupported services.",
+      "desc": "This NRC indicates that the requested action will not be taken because the server does not support the requested service.The server shall send this NRC in case the client has sent a request message with a service identifier which is unknown, not supported by the server, or is specified as a response service identifier. Therefore this negative response code is not shown in the list of negative response codes to be supported for a diagnostic service, because this negative response code is not applicable for supported services.",
       "services": []
     },
     {
@@ -9775,8 +8301,8 @@
       "name": "SubFunctionNotSupported",
       "nameZh": "子服务不支持",
       "mnemonic": "SFNS",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver does not support the service specific parameters of the requestmessage. The server shall send this NRC in case the client has sent a request messagewith a known and supported service identifier but with \"SubFunction\" whichis either unknown or not supported.",
-      "services": ["10", "11", "27", "28", "29", "3E", "85", "86", "87", "2C", "14", "19", "31"]
+      "desc": "This NRC indicates that the requested action will not be taken because the server does not support the service specific parameters of the request message.The server shall send this NRC in case the client has sent a request message with a known and supported service identifier but with \"SubFunction\" which is either unknown or not supported.",
+      "services": ["10", "11", "27", "28", "29", "3E", "85", "86", "87", "2C", "19", "31"]
     },
     {
       "code": "13",
@@ -9784,7 +8310,7 @@
       "name": "incorrectMessageLengthOrInvalidFormat",
       "nameZh": "消息长度错误或格式无效",
       "mnemonic": "IMLOIF",
-      "desc": "This NRC indicates that the requested action will not be taken because thelength of the received request message does not match the prescribed lengthfor the specified service or the format of the paramters do not match theprescribed format for the specified service.",
+      "desc": "This NRC indicates that the requested action will not be taken because the length of the received request message does not match the prescribed length for the specified service or the format of the parameters do not match the prescribed format for the specified service.",
       "services": [
         "10",
         "11",
@@ -9820,7 +8346,7 @@
       "name": "responseTooLong",
       "nameZh": "响应过长",
       "mnemonic": "RTL",
-      "desc": "This NRC shall be reported by the server if the response to be generatedexceeds the maximum number of bytes available by the underlying networklayer. This could occur if the response message exceeds the maximum sizeallowed by the underlying transport protocol or if the response messageexceeds the server buffer size allocated for that purpose.EXAMPLE This problem may occur when several DIDs at a time arerequested and the combination of all DIDs in the response exceeds the limit ofthe underlying transport protocol.",
+      "desc": "This NRC shall be reported by the server if the response to be generated exceeds the maximum number of bytes available by the underlying network layer. This could occur if the response message exceeds the maximum size allowed by the underlying transport protocol or if the response message exceeds the server buffer size allocated for that purpose.EXAMPLE This problem may occur when several DIDs at a time are requested and the combination of all DIDs in the response exceeds the limit of the underlying transport protocol.",
       "services": ["22", "23"]
     },
     {
@@ -9837,7 +8363,7 @@
       "name": "busyRepeatRequest",
       "nameZh": "忙，请重发请求",
       "mnemonic": "BRR",
-      "desc": "This NRC indicates that the server is temporarily too busy to perform therequested operation. In this circumstance the client shall perform repetitionof the \"identical request message\" or \"another request message\". Therepetition of the request shall be delayed by a time specified in the respectiveimplementation documents.EXAMPLE In a multi-client environment the diagnostic request of one clientmight be blocked temporarily by an NRC 21₁₆ while a different client finishesa diagnostic task. If the server is able to perform the diagnostic task but needs additional timeto finish the task and prepare the response, the NRC 78₁₆ shall be used insteadof NRC 21₁₆.This NRC is in general supported by each diagnostic service, as not otherwisestated in the data link specific implementation document, therefore it is notlisted in the list of applicable response codes of the diagnostic services.",
+      "desc": "This NRC indicates that the server is temporarily too busy to perform the requested operation. In this circumstance the client shall perform repetition of the \"identical request message\" or \"another request message\". The repetition of the request shall be delayed by a time specified in the respective implementation documents.EXAMPLE In a multi-client environment the diagnostic request of one client might be blocked temporarily by an NRC 21₁₆ while a different client finishes a diagnostic task.If the server is able to perform the diagnostic task but needs additional time to finish the task and prepare the response, the NRC 78₁₆ shall be used instead of NRC 21₁₆.This NRC is in general supported by each diagnostic service, as not otherwise stated in the data link specific implementation document, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": []
     },
     {
@@ -9846,7 +8372,7 @@
       "name": "conditionsNotCorrect",
       "nameZh": "条件不满足",
       "mnemonic": "CNC",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite conditions are not met.",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite conditions are not met.",
       "services": [
         "10",
         "11",
@@ -9875,7 +8401,7 @@
       "end": null,
       "name": "ISOSAEReserved",
       "mnemonic": "ISOSAERESRVD",
-      "desc": "This range of values is reserved by this document for future definition",
+      "desc": "This range of values is reserved by this document for future definition.",
       "services": []
     },
     {
@@ -9884,8 +8410,8 @@
       "name": "requestSequenceError",
       "nameZh": "请求顺序错误",
       "mnemonic": "RSE",
-      "desc": "This NRC indicates that the requested action will not be taken because the server expects a different sequence of request messages or message as sent by the client. This may occur when sequence sensitive requests are issued in the wrong order. EXAMPLE A successful SecurityAccess service specifies a sequence of requestSeed and sendKey as SubFuction in the request messages. If the sequence is sent different by the client, the server sends a negative response message with the negative response code 24₁₆ requestSequenceError.",
-      "services": ["27", "29", "87", "14", "31", "36", "37", "38"]
+      "desc": "This NRC indicates that the requested action will not be taken because the server expects a different sequence of request messages or message as sent by the client. This may occur when sequence sensitive requests are issued in the wrong order.EXAMPLE A successful SecurityAccess service specifies a sequence of requestSeed and sendKey as SubFunction in the request messages. If the sequence is sent different by the client, the server sends a negative response message with the negative response code 24₁₆ requestSequenceError.",
+      "services": ["27", "29", "87", "31", "36", "37", "38"]
     },
     {
       "code": "25",
@@ -9893,7 +8419,7 @@
       "name": "noResponseFromSubnetComponent",
       "nameZh": "子网组件无响应",
       "mnemonic": "NRFSC",
-      "desc": "This NRC indicates that the server has received the request but the requested action could not be performed by the server as a subnet component which is necessary to supply the requested information did not respond within the specified time. The noResponseFromSubnetComponent negative response shall be implemented by gateways in electronic systems which contain electronic subnet components and which do not directly respond to the client's request. The gateway may receive the request for the subnet component and then request the necessary information from the subnet component. If the subnet component fails to respond, the server shall use this negative response to inform the client about the failure of the subnet component. This NRC is in general supported by each diagnostic service, as not otherwise stated in the data link specific implementation document, therefore it is not",
+      "desc": "This NRC indicates that the server has received the request but the requested action could not be performed by the server as a subnet component which is necessary to supply the requested information did not respond within the specified time.The noResponseFromSubnetComponent negative response shall be implemented by gateways in electronic systems which contain electronic subnet components and which do not directly respond to the client's request.The gateway may receive the request for the subnet component and then request the necessary information from the subnet component. If the subnet component fails to respond, the server shall use this negative response to inform the client about the failure of the subnet component.This NRC is in general supported by each diagnostic service, as not otherwise stated in the data link specific implementation document, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": []
     },
     {
@@ -9902,7 +8428,7 @@
       "name": "FailurePreventsExecutionOfRequestedAction",
       "nameZh": "故障阻止执行所请求的操作",
       "mnemonic": "FPEORA",
-      "desc": "This NRC indicates that the requested action will not be taken because a failure condition, identified by a DTC (with at least one DTC status bit for TestFailed, Pending, Confirmed or TestFailedSinceLastClear set to 1), has occurred and that this failure condition prevents the server from performing the requested action. This NRC can, for example, direct the technician to read DTCs in order to identify and fix the problem. Diagnostic services used to access DTCs shall not implement this NRC, because an external test tool may check for the above NRC and automatically request DTCs whenever the above NRC has been received. This NRC is in general supported by each diagnostic service (except the services mentioned above), as not otherwise stated in the data link specific implementation document, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
+      "desc": "This NRC indicates that the requested action will not be taken because a failure condition, identified by a DTC (with at least one DTC status bit for TestFailed, Pending, Confirmed or TestFailedSinceLastClear set to 1), has occurred and that this failure condition prevents the server from performing the requested action.This NRC can, for example, direct the technician to read DTCs in order to identify and fix the problem.Diagnostic services used to access DTCs shall not implement this NRC, because an external test tool may check for the above NRC and automatically request DTCs whenever the above NRC has been received.This NRC is in general supported by each diagnostic service (except the services mentioned above), as not otherwise stated in the data link specific implementation document, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": []
     },
     {
@@ -9919,7 +8445,7 @@
       "name": "requestOutOfRange",
       "nameZh": "请求超出范围",
       "mnemonic": "ROOR",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver has detected that the request message contains a parameter whichattempts to substitute a value beyond its range of authority (e.g. attempting tosubstitute a data byte of 111 when the data is only defined to 100), or whichattempts to access a dataIdentifier/routineIdentifer that is not supported ornot supported in active session. This NRC shall be implemented for all services, which allow the client to readdata, write data or adjust functions by data in the server.",
+      "desc": "This NRC indicates that the requested action will not be taken because the server has detected that the request message contains a parameter which attempts to substitute a value beyond its range of authority (e.g. attempting to substitute a data byte of 111 when the data is only defined to 100), or which attempts to access a dataIdentifier/routineIdentifer that is not supported or not supported in active session.This NRC shall be implemented for all services, which allow the client to read data, write data or adjust functions by data in the server.",
       "services": [
         "27",
         "28",
@@ -9958,8 +8484,8 @@
       "name": "securityAccessDenied",
       "nameZh": "安全访问被拒绝",
       "mnemonic": "SAD",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver's security strategy has not been satisfied by the client. The server shall send this NRC if one of the following cases occur:the test conditions of the server are not metthe required message sequence, e.g. DiagnosticSessionControl,securityAccess is not met,the client has sent a request message which requires an unlocked server.Beside the mandatory use of this negative response code as specified in theapplicable services within this document, this negative response code can alsobe used for any case where security is required and is not yet granted toperform the required service.",
-      "services": ["11", "22", "23", "24", "2A", "2C", "2E", "3D", "14", "2F", "31", "34", "35", "38"]
+      "desc": "This NRC indicates that the requested action will not be taken because the server's security strategy has not been satisfied by the client.The server shall send this NRC if one of the following cases occur: — the test conditions of the server are not met, — the required message sequence, e.g. DiagnosticSessionControl, securityAccess is not met, — the client has sent a request message which requires an unlocked server.Beside the mandatory use of this negative response code as specified in the applicable services within this document, this negative response code can also be used for any case where security is required and is not yet granted to perform the required service.",
+      "services": ["11", "22", "23", "24", "2A", "2C", "2E", "3D", "2F", "31", "34", "35", "38"]
     },
     {
       "code": "34",
@@ -9967,7 +8493,7 @@
       "name": "authenticationRequired",
       "nameZh": "需要认证",
       "mnemonic": "AR",
-      "desc": "This NRC indicates that the requested service will not be taken because theclient has insufficient rights based on its Authentication state. This NRC is in general supported by each diagnostic service, therefore it is notlisted in the list of applicable response codes of the diagnostic services.",
+      "desc": "This NRC indicates that the requested service will not be taken because the client has insufficient rights based on its Authentication state.This NRC is in general supported by each diagnostic service, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": ["24", "3D", "2F", "34", "35", "38"]
     },
     {
@@ -9976,7 +8502,7 @@
       "name": "invalidKey",
       "nameZh": "密钥无效",
       "mnemonic": "IK",
-      "desc": "This NRC indicates that the server has not given security access because thekey sent by the client did not match with the key in the server's memory. Thiscounts as an attempt to gain security. The server shall remain in the lockedstate and increment its internal securityAccessFailed counter as described in10.4.",
+      "desc": "This NRC indicates that the server has not given security access because the key sent by the client did not match with the key in the server's memory. This counts as an attempt to gain security. The server shall remain in the locked state and increment its internal securityAccessFailed counter as described in 10.4.",
       "services": ["27"]
     },
     {
@@ -9985,7 +8511,7 @@
       "name": "exceedNumberOfAttempts",
       "nameZh": "超出尝试次数",
       "mnemonic": "ENOA",
-      "desc": "This NRC indicates that the requested action will not be taken because theclient has unsuccessfully attempted to gain security access more times thanthe server's security strategy will allow.",
+      "desc": "This NRC indicates that the requested action will not be taken because the client has unsuccessfully attempted to gain security access more times than the server's security strategy will allow.",
       "services": ["27"]
     },
     {
@@ -9994,7 +8520,7 @@
       "name": "requiredTimeDelayNotExpired",
       "nameZh": "所需延时未到",
       "mnemonic": "RTDNE",
-      "desc": "This NRC indicates that the requested action will not be taken because theclient's latest attempt to gain security access was initiated before the server'srequired timeout period had elapsed.",
+      "desc": "This NRC indicates that the requested action will not be taken because the client's latest attempt to gain security access was initiated before the server's required timeout period had elapsed.",
       "services": ["27"]
     },
     {
@@ -10003,7 +8529,7 @@
       "name": "secureDataTransmissionRequired",
       "nameZh": "需要安全数据传输",
       "mnemonic": "SDTR",
-      "desc": "This NRC indicates that the requested service will not be taken because therequested action is required to be sent using a secured communicationchannel (i.e. A_MType is equal to secure {remote} diagnostics).This NRC is in general supported by each diagnostic service, therefore it is notlisted in the list of applicable response codes of the diagnostic services.",
+      "desc": "This NRC indicates that the requested service will not be taken because the requested action is required to be sent using a secured communication channel (i.e. A_MType is equal to secure {remote} diagnostics).This NRC is in general supported by each diagnostic service, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": []
     },
     {
@@ -10012,7 +8538,7 @@
       "name": "secureDataTransmissionNotAllowed",
       "nameZh": "不允许安全数据传输",
       "mnemonic": "SDTNA",
-      "desc": "This NRC indicates that this message was received using theSecuredDataTransmission (84₁₆) service. However, the requested action isnot allowed to be sent using the SecuredDataTransmission (84₁₆) service.",
+      "desc": "This NRC indicates that this message was received using the SecuredDataTransmission (84₁₆) service. However, the requested action is not allowed to be sent using the SecuredDataTransmission (84₁₆) service.",
       "services": []
     },
     {
@@ -10021,7 +8547,7 @@
       "name": "secureDataVerificationFailed",
       "nameZh": "安全数据校验失败",
       "mnemonic": "SDTF",
-      "desc": "This NRC indicates that the message failed in the security sub-layer. Forexample, invalid Apar - Administrative parameter or “Signature/EncryptionCalculation\" parameter, verification error of anti-replay counter orSignature/MAC, decryption or encryption error.",
+      "desc": "This NRC indicates that the message failed in the security sub-layer. For example, invalid Apar - Administrative parameter or “Signature/Encryption Calculation” parameter, verification error of anti-replay counter or Signature/MAC, decryption or encryption error.",
       "services": ["84"]
     },
     {
@@ -10029,7 +8555,7 @@
       "end": "4F",
       "name": "ISOSAEReserved",
       "mnemonic": "ISOSAERESRVD",
-      "desc": "This range of values is reserved by this document for future definition",
+      "desc": "This range of values is reserved by this document for future definition.",
       "services": []
     },
     {
@@ -10038,7 +8564,7 @@
       "name": "Certificate verification failed - Invalid Time Period",
       "nameZh": "证书校验失败——有效期无效",
       "mnemonic": "CVFITP",
-      "desc": "Date and time of the server does not match the validity period of theCertificate.",
+      "desc": "Date and time of the server does not match the validity period of the Certificate.",
       "services": []
     },
     {
@@ -10056,7 +8582,7 @@
       "name": "Certificate verification failed - Invalid Chain of Trust",
       "nameZh": "证书校验失败——信任链无效",
       "mnemonic": "CVFICOT",
-      "desc": "Certificate could not be verified against stored information about the issuingauthority.",
+      "desc": "Certificate could not be verified against stored information about the issuing authority.",
       "services": []
     },
     {
@@ -10074,7 +8600,7 @@
       "name": "Certificate verification failed - Invalid Format",
       "nameZh": "证书校验失败——格式无效",
       "mnemonic": "CVFIF",
-      "desc": "Certificate could not be evaluated because the format requirement has notbeen met.",
+      "desc": "Certificate could not be evaluated because the format requirement has not been met.",
       "services": []
     },
     {
@@ -10101,7 +8627,7 @@
       "name": "Certificate verification failed – Invalid Certificate (revoked)",
       "nameZh": "证书校验失败——证书无效（已吊销）",
       "mnemonic": "CVFIC",
-      "desc": "Certificate received from client is invalid, because the server has revokedaccess for some reason.",
+      "desc": "Certificate received from client is invalid, because the server has revoked access for some reason.",
       "services": []
     },
     {
@@ -10110,7 +8636,7 @@
       "name": "Ownership verification failed",
       "nameZh": "所有权校验失败",
       "mnemonic": "OVF",
-      "desc": "Delivered Ownership does not match the provided challenge or could notverified with the own private key.",
+      "desc": "Delivered Ownership does not match the provided challenge or could not verified with the own private key.",
       "services": []
     },
     {
@@ -10172,7 +8698,7 @@
       "name": "uploadDownloadNotAccepted",
       "nameZh": "不接受上传/下载",
       "mnemonic": "UDNA",
-      "desc": "This NRC indicates that an attempt to upload/download to a server's memorycannot be accomplished due to some fault conditions.",
+      "desc": "This NRC indicates that an attempt to upload/download to a server's memory cannot be accomplished due to some fault conditions.",
       "services": ["34", "35", "38"]
     },
     {
@@ -10181,7 +8707,7 @@
       "name": "transferDataSuspended",
       "nameZh": "数据传输已暂停",
       "mnemonic": "TDS",
-      "desc": "This NRC indicates that a data transfer operation was halted due to somefault. The active transferData sequence shall be aborted.",
+      "desc": "This NRC indicates that a data transfer operation was halted due to some fault. The active transferData sequence shall be aborted.",
       "services": ["36"]
     },
     {
@@ -10190,8 +8716,8 @@
       "name": "generalProgrammingFailure",
       "nameZh": "一般编程失败",
       "mnemonic": "GPF",
-      "desc": "This NRC indicates that the server detected an error when erasing orprogramming a memory location in the permanent memory device (e.g. FlashMemory).",
-      "services": ["3D", "14", "31", "36", "37"]
+      "desc": "This NRC indicates that the server detected an error when erasing or programming a memory location in the permanent memory device (e.g. Flash Memory).",
+      "services": ["2E", "3D", "14", "31", "36", "37"]
     },
     {
       "code": "73",
@@ -10199,7 +8725,7 @@
       "name": "wrongBlockSequenceCounter",
       "nameZh": "块序列计数器错误",
       "mnemonic": "WBSC",
-      "desc": "This NRC indicates that the server detected an error in the sequence ofblockSequenceCounter values. Note that the repetition of a TransferDatarequest message with a blockSequenceCounter equal to the one included inthe previous TransferData request message shall be accepted by the server.",
+      "desc": "This NRC indicates that the server detected an error in the sequence of blockSequenceCounter values. Note that the repetition of a TransferData request message with a blockSequenceCounter equal to the one included in the previous TransferData request message shall be accepted by the server.",
       "services": ["36"]
     },
     {
@@ -10216,7 +8742,7 @@
       "name": "requestCorrectlyReceived-ResponsePending",
       "nameZh": "请求已正确接收，响应挂起",
       "mnemonic": "RCRRP",
-      "desc": "This NRC indicates that the request message was received correctly, and thatall parameters in the request message were valid (these checks can bedelayed until after sending this NRC if executing the boot software), but theaction to be performed is not yet completed and the server is not yet ready toreceive another request. As soon as the requested service has beencompleted, the server shall send a positive response message or negativeresponse message with a response code different from this. The negative response message with this NRC may be repeated by the serveruntil the requested service is completed and the final response message issent. This NRC might impact the application layer timing parameter values. The detailed specification shall be included in the data link specificimplementation document. This NRC shall only be used in a negative response message if the server willnot be able to receive further request messages from the client whilecompleting the requested diagnostic service. When this NRC is used, the server shall always send a final response (positiveor negative) independent of the suppressPosRspMsgIndicationBit value or thesuppress requirement for responses with NRCs SNS, SFNS, SNSIAS, SFNSIASand ROOR on functionally addressed requests.A typical example where this NRC may be used is when the client has sent arequest message, which includes data to be programmed or erased in flashmemory of the server. If the programming/erasing routine (usually executedout of RAM) is not able to support serial communication while writing to theflash memory the server shall send a negative response message with thisresponse code. This NRC is in general supported by each diagnostic service, as not otherwisestated in the data link specific implementation document, therefore it is notlisted in the list of applicable response codes of the diagnostic services.",
+      "desc": "This NRC indicates that the request message was received correctly, and that all parameters in the request message were valid (these checks can be delayed until after sending this NRC if executing the boot software), but the action to be performed is not yet completed and the server is not yet ready to receive another request. As soon as the requested service has been completed, the server shall send a positive response message or negative response message with a response code different from this.The negative response message with this NRC may be repeated by the server until the requested service is completed and the final response message is sent. This NRC might impact the application layer timing parameter values.The detailed specification shall be included in the data link specific implementation document.This NRC shall only be used in a negative response message if the server will not be able to receive further request messages from the client while completing the requested diagnostic service.When this NRC is used, the server shall always send a final response (positive or negative) independent of the suppressPosRspMsgIndicationBit value or the suppress requirement for responses with NRCs SNS, SFNS, SNSIAS, SFNSIAS and ROOR on functionally addressed requests.A typical example where this NRC may be used is when the client has sent a request message, which includes data to be programmed or erased in flash memory of the server. If the programming/erasing routine (usually executed out of RAM) is not able to support serial communication while writing to the flash memory the server shall send a negative response message with this response code.This NRC is in general supported by each diagnostic service, as not otherwise stated in the data link specific implementation document, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": []
     },
     {
@@ -10233,7 +8759,7 @@
       "name": "SubFunctionNotSupportedInActiveSession",
       "nameZh": "当前会话不支持该子服务",
       "mnemonic": "SFNSIAS",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver does not support the requested SubFunction in the session currentlyactive. This NRC shall only be used when the requested SubFunction is knownto be supported in another session, otherwise response code SFNS(SubFunctionNotSupported) shall be used (e.g. servers executing the bootsoftware generally do not know which SubFunctions are supported in theapplication (and vice versa) and therefore may need to respond with NRC1216 instead).This NRC shall be supported by each diagnostic service with a SubFunctionparameter, if not otherwise stated in the data link specific implementationdocument, therefore it is not listed in the list of applicable response codes ofthe diagnostic services.",
+      "desc": "This NRC indicates that the requested action will not be taken because the server does not support the requested SubFunction in the session currently active. This NRC shall only be used when the requested SubFunction is known to be supported in another session, otherwise response code SFNS (SubFunctionNotSupported) shall be used (e.g. servers executing the boot software generally do not know which SubFunctions are supported in the application (and vice versa) and therefore may need to respond with NRC 12₁₆ instead).This NRC shall be supported by each diagnostic service with a SubFunction parameter, if not otherwise stated in the data link specific implementation document, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": []
     },
     {
@@ -10242,7 +8768,7 @@
       "name": "serviceNotSupportedInActiveSession",
       "nameZh": "当前会话不支持该服务",
       "mnemonic": "SNSIAS",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver does not support the requested service in the session currently active. This NRC shall only be used when the requested service is known to besupported in another session, otherwise response code SNS(serviceNotSupported) shall be used (e.g. servers executing the boot softwaregenerally do not know which services are supported in the application (andvice versa) and therefore may need to respond with NRC 11₁₆ instead).This NRC is in general supported by each diagnostic service, as not otherwisestated in the data link specific implementation document, therefore it is notlisted in the list of applicable response codes of the diagnostic services.",
+      "desc": "This NRC indicates that the requested action will not be taken because the server does not support the requested service in the session currently active.This NRC shall only be used when the requested service is known to be supported in another session, otherwise response code SNS (serviceNotSupported) shall be used (e.g. servers executing the boot software generally do not know which services are supported in the application (and vice versa) and therefore may need to respond with NRC 11₁₆ instead).This NRC is in general supported by each diagnostic service, as not otherwise stated in the data link specific implementation document, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": []
     },
     {
@@ -10259,7 +8785,7 @@
       "name": "rpmTooHigh",
       "nameZh": "转速过高",
       "mnemonic": "RPMTH",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for RPM is not met (current RPM is above apreprogrammed maximum threshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for RPM is not met (current RPM is above a preprogrammed maximum threshold).",
       "services": []
     },
     {
@@ -10268,7 +8794,7 @@
       "name": "rpmTooLow",
       "nameZh": "转速过低",
       "mnemonic": "RPMTL",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for RPM is not met (current RPM is below apreprogrammed minimum threshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for RPM is not met (current RPM is below a preprogrammed minimum threshold).",
       "services": []
     },
     {
@@ -10277,7 +8803,7 @@
       "name": "engineIsRunning",
       "nameZh": "发动机正在运行",
       "mnemonic": "EIR",
-      "desc": "This NRC is required for those actuator tests which cannot be actuated whilethe Engine is running. This is different from RPM too high negative response,and shall be allowed.",
+      "desc": "This NRC is required for those actuator tests which cannot be actuated while the Engine is running. This is different from RPM too high negative response, and shall be allowed.",
       "services": []
     },
     {
@@ -10286,7 +8812,7 @@
       "name": "engineIsNotRunning",
       "nameZh": "发动机未运行",
       "mnemonic": "EINR",
-      "desc": "This NRC is required for those actuator tests which cannot be actuated unlessthe Engine is running. This is different from RPM too low negative response,and shall be allowed.",
+      "desc": "This NRC is required for those actuator tests which cannot be actuated unless the Engine is running. This is different from RPM too low negative response, and shall be allowed.",
       "services": []
     },
     {
@@ -10295,7 +8821,7 @@
       "name": "engineRunTimeTooLow",
       "nameZh": "发动机运行时间过短",
       "mnemonic": "ERTTL",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for engine run time is not met (current enginerun time is below a preprogrammed limit).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for engine run time is not met (current engine run time is below a preprogrammed limit).",
       "services": []
     },
     {
@@ -10304,7 +8830,7 @@
       "name": "temperatureTooHigh",
       "nameZh": "温度过高",
       "mnemonic": "TEMPTH",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for temperature is not met (currenttemperature is above a preprogrammed maximum threshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for temperature is not met (current temperature is above a preprogrammed maximum threshold).",
       "services": []
     },
     {
@@ -10313,7 +8839,7 @@
       "name": "temperatureTooLow",
       "nameZh": "温度过低",
       "mnemonic": "TEMPTL",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for temperature is not met (currenttemperature is below a preprogrammed minimum threshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for temperature is not met (current temperature is below a preprogrammed minimum threshold).",
       "services": []
     },
     {
@@ -10322,7 +8848,7 @@
       "name": "vehicleSpeedTooHigh",
       "nameZh": "车速过高",
       "mnemonic": "VSTH",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for vehicle speed is not met (current VS is abovea preprogrammed maximum threshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for vehicle speed is not met (current VS is above a preprogrammed maximum threshold).",
       "services": []
     },
     {
@@ -10331,7 +8857,7 @@
       "name": "vehicleSpeedTooLow",
       "nameZh": "车速过低",
       "mnemonic": "VSTL",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for vehicle speed is not met (current VS is belowa preprogrammed minimum threshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for vehicle speed is not met (current VS is below a preprogrammed minimum threshold).",
       "services": []
     },
     {
@@ -10340,7 +8866,7 @@
       "name": "throttle/PedalTooHigh",
       "nameZh": "节气门/踏板过高",
       "mnemonic": "TPTH",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for throttle/pedal position is not met (currentTP/APP is above a preprogrammed maximum threshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for throttle/pedal position is not met (current TP/APP is above a preprogrammed maximum threshold).",
       "services": []
     },
     {
@@ -10349,7 +8875,7 @@
       "name": "throttle/PedalTooLow",
       "nameZh": "节气门/踏板过低",
       "mnemonic": "TPTL",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for throttle/pedal position is not met (currentTP/APP is below a preprogrammed minimum threshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for throttle/pedal position is not met (current TP/APP is below a preprogrammed minimum threshold).",
       "services": []
     },
     {
@@ -10358,7 +8884,7 @@
       "name": "transmissionRangeNotInNeutral",
       "nameZh": "变速器挡位不在空挡",
       "mnemonic": "TRNIN",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for being in neutral is not met (currenttransmission range is not in neutral).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for being in neutral is not met (current transmission range is not in neutral).",
       "services": []
     },
     {
@@ -10367,7 +8893,7 @@
       "name": "transmissionRangeNotInGear",
       "nameZh": "变速器挡位不在行驶挡",
       "mnemonic": "TRNIG",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for being in gear is not met (currenttransmission range is not in gear).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for being in gear is not met (current transmission range is not in gear).",
       "services": []
     },
     {
@@ -10384,7 +8910,7 @@
       "name": "brakeSwitch(es)NotClosed (Brake Pedal not pressed or not applied)",
       "nameZh": "制动开关未闭合（未踩下或未施加制动踏板）",
       "mnemonic": "BSNC",
-      "desc": "This NRC indicates that for safety reasons, this is required for certain testsbefore it begins, and shall be maintained for the entire duration of the test.",
+      "desc": "This NRC indicates that for safety reasons, this is required for certain tests before it begins, and shall be maintained for the entire duration of the test.",
       "services": []
     },
     {
@@ -10393,7 +8919,7 @@
       "name": "shifterLeverNotInPark",
       "nameZh": "换挡杆不在驻车挡",
       "mnemonic": "SLNIP",
-      "desc": "This NRC indicates that for safety reasons, this is required for certain testsbefore it begins, and shall be maintained for the entire duration of the test.",
+      "desc": "This NRC indicates that for safety reasons, this is required for certain tests before it begins, and shall be maintained for the entire duration of the test.",
       "services": []
     },
     {
@@ -10402,7 +8928,7 @@
       "name": "torqueConverterClutchLocked",
       "nameZh": "液力变矩器离合器已锁止",
       "mnemonic": "TCCL",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for torque converter clutch is not met (currentTCC status above a preprogrammed limit or locked).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for torque converter clutch is not met (current TCC status above a preprogrammed limit or locked).",
       "services": []
     },
     {
@@ -10411,7 +8937,7 @@
       "name": "voltageTooHigh",
       "nameZh": "电压过高",
       "mnemonic": "VTH",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for voltage at the primary pin of the server(ECU) is not met (current voltage is above a preprogrammed maximumthreshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for voltage at the primary pin of the server (ECU) is not met (current voltage is above a preprogrammed maximum threshold).",
       "services": []
     },
     {
@@ -10420,7 +8946,7 @@
       "name": "voltageTooLow",
       "nameZh": "电压过低",
       "mnemonic": "VTL",
-      "desc": "This NRC indicates that the requested action will not be taken because theserver prerequisite condition for voltage at the primary pin of the server(ECU) is not met (current voltage is below a preprogrammed maximumthreshold).",
+      "desc": "This NRC indicates that the requested action will not be taken because the server prerequisite condition for voltage at the primary pin of the server (ECU) is not met (current voltage is below a preprogrammed maximum threshold).",
       "services": []
     },
     {
@@ -10429,7 +8955,7 @@
       "name": "ResourceTemporarilyNotAvailable",
       "nameZh": "资源暂时不可用",
       "mnemonic": "RTNA",
-      "desc": "This NRC indicates that the server has received the request but the requestedaction could not be performed by the server because an application which isnecessary to supply the requested information is temporality not available. This NRC is in general supported by each diagnostic service, as not otherwisestated in the data link specific implementation document, therefore it is notlisted in the list of applicable response codes of the diagnostic services.",
+      "desc": "This NRC indicates that the server has received the request but the requested action could not be performed by the server because an application which is necessary to supply the requested information is temporarily not available.This NRC is in general supported by each diagnostic service, as not otherwise stated in the data link specific implementation document, therefore it is not listed in the list of applicable response codes of the diagnostic services.",
       "services": []
     },
     {
@@ -10445,7 +8971,7 @@
       "end": "FE",
       "name": "vehicleManufacturerSpecificConditionsNotCorrect",
       "mnemonic": "VMSCNC",
-      "desc": "This range of values is reserved for vehicle manufacturer specific conditionnot correct scenarios.",
+      "desc": "This range of values is reserved for vehicle manufacturer specific condition not correct scenarios.",
       "services": []
     },
     {

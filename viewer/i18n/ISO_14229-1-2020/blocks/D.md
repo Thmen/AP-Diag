@@ -4,7 +4,7 @@
 @@ D.1#1 36f90bb5
 表 D.1 给出了 DTC 组定义。
 
-@@ D.1#2 2c489dcd
+@@ D.1#2 ab07ffd6
 <table><tr><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>000000₁₆ 至 0000FF₁₆</td><td rowspan=1 colspan=1>该取值范围保留给将来的法规要求。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>RFLU</td></tr><tr><td rowspan=8 colspan=1>由车辆制造商确定</td><td rowspan=1 colspan=1>动力总成组：发动机和变速器</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>PG</td></tr><tr><td rowspan=1 colspan=1>动力总成 DTC</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>PDTC_</td></tr><tr><td rowspan=1 colspan=1>底盘组</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>CG</td></tr><tr><td rowspan=1 colspan=1>底盘 DTC</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>CDTC_</td></tr><tr><td rowspan=1 colspan=1>车身组</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>BG</td></tr><tr><td rowspan=1 colspan=1>车身 DTC</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>BDTC_</td></tr><tr><td rowspan=1 colspan=1>网络通信组</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>NCG</td></tr><tr><td rowspan=1 colspan=1>网络通信 DTC</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>NCDTC_</td></tr><tr><td rowspan=1 colspan=1>FFFF00₁₆ 至 FFFFFE₁₆</td><td rowspan=1 colspan=1>低字节应始终为表 D.15 所定义的 FunctionalGroupIdentifier。例如，值 FFFF33₁₆ 应等同于排放组（EmissionsGroup），值 FFFFD0₁₆ 应等同于安全组（Safety Group）。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>FGID_</td></tr><tr><td rowspan=1 colspan=1>FFFFFF₁₆</td><td rowspan=1 colspan=1>所有组（所有 DTC）</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>AG</td></tr></table>
 
 @@ D.2.1#1 550be920
@@ -79,13 +79,13 @@ DTC 存储条件（DTC Storage Condition）：由车辆制造商定义的条件�
 @@ D.2.2#2 cba610cf
 表 D.2 规定了伪代码数据字典。
 
-@@ D.2.2#4 1e8d72fc
+@@ D.2.2#4 d892ebab
 <table><tr><td rowspan=1 colspan=1>变量</td><td rowspan=1 colspan=1>描述</td></tr><tr><td rowspan=1 colspan=1>initializationFlag_TF<br>initializationFlag_TFTOC<br>initializationFlag_PDTC<br>initializationFlag_CDTC<br>initializationFlag_TNCSLC<br>initializationFlag_TFSLC<br>initializationFlag_TNCTOC<br>initializationFlag_WIR</td><td rowspan=1 colspan=1>以下伪代码中使用的标志，用于确保 DTC 状态位的初始化操作只执行一次。至少应在 ECU 首次上电之前将这些标志默认设为 FALSE。这些变量应保持锁存为 TRUE，直到 ECU 软件复位或执行其他此类车辆制造商专用的复位为止。<br>FALSE = 未执行初始化<br>TRUE = 已执行初始化</td></tr><tr><td rowspan=1 colspan=1>lastOperationCycle</td><td rowspan=1 colspan=1>存储变量，用于记录最近一次完成的操作周期。应在以下伪代码给出的相应初始化阶段为该变量赋值。</td></tr><tr><td rowspan=1 colspan=1>currentOperationCycle</td><td rowspan=1 colspan=1>存储变量，用于记录当前操作周期。在 DTC 状态位逻辑范围之外持续更新。</td></tr><tr><td rowspan=1 colspan=1>failedOperationCycle</td><td rowspan=1 colspan=1>存储变量，用于记录最近一次失败的操作周期。应在以下伪代码给出的相应初始化阶段为该变量赋值。</td></tr><tr><td rowspan=1 colspan=1>confirmStage</td><td rowspan=1 colspan=1>存储变量，用于记录 confirmedDTC 状态位伪代码的运行阶段。</td></tr></table>
 
 @@ D.2.3#1 2ef86e78
 表 D.3 规定了 DTC 状态位“0”testFailed。
 
-@@ D.2.3#2 1dbbb582
+@@ D.2.3#2 a46800ce
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=7 colspan=1>0</td><td rowspan=1 colspan=2>testFailed</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TF</td></tr><tr><td rowspan=1 colspan=4>该位应指示最近一次执行的测试的结果。逻辑“1”应表示上一次测试失败，即该失效已完全成熟。如果最近一次完成的测试返回“Passed”结果（即失效已不再存在），则复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = DTC 测试的最近结果表明未检测到失效。<br>“1” = DTC 测试的最近结果表明为已成熟的失败结果。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2<br>3<br>4<br>5<br>6<br>7</td><td rowspan=1 colspan=3>IF(initializationFlag_TF == FALSE)<br>Set initializationFlag_TF = TRUE<br>Set testFailed = 0<br>IF((most recent test result == PASSED) OR (ClearDiagnosticInformation requested == TRUE)<br>Set testFailed = 0<br>ELSE IF (most recent test result == FAILED)<br>Set testFailed = 1</td></tr></table>
 
 @@ D.2.3#4 058dadc0
@@ -94,7 +94,7 @@ DTC 存储条件（DTC Storage Condition）：由车辆制造商定义的条件�
 @@ D.2.3#6 8993c007
 表 D.4 规定了 DTC 状态位“1”testFailedThisOperationCycle。
 
-@@ D.2.3#7 46eb5d9f
+@@ D.2.3#7 a45b94e6
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=9 colspan=1>1</td><td rowspan=1 colspan=2>testFailedThisOperationCycle</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TFTOC</td></tr><tr><td rowspan=1 colspan=4>该位应指示在当前操作周期中的任何时刻，诊断测试是否报告过 testFailed 结果（或者在当前操作周期中、且在最近一次调用 ClearDiagnosticInformation 之后，是否报告过 testFailed 结果）。新的操作周期开始时，或调用 ClearDiagnosticInformation 后，复位为逻辑“0”。<br>如果该位被置为逻辑“1”，则应保持为“1”，直到新的操作周期开始。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = 在当前操作周期中，或在当前操作周期中调用 ClearDiagnosticInformation 之后，未报告过 testFailed 结果。<br>“1” = 在当前操作周期中至少报告过一次 testFailed 结果。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2<br>3</td><td rowspan=3 colspan=3>IF(initializationFlag_TFTOC == FALSE)<br>Set initializationFlag_TFTOC = TRUE<br>Set testFailedThisOperationCycle = 0<br>Set lastOperationCycle = currentOperationCycle<br>IF((currentOperationCycle != lastOperationCycle) OR (ClearDiagnosticInformation requested == TRUE))<br>Set lastOperationCycle = currentOperationCycle<br>Set testFailedThisOperationCycle = 0<br>ELSE IF (most recent test result == FAILED)<br>Set testFailedThisOperationCycle = 1</td></tr><tr><td rowspan=1 colspan=1>4<br>5<br>6<br>7</td></tr><tr><td rowspan=1 colspan=1>8<br>9</td></tr></table>
 
 @@ D.2.3#8 73da42f5
@@ -103,7 +103,7 @@ DTC 存储条件（DTC Storage Condition）：由车辆制造商定义的条件�
 @@ D.2.3#11 cce683c1
 表 D.5 规定了 DTC 状态位“2”pendingDTC。
 
-@@ D.2.3#12 9854d8a7
+@@ D.2.3#12 daab3dde
 <table><tr><td>位</td><td colspan="2">描述</td><td>Cvt</td><td>助记符</td></tr><tr><td>2</td><td colspan="2">pendingDTC</td><td>U</td><td>PDTC</td></tr><tr><td rowspan="8"></td><td colspan="5">该位应指示在当前或上一个已完成的操作周期中的任何时刻，诊断测试是否报告过 testFailed 结果。只有当测试运行并完成时，才应更新该状态。置位 pendingDTC 位与置位 TestFailedThisOperationCycle 位的判据相同。区别在于 testFailedThisOperationCycle 在每个操作周期开始时被清除，</td></tr><tr><td colspan="2">而 pendingDTC 位要等到某个操作周期完成、且在该循环中测试至少通过一次且从未失败后才被清除。如果测试在当前操作周期中未完成，则不应改变该状态位。例如，</td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td colspan="2">如果监控器在已确认 DTC 被置位后停止运行，pendingDTC 应保持置位 = “1”。对于 OBD DTC，要求在第一个驾驶</td></tr><tr><td colspan="2">循环中检测到故障后即存储待定 DTC。成功执行 ClearDiagnosticInformation 服务后的位状态</td><td colspan="2">逻辑“0”</td></tr><tr><td colspan="2">调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td><td colspan="2"></td></tr><tr><td colspan="4">位状态定义：“0” = 在完成一个测试已完成且未检测到故障的操作周期之后，或在调用 ClearDiagnosticInformation 服务时，该位应置为 0。“1” = 如果在当前操作周期中检测到故障，该位应置为 1 并锁存。</td></tr><tr><td># 伪代码操作 1 IF (initializationFlag_PDTC == FALSE)</td><td colspan="3"></td></tr><tr><td>2 3 4 5</td><td colspan="3">Set initializationFlag_PDTC = TRUE Set pendingDTC = 0 IF (ClearDiagnosticInformation requested == TRUE) Set pendingDTC = 0</td></tr><tr><td>6 7 8</td><td colspan="3">ELSE IF (most recent test result == FAILED) Set pendingDTC = 1 ELSE IF ((currentOperationCycle == stop) AND</td></tr><tr><td>9 Set pendingDTC = 0</td><td colspan="3">(testNotCompletedThisOperationCycle == 0) AND (testFailedThisOperationCycle == 0))</td></tr></table>
 
 @@ D.2.3#14 4172f2e9
@@ -112,7 +112,7 @@ DTC 存储条件（DTC Storage Condition）：由车辆制造商定义的条件�
 @@ D.2.3#16 502a9d80
 表 D.6 规定了 DTC 状态位“3”confirmedDTC。
 
-@@ D.2.3#17 57c59922
+@@ D.2.3#17 af67acc4
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=5 colspan=1>3</td><td rowspan=1 colspan=1>confirmedDTC</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>CDTC</td></tr><tr><td rowspan=1 colspan=3>该位应指示故障被检测到的次数是否已足以确保该 DTC 应被存储到长期存储器中。<br>confirmedDTC 并不总是表示在请求时刻故障仍然存在（可用 testFailed 判断请求时刻是否存在故障）。<br>调用 ClearDiagnosticInformation 后，或满足老化阈值后（例如 40 次发动机暖机期间未再检测到故障），复位为逻辑“0”。此外，当与该 DTC 关联的故障记录根据车辆制造商专用的故障存储器溢出要求被较新的 DTC 覆盖时，该位也被复位。<br>DTC 确认阈值和老化阈值由车辆制造商定义，或由车载诊断（On Board Diagnostic）法规强制规定。</td></tr><tr><td rowspan=1 colspan=1>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=3>调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=3>位状态定义：<br>“0” = 自最近一次调用 ClearDiagnosticInformation 以来，或在该 DTC 满足老化判据之后，该 DTC 从未被确认（或该 DTC 已因故障存储器溢出而被擦除）。<br>“1” = 自最近一次调用 ClearDiagnosticInformation 以来，该 DTC 至少被确认过一次，且尚未满足老化判据。</td></tr></table>
 
 @@ D.2.3#19 e8909a48
@@ -142,7 +142,7 @@ threshold satisfied == TRUE))
 @@ D.2.3#22 196be5af
 表 D.7 规定了 DTC 状态位“4”testNotCompletedSinceLastClear。
 
-@@ D.2.3#23 5714a310
+@@ D.2.3#23 c51ca47c
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=7 colspan=1>4</td><td rowspan=1 colspan=2>testNotCompletedSinceLastClear</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TNCSLC</td></tr><tr><td rowspan=1 colspan=4>该位应指示自最近一次调用 ClearDiagnosticInformation 以来，DTC 测试是否曾运行并完成。“1”应表示 DTC 测试尚未运行至完成。如果测试运行并通过，或测试运行并失败（例如 testFailedThisOperationCycle = “1”），则该位应置为“0”（并锁存）。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“1”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“1”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = 自最近一次清除诊断信息以来，DTC 测试至少返回过一次通过或失败的测试结果。<br>“1” = 自最近一次清除诊断信息以来，DTC 测试尚未运行至完成。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2<br>3<br>4<br>5<br>6<br>7</td><td rowspan=1 colspan=3>IF (initializationFlag_TNCSLC == FALSE)<br>Set initializationFlag_TNCSLC = TRUE<br>Set testNotCompletedSinceLastClear = 1<br>IF(ClearDiagnosticInformation requested = TRUE)<br>Set testNotCompletedSinceLastClear = 1<br>ELSE IF ((most recent test result = PASSED) OR (most recent test result = FAILED))<br>Set testNotCompletedSinceLastClear = 0</td></tr></table>
 
 @@ D.2.3#24 3ad94384
@@ -151,7 +151,7 @@ threshold satisfied == TRUE))
 @@ D.2.3#27 51559c21
 表 D.8 规定了 DTC 状态位“5”testFailedSinceLastClear。
 
-@@ D.2.3#28 87d132da
+@@ D.2.3#28 a5015f5a
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=7 colspan=1>5</td><td rowspan=1 colspan=2>testFailedSinceLastClear</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TFSLC</td></tr><tr><td rowspan=1 colspan=4>该位应指示自最近一次调用 ClearDiagnosticInformation 以来，DTC 测试是否以失败结果完成过（即这是锁存的 testFailedThisOperationCycle = “1”）。<br>“0”应表示测试尚未运行，或 DTC 测试已运行并通过（但从未失败）。如果测试运行并失败，则该位应保持锁存为“1”。该位是否因老化判据而复位、或因故障存储器溢出而复位，由车辆制造商负责规定。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“0”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = 自最近一次清除诊断信息以来，DTC 测试未指示过失败结果。在满足老化阈值或发生故障存储器溢出时，该位是否也应复位为“0”，由车辆制造商负责规定。<br>“1” = 自最近一次清除诊断信息以来，DTC 测试至少返回过一次失败结果。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2<br>3<br>4<br>5<br>6<br>7</td><td rowspan=1 colspan=3>IF(initializationFlag_TFSLC == FALSE)<br>Set initializationFlag_TFSLC = TRUE<br>Set testFailedSinceLastClear = 0<br>IF(ClearDiagnosticInformation requested == TRUE)<br>/* optional: OR (aging threshold satisfied == TRUE)<br>/* optional: OR (overflow criteria satisfied == TRUE)<br>Set testFailedSinceLastClear = 0<br>ELSE IF (most recent test result == FAILED)<br>Set testFailedSinceLastClear = 1</td></tr></table>
 
 @@ D.2.3#29 64c15fcd
@@ -160,21 +160,21 @@ threshold satisfied == TRUE))
 @@ D.2.3#32 aa25afe4
 **表 D.9 规定了 DTC 状态位“6”testNotCompletedThisOperationCycle。**
 
-@@ D.2.3#33 cdb250ee
+@@ D.2.3#33 fafb59c8
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=17 colspan=1>6</td><td rowspan=1 colspan=2>testNotCompletedThisOperationCycle</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>TNCTOC</td></tr><tr><td rowspan=1 colspan=4>该位应指示在当前操作周期中（或在当前操作周期中、最近一次调用 ClearDiagnosticInformation 之后），DTC 测试是否曾运行并完成。<br>逻辑“1”应表示 DTC 测试在当前操作周期中尚未运行至完成。如果测试运行并通过或失败，则该位应置为“0”（并锁存），直到新的操作周期开始。</td></tr><tr><td rowspan=1 colspan=2>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“1”</td></tr><tr><td rowspan=1 colspan=4>调用 ClearDiagnosticInformation 后复位为逻辑“1”。</td></tr><tr><td rowspan=1 colspan=4>位状态定义：<br>“0” = 在当前驾驶循环中（或在当前操作周期中、最近一次清除诊断信息之后），DTC 测试已返回通过结果或 testFailedThisOperationCycle = “1”结果。<br>“1” = 在本操作周期中（或在本操作周期中、最近一次清除诊断信息之后），DTC 测试尚未运行至完成。</td></tr><tr><td rowspan=1 colspan=1>#</td><td rowspan=1 colspan=3>伪代码操作</td></tr><tr><td rowspan=1 colspan=1>1<br>2</td><td rowspan=11 colspan=3>IF(initializationFlag_TNCTOC == FALSE)<br>Set initializationFlag_TNCTOC = TRUE<br>Set testNotCompletedThisOperationCycle = 1<br>Set lastOperationCycle = currentOperationCycle<br>IF (ClearDiagnosticInformation requested == TRUE)<br>Set testNotCompletedThisOperationCycle = 1<br>ELSE IF(currentOperationCycle != lastOperationCycle)<br>Set lastOperationCycle = currentOperationCycle<br>Set testNotCompletedThisOperationCycle = 1<br>ELSE IF ((most recent test result == PASSED) OR (most recent test result == FAILED))<br>Set testNotCompletedThisOperationCycle = 0</td></tr><tr><td rowspan=1 colspan=1>3</td></tr><tr><td rowspan=1 colspan=1>4</td></tr><tr><td rowspan=1 colspan=1>5</td></tr><tr><td rowspan=1 colspan=1>6</td></tr><tr><td rowspan=1 colspan=1>7</td></tr><tr><td rowspan=1 colspan=1>8</td></tr><tr><td rowspan=1 colspan=1>9</td></tr><tr><td rowspan=1 colspan=1>10</td></tr><tr><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>11</td></tr></table>
 
-@@ D.2.3#35 5abac0ef
+@@ D.2.3#36 5abac0ef
 图 D.7 规定了 DTC 状态位“6”testNotCompletedThisOperationCycle 的逻辑。  
 ![](./images/c13_10b29cf91ec19888eddb25254ff64e8e7442c0cbe0b3eb29cf9a9ba39be69bf8.jpg)  
 <p class="caption" id="fig-D-7">Figure D.7 — DTC status bit 6 testNotCompletedThisOperationCycle logic</p>
 
-@@ D.2.3#36 c04703b4
+@@ D.2.3#37 c04703b4
 表 D.10 规定了 DTC 状态位“7”WarningIndicator requested。
 
-@@ D.2.3#37 a895f3a6
+@@ D.2.3#38 726544a1
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=5 colspan=1>7</td><td rowspan=1 colspan=1>warningIndicatorRequested</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>WIR</td></tr><tr><td rowspan=1 colspan=3>该位应报告与特定 DTC 相关联的任何警告指示器的状态。警告输出可以包括指示灯、显示的文本信息等。如果某个 DTC 不存在警告指示器，则该状态应默认为逻辑“0”状态。<br>激活警告指示器的条件应由车辆制造商/实现定义；但如果某个 DTC 的警告指示器处于点亮状态，则 confirmedDTC 也应被置为“1”（下述例外情况除外）。</td></tr><tr><td rowspan=1 colspan=1>成功执行 ClearDiagnosticInformation 服务后的位状态</td><td rowspan=1 colspan=2>逻辑“0”</td></tr><tr><td rowspan=1 colspan=3>调用 ClearDiagnosticInformation 后复位为逻辑“0”。某些 ECU 可能会在当前操作周期内锁存与特定已确认故障相关联的失效安全策略。如果在调用 ClearDiagnosticInformation 后，由于该锁存的失效安全策略仍在请求警告指示器，则该位不应被清除为逻辑“0”，而应保持为逻辑“1”，直到失效安全策略不再激活为止（例如测试完成并通过）。其他复位条件应由车辆制造商/实现定义。</td></tr><tr><td rowspan=1 colspan=3>位状态定义：<br>“0” = 服务端未请求激活 warningIndicator<br>“1” = 服务端正在请求激活 warningIndicator</td></tr></table>
 
-@@ D.2.3#39 5536520d
+@@ D.2.3#40 5536520d
 **伪代码操作**
 1 IF (initializationFlag\_WIR == FALSE)   
 2 Set initializationFlag\_WIR = TRUE   
@@ -202,9 +202,9 @@ enable criteria are satisfied)))
 3、4、5、6 相关诊断监控器报告了足够数量、满足 DTC 失败判据的失败测试样本 → testFailed、testFailedThisMonitoringCycle、pendingDTC 和 testFailedSinceLastClear 位从 0 变为 1，表示已检测到故障，但该故障尚未在 2 个操作周期内得到确认   
 7 相关诊断监控器报告了足够数量、满足 DTC 通过判据的通过测试样本 → testFailed 位从 1 变为 0，表示该故障当前未激活
 
-@@ D.2.4#4 8daaefd8
+@@ D.2.4#4 fb881cb9
 图 D.9 定义了一个两操作周期的排放相关 OBD DTC 示例。
-<table><tr><td rowspan="9">Y 1 操作周期 0 1 8 0 1 B 0</td><td colspan="2">0</td><td colspan="4">操作周期 1</td><td colspan="2">停止 启动</td><td colspan="4">操作周期 2</td></tr><tr><td rowspan="2"></td><td rowspan="2"></td><td></td><td></td><td></td><td></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td rowspan="2">通过 testResult：无结果 失败</td><td rowspan="2"></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td rowspan="2"></td><td rowspan="2">3</td></tr><tr><td></td><td></td><td>7</td><td>8</td><td></td><td>11</td><td></td><td></td><td>13</td></tr><tr><td rowspan="2">testFailed（位 0）</td><td rowspan="2"></td><td></td><td rowspan="2">4</td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2">9</td><td colspan="2" rowspan="2"></td><td colspan="2" rowspan="2">14</td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td></td><td></td></tr><tr><td rowspan="2">testFailedThis- OperationCycle（位 1）</td><td rowspan="2"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td colspan="2"></td><td></td></tr><tr><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2">5</td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2"></td></tr><tr><td></td></tr><tr><td rowspan="2">confirmedDTC（位 3）</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan="2"></td><td rowspan="2"></td><td rowspan="2">15</td><td rowspan="2"></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="2">testNotCompleted- SinceLastClear（位 4）</td><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="2">testFailedSince-LastClear（位 5）</td><td></td><td></td><td></td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>1 E 0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="4">testNotCompleted- ThisOperationCycle（位 6）</td><td>80</td><td></td><td>2</td><td></td><td></td><td></td><td></td><td>10</td><td></td><td>12</td><td></td><td></td></tr><tr><td>1 0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2 1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td rowspan="2">16</td><td></td></tr><tr><td>發</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="4">TripCounter</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+![](./images/fig_D9.jpg)
 
 @@ D.2.4#5 b0985be3
 制造商专用的位状态
@@ -239,13 +239,13 @@ enable criteria are satisfied)))
 @@ D.3.1#2 aa98dc78
 DTCSeverityMask/DTCSeverity 字节包含 DTC 严重度信息和 DTC 类别信息。DTCSeverityMask/DTCSeverity 字节按表 D.11 的定义以 1 字节值报告。该 1 字节值中可选的高 3 位（位 7 至位 5）用于表示 DTC 严重度信息；如果服务端不支持，这些位应置为“0”。该 1 字节值中必备的低 5 位（位 4 至位 0）用于表示 DTC 类别信息。
 
-@@ D.3.1#3 77b6ae9d
+@@ D.3.1#3 c1ce6808
 <table><tr><td rowspan=1 colspan=8>DTCSeverity 字节</td></tr><tr><td rowspan=1 colspan=1>位 7</td><td rowspan=1 colspan=1>位 6</td><td rowspan=1 colspan=1>位 5</td><td rowspan=1 colspan=1>位 4</td><td rowspan=1 colspan=1>位 3</td><td rowspan=1 colspan=1>位 2</td><td rowspan=1 colspan=1>位 1</td><td rowspan=1 colspan=1>位 0</td></tr><tr><td rowspan=1 colspan=3>DTC 严重度信息（可选）</td><td rowspan=1 colspan=5>DTC 类别信息</td></tr></table>
 
 @@ D.3.2#1 0af09e66
 DTC 严重度位定义规定了各位状态，用于报告建议系统（例如车辆）操作者采取的措施。表 D.12 定义了 DTC 严重度状态位。
 
-@@ D.3.2#3 b0e714b4
+@@ D.3.2#3 1f8f4c6a
 <table><tr><td rowspan=1 colspan=1>位</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1><b>maintenanceOnly</b><br>0 = 非 maintenanceOnly 严重度<br>1 = maintenanceOnly 严重度<br>该值表示该失效仅请求维护。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>MO</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1><b>checkAtNextHalt</b><br>0 = 不执行 checkAtNextHalt<br>1 = checkAtNextHalt<br>该值针对该失效表示需要在下次停车时检查车辆。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>CHKANH</td></tr><tr><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1><b>checkImmediately</b><br>0 = 不执行 checkImmediately<br>1 = checkImmediately<br>该值针对该失效表示需要立即检查车辆。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>CHKI</td></tr></table>
 
 @@ D.3.3#1 2b5312a4
@@ -254,13 +254,13 @@ DTC 类别定义适用于符合 VOBD GTR 的 OBD 系统。类别 A、B1、B2 或
 @@ D.3.3#2 46d057e9
 诊断请求中包含的 DTC 类别信息允许有多个位置为 1，以请求多个 DTC 类别的信息。诊断响应中包含的 DTC 类别信息应始终只有一个位置为 1。表 D.13 规定了 GTR DTC 类别定义（位 4 至位 0）。
 
-@@ D.3.3#3 18ca75ed
+@@ D.3.3#3 2af5f2ce
 <table><tr><td colspan="1" rowspan="1">位值</td><td colspan="1" rowspan="1">描述</td><td colspan="1" rowspan="1">Cvt</td><td colspan="1" rowspan="1">助记符</td></tr><tr><td colspan="1" rowspan="1">0</td><td colspan="1" rowspan="1"><b>DTCClass_0</b><br>DTCClass 0 表示未分类。如果响应消息中包含 DTCSeverity 但未报告 DTC 类别信息（例如 SAE J2012-DA 和本文件所定义的传统 DTC），应使用此类别。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_0。<br>位 = 1：对所报告的 DTC 启用 DTCClass_0。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">DTCCLASS_0</td></tr><tr><td colspan="1" rowspan="1">1</td><td colspan="1" rowspan="1"><b>DTCClass_1</b><br>DTCClass_1 对应 GTR 模块 B 的 Class A 定义。<br>当假定相关 OBD 阈值限值（OTL）已被超过时，应将故障认定为 Class A。可以接受的是，发生此类故障时排放未必高于 OTL。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_1。<br>位 = 1：对所报告的 DTC 启用 DTCClass_1。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">DTCCLASS_1</td></tr><tr><td colspan="1" rowspan="1">2</td><td colspan="1" rowspan="1">DTCClass_2</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">DTCCLASS_2</td></tr><tr><td colspan="1" rowspan="1"></td><td colspan="1" rowspan="1">DTCClass_2 对应 GTR 模块 B 的 Class B1 定义。<br>当存在可能导致排放高于 OTL 的情况、但无法估计其对排放的确切影响，因而实际排放视情况可能高于或低于 OTL 时，应将故障认定为 Class B1。Class B1 故障应包括限制 OBD 系统对 Class A 或 B1 故障实施监控能力的故障。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_2。<br>位 = 1：对所报告的 DTC 启用 DTCClass_2。</td><td colspan="1" rowspan="1"></td><td colspan="1" rowspan="1"></td></tr><tr><td colspan="1" rowspan="1">3</td><td colspan="1" rowspan="1"><b>DTCClass_3</b><br>DTCClass_3 对应 GTR 模块 B 的 Class B2 定义。<br>当存在假定会影响排放、但影响程度不会超过 OTL 的情况时，应将故障认定为 Class B2。<br>限制 OBD 系统对 Class B2 故障实施监控能力的故障，应归入 Class B1 或 B2。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_3。<br>位 = 1：对所报告的 DTC 启用 DTCClass_3。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">DTCCLASS_3</td></tr><tr><td colspan="1" rowspan="1">4</td><td colspan="1" rowspan="1"><b>DTCClass_4</b><br>DTCClass_4 对应 GTR 模块 B 的 Class C 定义。<br>当存在若受到监控则假定会影响排放、但影响程度不会超过法规排放限值的情况时，应将故障认定为 Class C。限制 OBD 系统对 Class C 故障实施监控能力的故障，应归入 Class B1 或 B2。<br>位 = 0：对所报告的 DTC 禁用 DTCClass_4。<br>位 = 1：对所报告的 DTC 启用 DTCClass_4。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">DTCCLASS_4</td></tr></table>
 
 @@ D.4#1 6929401a
 该参数值规定服务端所报告 DTC 的格式。一个给定的服务端应只支持一种 DTCFormatIdentifier。见表 D.14。
 
-@@ D.4#2 887886ce
+@@ D.4#2 d87d2d2d
 <table><tr><td colspan="1" rowspan="1">字节值</td><td colspan="1" rowspan="1">描述</td><td colspan="1" rowspan="1">Cvt</td><td colspan="1" rowspan="1">助记符</td></tr><tr><td colspan="1" rowspan="1">00₁₆</td><td colspan="1" rowspan="1"><b>SAE_J2012-DA_DTCFormat_00</b><br>该参数值标识服务端所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">J2012-DADTCF00</td></tr><tr><td colspan="1" rowspan="1">01₁₆</td><td colspan="1" rowspan="1"><b>ISO_14229-1_DTCFormat</b><br>该参数值标识服务端所报告的 DTC 格式为本表中由参数 DTCAndStatusRecord 所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">14229-1DTCF</td></tr><tr><td colspan="1" rowspan="1">02₁₆</td><td colspan="1" rowspan="1"><b>SAE_J1939-73_DTCFormat</b><br>该参数值标识服务端所报告的 DTC 格式为 SAE J1939-73 所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">J1939-73DTCF</td></tr><tr><td colspan="1" rowspan="1">03₁₆</td><td colspan="1" rowspan="1"><b>ISO_11992-4_DTCFormat</b><br>该参数值标识服务端所报告的 DTC 格式为 ISO 11992-4 规范所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">11992-4DTCF</td></tr><tr><td colspan="1" rowspan="1">04₁₆</td><td colspan="1" rowspan="1"><b>SAE_J2012-DA_DTCFormat_04</b><br>该参数值标识服务端所报告的 DTC 格式为 SAE J2012-DA 规范所定义的格式。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">J2012-DADTCF04</td></tr><tr><td colspan="1" rowspan="1">05₁₆ 至 FF₁₆</td><td colspan="1" rowspan="1"><b>ISO/SAE reserved</b><br>本文件保留该取值，供将来定义。</td><td colspan="1" rowspan="1">M</td><td colspan="1" rowspan="1">ISOSAERESRVD</td></tr></table>
 
 @@ D.5#1 73fe6932
@@ -344,7 +344,7 @@ FunctionalGroupIdentifier 规定一个功能系统组，用于：
 @@ D.8#1 cfeb3611
 **表 D.16 规定了 DTCExtendedDataRecordNumber 参数的取值范围和取值。**
 
-@@ D.8#2 c41315de
+@@ D.8#2 07766136
 <table><tr><td rowspan=1 colspan=1>值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>Cvt</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该值。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>01₁₆ 至 8F₁₆</td><td rowspan=1 colspan=1><b>vehicleManufacturerSpecific</b><br>该取值范围请求服务端报告车辆制造商专用的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>VMS</td></tr><tr><td rowspan=1 colspan=1>90₁₆ 至 9F₁₆</td><td rowspan=1 colspan=1><b>RegulatedEmissionsOBDDTCExtDataRecords</b><br>该取值范围请求服务端报告受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。具体取值在 SAE J1979-DA 中规定。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>A0₁₆ 至 EF₁₆</td><td rowspan=1 colspan=1><b>RegulatedDTCExtDataRecords</b><br>该取值范围请求服务端报告受法规约束的已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>REGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>F0₁₆ 至 FD₁₆</td><td rowspan=1 colspan=1><b>ISOSAEReserved</b><br>ISO/SAE 保留该取值范围。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ISOSAERESRVD</td></tr><tr><td rowspan=1 colspan=1>FE₁₆</td><td rowspan=1 colspan=1><b>AllRegulatedEmissionsOBDDTCExtDataRecords</b><br>该值请求服务端报告所有受法规约束的排放 OBD 已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>U</td><td rowspan=1 colspan=1>AREGEMISSOBD</td></tr><tr><td rowspan=1 colspan=1>FF₁₆</td><td rowspan=1 colspan=1><b>AllDTCExtDataRecords</b><br>该值请求服务端报告所有已存储 DTCExtendedDataRecord。</td><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>ADTCEXTDREC</td></tr></table>
 
 @@ D.2#0 da39a3ee
@@ -352,4 +352,3 @@ FunctionalGroupIdentifier 规定一个功能系统组，用于：
 
 @@ D.3#0 da39a3ee
 =
-

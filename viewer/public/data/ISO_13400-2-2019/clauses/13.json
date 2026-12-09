@@ -59,10 +59,15 @@
         },
         {
           "key": "13.2#2",
-          "en": "<table><tr><td>REQ</td><td>2.DoIP-146 DLL – MAC addresses</td></tr><tr><td colspan=\"2\">MAC addresses shall be unique and in accordance with ISO/IEC/IEEE 8802-3.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>2.DoIP-146 DLL – MAC addresses</td></tr>",
+            "<tr><td colspan=\"2\">MAC addresses shall be unique and in accordance with ISO/IEC/IEEE 8802-3.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>2.DoIP-146 DLL——MAC 地址</td></tr><tr><td colspan=\"2\">MAC 地址应唯一，并符合 ISO/IEC/IEEE 8802-3。</td></tr></table>",
           "state": "t",
-          "hash": "4abe637d",
+          "hash": "5bdd6e7c",
           "file": "13.md"
         }
       ]

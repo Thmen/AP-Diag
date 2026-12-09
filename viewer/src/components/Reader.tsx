@@ -502,7 +502,7 @@ const Section = memo(function Section({
           {fmtHex(node.num ? `${node.num} ${title}` : title, mode)}
           {lang === "bi" && zhTitle && zhTitle !== node.title && <span className="en-sub">{fmtHex(node.title, mode)}</span>}
         </span>
-        {lang === "zh" && node.md && !spec.hasZh(node.id) && <span className="untr-badge">本节未译</span>}
+        {lang === "zh" && node.md && spec.pendingZh(node.id) && <span className="untr-badge">本节未译</span>}
         <button className="page-badge" title="在右侧 PDF 中打开该页" onClick={() => onPdfPage(node.page)}>
           p.{node.page}
         </button>

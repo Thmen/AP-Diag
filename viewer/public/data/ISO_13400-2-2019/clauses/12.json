@@ -47,22 +47,31 @@
           "key": "12.1#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-42\">Table 42 — IPv4/IPv6 on OSI layers</p>",
-            "<table><tr><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=2>Protocol</td></tr><tr><td rowspan=1 colspan=1>Network</td><td rowspan=1 colspan=1>IPv6 (IETF RFC 2460; preferred)</td><td rowspan=1 colspan=1>IPv4 (IETF RFC 791; for backward compatibility reasons only)</td></tr><tr><td rowspan=1 colspan=1>Data link/Physical</td><td rowspan=1 colspan=2>e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr></table>"
+            "<table>",
+            "<tr><td>OSI layer</td><td colspan=\"2\">Protocol</td></tr>",
+            "<tr><td>Network</td><td>IPv6 (IETF RFC 2460; preferred)</td><td>IPv4 (IETF RFC 791; for backward compatibility reasons only)</td></tr>",
+            "<tr><td>Data link/Physical</td><td colspan=\"2\">e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-42\">Table 42 — IPv4/IPv6 on OSI layers</p>",
             "<table><tr><td rowspan=1 colspan=1>OSI 层</td><td rowspan=1 colspan=2>协议</td></tr><tr><td rowspan=1 colspan=1>网络层</td><td rowspan=1 colspan=1>IPv6（IETF RFC 2460；首选）</td><td rowspan=1 colspan=1>IPv4（IETF RFC 791；仅为向后兼容）</td></tr><tr><td rowspan=1 colspan=1>数据链路/物理层</td><td rowspan=1 colspan=2>例如以太网（ISO/IEC/IEEE 8802-3）</td></tr></table>"
           ],
           "state": "t",
-          "hash": "47bdb63c",
+          "hash": "6b85199f",
           "file": "12.md"
         },
         {
           "key": "12.1#4",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-109 NL – Same IP version on vehicle wireline network</td></tr><tr><td colspan=\"2\">All DoIP entities on a vehicle wireline network shall implement the same Internet protocol version, either IPv4 in accordance with IETF RFC 791 or IPv6 in accordance with IETF RFC 2460.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-109 NL – Same IP version on vehicle wireline network</td></tr>",
+            "<tr><td colspan=\"2\">All DoIP entities on a vehicle wireline network shall implement the same Internet protocol version, either IPv4 in accordance with IETF RFC 791 or IPv6 in accordance with IETF RFC 2460.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-109 NL——车辆有线网络上采用相同的 IP 版本</td></tr><tr><td colspan=\"2\">车辆有线网络上的所有 DoIP 实体都应实现相同的互联网协议版本，即符合 IETF RFC 791 的 IPv4 或符合 IETF RFC 2460 的 IPv6。</td></tr></table>",
           "state": "t",
-          "hash": "9319c803",
+          "hash": "9e3f1a55",
           "file": "12.md"
         },
         {
@@ -126,10 +135,15 @@
         {"page": 72},
         {
           "key": "12.2#4",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-110 NL - IPv4 ARP</td></tr><tr><td colspan=\"2\">If IPv4 is used, each DoIP entity shall implement ARP as defined in IETF RFC 826.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-110 NL - IPv4 ARP</td></tr>",
+            "<tr><td colspan=\"2\">If IPv4 is used, each DoIP entity shall implement ARP as defined in IETF RFC 826.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-110 NL——IPv4 ARP</td></tr><tr><td colspan=\"2\">若使用 IPv4，每个 DoIP 实体都应实现 IETF RFC 826 定义的 ARP。</td></tr></table>",
           "state": "t",
-          "hash": "773e745e",
+          "hash": "0a074a65",
           "file": "12.md"
         },
         {
@@ -171,22 +185,31 @@
           "key": "12.3#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-44\">Table 44 — NDP on OSI layers</p>",
-            "<table><tr><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr><tr><td rowspan=1 colspan=1>Network</td><td rowspan=1 colspan=1>IPv6: NDP (IETF RFC 4861)</td></tr><tr><td rowspan=1 colspan=1>Data link/Physical</td><td rowspan=1 colspan=1>e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Network</td><td rowspan=1 colspan=1>IPv6: NDP (IETF RFC 4861)</td></tr>",
+            "<tr><td rowspan=1 colspan=1>Data link/Physical</td><td rowspan=1 colspan=1>e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-44\">Table 44 — NDP on OSI layers</p>",
             "<table><tr><td rowspan=1 colspan=1>OSI 层</td><td rowspan=1 colspan=1>协议</td></tr><tr><td rowspan=1 colspan=1>网络层</td><td rowspan=1 colspan=1>IPv6：NDP（IETF RFC 4861）</td></tr><tr><td rowspan=1 colspan=1>数据链路/物理层</td><td rowspan=1 colspan=1>例如以太网（ISO/IEC/IEEE 8802-3）</td></tr></table>"
           ],
           "state": "t",
-          "hash": "ec0ddf36",
+          "hash": "ca8f887b",
           "file": "12.md"
         },
         {
           "key": "12.3#3",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-111 NL - IPv6 NDP</td></tr><tr><td colspan=\"2\">If IPv6 is used, each DoIP entity shall implement NDP as defined in IETF RFC 4861.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-111 NL - IPv6 NDP</td></tr>",
+            "<tr><td colspan=\"2\">If IPv6 is used, each DoIP entity shall implement NDP as defined in IETF RFC 4861.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-111 NL——IPv6 NDP</td></tr><tr><td colspan=\"2\">若使用 IPv6，每个 DoIP 实体都应实现 IETF RFC 4861 定义的 NDP。</td></tr></table>",
           "state": "t",
-          "hash": "e80eb6db",
+          "hash": "c9d24d09",
           "file": "12.md"
         }
       ]
@@ -215,30 +238,44 @@
           "key": "12.4#2",
           "en": [
             "<p class=\"caption\" id=\"tbl-45\">Table 45 — ICMP on OSI layers</p>",
-            "<table><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr><tr><td rowspan=1 colspan=2>Network</td><td rowspan=1 colspan=1>IPv4: ICMP (IETF RFC 792)IPv6: ICMP v6 (IETF RFC 4443)</td></tr><tr><td rowspan=1 colspan=2>Dața link/Physical</td><td rowspan=1 colspan=1>e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>OSI layer</td><td rowspan=1 colspan=1>Protocol</td></tr>",
+            "<tr><td rowspan=1 colspan=2>Network</td><td rowspan=1 colspan=1>IPv4: ICMP (IETF RFC 792)IPv6: ICMP v6 (IETF RFC 4443)</td></tr>",
+            "<tr><td rowspan=1 colspan=2>Dața link/Physical</td><td rowspan=1 colspan=1>e.g. Ethernet (ISO/IEC/IEEE 8802-3)</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-45\">Table 45 — ICMP on OSI layers</p>",
             "<table><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>OSI 层</td><td rowspan=1 colspan=1>协议</td></tr><tr><td rowspan=1 colspan=2>网络层</td><td rowspan=1 colspan=1>IPv4：ICMP（IETF RFC 792）IPv6：ICMPv6（IETF RFC 4443）</td></tr><tr><td rowspan=1 colspan=2>数据链路/物理层</td><td rowspan=1 colspan=1>例如以太网（ISO/IEC/IEEE 8802-3）</td></tr></table>"
           ],
           "state": "t",
-          "hash": "885e6edb",
+          "hash": "1c705542",
           "file": "12.md"
         },
         {
           "key": "12.4#3",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-112 NL - IPv4 ICMP</td></tr><tr><td colspan=\"2\">If IPv4 is used, each DoIP entity shall implement ICMP as specified in IETF RFC 792.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-112 NL - IPv4 ICMP</td></tr>",
+            "<tr><td colspan=\"2\">If IPv4 is used, each DoIP entity shall implement ICMP as specified in IETF RFC 792.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-112 NL——IPv4 ICMP</td></tr><tr><td colspan=\"2\">若使用 IPv4，每个 DoIP 实体都应实现 IETF RFC 792 规定的 ICMP。</td></tr></table>",
           "state": "t",
-          "hash": "4d8c06bd",
+          "hash": "5e7e253e",
           "file": "12.md"
         },
         {
           "key": "12.4#4",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-113 NL – IPv6 ICMPv6</td></tr><tr><td colspan=\"2\">If IPv6 is used, each DoIP entity shall implement ICMPv6 as specified in IETF RFC 4443.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-113 NL – IPv6 ICMPv6</td></tr>",
+            "<tr><td colspan=\"2\">If IPv6 is used, each DoIP entity shall implement ICMPv6 as specified in IETF RFC 4443.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-113 NL——IPv6 ICMPv6</td></tr><tr><td colspan=\"2\">若使用 IPv6，每个 DoIP 实体都应实现 IETF RFC 4443 规定的 ICMPv6。</td></tr></table>",
           "state": "t",
-          "hash": "23fc85ff",
+          "hash": "a0de4300",
           "file": "12.md"
         }
       ]
@@ -265,32 +302,48 @@
         },
         {
           "key": "12.5#2",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-057 NL – DoIP entity routing activation request message</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the routing activation request message as specified in Table 46.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-057 NL – DoIP entity routing activation request message</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the routing activation request message as specified in Table 46.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-057 NL——DoIP 实体路由激活请求消息</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:46\">表 46</a> 规定的路由激活请求消息。</td></tr></table>",
           "state": "t",
-          "hash": "556c19a3",
+          "hash": "d3ac841b",
           "file": "12.md"
         },
         {
           "key": "12.5#3",
           "en": [
             "<p class=\"caption\" id=\"tbl-46\">Table 46 — Payload type routing activation request</p>",
-            "<table><tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support condition</td></tr><tr><td rowspan=1 colspan=1>Source address(SA)</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>Address of the client DoIP entity that requests routing activation. This is the same address that is used by the clientDoIP entity when sending diagnostic messages on the same TCP_DATA socket.</td><td rowspan=1 colspan=1>See Table 13</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>Activation type</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>Indicates the specific type of routing activation that may require different types of authentication and/or confirmation.</td><td rowspan=1 colspan=1>See Table 47.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>Reserved by this docu-ment</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>Reserved for future standardization use.</td><td rowspan=1 colspan=1>default0000 0000₁₆</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>Reserved for VM-specific use</td><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>Available for additional VM-specific use.</td><td rowspan=1 colspan=1>defined by VM/not present</td><td rowspan=1 colspan=1>optional</td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td><b>Support</b><br>condition</td></tr>",
+            "<tr><td>Source address (SA)</td><td>0</td><td>2</td><td>Address of the client DoIP entity that requests routing activation. This is the same address that is used by the client DoIP entity when sending diagnostic messages on the same TCP_DATA socket.</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>Activation type</td><td>2</td><td>1</td><td>Indicates the specific type of routing activation that may require different types of authentication and/or confirmation.</td><td>See Table 47.</td><td>mandatory</td></tr>",
+            "<tr><td>Reserved by this document</td><td>3</td><td>4</td><td>Reserved for future standardization use.</td><td>default 0000 0000₁₆</td><td>mandatory</td></tr>",
+            "<tr><td>Reserved for VM-specific use</td><td>7</td><td>4</td><td>Available for additional VM-specific use.</td><td>defined by VM/not present</td><td>optional</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-46\">Table 46 — Payload type routing activation request</p>",
             "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持条件</td></tr><tr><td rowspan=1 colspan=1>Source address（SA）</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>请求路由激活的客户端 DoIP 实体地址。该地址与客户端 DoIP 实体在同一 TCP_DATA 套接字上发送诊断消息时所用的地址相同。</td><td rowspan=1 colspan=1>见<a class=\"xref\" data-ref=\"table:13\">表 13</a></td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>Activation type</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>指示路由激活的具体类型，不同类型的激活可能需要不同形式的认证和/或确认。</td><td rowspan=1 colspan=1>见<a class=\"xref\" data-ref=\"table:47\">表 47</a>。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>本文件保留</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>保留供未来标准化使用。</td><td rowspan=1 colspan=1>默认 0000 0000₁₆</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>保留供 VM 专用</td><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>可供附加的 VM 专用用途使用。</td><td rowspan=1 colspan=1>由 VM 定义/不存在</td><td rowspan=1 colspan=1>可选</td></tr></table>"
           ],
           "state": "t",
-          "hash": "21335c08",
+          "hash": "5cc70e61",
           "file": "12.md"
         },
         {
           "key": "12.5#4",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-100 NL - DoIP entity routing activation request activation types</td></tr><tr><td colspan=\"2\">Each DoIP entity shall process the routing activation request message as specified in Figure 22.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-100 NL - DoIP entity routing activation request activation types</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall process the routing activation request message as specified in Figure 22.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-100 NL——DoIP 实体路由激活请求的激活类型</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应按照<a class=\"xref\" data-ref=\"figure:22\">图 22</a> 的规定处理路由激活请求消息。</td></tr></table>",
           "state": "t",
-          "hash": "ad216b6e",
+          "hash": "182861c9",
           "file": "12.md"
         },
         {
@@ -305,14 +358,21 @@
           "key": "12.5#6",
           "en": [
             "<p class=\"caption\" id=\"tbl-47\">Table 47 — Routing activation request activation types</p>",
-            "<table><tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Required action</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>Default</td><td rowspan=1 colspan=1>none</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>Diagnostic communication required by regulation(e.g. ISO 27145, the ISO 20730 series, etc.)</td><td rowspan=1 colspan=1>none</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1>02₁₆ to DF₁₆</td><td rowspan=1 colspan=3>ISO/SAE reserved</td></tr><tr><td rowspan=1 colspan=1>E0₁₆</td><td rowspan=1 colspan=1>Central security</td><td rowspan=1 colspan=1>VM-specific</td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1>E1₁₆ to FF₁₆</td><td rowspan=1 colspan=1>Available for additional VM-specific use</td><td rowspan=1 colspan=1>VM-specific</td><td rowspan=1 colspan=1>optional</td></tr></table>"
+            "<table>",
+            "<tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Required action</td><td rowspan=1 colspan=1>Support</td></tr>",
+            "<tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>Default</td><td rowspan=1 colspan=1>none</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>Diagnostic communication required by regulation(e.g. ISO 27145, the ISO 20730 series, etc.)</td><td rowspan=1 colspan=1>none</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td rowspan=1 colspan=1>02₁₆ to DF₁₆</td><td rowspan=1 colspan=3>ISO/SAE reserved</td></tr>",
+            "<tr><td rowspan=1 colspan=1>E0₁₆</td><td rowspan=1 colspan=1>Central security</td><td rowspan=1 colspan=1>VM-specific</td><td rowspan=1 colspan=1>optional</td></tr>",
+            "<tr><td rowspan=1 colspan=1>E1₁₆ to FF₁₆</td><td rowspan=1 colspan=1>Available for additional VM-specific use</td><td rowspan=1 colspan=1>VM-specific</td><td rowspan=1 colspan=1>optional</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-47\">Table 47 — Routing activation request activation types</p>",
             "<table><tr><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>所需动作</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1>00₁₆</td><td rowspan=1 colspan=1>默认</td><td rowspan=1 colspan=1>无</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>01₁₆</td><td rowspan=1 colspan=1>法规要求的诊断通信（例如 ISO 27145、ISO 20730 系列等）</td><td rowspan=1 colspan=1>无</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1>02₁₆ 至 DF₁₆</td><td rowspan=1 colspan=3>ISO/SAE 保留</td></tr><tr><td rowspan=1 colspan=1>E0₁₆</td><td rowspan=1 colspan=1>集中式安全</td><td rowspan=1 colspan=1>VM 专用</td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1>E1₁₆ 至 FF₁₆</td><td rowspan=1 colspan=1>可供附加的 VM 专用用途使用</td><td rowspan=1 colspan=1>VM 专用</td><td rowspan=1 colspan=1>可选</td></tr></table>"
           ],
           "state": "t",
-          "hash": "b89efa27",
+          "hash": "9c2664fb",
           "file": "12.md"
         },
         {
@@ -333,56 +393,94 @@
         },
         {
           "key": "12.5#10",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-058 NL – DoIP entity routing activation response message</td></tr><tr><td colspan=\"2\">Each DoIP entity shall support the routing activation response message as specified in Table 48.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-058 NL – DoIP entity routing activation response message</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall support the routing activation response message as specified in Table 48.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-058 NL——DoIP 实体路由激活响应消息</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应支持<a class=\"xref\" data-ref=\"table:48\">表 48</a> 规定的路由激活响应消息。</td></tr></table>",
           "state": "t",
-          "hash": "6cb7262c",
+          "hash": "04ef60d8",
           "file": "12.md"
         },
         {
           "key": "12.5#11",
           "en": [
             "<p class=\"caption\" id=\"tbl-48\">Table 48 — Payload type routing activation response</p>",
-            "<table><tr><td colspan=\"1\" rowspan=\"1\">Item</td><td colspan=\"1\" rowspan=\"1\">Pos.</td><td colspan=\"1\" rowspan=\"1\">Len.</td><td colspan=\"1\" rowspan=\"1\">Description</td><td colspan=\"1\" rowspan=\"1\">Values</td><td colspan=\"1\" rowspan=\"1\">Support condition</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Logical address of client DoIP entity</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">Logical address of the client DoIP entity that requested routing activation.</td><td colspan=\"1\" rowspan=\"1\">See Table 13.</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Logical address ofDoIP entity</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">Logical address of the responding DoIP entity.</td><td colspan=\"1\" rowspan=\"1\">See Table 13.</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Routingactivationresponsecode</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">Response by the DoIP gateway. Routing activation denial results in the TCP_DATA connection being reset by the DoIP gateway.Successful routing activation implies that diagnostic messages can now be routed over the TCP_DATA connection.</td><td colspan=\"1\" rowspan=\"1\">See Table 49.</td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Reserved by this document</td><td colspan=\"1\" rowspan=\"1\">5</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">Reserved for future standardization use.</td><td colspan=\"1\" rowspan=\"1\">default 0000 0000₁₆ </td><td colspan=\"1\" rowspan=\"1\">mandatory</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Reserved for VM-specific use</td><td colspan=\"1\" rowspan=\"1\">9</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">Available for additional VM-specific use.</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">optional</td></tr></table>"
+            "<table>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td><b>Support</b><br>condition</td></tr>",
+            "<tr><td>Logical address of client DoIP entity</td><td>0</td><td>2</td><td>Logical address of the client DoIP entity that requested routing activation.</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>Logical address of DoIP entity</td><td>2</td><td>2</td><td>Logical address of the responding DoIP entity.</td><td>See Table 13.</td><td>mandatory</td></tr>",
+            "<tr><td>Routing activation response code</td><td>4</td><td>1</td><td>Response by the DoIP gateway. Routing activation denial results in the TCP_DATA connection being reset by the DoIP gateway. Successful routing activation implies that diagnostic messages can now be routed over the TCP_DATA connection.</td><td>See Table 49.</td><td>mandatory</td></tr>",
+            "<tr><td>Reserved by this document</td><td>5</td><td>4</td><td>Reserved for future standardization use.</td><td>default 0000 0000₁₆</td><td>mandatory</td></tr>",
+            "<tr><td>Reserved for VM-specific use</td><td>9</td><td>4</td><td>Available for additional VM-specific use.</td><td>—</td><td>optional</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-48\">Table 48 — Payload type routing activation response</p>",
             "<table><tr><td colspan=\"1\" rowspan=\"1\">项</td><td colspan=\"1\" rowspan=\"1\">位置</td><td colspan=\"1\" rowspan=\"1\">长度</td><td colspan=\"1\" rowspan=\"1\">描述</td><td colspan=\"1\" rowspan=\"1\">取值</td><td colspan=\"1\" rowspan=\"1\">支持条件</td></tr><tr><td colspan=\"1\" rowspan=\"1\">客户端 DoIP 实体的逻辑地址</td><td colspan=\"1\" rowspan=\"1\">0</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">请求路由激活的客户端 DoIP 实体的逻辑地址。</td><td colspan=\"1\" rowspan=\"1\">见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">DoIP 实体的逻辑地址</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">2</td><td colspan=\"1\" rowspan=\"1\">作出响应的 DoIP 实体的逻辑地址。</td><td colspan=\"1\" rowspan=\"1\">见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">路由激活响应代码</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">1</td><td colspan=\"1\" rowspan=\"1\">DoIP 网关的响应。路由激活被拒绝将导致该 TCP_DATA 连接由 DoIP 网关复位。路由激活成功意味着此后可通过该 TCP_DATA 连接路由诊断消息。</td><td colspan=\"1\" rowspan=\"1\">见<a class=\"xref\" data-ref=\"table:49\">表 49</a>。</td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">本文件保留</td><td colspan=\"1\" rowspan=\"1\">5</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">保留供未来标准化使用。</td><td colspan=\"1\" rowspan=\"1\">默认 0000 0000₁₆ </td><td colspan=\"1\" rowspan=\"1\">强制</td></tr><tr><td colspan=\"1\" rowspan=\"1\">保留供 VM 专用</td><td colspan=\"1\" rowspan=\"1\">9</td><td colspan=\"1\" rowspan=\"1\">4</td><td colspan=\"1\" rowspan=\"1\">可供附加的 VM 专用用途使用。</td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\">可选</td></tr></table>"
           ],
           "state": "t",
-          "hash": "1a982231",
+          "hash": "102d1fff",
           "file": "12.md"
         },
         {"page": 75},
         {
           "key": "12.5#13",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-102 NL – DoIP entity routing activation response code values</td></tr><tr><td colspan=\"2\">Each DoIP entity shall perform the required action as specified in Table 49 after the transmission of the corresponding routing activation response.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-102 NL – DoIP entity routing activation response code values</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall perform the required action as specified in Table 49 after the transmission of the corresponding routing activation response.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-102 NL——DoIP 实体路由激活响应代码取值</td></tr><tr><td colspan=\"2\">每个 DoIP 实体在发送相应的路由激活响应之后，都应执行<a class=\"xref\" data-ref=\"table:49\">表 49</a> 规定的所需动作。</td></tr></table>",
           "state": "t",
-          "hash": "4957fc29",
+          "hash": "de370726",
           "file": "12.md"
         },
         {
           "key": "12.5#14",
           "en": [
             "<p class=\"caption\" id=\"tbl-49\">Table 49 — Routing activation response code values</p>",
-            "<table><tr><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Required action</td><td rowspan=1 colspan=1>Support</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>Routing activation denied due to unknown source address.</td><td rowspan=1 colspan=1>Do not activate routing and close thisTCP_DATA socket.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1>Routing activation denied because all concurrently supported TCP_DATA sockets are registered and active.</td><td rowspan=1 colspan=1>Do not activate routing and close thisTCP_DATA socket.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>Routing activation denied because the SA received is different from the table connection entry on the already activated TCP_DATA socket.</td><td rowspan=1 colspan=1>Do not activate routing and close thisTCP_DATA socket.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 03₁₆ </td><td rowspan=1 colspan=1>Routing activation denied because theSA is already registered and active on a different TCP_DATA socket.</td><td rowspan=1 colspan=1>Do not activate routing and close thisTCP_DATA socket.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 04₁₆ </td><td rowspan=1 colspan=1>Routing activation denied due to missing authentication.</td><td rowspan=1 colspan=1>Do not activate routing and register.</td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1> 05₁₆ </td><td rowspan=1 colspan=1>Routing activation denied due to rejected confirmation.</td><td rowspan=1 colspan=1>Do not activate routing and close thisTCP_DATA socket.</td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1> 06₁₆ </td><td rowspan=1 colspan=1>Routing activation denied due to unsupported routing activation type.</td><td rowspan=1 colspan=1>Do not activate routing and close thisTCP_DATA socket.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 07₁₆ </td><td rowspan=1 colspan=1>Routing activation denied because the specified activation type requires a secure TLS TCP_DATA socket</td><td rowspan=1 colspan=1>Do not activate routing and close this(non TLS) TCP_DATA socket</td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1> 08₁₆ to 0F₁₆ </td><td rowspan=1 colspan=1>Reserved by this document.</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>Routing successfully activated</td><td rowspan=1 colspan=1>Activate routing and register SA on this TCP_DATA socket.</td><td rowspan=1 colspan=1>mandatory</td></tr><tr><td rowspan=1 colspan=1> 11₁₆ </td><td rowspan=1 colspan=1>Routing is activated; confirmation required.</td><td rowspan=1 colspan=1>Only activate routing after confirma-tion from within the vehicle.</td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1> 12₁₆ to DF₁₆ </td><td rowspan=1 colspan=1>Reserved by this document.</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1> E0₁₆ to FE₁₆ </td><td rowspan=1 colspan=1>Vehicle-manufacturer specific</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>optional</td></tr><tr><td rowspan=1 colspan=1> FF₁₆ </td><td rowspan=1 colspan=1>Reserved by this document.</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr></table>"
+            "<table>",
+            "<tr><td>Value</td><td>Description</td><td>Required action</td><td>Support</td></tr>",
+            "<tr><td>00₁₆</td><td>Routing activation denied due to unknown source address.</td><td>Do not activate routing and close this TCP_DATA socket.</td><td>mandatory</td></tr>",
+            "<tr><td>01₁₆</td><td>Routing activation denied because all concurrently supported TCP_DATA sockets are registered and active.</td><td>Do not activate routing and close this TCP_DATA socket.</td><td>mandatory</td></tr>",
+            "<tr><td>02₁₆</td><td>Routing activation denied because the SA received is different from the table connection entry on the already activated TCP_DATA socket.</td><td>Do not activate routing and close this TCP_DATA socket.</td><td>mandatory</td></tr>",
+            "<tr><td>03₁₆</td><td>Routing activation denied because the SA is already registered and active on a different TCP_DATA socket.</td><td>Do not activate routing and close this TCP_DATA socket.</td><td>mandatory</td></tr>",
+            "<tr><td>04₁₆</td><td>Routing activation denied due to missing authentication.</td><td>Do not activate routing and register.</td><td>optional</td></tr>",
+            "<tr><td>05₁₆</td><td>Routing activation denied due to rejected confirmation.</td><td>Do not activate routing and close this TCP_DATA socket.</td><td>optional</td></tr>",
+            "<tr><td>06₁₆</td><td>Routing activation denied due to unsupported routing activation type.</td><td>Do not activate routing and close this TCP_DATA socket.</td><td>mandatory</td></tr>",
+            "<tr><td>07₁₆</td><td>Routing activation denied because the specified activation type requires a secure TLS TCP_DATA socket</td><td>Do not activate routing and close this (non TLS) TCP_DATA socket</td><td>optional</td></tr>",
+            "<tr><td>08₁₆ to 0F₁₆</td><td>Reserved by this document.</td><td>—</td><td>—</td></tr>",
+            "<tr><td>10₁₆</td><td>Routing successfully activated.</td><td>Activate routing and register SA on this TCP_DATA socket.</td><td>mandatory</td></tr>",
+            "<tr><td>11₁₆</td><td>Routing is activated; confirmation required.</td><td>Only activate routing after confirmation from within the vehicle.</td><td>optional</td></tr>",
+            "<tr><td>12₁₆ to DF₁₆</td><td>Reserved by this document.</td><td>—</td><td>—</td></tr>",
+            "<tr><td>E0₁₆ to FE₁₆</td><td>Vehicle-manufacturer specific.</td><td>—</td><td>optional</td></tr>",
+            "<tr><td>FF₁₆</td><td>Reserved by this document.</td><td>—</td><td>—</td></tr>",
+            "</table>"
           ],
           "zh": [
             "<p class=\"caption\" id=\"tbl-49\">Table 49 — Routing activation response code values</p>",
             "<table><tr><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>所需动作</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1> 00₁₆ </td><td rowspan=1 colspan=1>因源地址未知，路由激活被拒绝。</td><td rowspan=1 colspan=1>不激活路由并关闭该 TCP_DATA 套接字。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1>因所有并发支持的 TCP_DATA 套接字均已注册且处于活动状态，路由激活被拒绝。</td><td rowspan=1 colspan=1>不激活路由并关闭该 TCP_DATA 套接字。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 02₁₆ </td><td rowspan=1 colspan=1>因收到的 SA 与已激活 TCP_DATA 套接字上的连接表条目不同，路由激活被拒绝。</td><td rowspan=1 colspan=1>不激活路由并关闭该 TCP_DATA 套接字。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 03₁₆ </td><td rowspan=1 colspan=1>因该 SA 已注册且在其他 TCP_DATA 套接字上处于活动状态，路由激活被拒绝。</td><td rowspan=1 colspan=1>不激活路由并关闭该 TCP_DATA 套接字。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 04₁₆ </td><td rowspan=1 colspan=1>因缺少认证，路由激活被拒绝。</td><td rowspan=1 colspan=1>不激活路由，但予以注册。</td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1> 05₁₆ </td><td rowspan=1 colspan=1>因确认被拒绝，路由激活被拒绝。</td><td rowspan=1 colspan=1>不激活路由并关闭该 TCP_DATA 套接字。</td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1> 06₁₆ </td><td rowspan=1 colspan=1>因不支持该路由激活类型，路由激活被拒绝。</td><td rowspan=1 colspan=1>不激活路由并关闭该 TCP_DATA 套接字。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 07₁₆ </td><td rowspan=1 colspan=1>因所指定的激活类型需要安全的 TLS TCP_DATA 套接字，路由激活被拒绝。</td><td rowspan=1 colspan=1>不激活路由并关闭该（非 TLS）TCP_DATA 套接字。</td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1> 08₁₆ 至 0F₁₆ </td><td rowspan=1 colspan=1>本文件保留。</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>路由激活成功</td><td rowspan=1 colspan=1>激活路由并在该 TCP_DATA 套接字上注册 SA。</td><td rowspan=1 colspan=1>强制</td></tr><tr><td rowspan=1 colspan=1> 11₁₆ </td><td rowspan=1 colspan=1>路由已激活；需要确认。</td><td rowspan=1 colspan=1>仅在车辆内部确认之后才激活路由。</td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1> 12₁₆ 至 DF₁₆ </td><td rowspan=1 colspan=1>本文件保留。</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1> E0₁₆ 至 FE₁₆ </td><td rowspan=1 colspan=1>车辆制造商专用</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>可选</td></tr><tr><td rowspan=1 colspan=1> FF₁₆ </td><td rowspan=1 colspan=1>本文件保留。</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr></table>"
           ],
           "state": "t",
-          "hash": "8273543a",
+          "hash": "5d9c2596",
           "file": "12.md"
         },
         {"page": 76},
         {
           "key": "12.5#16",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-059 NL – DoIP entity routing activation response code  00₁₆ </td></tr><tr><td colspan=\"2\">After reception of a routing activation request message and if the SA in the request message is unknown then each DoIP entity shall send the routing activation response message with the response code set to  00₁₆. </td></tr></table>",
-          "zh": "<table><tr><td>REQ</td><td>3.DoIP-059 NL——DoIP 实体路由激活响应代码 00₁₆ </td></tr><tr><td colspan=\"2\">收到路由激活请求消息后，若请求消息中的 SA 未知，则每个 DoIP 实体应发送响应代码设为 00₁₆ 的路由激活响应消息。</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-059 NL – DoIP entity routing activation response code  00₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">After reception of a routing activation request message and if the SA in the request message is unknown then each DoIP entity shall send the routing activation response message with the response code set to  00₁₆. </td></tr>",
+            "</table>"
+          ],
+          "zh": "<table><tr><td>REQ</td><td>3.DoIP-059 NL——DoIP 实体路由激活响应代码 00₁₆</td></tr><tr><td colspan=\"2\">收到路由激活请求消息后，若请求消息中的 SA 未知，则每个 DoIP 实体应发送响应代码设为 00₁₆ 的路由激活响应消息。</td></tr></table>",
           "state": "t",
-          "hash": "c91ca96f",
+          "hash": "fcf9e3a0",
           "file": "12.md"
         },
         {
@@ -524,17 +622,25 @@
         {
           "key": "12.5#35",
           "en": "NOTE 2 This implies that a client DoIP entity can examine the routing activation response message to determine, whether the DoIP entity only accepts a secure TLS communication on the TLS TCP\\_DATA port 3496. The client DoIP entity can be aware about the secured TLS communication support from the DoIP entity’s diagnostic description communication parameter and to first setup a secured DoIP session (see <a class=\"xref\" data-ref=\"node:6.2.5\">6.2.5</a>).",
-          "zh": "注 2：这意味着客户端 DoIP 实体可通过检查路由激活响应消息，判定该 DoIP 实体是否只在 TLS TCP_DATA 端口 3496 上接受安全 TLS 通信。客户端 DoIP 实体可从 DoIP 实体的诊断描述通信参数中得知其对安全 TLS 通信的支持情况，并首先建立安全 DoIP 会话（见<a class=\"xref\" data-ref=\"node:6.2.5\">6.2.5</a>）。",
+          "zh": "注 2：这意味着客户端 DoIP 实体可以检查路由激活响应消息，以判定该 DoIP 实体是否只在 TLS 的 TCP_DATA 端口 3496 上接受安全 TLS 通信。客户端 DoIP 实体可根据该 DoIP 实体诊断描述中的通信参数得知其对安全 TLS 通信的支持，并首先建立安全 DoIP 会话（见<a class=\"xref\" data-ref=\"node:6.2.5\">6.2.5</a>）。",
           "state": "t",
           "hash": "b9e1eee0",
           "file": "12.md"
         },
         {
           "key": "12.5#36",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-062 NL - DoIP entity routing activation response code  10₁₆ </td></tr><tr><td colspan=\"2\">After reception of a routing activation request message and if all of the following conditions are met then each DoIP entity shall send the routing activation response message with the response code set to  10₁₆: </td></tr><tr><td colspan=\"2\">logical source address from the routing activation request message is known to the DoIP entity;</td></tr><tr><td colspan=\"2\">TCP_DATA socket is available according to the socket handler requirements in <a class=\"xref\" data-ref=\"node:12.6.4\">12.6.4</a>;</td></tr><tr><td colspan=\"2\">no additional authentication steps are required; no confirmation from within the vehicle is required.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-062 NL - DoIP entity routing activation response code  10₁₆ </td></tr>",
+            "<tr><td colspan=\"2\">After reception of a routing activation request message and if all of the following conditions are met then each DoIP entity shall send the routing activation response message with the response code set to  10₁₆: </td></tr>",
+            "<tr><td colspan=\"2\">logical source address from the routing activation request message is known to the DoIP entity;</td></tr>",
+            "<tr><td colspan=\"2\">TCP_DATA socket is available according to the socket handler requirements in <a class=\"xref\" data-ref=\"node:12.6.4\">12.6.4</a>;</td></tr>",
+            "<tr><td colspan=\"2\">no additional authentication steps are required; no confirmation from within the vehicle is required.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-062 NL——DoIP 实体路由激活响应代码 10₁₆ </td></tr><tr><td colspan=\"2\">收到路由激活请求消息后，若满足以下全部条件，则每个 DoIP 实体应发送响应代码设为 10₁₆ 的路由激活响应消息：</td></tr><tr><td colspan=\"2\">该 DoIP 实体已知路由激活请求消息中的逻辑源地址；</td></tr><tr><td colspan=\"2\">按<a class=\"xref\" data-ref=\"node:12.6.4\">12.6.4</a> 中的套接字处理器要求，TCP_DATA 套接字可用；</td></tr><tr><td colspan=\"2\">无需附加认证步骤；无需来自车辆内部的确认。</td></tr></table>",
           "state": "t",
-          "hash": "a48c3b54",
+          "hash": "cca81754",
           "file": "12.md"
         },
         {"page": 78},
@@ -660,10 +766,27 @@
         },
         {
           "key": "12.6.1#6",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-154 NL - DoIP entity logical connection authentication/confirmation state</td></tr><tr><td colspan=\"2\">If authentication or confirmation mechanisms are supported by a DoIP entity, the authentication state or the confirmation state shall be supported for each logical connection.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">REQ</td><td colspan=\"1\" rowspan=\"1\">3.DoIP-127 NL – Handling of connection table – Adding entries</td></tr><tr><td colspan=\"2\" rowspan=\"1\">When a new socket in a DoIP entity is in the state \"TCP established\", it shall be added to a connection handling table as “initialized\". An initial inactivity timer shall be started and assigned to the connection entry.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">REQ</td><td colspan=\"1\" rowspan=\"1\">3.DoIP-128 NL - Handling of connection table – Updating entries</td></tr><tr><td colspan=\"2\" rowspan=\"1\">After receipt of a DoIP routing activation message and successful completion of the DoIP protocol handler, the initialized socket represents a logical connection and shall be updated to the connection state \"Registered[Pending for Authentication]\".The SA of the initializing client DoIP entity shall be associated to the connection. The initial inactivity timer shall be stopped and a general inactivity timer shall be started and associated with the connection.</td></tr><tr><td colspan=\"1\" rowspan=\"1\">REQ</td><td colspan=\"1\" rowspan=\"1\">3.DoIP-129 NL - Handling of connection table - Registered [Pending for Confirmation]</td></tr><tr><td colspan=\"2\" rowspan=\"1\">After successful completion of an authentication mechanism or if authentication is not required, the connection shall be set to the connection state \"Registered [Pending for Confirmation]\".</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-154 NL – DoIP entity logical connection authentication/confirmation state</td></tr>",
+            "<tr><td colspan=\"2\">If authentication or confirmation mechanisms are supported by a DoIP entity, the authentication state or the confirmation state shall be supported for each logical connection.</td></tr>",
+            "</table>",
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-127 NL – Handling of connection table – Adding entries</td></tr>",
+            "<tr><td colspan=\"2\">When a new socket in a DoIP entity is in the state “TCP established”, it shall be added to a connection handling table as “initialized”. An initial inactivity timer shall be started and assigned to the connection entry.</td></tr>",
+            "</table>",
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-128 NL – Handling of connection table – Updating entries</td></tr>",
+            "<tr><td colspan=\"2\">After receipt of a DoIP routing activation message and successful completion of the DoIP protocol handler, the initialized socket represents a logical connection and shall be updated to the connection state “Registered [Pending for Authentication]”.<br>The SA of the initializing client DoIP entity shall be associated to the connection. The initial inactivity timer shall be stopped and a general inactivity timer shall be started and associated with the connection.</td></tr>",
+            "</table>",
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-129 NL – Handling of connection table – Registered [Pending for Confirmation]</td></tr>",
+            "<tr><td colspan=\"2\">After successful completion of an authentication mechanism or if authentication is not required, the connection shall be set to the connection state “Registered [Pending for Confirmation]”.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-154 NL——DoIP 实体逻辑连接的认证/确认状态</td></tr><tr><td colspan=\"2\">若 DoIP 实体支持认证或确认机制，则应为每个逻辑连接支持认证状态或确认状态。</td></tr><tr><td colspan=\"1\" rowspan=\"1\">REQ</td><td colspan=\"1\" rowspan=\"1\">3.DoIP-127 NL——连接表的处理——添加条目</td></tr><tr><td colspan=\"2\" rowspan=\"1\">当 DoIP 实体中一个新套接字处于“TCP 已建立”状态时，应将其以“已初始化”状态添加到连接处理表中。应启动初始不活跃定时器并分配给该连接条目。</td></tr><tr><td colspan=\"2\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">REQ</td><td colspan=\"1\" rowspan=\"1\">3.DoIP-128 NL——连接表的处理——更新条目</td></tr><tr><td colspan=\"2\" rowspan=\"1\">收到 DoIP 路由激活消息且 DoIP 协议处理器成功完成后，已初始化的套接字即表示一条逻辑连接，其连接状态应更新为“已注册[等待认证]”。应将发起初始化的客户端 DoIP 实体的 SA 与该连接关联。应停止初始不活跃定时器，并启动通用不活跃定时器且与该连接关联。</td></tr><tr><td colspan=\"2\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\">REQ</td><td colspan=\"1\" rowspan=\"1\">3.DoIP-129 NL——连接表的处理——已注册[等待确认]</td></tr><tr><td colspan=\"2\" rowspan=\"1\">认证机制成功完成后，或若无需认证，则连接应置为“已注册[等待确认]”连接状态。</td></tr></table>",
           "state": "t",
-          "hash": "b2688f6b",
+          "hash": "7979f9c1",
           "file": "12.md"
         },
         {
@@ -685,10 +808,15 @@
         },
         {
           "key": "12.6.1#10",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-130 NL - Handling of connection table – Registered [Routing Active]</td></tr><tr><td colspan=\"2\">After successful completion of a confirmation mechanism or if confirmation is not required, the connection shall be set to the connection state &quot;Registered [Routing Active]&quot;.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-130 NL - Handling of connection table – Registered [Routing Active]</td></tr>",
+            "<tr><td colspan=\"2\">After successful completion of a confirmation mechanism or if confirmation is not required, the connection shall be set to the connection state &quot;Registered [Routing Active]&quot;.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-130 NL——连接表的处理——已注册[路由激活]</td></tr><tr><td colspan=\"2\">确认机制成功完成后，或若无需确认，则连接应置为“已注册[路由激活]”连接状态。</td></tr></table>",
           "state": "t",
-          "hash": "0fcdba9a",
+          "hash": "fb129f1f",
           "file": "12.md"
         },
         {
@@ -733,7 +861,7 @@
           ],
           "zh": [
             "REQ 3.DoIP-132 NL——连接表的处理——终结   ",
-            "若初始定时器或通用不活跃定时器到期，或认证/确认被拒绝，或客户端 DoIP 实体不响应 DoIP 存活检查消息，则连接应置为“终结”连接状态。"
+            "若初始定时器或通用不活跃定时器超时，或认证或确认被拒绝，或客户端 DoIP 实体未对 DoIP 存活检查消息作出响应，则该连接应置为连接状态“终结”。"
           ],
           "state": "t",
           "hash": "9b5b8654",
@@ -855,10 +983,15 @@
         },
         {
           "key": "12.6.2#6",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-124 NL – Alive check response message</td></tr><tr><td>If the client DoIP entity needs to keep a currently idle connection alive, the alive check response message shall be used.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-124 NL – Alive check response message</td></tr>",
+            "<tr><td>If the client DoIP entity needs to keep a currently idle connection alive, the alive check response message shall be used.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-124 NL——存活检查响应消息</td></tr><tr><td>若客户端 DoIP 实体需要保持当前空闲连接存活，应使用存活检查响应消息。</td></tr></table>",
           "state": "t",
-          "hash": "abe31fd2",
+          "hash": "85992a35",
           "file": "12.md"
         },
         {
@@ -871,18 +1004,28 @@
         },
         {
           "key": "12.6.2#8",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-081 NL – General inactivity timer while socket is open</td></tr><tr><td colspan=\"2\">The general inactivity timer of a TCP_DATA socket shall run as long as the TCP_DATA socket is in the established state (open).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-081 NL – General inactivity timer while socket is open</td></tr>",
+            "<tr><td colspan=\"2\">The general inactivity timer of a TCP_DATA socket shall run as long as the TCP_DATA socket is in the established state (open).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-081 NL——套接字打开期间的通用不活跃定时器</td></tr><tr><td colspan=\"2\">只要 TCP_DATA 套接字处于已建立状态（打开），该套接字的通用不活跃定时器就应持续运行。</td></tr></table>",
           "state": "t",
-          "hash": "75401624",
+          "hash": "28cd56db",
           "file": "12.md"
         },
         {
           "key": "12.6.2#9",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-082 NL - General inactivity timer when socket has elapsed</td></tr><tr><td colspan=\"2\">If the general inactivity timer of a TCP_DATA socket has elapsed, the associated TCP_DATA socket shall be closed and reset to the listen state.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-082 NL - General inactivity timer when socket has elapsed</td></tr>",
+            "<tr><td colspan=\"2\">If the general inactivity timer of a TCP_DATA socket has elapsed, the associated TCP_DATA socket shall be closed and reset to the listen state.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-082 NL——通用不活跃定时器到期时的处理</td></tr><tr><td colspan=\"2\">若 TCP_DATA 套接字的通用不活跃定时器已到期，则应关闭相应的 TCP_DATA 套接字并复位至侦听状态。</td></tr></table>",
           "state": "t",
-          "hash": "0ab77711",
+          "hash": "341480d6",
           "file": "12.md"
         }
       ]
@@ -909,26 +1052,43 @@
         },
         {
           "key": "12.6.3#2",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-083 NL - Individual initial inactivity timer for each supported TCP_DATA socket</td></tr><tr><td colspan=\"2\">Each DoIP entity shall implement an individual initial inactivity timer for each supported TCP_DATA socket.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-083 NL - Individual initial inactivity timer for each supported TCP_DATA socket</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall implement an individual initial inactivity timer for each supported TCP_DATA socket.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-083 NL——每个受支持 TCP_DATA 套接字的单独初始不活跃定时器</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应为每个受支持的 TCP_DATA 套接字实现单独的初始不活跃定时器。</td></tr></table>",
           "state": "t",
-          "hash": "e4c2ab8d",
+          "hash": "70e81553",
           "file": "12.md"
         },
         {
           "key": "12.6.3#3",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-084 NL - Initial inactivity timer reset to T_TCP_Initial_Inactivity</td></tr><tr><td colspan=\"2\">The initial inactivity timer of a TCP_DATA socket shall be reset to its initial value T_TCP_Initial_Inactivity (see Table 12) and shall be started when the socket is initially put into the &quot;established&quot; state (open).</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-084 NL - Initial inactivity timer reset to T_TCP_Initial_Inactivity</td></tr>",
+            "<tr><td colspan=\"2\">The initial inactivity timer of a TCP_DATA socket shall be reset to its initial value T_TCP_Initial_Inactivity (see Table 12) and shall be started when the socket is initially put into the &quot;established&quot; state (open).</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-084 NL——初始不活跃定时器复位为 T_TCP_Initial_Inactivity</td></tr><tr><td colspan=\"2\">TCP_DATA 套接字的初始不活跃定时器应复位为其初始值 T_TCP_Initial_Inactivity（见<a class=\"xref\" data-ref=\"table:12\">表 12</a>），并应在套接字初次置为“已建立”状态（打开）时启动。</td></tr></table>",
           "state": "t",
-          "hash": "32d12a66",
+          "hash": "03028de7",
           "file": "12.md"
         },
         {
           "key": "12.6.3#4",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-085 NL - Initial inactivity timer when socket has stopped</td></tr><tr><td colspan=\"2\">The initial inactivity timer of a TCP_DATA socket shall be stopped immediately after receipt of a valid routing activation request (see Table 46) on this TCP_DATA socket.</td></tr><tr><td>REQ</td><td>3.DoIP-086 NL - Initial inactivity timer when socket has elapsed</td></tr><tr><td>If the initial inactivity timer of a TCP_DATA socket has elapsed, the associated TCP_DATA socket shall be closed and reset to the listen state.</td><td></td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-085 NL - Initial inactivity timer when socket has stopped</td></tr>",
+            "<tr><td colspan=\"2\">The initial inactivity timer of a TCP_DATA socket shall be stopped immediately after receipt of a valid routing activation request (see Table 46) on this TCP_DATA socket.</td></tr>",
+            "<tr><td>REQ</td><td>3.DoIP-086 NL - Initial inactivity timer when socket has elapsed</td></tr>",
+            "<tr><td>If the initial inactivity timer of a TCP_DATA socket has elapsed, the associated TCP_DATA socket shall be closed and reset to the listen state.</td><td></td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-085 NL——套接字停止时的初始不活跃定时器</td></tr><tr><td colspan=\"2\">在该 TCP_DATA 套接字上收到有效的路由激活请求（见<a class=\"xref\" data-ref=\"table:46\">表 46</a>）后，应立即停止该套接字的初始不活跃定时器。</td></tr><tr><td>REQ</td><td>3.DoIP-086 NL——初始不活跃定时器到期时的处理</td></tr><tr><td>若 TCP_DATA 套接字的初始不活跃定时器已到期，则应关闭相应的 TCP_DATA 套接字并复位至侦听状态。</td><td></td></tr></table>",
           "state": "t",
-          "hash": "f5402371",
+          "hash": "4d4a08a7",
           "file": "12.md"
         }
       ],
@@ -961,10 +1121,15 @@
         },
         {
           "key": "12.6.4#2",
-          "en": "<table><tr><td>REQ</td><td>3.DoIP-088 NL - DoIP entity implements TCP_DATA socket handling</td></tr><tr><td colspan=\"2\">Each DoIP entity shall implement the TCP_DATA socket handling in the order specified in Figure 26.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-088 NL - DoIP entity implements TCP_DATA socket handling</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall implement the TCP_DATA socket handling in the order specified in Figure 26.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td>REQ</td><td>3.DoIP-088 NL——DoIP 实体实现 TCP_DATA 套接字处理</td></tr><tr><td colspan=\"2\">每个 DoIP 实体都应按照<a class=\"xref\" data-ref=\"figure:26\">图 26</a> 规定的顺序实现 TCP_DATA 套接字处理。</td></tr></table>",
           "state": "t",
-          "hash": "6e3cd38f",
+          "hash": "8348a2ff",
           "file": "12.md"
         },
         {
@@ -1026,10 +1191,19 @@
         },
         {
           "key": "12.6.4#13",
-          "en": "<table><tr><td rowspan=1 colspan=1>REQ</td><td rowspan=1 colspan=1>3.DoIP-089 NL - DoIP entity accepts routing activation – Already assigned TCP_DATA socket</td></tr><tr><td rowspan=1 colspan=2>If the SA in the routing activation request message (received on the TCP_DATA socket) is already assigned to the TCP_DATA socket then the requested DoIP entity shall accept routing activation.</td></tr><tr><td rowspan=1 colspan=1>REQ</td><td rowspan=1 colspan=1>3.DoIP-106 NL - DoIP entity rejects routing activation – Different TCP_DATA socket</td></tr><tr><td rowspan=1 colspan=2>If the SA in the routing activation request message is different from the one currently registered for theTCP_DATA socket on which the routing activation request is received then the requested DoIP entity shall reject the routing activation.</td></tr></table>",
+          "en": [
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-089 NL – DoIP entity accepts routing activation – Already assigned TCP_DATA socket</td></tr>",
+            "<tr><td colspan=\"2\">If the SA in the routing activation request message (received on the TCP_DATA socket) is already assigned to the TCP_DATA socket then the requested DoIP entity shall accept routing activation.</td></tr>",
+            "</table>",
+            "<table>",
+            "<tr><td>REQ</td><td>3.DoIP-106 NL – DoIP entity rejects routing activation – Different TCP_DATA socket</td></tr>",
+            "<tr><td colspan=\"2\">If the SA in the routing activation request message is different from the one currently registered for the TCP_DATA socket on which the routing activation request is received then the requested DoIP entity shall reject the routing activation.</td></tr>",
+            "</table>"
+          ],
           "zh": "<table><tr><td rowspan=1 colspan=1>REQ</td><td rowspan=1 colspan=1>3.DoIP-089 NL——DoIP 实体接受路由激活——已分配的 TCP_DATA 套接字</td></tr><tr><td rowspan=1 colspan=2>若（在该 TCP_DATA 套接字上收到的）路由激活请求消息中的 SA 已分配给该 TCP_DATA 套接字，则被请求的 DoIP 实体应接受路由激活。</td></tr><tr><td rowspan=1 colspan=2></td></tr><tr><td rowspan=1 colspan=1>REQ</td><td rowspan=1 colspan=1>3.DoIP-106 NL——DoIP 实体拒绝路由激活——不同 TCP_DATA 套接字</td></tr><tr><td rowspan=1 colspan=2>若路由激活请求消息中的 SA 与收到该请求的 TCP_DATA 套接字当前已注册的 SA 不同，则被请求的 DoIP 实体应拒绝路由激活。</td></tr></table>",
           "state": "t",
-          "hash": "769d5a67",
+          "hash": "d0e4320c",
           "file": "12.md"
         },
         {"page": 86},

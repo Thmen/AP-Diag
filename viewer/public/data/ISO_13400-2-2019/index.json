@@ -8,7 +8,7 @@
     "pdf": "autosar/dm/iso/ISO 13400-2-2019.pdf",
     "markdown": "autosar/dm/markdown/ISO_13400-2-2019/ISO_13400-2-2019.revised.md",
     "pageCount": 90,
-    "generated": "2026-12-07T12:04:20+00:00",
+    "generated": "2026-12-08T09:01:34+00:00",
     "stats": {
       "outlineEntries": 81,
       "pagesCorrected": 0,
@@ -19,11 +19,11 @@
       "captionsInMarkdown": 77,
       "services": 0,
       "nrcs": 0,
-      "terms": 57,
+      "terms": 26,
       "glueFixes": 748,
-      "blocks": 667,
-      "blocksLocated": 630,
-      "cellsRepaired": 3,
+      "blocks": 665,
+      "blocksLocated": 628,
+      "cellsRepaired": 0,
       "boldTitles": 0,
       "tablesRebuilt": 0,
       "continuationNotes": 8,
@@ -37,8 +37,8 @@
       "titlesMissing": 0,
       "captions": 77,
       "captionsMissing": 0,
-      "blocks": 657,
-      "blocksTotal": 657,
+      "blocks": 655,
+      "blocksTotal": 655,
       "stale": 0,
       "reviewed": 0,
       "duplicates": 0,
@@ -1083,285 +1083,6 @@
       "def": "certificate authority",
       "nameZh": "证书颁发机构",
       "defZh": "证书颁发机构",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "CAN",
-      "alias": [],
-      "def": "controller area network",
-      "nameZh": "控制器局域网",
-      "defZh": "控制器局域网",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "CF",
-      "alias": [],
-      "def": "consecutive frame",
-      "nameZh": "连续帧",
-      "defZh": "连续帧",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "DHCP",
-      "alias": [],
-      "def": "dynamic host control protocol",
-      "nameZh": "动态主机控制协议",
-      "defZh": "动态主机控制协议",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "DLL",
-      "alias": [],
-      "def": "data link layer",
-      "nameZh": "数据链路层",
-      "defZh": "数据链路层",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "DNS",
-      "alias": [],
-      "def": "domain name system",
-      "nameZh": "域名系统",
-      "defZh": "域名系统",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "DoIP",
-      "alias": [],
-      "def": "diagnostic communication over Internet Protocol",
-      "nameZh": "基于互联网协议的诊断通信",
-      "defZh": "基于互联网协议的诊断通信",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "EID",
-      "alias": [],
-      "def": "entity identification",
-      "nameZh": "实体标识",
-      "defZh": "实体标识",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "FF",
-      "alias": [],
-      "def": "first frame",
-      "nameZh": "首帧",
-      "defZh": "首帧",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "FMI",
-      "alias": [],
-      "def": "failure mode indicator",
-      "nameZh": "故障模式指示符",
-      "defZh": "故障模式指示符",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "GID",
-      "alias": [],
-      "def": "group identification",
-      "nameZh": "组标识",
-      "defZh": "组标识",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "GUI",
-      "alias": [],
-      "def": "graphical user interface",
-      "nameZh": "图形用户界面",
-      "defZh": "图形用户界面",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "GW",
-      "alias": [],
-      "def": "gateway",
-      "nameZh": "网关",
-      "defZh": "网关",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "IANA",
-      "alias": [],
-      "def": "Internet assigned numbers authority",
-      "nameZh": "互联网号码分配机构",
-      "defZh": "互联网号码分配机构",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "ICMP",
-      "alias": [],
-      "def": "Internet control message protocol",
-      "nameZh": "互联网控制消息协议",
-      "defZh": "互联网控制消息协议",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "IETF RFC",
-      "alias": [],
-      "def": "Internet Engineering Task Force Request for Comments",
-      "nameZh": "互联网工程任务组请求意见文件",
-      "defZh": "互联网工程任务组请求意见文件",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "IP",
-      "alias": [],
-      "def": "Internet protocol",
-      "nameZh": "互联网协议",
-      "defZh": "互联网协议",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "IPv4",
-      "alias": [],
-      "def": "Internet protocol version 4 (see IETF RFC 791)",
-      "nameZh": "互联网协议第 4 版",
-      "defZh": "互联网协议第 4 版（见 IETF RFC 791）",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "IPv6",
-      "alias": [],
-      "def": "Internet protocol version 6 (see IETF RFC 2460)",
-      "nameZh": "互联网协议第 6 版",
-      "defZh": "互联网协议第 6 版（见 IETF RFC 2460）",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "MAC",
-      "alias": [],
-      "def": "media access control",
-      "nameZh": "介质访问控制",
-      "defZh": "介质访问控制",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "MSC",
-      "alias": [],
-      "def": "message sequence chart",
-      "nameZh": "消息序列图",
-      "defZh": "消息序列图",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "MTU",
-      "alias": [],
-      "def": "maximum transport unit",
-      "nameZh": "最大传输单元",
-      "defZh": "最大传输单元",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "NDP",
-      "alias": [],
-      "def": "neighbour discovery protocol",
-      "nameZh": "邻居发现协议",
-      "defZh": "邻居发现协议",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "NL",
-      "alias": [],
-      "def": "network layer",
-      "nameZh": "网络层",
-      "defZh": "网络层",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "OSI",
-      "alias": [],
-      "def": "open systems interconnection",
-      "nameZh": "开放系统互连",
-      "defZh": "开放系统互连",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "PKI",
-      "alias": [],
-      "def": "public key Infrastructure",
-      "nameZh": "公钥基础设施",
-      "defZh": "公钥基础设施",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "SA",
-      "alias": [],
-      "def": "source address",
-      "nameZh": "源地址",
-      "defZh": "源地址",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "SDU",
-      "alias": [],
-      "def": "service data unit",
-      "nameZh": "服务数据单元",
-      "defZh": "服务数据单元",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "SF",
-      "alias": [],
-      "def": "single frame",
-      "nameZh": "单帧",
-      "defZh": "单帧",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "SPN",
-      "alias": [],
-      "def": "suspect parameter number",
-      "nameZh": "可疑参数编号",
-      "defZh": "可疑参数编号",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "SPP",
-      "alias": [],
-      "def": "service primitive parameter",
-      "nameZh": "服务原语参数",
-      "defZh": "服务原语参数",
-      "ref": "4",
-      "kind": "abbr"
-    },
-    {
-      "term": "TA",
-      "alias": [],
-      "def": "target address",
-      "nameZh": "目标地址",
-      "defZh": "目标地址",
       "ref": "4",
       "kind": "abbr"
     },
