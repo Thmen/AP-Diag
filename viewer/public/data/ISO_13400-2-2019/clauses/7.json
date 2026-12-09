@@ -627,12 +627,11 @@
           "en": [
             "<table>",
             "<tr><td>REQ</td><td>8.DoIP-052 APP - DoIP entity vehicle identification response after receipt of VIN</td></tr>",
-            "<tr><td colspan=\"2\">Each DoIP entity shall send the vehicle identification response message as specified in Table 5 after receipt of a vehicle identification request message with VIN (seeTable 4), if the VIN from the request message matches the DoIP entity&#x27;s programmed VIN.</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall send the vehicle identification response message as specified in Table 5 after receipt of a vehicle identification request message with VIN (see Table 4), if the VIN from the request message matches the DoIP entity&#x27;s programmed VIN.</td></tr>",
             "</table>"
           ],
-          "zh": "<table><tr><td>REQ</td><td>8.DoIP-052 APP——收到 VIN 后 DoIP 实体的车辆识别响应</td></tr><tr><td colspan=\"2\">若车辆识别请求消息（见<a class=\"xref\" data-ref=\"table:4\">表 4</a>）中的 VIN 与该 DoIP 实体已编程的 VIN 一致，则每个 DoIP 实体应在收到该消息后发送按<a class=\"xref\" data-ref=\"table:5\">表 5</a> 规定的车辆识别响应消息。</td></tr></table>",
-          "state": "t",
-          "hash": "2b16f203",
+          "state": "x",
+          "hash": "8028b1d0",
           "file": "07.md"
         },
         {

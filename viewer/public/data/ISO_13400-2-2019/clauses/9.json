@@ -544,12 +544,14 @@
           "en": [
             "<table>",
             "<tr><td>REQ</td><td>7.DoIP-028 AL – DoIP entity discard IP address</td></tr>",
-            "<tr><td colspan=\"2\">Each DoIP entity shall discard its IP dynamically assigned address when any one of the following conditions occurs:<br>— the lease of the DHCP-assigned IP address expires, including DHCPNAK messages or a new DHCP-assigned IP address is received (for further details, see IETF RFC 2131 for IPv4 and IETF RFC 4291 for IPv6);<br>— the client DoIP entity disconnects (if the physical layer can detect this event) or the activation line is in the “deactivation criteria fulfilled” state;<br>— a duplicate IP address conflict is detected;<br>— the IP address is remotely invalidated (optional; vehicle-manufacturer-specific implementation).</td></tr>",
+            "<tr><td colspan=\"2\">Each DoIP entity shall discard its IP dynamically assigned address when any one of the following conditions occurs:</td></tr>",
+            "<tr><td colspan=\"2\">the lease of the DHCP-assigned IP address expires, including DHCPNAK messages or a new DHCP-assigned IP address is received (for further details, see IETF RFC 2131 for IPv4 and IETF RFC 4291 for IPv6);</td></tr>",
+            "<tr><td></td><td>the client DoIP entity disconnects (if the physical layer can detect this event) or the activation line is in the “deactivation criteria fulfilled&quot; state;</td></tr>",
+            "<tr><td colspan=\"2\">a duplicate IP address conflict is detected; the IP address is remotely invalidated (optional; vehicle-manufacturer-specific implementation).</td></tr>",
             "</table>"
           ],
-          "zh": "<table><tr><td>REQ</td><td>7.DoIP-028 AL——DoIP 实体丢弃 IP 地址</td></tr><tr><td colspan=\"2\">出现以下任一条件时，每个 DoIP 实体都应丢弃其动态分配的 IP 地址：</td></tr><tr><td colspan=\"2\">DHCP 分配 IP 地址的租期到期，包括收到 DHCPNAK 消息或收到新的 DHCP 分配 IP 地址（细节见 IPv4 的 IETF RFC 2131 和 IPv6 的 IETF RFC 4291）；</td></tr><tr><td></td><td>客户端 DoIP 实体断开连接（若物理层能检测到该事件），或激活线处于“满足去激活准则”状态；</td></tr><tr><td colspan=\"2\">检测到 IP 地址重复冲突；IP 地址被远程作废（可选；车辆制造商特定实现）。</td></tr></table>",
-          "state": "t",
-          "hash": "d53ecace",
+          "state": "x",
+          "hash": "6730d087",
           "file": "09.md"
         },
         {
@@ -1203,17 +1205,13 @@
             "<tr><td rowspan=1 colspan=1>9</td><td rowspan=1 colspan=2>The ISO 13400 series – source address</td><td rowspan=1 colspan=1>SA</td></tr>",
             "<tr><td rowspan=1 colspan=1>10</td><td rowspan=1 colspan=2>The ISO 13400 series – target address</td><td rowspan=2 colspan=1> E000₁₆ </td><td rowspan=1 colspan=1>TA</td></tr>",
             "<tr><td rowspan=1 colspan=1>11</td><td rowspan=1 colspan=2>The ISO 13400 series – target address</td><td rowspan=1 colspan=1>TA</td></tr>",
-            "<tr><td rowspan=1 colspan=1>12</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – ReadData-ByIdentifier request SID</td><td rowspan=1 colspan=1> 22₁₆ </td><td rowspan=1 colspan=1>UD /RDBI</td></tr>",
-            "<tr><td rowspan=1 colspan=1>13</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – DataIdenti-fier #1(HB) = ITID = protocol identification</td><td rowspan=1 colspan=1> F8₁₆ </td><td rowspan=1 colspan=1>UD / DID_HB</td></tr>",
-            "<tr><td rowspan=1 colspan=1>14</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – DataIdenti-fier #1(LB) = ITID = protocol identification</td><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>UD / DID_LB</td></tr>",
+            "<tr><td rowspan=1 colspan=1>12</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – ReadDataByIdentifier request SID</td><td rowspan=1 colspan=1> 22₁₆ </td><td rowspan=1 colspan=1>UD / RDBI</td></tr>",
+            "<tr><td rowspan=1 colspan=1>13</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – DataIdentifier #1 (HB) = ITID = protocol identification</td><td rowspan=1 colspan=1> F8₁₆ </td><td rowspan=1 colspan=1>UD / DID_HB</td></tr>",
+            "<tr><td rowspan=1 colspan=1>14</td><td rowspan=1 colspan=2>The ISO 13400 series – user data / ISO 27145-3 – DataIdentifier #1 (LB) = ITID = protocol identification</td><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>UD / DID_LB</td></tr>",
             "</table>"
           ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-22\">Table 22 — Example of ISO 27145-3 request message transported by a DoIP message frame</p>",
-            "<table><tr><td rowspan=1 colspan=2>消息方向：</td><td rowspan=1 colspan=3>客户端 → 车辆</td></tr><tr><td rowspan=1 colspan=2>消息类型：</td><td rowspan=1 colspan=3>功能寻址的请求消息（读取协议标识 InfoType 标识符）</td></tr><tr><td rowspan=1 colspan=1>A_Data 字节</td><td rowspan=1 colspan=2>描述</td><td rowspan=1 colspan=1>字节值</td><td rowspan=1 colspan=1>助记符</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=2>ISO 13400 系列——协议版本</td><td rowspan=1 colspan=1> 01₁₆ </td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=2>ISO 13400 系列——反转协议版本</td><td rowspan=1 colspan=1> FE₁₆ </td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=2>ISO 13400 系列——负载类型</td><td rowspan=2 colspan=1> 8001₁₆ </td><td rowspan=1 colspan=1>GH_PT</td></tr><tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=2>ISO 13400 系列——负载类型</td><td rowspan=1 colspan=1>GH_PT</td></tr><tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=2>ISO 13400 系列——负载长度</td><td rowspan=4 colspan=1>7</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=2>ISO 13400 系列——负载长度</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=2>ISO 13400 系列——负载长度</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=2>ISO 13400 系列——负载长度</td><td rowspan=1 colspan=1>GH_PL</td></tr><tr><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=2>ISO 13400 系列——源地址</td><td rowspan=2 colspan=1>例如 0E00₁₆ </td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>9</td><td rowspan=1 colspan=2>ISO 13400 系列——源地址</td><td rowspan=1 colspan=1>SA</td></tr><tr><td rowspan=1 colspan=1>10</td><td rowspan=1 colspan=2>ISO 13400 系列——目标地址</td><td rowspan=2 colspan=1> E000₁₆ </td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>11</td><td rowspan=1 colspan=2>ISO 13400 系列——目标地址</td><td rowspan=1 colspan=1>TA</td></tr><tr><td rowspan=1 colspan=1>12</td><td rowspan=1 colspan=2>ISO 13400 系列——用户数据 / ISO 27145-3——ReadDataByIdentifier 请求 SID</td><td rowspan=1 colspan=1> 22₁₆ </td><td rowspan=1 colspan=1>UD /RDBI</td></tr><tr><td rowspan=1 colspan=1>13</td><td rowspan=1 colspan=2>ISO 13400 系列——用户数据 / ISO 27145-3——数据标识符 #1（HB）= ITID = 协议标识</td><td rowspan=1 colspan=1> F8₁₆ </td><td rowspan=1 colspan=1>UD / DID_HB</td></tr><tr><td rowspan=1 colspan=1>14</td><td rowspan=1 colspan=2>ISO 13400 系列——用户数据 / ISO 27145-3——数据标识符 #1（LB）= ITID = 协议标识</td><td rowspan=1 colspan=1> 10₁₆ </td><td rowspan=1 colspan=1>UD / DID_LB</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "a1a2ddbf",
+          "state": "x",
+          "hash": "cce87fc7",
           "file": "09.md"
         },
         {
@@ -1336,13 +1334,12 @@
           "key": "9.5#19",
           "en": [
             "<table>",
-            "<tr><td>REQ</td><td>7.DoIP-070 AL – DoIP entity diagnostic message NACK code set to 02₁₆</td></tr>",
-            "<tr><td colspan=\"2\">Each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to 02₁₆ (see Table 26) and close the TCP_DATA socket when the diagnostic message contains a source address which is not activated on the TCP_DATA socket on which the diagnostic message is received.</td></tr>",
+            "<tr><td>REQ 7.DoIP-070 AL – DoIP entity diagnostic message NACK code set to  02₁₆ </td></tr>",
+            "<tr><td>Each DoIP entity shall send the diagnostic message negative acknowledgement with NACK code set to  02₁₆  (see Table 26) and close the TCP_DATA socket when the diagnostic message contains a source address which is not activated on the TCP_DATA socket on which the diagnostic message is received.</td></tr>",
             "</table>"
           ],
-          "zh": "<table><tr><td>REQ 7.DoIP-070 AL——DoIP 实体诊断消息 NACK 代码设为 02₁₆ </td></tr><tr><td>当诊断消息所含源地址在接收该诊断消息的 TCP_DATA 套接字上未被激活时，每个 DoIP 实体应发送 NACK 代码设为 02₁₆（见<a class=\"xref\" data-ref=\"table:26\">表 26</a>）的诊断消息否定确认，并关闭该 TCP_DATA 套接字。</td></tr></table>",
-          "state": "t",
-          "hash": "917cce81",
+          "state": "x",
+          "hash": "d532526b",
           "file": "09.md"
         },
         {
@@ -1582,16 +1579,12 @@
           "en": [
             "<p class=\"caption\" id=\"tbl-28\">Table 28 — Payload type alive check response structure</p>",
             "<table>",
-            "<tr><td rowspan=1 colspan=1>Item</td><td rowspan=1 colspan=1>Pos.</td><td rowspan=1 colspan=1>Len.</td><td rowspan=1 colspan=1>Description</td><td rowspan=1 colspan=1>Values</td><td rowspan=1 colspan=1>Support</td></tr>",
-            "<tr><td rowspan=1 colspan=1>Source address(SA)</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>Contains the logical address of the client DoIP entity that is currently active on thisTCP_DATA socket.</td><td rowspan=1 colspan=1>See Table 13.</td><td rowspan=1 colspan=1>mandatory</td></tr>",
+            "<tr><td>Item</td><td>Pos.</td><td>Len.</td><td>Description</td><td>Values</td><td>Support</td></tr>",
+            "<tr><td>Source address (SA)</td><td>0</td><td>2</td><td>Contains the logical address of the client DoIP entity that is currently active on this TCP_DATA socket.</td><td>See Table 13.</td><td>mandatory</td></tr>",
             "</table>"
           ],
-          "zh": [
-            "<p class=\"caption\" id=\"tbl-28\">Table 28 — Payload type alive check response structure</p>",
-            "<table><tr><td rowspan=1 colspan=1>项</td><td rowspan=1 colspan=1>位置</td><td rowspan=1 colspan=1>长度</td><td rowspan=1 colspan=1>描述</td><td rowspan=1 colspan=1>取值</td><td rowspan=1 colspan=1>支持</td></tr><tr><td rowspan=1 colspan=1>Source address（SA）</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>包含当前在该 TCP_DATA 套接字上处于活动状态的客户端 DoIP 实体的逻辑地址。</td><td rowspan=1 colspan=1\">见<a class=\"xref\" data-ref=\"table:13\">表 13</a>。</td><td rowspan=1 colspan=1>强制</td></tr></table>"
-          ],
-          "state": "t",
-          "hash": "657ea263",
+          "state": "x",
+          "hash": "a217564d",
           "file": "09.md"
         },
         {"page": 60},
