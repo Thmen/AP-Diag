@@ -9,7 +9,8 @@ produced it. Run `normalize_iso_markdown.py` first: it recreates the revised fil
 script then applies the passages that cannot be re-derived.
 
 Nothing here changes the number of Markdown paragraphs, so block numbering (and with it every
-translation key `<clause>#<index>`) stays exactly as it was.
+translation key `<clause>#<index>`) stays exactly as it was — except where an entry says it merges
+paragraphs; the translation memory was re-keyed together with that entry.
 
 Usage:
   uv run --project scripts scripts/repair_iso_markdown.py            # dry run
@@ -136,6 +137,104 @@ FIXES: list[tuple[str, str, str, str]] = [
         "</table>\n\nNOTE It is up to the implementer to specify that a response will not exceed a length "
         "that it is possible by the used diagnostic communication.\n\n"
         "Table 328 specifies the positive response message format of the SubFunction parameter.",
+    ),
+    # 4.1 / 4.2 (PDF p14-16): two-column lists of symbols and abbreviations. MinerU set them as one
+    # paragraph per entry, turned the p15 part into a pipe table with an empty row, and the line form
+    # cannot tell a two-word abbreviation (`IETF RFC`) or `<u>, <v>` from its meaning. Each list becomes
+    # one two-column table; this merges paragraphs, so the translation keys of 4.1 / 4.2 change with it.
+    (
+        "ISO_13400-2-2019",
+        "4.1 / 4.2 symbol and abbreviation lists as two-column tables",
+        '## 4.1 Symbols\n'
+        '\n'
+        '<d> payload length, given in bytes\n'
+        '\n'
+        '<m> number of concurrent DoIP TCP sessions that the client DoIP entity is required to support in order to connect to one or more DoIP entities\n'
+        '\n'
+        '<n> number of concurrent DoIP TCP sessions that the DoIP entity needs to support in order to accept 1 to N concurrent connections to one or more items of the client DoIP entity\n'
+        '\n'
+        '<u>, <v> number of individual servers in a vehicle sub-network\n'
+        '\n'
+        '<w> number of individual DoIP gateways in a vehicle network\n'
+        '\n'
+        '<x> number of individual in-vehicle network nodes\n'
+        '\n'
+        '<y> number of individual vehicle DoIP nodes in a vehicle network\n'
+        '\n'
+        '<z> number of individual vehicle external network nodes\n'
+        '\n'
+        '## 4.2 Abbreviated terms\n'
+        '\n'
+        'AL application layer\n'
+        '\n'
+        'Alt alternative\n'
+        '\n'
+        'APP application\n'
+        '\n'
+        'ARP address resolution protocol\n'
+        '\n'
+        'ASCII American standard code for information interchange\n'
+        '\n'
+        'Auto-MDI(X) automatic medium-dependent interface crossover\n'
+        '\n'
+        'CA certificate authority\n'
+        '\n'
+        '| CAN | controller area network |\n'
+        '| --- | --- |\n'
+        '| CF | consecutive frame |\n'
+        '| DHCP | dynamic host control protocol |\n'
+        '| DLL | data link layer |\n'
+        '| DNS | domain name system |\n'
+        '| DoIP | diagnostic communication over Internet Protocol |\n'
+        '| EID | entity identification |\n'
+        '| FF | first frame |\n'
+        '| FMI | failure mode indicator |\n'
+        '| GID | group identification |\n'
+        '| GUI | graphical user interface |\n'
+        '| GW | gateway |\n'
+        '| IANA | Internet assigned numbers authority |\n'
+        '| ICMP | Internet control message protocol |\n'
+        '| IETF RFC | Internet Engineering Task Force Request for Comments |\n'
+        '| IP | Internet protocol |\n'
+        '| IPv4 | Internet protocol version 4 (see IETF RFC 791) |\n'
+        '| IPv6 | Internet protocol version 6 (see IETF RFC 2460) |\n'
+        '| MAC | media access control |\n'
+        '| MSC | message sequence chart |\n'
+        '| MTU | maximum transport unit |\n'
+        '| NDP | neighbour discovery protocol |\n'
+        '| NL | network layer |\n'
+        '| OSI | open systems interconnection |\n'
+        '| PKI | public key Infrastructure |\n'
+        '| SA | source address |\n'
+        '| SDU | service data unit |\n'
+        '| SF | single frame |\n'
+        '| SPN | suspect parameter number |\n'
+        '| SPP | service primitive parameter |\n'
+        '|  |  |\n'
+        '| TA | target address |\n'
+        '\n'
+        'TCP transmission control protocol\n'
+        '\n'
+        'TL transport layer\n'
+        '\n'
+        'TLS transport layer security\n'
+        '\n'
+        'UDP user datagram protocol\n'
+        '\n'
+        'VIN vehicle identification number (see ISO 3779)\n'
+        '\n'
+        'VM vehicle manufacturer\n'
+        '\n'
+        'XOR exclusive or\n'
+        '\n',
+        '## 4.1 Symbols\n'
+        '\n'
+        '<table><tr><td>&lt;d&gt;</td><td>payload length, given in bytes</td></tr><tr><td>&lt;m&gt;</td><td>number of concurrent DoIP TCP sessions that the client DoIP entity is required to support in order to connect to one or more DoIP entities</td></tr><tr><td>&lt;n&gt;</td><td>number of concurrent DoIP TCP sessions that the DoIP entity needs to support in order to accept 1 to N concurrent connections to one or more items of the client DoIP entity</td></tr><tr><td>&lt;u&gt;, &lt;v&gt;</td><td>number of individual servers in a vehicle sub-network</td></tr><tr><td>&lt;w&gt;</td><td>number of individual DoIP gateways in a vehicle network</td></tr><tr><td>&lt;x&gt;</td><td>number of individual in-vehicle network nodes</td></tr><tr><td>&lt;y&gt;</td><td>number of individual vehicle DoIP nodes in a vehicle network</td></tr><tr><td>&lt;z&gt;</td><td>number of individual vehicle external network nodes</td></tr></table>\n'
+        '\n'
+        '## 4.2 Abbreviated terms\n'
+        '\n'
+        '<table><tr><td>AL</td><td>application layer</td></tr><tr><td>Alt</td><td>alternative</td></tr><tr><td>APP</td><td>application</td></tr><tr><td>ARP</td><td>address resolution protocol</td></tr><tr><td>ASCII</td><td>American standard code for information interchange</td></tr><tr><td>Auto-MDI(X)</td><td>automatic medium-dependent interface crossover</td></tr><tr><td>CA</td><td>certificate authority</td></tr><tr><td>CAN</td><td>controller area network</td></tr><tr><td>CF</td><td>consecutive frame</td></tr><tr><td>DHCP</td><td>dynamic host control protocol</td></tr><tr><td>DLL</td><td>data link layer</td></tr><tr><td>DNS</td><td>domain name system</td></tr><tr><td>DoIP</td><td>diagnostic communication over Internet Protocol</td></tr><tr><td>EID</td><td>entity identification</td></tr><tr><td>FF</td><td>first frame</td></tr><tr><td>FMI</td><td>failure mode indicator</td></tr><tr><td>GID</td><td>group identification</td></tr><tr><td>GUI</td><td>graphical user interface</td></tr><tr><td>GW</td><td>gateway</td></tr><tr><td>IANA</td><td>Internet assigned numbers authority</td></tr><tr><td>ICMP</td><td>Internet control message protocol</td></tr><tr><td>IETF RFC</td><td>Internet Engineering Task Force Request for Comments</td></tr><tr><td>IP</td><td>Internet protocol</td></tr><tr><td>IPv4</td><td>Internet protocol version 4 (see IETF RFC 791)</td></tr><tr><td>IPv6</td><td>Internet protocol version 6 (see IETF RFC 2460)</td></tr><tr><td>MAC</td><td>media access control</td></tr><tr><td>MSC</td><td>message sequence chart</td></tr><tr><td>MTU</td><td>maximum transport unit</td></tr><tr><td>NDP</td><td>neighbour discovery protocol</td></tr><tr><td>NL</td><td>network layer</td></tr><tr><td>OSI</td><td>open systems interconnection</td></tr><tr><td>PKI</td><td>public key Infrastructure</td></tr><tr><td>SA</td><td>source address</td></tr><tr><td>SDU</td><td>service data unit</td></tr><tr><td>SF</td><td>single frame</td></tr><tr><td>SPN</td><td>suspect parameter number</td></tr><tr><td>SPP</td><td>service primitive parameter</td></tr><tr><td>TA</td><td>target address</td></tr><tr><td>TCP</td><td>transmission control protocol</td></tr><tr><td>TL</td><td>transport layer</td></tr><tr><td>TLS</td><td>transport layer security</td></tr><tr><td>UDP</td><td>user datagram protocol</td></tr><tr><td>VIN</td><td>vehicle identification number (see ISO 3779)</td></tr><tr><td>VM</td><td>vehicle manufacturer</td></tr><tr><td>XOR</td><td>exclusive or</td></tr></table>\n'
+        '\n',
     ),
     # --- Corrections to the document's own misprints -------------------------------------------
     # The PDF prints these words misspelt. The errata list in

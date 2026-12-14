@@ -852,7 +852,7 @@ def _abbr_line(ln: str) -> tuple[str, str] | None:
         if len(cells) < 2 or not cells[0] or not cells[1] or re.fullmatch(r"[:\- ]+", cells[0]):
             return None
         term, defin = cells[0], cells[1]
-        if re.fullmatch(r"[A-Za-z][A-Za-z0-9./() \-]{0,24}", term) and any(ch.isupper() for ch in term):
+        if re.fullmatch(r"[A-Za-z][A-Za-z0-9./() \-]{0,24}", term) and sum(ch.isupper() for ch in term) >= 2:
             return term, defin
         return None
     m = re.match(r"^([A-Z][A-Za-z0-9_./\-]*[A-Za-z0-9])\s+(.+?)\s*$", ln)
@@ -897,7 +897,13 @@ def extract_terms(nodes: dict[str, Node]) -> list[dict]:
             i = j
     if "4" in nodes:
         seen: set[str] = set()
-        for ln in _section_md(nodes, "4").splitlines():
+        # A two-column HTML table (13400 4.1 / 4.2) reads like pipe rows.
+        md4 = re.sub(
+            r"<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>",
+            lambda m: f"\n| {html.unescape(m.group(1))} | {html.unescape(m.group(2))} |\n",
+            _section_md(nodes, "4"),
+        )
+        for ln in md4.splitlines():
             got = _abbr_line(ln.replace("\\_", "_").strip())
             if got and got[0] not in seen:
                 seen.add(got[0])

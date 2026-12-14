@@ -8,7 +8,7 @@
     "pdf": "autosar/dm/iso/ISO 13400-2-2019.pdf",
     "markdown": "autosar/dm/markdown/ISO_13400-2-2019/ISO_13400-2-2019.revised.md",
     "pageCount": 90,
-    "generated": "2026-12-09T14:31:17+00:00",
+    "generated": "2026-12-14T11:58:36+00:00",
     "stats": {
       "outlineEntries": 81,
       "pagesCorrected": 0,
@@ -19,15 +19,15 @@
       "captionsInMarkdown": 77,
       "services": 0,
       "nrcs": 0,
-      "terms": 57,
+      "terms": 58,
       "glueFixes": 748,
-      "blocks": 669,
-      "blocksLocated": 632,
+      "blocks": 648,
+      "blocksLocated": 614,
       "cellsRepaired": 3,
       "boldTitles": 0,
       "tablesRebuilt": 0,
       "continuationNotes": 8,
-      "rowPageMaps": 10
+      "rowPageMaps": 11
     }
   },
   "zh": {
@@ -37,9 +37,9 @@
       "titlesMissing": 0,
       "captions": 77,
       "captionsMissing": 0,
-      "blocks": 617,
-      "blocksTotal": 659,
-      "stale": 34,
+      "blocks": 603,
+      "blocksTotal": 638,
+      "stale": 27,
       "reviewed": 0,
       "duplicates": 0,
       "nodesWithBlocks": 81
@@ -1074,6 +1074,15 @@
       "def": "American standard code for information interchange",
       "nameZh": "美国信息交换标准代码",
       "defZh": "美国信息交换标准代码",
+      "ref": "4",
+      "kind": "abbr"
+    },
+    {
+      "term": "Auto-MDI(X)",
+      "alias": [],
+      "def": "automatic medium-dependent interface crossover",
+      "nameZh": "自动介质相关接口交叉",
+      "defZh": "自动介质相关接口交叉",
       "ref": "4",
       "kind": "abbr"
     },
