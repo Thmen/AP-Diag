@@ -57,6 +57,7 @@ AP-DM/
 │   ├── server/annotations.ts          # 批注 REST 服务（Vite 中间件；node:sqlite；令牌鉴权 + 限流）
 │   ├── server/kb.ts                   # 规范查询服务的 Vite 代理（/kb、/mcp）与随 viewer 启动
 │   ├── KB_SERVICE_DESIGN.md           # 规范查询服务（REST + MCP）设计、接口与评测基线
+│   ├── deploy/                        # 部署仓模板（README、update.sh、systemd 单元、gitignore/gitattributes）
 │   └── data/                          # 批注库 annotations.sqlite*、annotation-token.txt，查询服务 kb.sqlite、kb-token.txt（运行时生成；gitignore，勿提交）
 ├── scripts/                           # 唯一 Python 项目根（勿在仓库顶层再建 .venv）
 │   ├── pyproject.toml / uv.lock       # uv 依赖锁（pypdf + pdfplumber；可选分组 kb = fastapi/uvicorn/mcp；dev 分组 = pytest）
@@ -81,7 +82,9 @@ AP-DM/
 │   ├── build_iso_viewer_index.py      # PDF 书签 + Markdown → 数据集；参数为文档 id（默认 14229，可传 ISO_13400-2-2019）
 │   ├── build_iso_viewer_i18n.py       # 中文翻译记忆库 → 数据集中文字段
 │   ├── iso_kb/                        # 规范查询服务（REST /kb + MCP /mcp）：查询、检索、令牌/配额/审计、测试与问答评测集
-│   └── iso_kb_serve.py                # 查询服务入口：serve / token / eval（需 --extra kb）
+│   ├── iso_kb_serve.py                # 查询服务入口：serve / token / eval（需 --extra kb）
+│   └── sync_viewer_deploy.py          # 组装 viewer 部署仓 deploy/viewer-site/（只含服务器运行所需文件）
+├── deploy/viewer-site/                # viewer 部署仓：独立 Git 仓库，主仓 gitignore；远端 Gitee iso-viewer（须私有）
 ```
 
 | 路径 | 角色 | 可否随意改 |
@@ -94,6 +97,7 @@ AP-DM/
 | `scripts/**`（其余） | 转换与分析工具 | 是（保持可复现） |
 | `canvas-preview/` | 本地浏览器预览 canvas | 是（勿把 `node_modules`/`dist` 提交） |
 | `viewer/` | 本地规范阅读器 | 是（勿提交 `node_modules`/`dist`/`data`；`public/data/` 数据集用脚本重生成，勿手改） |
+| `deploy/viewer-site/` | viewer 部署仓（独立 Git） | 否（只由 `sync_viewer_deploy.py` 写入；改动在主仓做） |
 
 ## 权威性与引用规则
 
@@ -248,6 +252,23 @@ uv run --project scripts scripts/iso_table_work.py apply ISO_14229-1-2020 .tmp_t
 - 规范查询服务（`scripts/iso_kb/`，Python）：`pnpm dev` / `pnpm serve` 一并拉起（`127.0.0.1:5181`），Vite 把 `/kb`（REST）、`/mcp`（MCP）转发过去。只读，返回原文 + 条款号 + 页码 + 段落链接（`?a=blk-<块序号>`），并附 `viewer/i18n/<id>/ISSUES.md` 中相关的登记问题；UDS 服务中文叫法靠 `scripts/iso_kb/service_aliases.tsv`（检索入口，不是译名）。部署范围为受控局域网 + 内网私有模型；共用令牌 `viewer/data/kb-token.txt`（与批注令牌分开），按来源 IP 限流与每日配额，审计在 `viewer/data/kb.sqlite`。改检索逻辑后跑 `uv run --project scripts --extra kb pytest -q scripts` 与 `... scripts/iso_kb_serve.py eval`，命中率基线记在 `viewer/KB_SERVICE_DESIGN.md`。令牌与审计库同样禁止提交、禁止写进分析文档。
 - 中文译文：人工维护 `viewer/i18n/<规范 id>/`（每份规范一个翻译记忆库：标题/表图句式、术语、正文块），`uv run --project scripts scripts/build_iso_viewer_i18n.py --spec <规范 id> build` 把译文写进 `viewer/public/data/<规范 id>/` 的中文字段（与英文同记录）。两份规范（`ISO_14229-1-2020`、`ISO_13400-2-2019`）均已覆盖。禁止机翻；术语与已有 `analysis/UDS_0x29/` 摘译保持一致。
 - 细节与已知限制见 `viewer/README.md`。
+
+### G. viewer 部署到内网服务器
+
+服务器不拷整个主仓，只部署 `deploy/viewer-site/`：一个独立 Git 仓库（主仓 gitignore 掉 `/deploy/`），由同步脚本按主仓相对布局组装 `viewer/`（源码、`public/data/`、`server/`）、`autosar/dm/iso/*.pdf`、数据集实际引用的插图、查询服务（`scripts/iso_kb/` 等）与 `viewer/i18n/*/ISSUES.md`。布局不能改：`vite.config.ts`、`server/kb.ts`、`iso_kb/store.py` 依赖这些相对路径。
+
+```powershell
+uv run --project scripts scripts/sync_viewer_deploy.py                    # 同步并列出变化
+uv run --project scripts scripts/sync_viewer_deploy.py --commit --push    # 提交到部署仓并推送
+# 首次推送：git -C deploy/viewer-site push -u origin main
+```
+
+- 先在主仓提交再同步：`DEPLOY_SOURCE` 记录主仓提交，`dirty=yes` 表示同步时有未提交改动。
+- 插图优先取本地 `images/`，没有则从 `images.tar.xz` 读；PDF 不能是 LFS 指针。
+- 远端分工：主仓只关联 GitHub（`origin` = `Thmen/AP-Diag`）；部署仓只关联 Gitee（`origin` = `git@gitee.com:platform-software-yu/iso-viewer.git`；账号开了两步验证，HTTPS 需私人令牌，故用 SSH）。
+- 部署仓含 ISO 授权副本：`iso-viewer` 是企业内部 Gitee 仓库（用户已确认可推送）；不要再给部署仓加其他远端。
+- 服务器侧（Linux；Node ≥ 22.13、uv、npm）用部署仓里的 `update.sh` 与 `apdm-viewer.service`，步骤见 `viewer/deploy/README.md`。服务器的 `viewer/data/`（批注库、审计库、令牌）是独立运行时数据，不进任何仓库。
+- 部署内容变化（新增运行时依赖文件、新规范）时改 `sync_viewer_deploy.py` 的清单，并按上面的 `vite preview` 方式在部署仓里实测一次。
 
 ## 领域术语（写作时保持一致）
 

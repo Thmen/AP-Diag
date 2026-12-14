@@ -1,0 +1,8 @@
+# Installs and build output (update.sh recreates them)
+viewer/node_modules/
+viewer/dist/
+scripts/.venv/
+__pycache__/
+*.py[cod]
+# Server runtime data: annotation / visit database, query-service audit, access tokens. Never commit.
+viewer/data/

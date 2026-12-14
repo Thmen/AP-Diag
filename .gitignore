@@ -47,6 +47,8 @@ viewer/dist/
 viewer/i18n/*/_src/
 # Annotation database and shared access token (runtime data, never commit)
 viewer/data/
+# Viewer deployment repo assembled by scripts/sync_viewer_deploy.py (a separate git repo)
+/deploy/
 
 # OS / archives
 *.zip

@@ -19,6 +19,8 @@ npx --yes pnpm@10 dev       # http://localhost:5180
 
 局域网共享（多人批注）见下文“批注”一节。
 
+部署到内网服务器时不必拷整个仓库：`uv run --project scripts scripts/sync_viewer_deploy.py` 把运行所需文件（前端、数据集、PDF、被引用的插图、查询服务）组装到 gitignore 的独立 Git 仓库 `deploy/viewer-site/`（约 46 MB），推到企业 Gitee 仓库 `platform-software-yu/iso-viewer` 后由服务器 `git pull` + `update.sh` 增量更新。服务器侧步骤见 `deploy/README.md`（模板在本目录 `deploy/`）。
+
 插图来自各规范 Markdown 目录下的 `images/`（该目录由 `images.tar.xz` 解出，与正文是同一 stem 目录），clone 后先解压：
 
 ```powershell
