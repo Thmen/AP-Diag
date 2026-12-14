@@ -264,6 +264,7 @@ uv run --project scripts scripts/sync_viewer_deploy.py --commit --push    # 提�
 ```
 
 - 先在主仓提交再同步：`DEPLOY_SOURCE` 记录主仓提交，`dirty=yes` 表示同步时有未提交改动。
+- 版本：`--commit` 产生新提交时自动打带注释的 tag `vYYYY.MM.DD`（同日再发布加 `.2`…），写入 `DEPLOY_SOURCE` 的 `version=`，`--push` 连 tag 一起推；页脚显示该版本号（主仓本地开发显示 `dev · <提交>`）。不要手工打或改这些 tag。
 - 插图优先取本地 `images/`，没有则从 `images.tar.xz` 读；PDF 不能是 LFS 指针。
 - 远端分工：主仓只关联 GitHub（`origin` = `Thmen/AP-Diag`）；部署仓只关联 Gitee（`origin` = `git@gitee.com:platform-software-yu/iso-viewer.git`；账号开了两步验证，HTTPS 需私人令牌，故用 SSH）。
 - 部署仓含 ISO 授权副本：`iso-viewer` 是企业内部 Gitee 仓库（用户已确认可推送）；不要再给部署仓加其他远端。

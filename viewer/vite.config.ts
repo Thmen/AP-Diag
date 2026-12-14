@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -52,6 +53,22 @@ function specFiles(): Plugin {
   };
 }
 
+/** Footer version: release tag and AP-DM commit from the deploy repo's DEPLOY_SOURCE, or `dev` in AP-DM itself. */
+function viewerVersion(): string {
+  const stamp = path.resolve(__dirname, "../DEPLOY_SOURCE");
+  if (fs.existsSync(stamp)) {
+    const text = fs.readFileSync(stamp, "utf8");
+    const field = (k: string) => new RegExp(`^${k}=(\\S+)$`, "m").exec(text)?.[1];
+    const commit = field("commit")?.slice(0, 7) ?? "?";
+    return `${field("version") ?? "未发布"} · ${commit}${field("dirty") === "yes" ? "（含未提交改动）" : ""}`;
+  }
+  try {
+    return `dev · ${execSync("git rev-parse --short HEAD", { cwd: __dirname, encoding: "utf8" }).trim()}`;
+  } catch {
+    return "dev";
+  }
+}
+
 // Local only by default. For a trusted LAN: `vite preview --host 0.0.0.0` (or set VIEWER_HOST);
 // open it by hostname with VIEWER_ALLOWED_HOSTS=name1,name2 (IP addresses are always accepted).
 const host = process.env.VIEWER_HOST || undefined;
@@ -63,4 +80,5 @@ export default defineConfig({
   plugins: [react(), specFiles(), annotations({ dataDir: path.resolve(__dirname, "data") }), kbService(path.resolve(__dirname, ".."))],
   server: net,
   preview: net,
+  define: { "import.meta.env.VITE_VIEWER_VERSION": JSON.stringify(viewerVersion()) },
 });

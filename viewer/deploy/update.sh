@@ -22,7 +22,7 @@ done
 if [ "$pull" = 1 ]; then
   git pull --ff-only
 fi
-grep '^commit=\|^dirty=' DEPLOY_SOURCE | sed 's/^/AP-DM /'
+grep '^version=\|^commit=\|^dirty=' DEPLOY_SOURCE | sed 's/^/AP-DM /'
 
 (cd viewer && $PNPM install --frozen-lockfile && $PNPM run build)
 uv sync --project scripts --extra kb --frozen

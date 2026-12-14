@@ -386,7 +386,7 @@ function Viewer({ spec, specId, pending, catalog }: { spec: Spec; specId: string
               : []),
           ].join("\n")}
         >
-          生成于 {spec.data.meta.generated.slice(0, 10)} · 以 PDF 为准，译文仅供参考
+          {import.meta.env.VITE_VIEWER_VERSION} · 数据生成于 {spec.data.meta.generated.slice(0, 10)} · 以 PDF 为准，译文仅供参考
         </span>
         <VisitStats />
       </footer>

@@ -61,6 +61,16 @@ sudo systemctl restart apdm-viewer            # 运行账号有免密 sudo 时 u
 
 `git pull` 只传有变化的文件；依赖未变时 `pnpm install`、`uv sync` 几乎不耗时。
 
+## 版本
+
+部署仓的每个提交就是一次发布，同步脚本提交时打带注释的 tag `vYYYY.MM.DD`（同一天再发布为 `.2`、`.3`…），版本号与来源主仓提交写在 `DEPLOY_SOURCE`，页脚显示为「v2026.12.14 · c71c753」，`update.sh` 也会打印。查看与回退：
+
+```bash
+git -C /srv/apdm-viewer tag -n                        # 各版本及其来源提交
+cd /srv/apdm-viewer && git checkout v2026.12.14 && ./update.sh --no-pull   # 回退到某版
+git checkout main && ./update.sh                      # 回到最新
+```
+
 ## 运行时数据
 
 `viewer/data/` 保存服务器自己的批注与访问统计库（`annotations.sqlite`）、查询服务审计库（`kb.sqlite`）与令牌，已 gitignore，更新不会动它。它和开发机本地的批注库是两份独立数据；备份请直接复制该目录（服务停止时复制，或用 `sqlite3 .backup`）。

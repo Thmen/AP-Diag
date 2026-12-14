@@ -6,7 +6,9 @@
 
 The deploy repo keeps this repo's relative layout (viewer/, scripts/, autosar/dm/), because vite.config.ts
 (../autosar/dm), viewer/server/kb.ts (uv run --project scripts) and iso_kb/store.py (parents[2]) rely on it.
-It is a separate git repo (deploy/ is ignored here); DEPLOY_SOURCE records the AP-DM commit it came from.
+It is a separate git repo (deploy/ is ignored here); DEPLOY_SOURCE records the AP-DM commit it came from
+and the release version. Each commit in the deploy repo is a release tagged vYYYY.MM.DD (.2, .3 … for
+later releases on the same day); vite.config.ts reads the version from DEPLOY_SOURCE into the page footer.
 Only figures the datasets reference are copied, from markdown/<stem>/images/ or else from images.tar.xz.
 ISO PDFs are licensed copies: the deploy repo's only remote is the company Gitee repo (iso-viewer).
 """
@@ -14,6 +16,7 @@ ISO PDFs are licensed copies: the deploy repo's only remote is the company Gitee
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import re
 import subprocess
@@ -125,6 +128,32 @@ def source_stamp(sources: list[str]) -> tuple[str, bool]:
     return commit, dirty
 
 
+def deploy_stamp(commit: str, dirty: bool, version: str | None) -> bytes:
+    lines = [
+        "# AP-DM commit this deployment was assembled from (scripts/sync_viewer_deploy.py)",
+        f"commit={commit}",
+        f"dirty={'yes' if dirty else 'no'}",
+    ]
+    if version:
+        lines.append(f"version={version}")
+    return ("\n".join(lines) + "\n").encode()
+
+
+def current_version(dest: Path) -> str | None:
+    stamp = dest / "DEPLOY_SOURCE"
+    m = re.search(r"^version=(\S+)$", stamp.read_text(encoding="utf-8"), re.M) if stamp.is_file() else None
+    return m[1] if m else None
+
+
+def next_version(dest: Path) -> str:
+    base = f"v{datetime.date.today():%Y.%m.%d}"
+    taken = set(git("tag", "-l", f"{base}*", cwd=dest).split())
+    n = 1
+    while (tag := base if n == 1 else f"{base}.{n}") in taken:
+        n += 1
+    return tag
+
+
 def write_if_changed(path: Path, data: bytes) -> bool:
     if path.is_file() and path.stat().st_size == len(data) and path.read_bytes() == data:
         return False
@@ -146,11 +175,7 @@ def sync(dest: Path) -> tuple[list[str], list[str], str, bool]:
 
     wanted: dict[str, bytes] = {rel: p.read_bytes() for rel, p in files.items()}
     wanted.update(blobs)
-    wanted["DEPLOY_SOURCE"] = (
-        "# AP-DM commit this deployment was assembled from (scripts/sync_viewer_deploy.py)\n"
-        f"commit={commit}\n"
-        f"dirty={'yes' if dirty else 'no'}\n"
-    ).encode()
+    wanted["DEPLOY_SOURCE"] = deploy_stamp(commit, dirty, current_version(dest))
 
     changed = [rel for rel in sorted(wanted) if write_if_changed(dest / rel, wanted[rel])]
     removed = []
@@ -201,10 +226,15 @@ def main() -> None:
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=dest).returncode == 0:
         print("部署仓没有变化，不提交。")
     else:
-        git("commit", "-q", "-m", f"Sync viewer from AP-DM {commit[:7]}{' (dirty)' if dirty else ''}", cwd=dest)
-        print(f"已提交：{git('log', '-1', '--format=%h %s', cwd=dest).strip()}")
+        version = next_version(dest)
+        (dest / "DEPLOY_SOURCE").write_bytes(deploy_stamp(commit, dirty, version))
+        git("add", "DEPLOY_SOURCE", cwd=dest)
+        source = f"AP-DM {commit[:7]}{' (dirty)' if dirty else ''}"
+        git("commit", "-q", "-m", f"Sync viewer from {source}", cwd=dest)
+        git("tag", "-a", version, "-m", f"Viewer {version} from {source}", cwd=dest)
+        print(f"已提交：{git('log', '-1', '--format=%h %s', cwd=dest).strip()}；版本 {version}")
     if a.push:
-        r = subprocess.run(["git", "push"], cwd=dest)
+        r = subprocess.run(["git", "push", "--follow-tags"], cwd=dest)
         if r.returncode:
             sys.exit("push 失败；首次需要：git -C deploy/viewer-site remote add origin <地址> && git -C deploy/viewer-site push -u origin main")
 
