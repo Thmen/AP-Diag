@@ -183,4 +183,5 @@ export interface CatalogEntry {
 
 export type Route =
   | { view: "node"; id: string; anchor?: string; q?: string }
-  | { view: "matrix" };
+  /** A 速查 page (components/Summaries.tsx), e.g. `matrix`. */
+  | { view: "summary"; id: string };

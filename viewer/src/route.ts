@@ -18,7 +18,8 @@ function routeBody(hash: string): string {
 
 export function parseHash(hash: string): Route | null {
   const h = routeBody(hash).replace(/^#\/?/, "");
-  if (h === "matrix") return { view: "matrix" };
+  const page = /^([a-z][a-z0-9-]*)$/.exec(h);
+  if (page && page[1] !== "n") return { view: "summary", id: page[1] };
   const m = /^n\/([^?]+)(?:\?(.*))?$/.exec(h);
   if (!m) return null;
   const params = new URLSearchParams(m[2] ?? "");
@@ -32,7 +33,7 @@ export function parseHash(hash: string): Route | null {
 
 export function routeHash(r: Route, specId: string): string {
   const prefix = `#/s/${encodeURIComponent(specId)}`;
-  if (r.view === "matrix") return `${prefix}/matrix`;
+  if (r.view === "summary") return `${prefix}/${r.id}`;
   const p = new URLSearchParams();
   if (r.anchor) p.set("a", r.anchor);
   if (r.q) p.set("q", r.q);
@@ -48,6 +49,9 @@ export function useRoute(specId: string, fallback: Route): [Route, (r: Route) =>
   useEffect(() => {
     const on = () =>
       setRoute((prev) => {
+        // The outgoing spec stays on screen while the next one loads; leave its route alone.
+        const other = SPEC_RE.exec(location.hash);
+        if (other && decodeURIComponent(other[1]) !== specId) return prev;
         const next = parseHash(location.hash) ?? fallback;
         return routeHash(next, specId) === routeHash(prev, specId) ? prev : next;
       });

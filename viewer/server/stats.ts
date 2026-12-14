@@ -161,7 +161,7 @@ class Titles {
 interface Target {
   key: string;
   spec: string | null;
-  kind: "clause" | "table" | "figure" | "service" | "nrc" | "page" | "toc" | "matrix" | "home" | "specs" | "term";
+  kind: "clause" | "table" | "figure" | "service" | "nrc" | "page" | "toc" | "summary" | "home" | "specs" | "term";
   label: string;
   /** Viewer hash to open it, when there is one. */
   href: string | null;
@@ -171,7 +171,10 @@ function hrefOf(spec: string, node: string, anchor?: string): string {
   return `#/s/${encodeURIComponent(spec)}/n/${encodeURIComponent(node)}${anchor ? `?a=${encodeURIComponent(anchor)}` : ""}`;
 }
 
-/** The page a visit showed: spec + clause (or matrix / start page). */
+/** 速查 pages by route id; keep in step with SUMMARIES in src/components/Summaries.tsx. */
+const SUMMARY_PAGES: Record<string, string> = { matrix: "服务 × NRC 矩阵" };
+
+/** The page a visit showed: spec + clause (or a 速查 page / start page). */
 function pageTarget(titles: Titles, urlPath: string): Target {
   const hash = urlPath.includes("#") ? urlPath.slice(urlPath.indexOf("#")) : "";
   const m = /^#\/s\/([^/?]+)(.*)$/.exec(hash);
@@ -184,7 +187,9 @@ function pageTarget(titles: Titles, urlPath: string): Target {
     const id = decodeURIComponent(node[1]);
     return { key: `${spec}|n|${id}`, spec, kind: "clause", label: info?.nodes.get(id) ?? id, href: hrefOf(spec, id) };
   }
-  if (/^\/matrix/.test(rest)) return { key: `${spec}|matrix`, spec, kind: "matrix", label: "服务×NRC 矩阵", href: `#/s/${encodeURIComponent(spec)}/matrix` };
+  const page = /^\/([a-z][a-z0-9-]*)(?:[?#]|$)/.exec(rest)?.[1];
+  if (page && Object.hasOwn(SUMMARY_PAGES, page))
+    return { key: `${spec}|${page}`, spec, kind: "summary", label: SUMMARY_PAGES[page], href: `#/s/${encodeURIComponent(spec)}/${page}` };
   return { key: `${spec}|home`, spec, kind: "home", label: "起始页", href: `#/s/${encodeURIComponent(spec)}/n/1` };
 }
 
@@ -252,7 +257,31 @@ const isCall = (r: KbRow) => !r.tool.startsWith("/");
 
 // --------------------------------------------------------------------------- service
 
-export const LIVE_WINDOWS = [1, 5, 30] as const;
+export const LIVE_SCALES = ["hour", "day", "month"] as const;
+export type LiveScale = (typeof LIVE_SCALES)[number];
+
+/**
+ * Buckets of a live scale, on the China clock: the last 60 minutes, 24 hours or 30 days, the last bucket holding now.
+ * China time has no DST, so whole-hour and whole-day steps stay aligned.
+ */
+function liveBuckets(scale: LiveScale, now: number) {
+  const step = scale === "hour" ? 60_000 : scale === "day" ? 3_600_000 : DAY_MS;
+  const n = scale === "hour" ? 60 : scale === "day" ? 24 : 30;
+  const end = scale === "month" ? Date.parse(`${chinaToday()}T00:00:00+08:00`) + DAY_MS : Math.floor(now / step) * step + step;
+  const start = end - n * step;
+  const iso = (t: number) => new Date(t + CHINA_MS).toISOString();
+  const buckets = Array.from({ length: n }, (_, i) => {
+    const s = iso(start + i * step);
+    return {
+      t: scale === "month" ? s.slice(5, 10) : s.slice(11, 16),
+      tip: scale === "hour" ? s.slice(11, 16) : scale === "day" ? `${s.slice(5, 10)} ${s.slice(11, 16)}` : s.slice(0, 10),
+      views: 0,
+      mcp: 0,
+      rest: 0,
+    };
+  });
+  return { start, step, buckets, at: (t: number) => Math.min(n - 1, Math.floor((t - start) / step)) };
+}
 
 export class Stats {
   private titles: Titles;
@@ -501,44 +530,37 @@ export class Stats {
   }
 
   /**
-   * Real time: who was active in the last `minutes` (a tab that reported a page, or a client IP that called the
-   * query service), and the last hour per minute. Page views are only reported on navigation, so a reader who
-   * stays on one page drops out of the window; the counts are "active", not "present".
+   * Recent activity at one scale (last hour per minute, last day per hour, last month per day): who was active in
+   * that span (a tab that reported a page, or a client IP that called the query service) and what they read.
+   * Page views are only reported on navigation, so a reader who stays on one page counts once.
    */
-  live(minutes: number, full: boolean) {
+  live(scale: LiveScale, full: boolean) {
     const now = Date.now();
-    const hourAgo = now - 60 * 60_000;
-    const winStart = now - minutes * 60_000;
+    const { start, buckets, at } = liveBuckets(scale, now);
     const visits = (this.visits
-      .prepare("SELECT at, path, session, source_ip, user_agent FROM visits WHERE at >= ? ORDER BY id")
-      .all(new Date(hourAgo).toISOString()) as unknown as VisitRow[]).filter((v) => Date.parse(v.at) >= hourAgo);
+      .prepare("SELECT at, path, session, source_ip, user_agent FROM visits WHERE at >= ? ORDER BY id LIMIT ?")
+      .all(new Date(start).toISOString(), ROW_CAP) as unknown as VisitRow[]).filter((v) => Date.parse(v.at) >= start);
     const kbRaw = this.kb.rows<KbRow>(
-      "SELECT at, day, source_ip, iface, tool, args, status, chars, ms, user_agent FROM requests WHERE day >= ? ORDER BY id",
-      new Date(hourAgo + CHINA_MS).toISOString().slice(0, 10),
+      "SELECT at, day, source_ip, iface, tool, args, status, chars, ms, user_agent FROM requests WHERE day >= ? ORDER BY id LIMIT ?",
+      new Date(start + CHINA_MS).toISOString().slice(0, 10),
+      ROW_CAP,
     );
-    const kb = (kbRaw ?? []).filter((r) => isCall(r) && Date.parse(r.at) >= hourAgo);
+    const kb = (kbRaw ?? []).filter((r) => isCall(r) && Date.parse(r.at) >= start);
 
-    const minuteOf = (t: number) => Math.min(59, Math.floor((t - hourAgo) / 60_000));
-    const perMinute = Array.from({ length: 60 }, (_, i) => ({
-      t: new Date(hourAgo + i * 60_000 + CHINA_MS).toISOString().slice(11, 16),
-      views: 0,
-      mcp: 0,
-      rest: 0,
-    }));
-    for (const v of visits) perMinute[minuteOf(Date.parse(v.at))].views++;
-    for (const r of kb) perMinute[minuteOf(Date.parse(r.at))][r.iface === "mcp" ? "mcp" : "rest"]++;
+    for (const v of visits) buckets[at(Date.parse(v.at))].views++;
+    for (const r of kb) buckets[at(Date.parse(r.at))][r.iface === "mcp" ? "mcp" : "rest"]++;
 
-    // Latest page of every tab active in the window, and query clients (by interface and IP).
+    // Tabs and query clients (by interface and IP) active in the span.
     const tabs = new Map<string, VisitRow>();
-    for (const v of visits) if (Date.parse(v.at) >= winStart) tabs.set(v.session, v);
+    for (const v of visits) tabs.set(v.session, v);
     const clients = new Map<string, KbRow>();
-    for (const r of kb) if (Date.parse(r.at) >= winStart) clients.set(`${r.iface}|${r.source_ip}`, r);
+    for (const r of kb) clients.set(`${r.iface}|${r.source_ip}`, r);
     const mcp = [...clients.values()].filter((r) => r.iface === "mcp");
     const rest = [...clients.values()].filter((r) => r.iface !== "mcp");
 
     const specOf = new Map<string, number>();
     const pageOf = new Map<string, { t: Target; n: number }>();
-    for (const v of tabs.values()) {
+    for (const v of visits) {
       const t = pageTarget(this.titles, v.path);
       count(specOf, t.spec ?? "—");
       const e = pageOf.get(t.key) ?? { t, n: 0 };
@@ -551,12 +573,13 @@ export class Stats {
     const specName = (id: string) => this.titles.byId(id)?.short ?? id;
 
     const out = {
-      minutes,
-      windows: LIVE_WINDOWS,
+      scale,
+      scales: LIVE_SCALES,
       generatedAt: new Date(now).toISOString(),
       kbAvailable: kbRaw !== null,
+      views: visits.length,
       active: { total: tabs.size + clients.size, pages: tabs.size, mcp: mcp.length, rest: rest.length },
-      perMinute,
+      buckets,
       specs: top(specOf, 10).map(([id, n]) => ({ spec: id, label: specName(id), n })),
       clients: top(kinds, 10).map(([name, n]) => ({ name, n })),
       full,

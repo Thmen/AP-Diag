@@ -7,6 +7,7 @@ import { fmtHex, plainText, textKey, type Spec } from "../data";
 import { rehypeFigurePdf, rehypeHex, rehypeLongCells, rehypeTables, rehypeHighlight, rehypeTerms } from "../hast";
 import type { BlockMeta, HexMode, Lang, SpecNode, TextAnchor } from "../types";
 import { AnnPanel, type NoteTarget } from "./Annotations";
+import { captionOf, Lightbox, type LightboxImage } from "./Lightbox";
 import { ServiceCard } from "./ServiceCard";
 
 interface Props {
@@ -82,6 +83,7 @@ export function Reader(props: Props) {
   const [pop, setPop] = useState<Pop | null>(null);
   const [gutter, setGutter] = useState<{ top: number; el: HTMLElement } | null>(null);
   const [keyInfo, setKeyInfo] = useState<{ top: number; meta: BlockMeta } | null>(null);
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const [note, setNote] = useState<{ top: number; target: NoteTarget } | null>(null);
   const suppressSpy = useRef(false);
 
@@ -289,7 +291,7 @@ export function Reader(props: Props) {
       return;
     }
     const img = t.closest("img");
-    if (img) window.open(img.getAttribute("src") ?? "", "_blank");
+    if (img) setLightbox({ src: img.getAttribute("src") ?? "", caption: captionOf(img) });
   };
 
   const placePop = (el: HTMLElement, p: Omit<Pop, "x" | "y">) => {
@@ -419,6 +421,7 @@ export function Reader(props: Props) {
           <div className="muted">{pop.foot}</div>
         </div>
       )}
+      {lightbox && <Lightbox image={lightbox} onClose={() => setLightbox(null)} />}
     </div>
   );
 }

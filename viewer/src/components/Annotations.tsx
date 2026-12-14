@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { fmtTime, useAnnotations, type Annotation } from "../annotations";
 import type { Spec } from "../data";
 import type { HexMode } from "../types";
+import { FoldGroup, groupBy, type ListProps } from "./SideList";
 
 const MAX_BODY = 2000;
 
@@ -17,12 +18,13 @@ export interface NoteTarget {
  * Connection form: access token and nickname are both required on first connect.
  * When a token is already stored but no nickname is set, only the nickname is asked for.
  */
-export function AnnAccess() {
+export function AnnAccess({ card = false }: { card?: boolean }) {
   const ann = useAnnotations();
   const needToken = ann.conn !== "ok";
   const [token, setToken] = useState("");
   const [nick, setNickInput] = useState(ann.nick);
   const [busy, setBusy] = useState(false);
+  const [reveal, setReveal] = useState(false);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!nick.trim()) return;
@@ -31,39 +33,86 @@ export function AnnAccess() {
     await ann.connect(token, nick);
     setBusy(false);
   };
-  const hint = needToken
-    ? `${ann.conn === "error" ? "批注服务暂不可用。" : "批注需要访问令牌和昵称。"}令牌在运行服务的机器上：viewer/data/annotation-token.txt。`
-    : "批注前请先填写昵称，之后会默认以此身份批注。";
+  const connecting = busy || ann.conn === "loading";
+  const error = ann.error || (ann.conn === "error" ? "批注服务暂不可用，请稍后重试。" : "");
   return (
-    <form className="ann-access" onSubmit={submit}>
-      <div className="muted ann-note">{hint}</div>
-      {needToken && (
-        <input type="password" autoComplete="off" placeholder="访问令牌" value={token} onChange={(e) => setToken(e.target.value)} />
+    <form className={`ann-access${card ? " card" : ""}`} onSubmit={submit}>
+      {card ? (
+        <div className="ann-intro">
+          <span className="ann-intro-icon" aria-hidden="true">
+            ✎
+          </span>
+          <b>{needToken ? "连接批注服务" : "设置批注昵称"}</b>
+          <InfoTip text={needToken ? "批注保存在服务端，团队共享。连接后可以浏览、添加和处理批注。" : "之后添加和处理批注都会记在这个昵称下。"} />
+        </div>
+      ) : (
+        <div className="muted ann-note">{needToken ? "添加批注前，请先连接批注服务。" : "添加批注前，请先填写昵称。"}</div>
       )}
-      <label className="ann-nick">
-        昵称
-        <input value={nick} maxLength={32} placeholder="必填，记在你的批注上" onChange={(e) => setNickInput(e.target.value)} />
+      {needToken && (
+        <label className="ann-field">
+          <span className="ann-field-label">
+            访问令牌
+            <InfoTip text="令牌请联系管理员获取。" align="start" />
+          </span>
+          <span className="ann-secret">
+            <input
+              type={reveal ? "text" : "password"}
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="粘贴访问令牌"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+            />
+            <button type="button" className="ann-eye" title={reveal ? "隐藏令牌" : "显示令牌"} aria-label={reveal ? "隐藏令牌" : "显示令牌"} onClick={() => setReveal(!reveal)}>
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                <path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8s-2.4 4.5-6.5 4.5S1.5 8 1.5 8z" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                <circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                {reveal && <path d="M2.5 13.5l11-11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />}
+              </svg>
+            </button>
+          </span>
+        </label>
+      )}
+      <label className="ann-field">
+        <span>昵称</span>
+        <input value={nick} maxLength={32} placeholder="显示在你的批注上" onChange={(e) => setNickInput(e.target.value)} />
       </label>
-      <div className="ann-row">
-        <span className="muted">{ann.conn === "loading" ? "正在连接…" : ""}</span>
-        <button type="submit" disabled={busy || !nick.trim() || (needToken && !token.trim())}>
-          {needToken ? "连接" : "保存昵称"}
-        </button>
-      </div>
-      {ann.error && <div className="ann-err">{ann.error}</div>}
+      {error && <div className="ann-err">{error}</div>}
+      <button type="submit" className="ann-connect" disabled={connecting || !nick.trim() || (needToken && !token.trim())}>
+        {connecting ? "正在连接…" : needToken ? "连接" : "保存昵称"}
+      </button>
     </form>
   );
 }
 
+/** An ⓘ that shows `text` on hover, or on click until it loses focus. */
+function InfoTip({ text, align = "center" }: { text: string; align?: "center" | "start" }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <span className={`info-tip ${align}${open ? " open" : ""}`}>
+      <button type="button" aria-label="说明" aria-expanded={open} onClick={() => setOpen(!open)} onBlur={() => setOpen(false)}>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <path d="M8 7.2v4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx="8" cy="4.9" r="0.85" fill="currentColor" />
+        </svg>
+      </button>
+      <span className="info-pop" role="tooltip">
+        {text}
+      </span>
+    </span>
+  );
+}
+
 /** Current identity, shown by default and used for every new note or status change. */
-function NickBar() {
+function NickBar({ compact = false }: { compact?: boolean }) {
   const ann = useAnnotations();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
   if (!editing)
     return (
-      <div className="ann-nickbar">
-        <span className="muted">批注身份：</span>
+      <div className="ann-nickbar" title={compact ? "批注身份：新增和处理批注都记在这个昵称下" : undefined}>
+        {!compact && <span className="muted">批注身份：</span>}
         <b>{ann.nick}</b>
         <button
           className="link"
@@ -223,20 +272,62 @@ export function AnnPanel({ top, target, onClose }: { top: number; target: NoteTa
 type Show = "open" | "resolved" | "all";
 
 /** Side-panel tab: every note of this dataset, newest first; click to jump to the block. */
-export function AnnTab({ spec, mode, filter, onOpen }: { spec: Spec; mode: HexMode; filter: string; onOpen: (a: Annotation) => void }) {
+export function AnnTab({ spec, mode, onOpen, filter, desc, group, fold, foldKey }: { spec: Spec; mode: HexMode; onOpen: (a: Annotation) => void } & ListProps) {
   const ann = useAnnotations();
   const [show, setShow] = useState<Show>("open");
-  if (ann.conn !== "ok" || !ann.nick.trim()) return <AnnAccess />;
+  if (ann.conn !== "ok" || !ann.nick.trim()) return <AnnAccess card />;
   const f = filter.trim().toLowerCase();
+  const dir = desc ? -1 : 1;
+  const count: Record<Show, number> = { open: ann.openCount, resolved: ann.items.length - ann.openCount, all: ann.items.length };
   const list = ann.items
     .filter((a) => show === "all" || a.status === show)
     .filter((a) => !f || `${a.key} ${a.author} ${a.body}`.toLowerCase().includes(f))
-    .sort((x, y) => y.id - x.id);
+    .sort((x, y) => dir * (x.id - y.id));
+  const entry = (a: Annotation) => {
+    const node = spec.node(a.node);
+    return (
+      <div key={a.id} className={`ann-entry s-${a.status}${node ? "" : " gone"}`} onClick={() => node && onOpen(a)} title={node ? "跳转到该段" : "该章节在当前数据集中不存在"}>
+        <div className="ann-loc">
+          <span className="ann-where">{node ? spec.label(node, mode) : "（章节已不存在）"}</span>
+          <code>{a.key}</code>
+        </div>
+        <div className="ann-excerpt">{a.body}</div>
+        <div className="ann-meta">
+          <b>{a.author}</b>
+          <span className="muted">{fmtTime(a.createdAt)}</span>
+          <span className={`ann-state s-${a.status}`}>{a.status === "open" ? "待处理" : "已处理"}</span>
+        </div>
+      </div>
+    );
+  };
+  const emptyText = f ? `没有匹配“${filter.trim()}”的批注` : show === "open" ? "没有待处理的批注" : show === "resolved" ? "没有已处理的批注" : "还没有批注";
+  // Chapter of a note: its top-level clause, in document order (notes on a clause the dataset no longer has go last).
+  const chapterOf = (a: Annotation) => {
+    const n = spec.node(a.node);
+    return n ? (spec.ancestors(n.id)[0] ?? n).id : "";
+  };
+  const rank = (id: string) => (id ? spec.order.indexOf(id) : Number.MAX_SAFE_INTEGER);
+  const groups = group ? groupBy(list, chapterOf).sort((a, b) => dir * (rank(a[0]) - rank(b[0]))) : [];
   return (
     <div>
       <div className="ann-head">
-        <NickBar />
-        <div className="seg">
+        <div className="ann-who">
+          <span className="ann-avatar" aria-hidden="true">
+            {[...ann.nick.trim()][0]?.toUpperCase()}
+          </span>
+          <NickBar compact />
+          <button className="ann-icon" title="刷新" aria-label="刷新" onClick={() => void ann.reload()}>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M13 8a5 5 0 1 1-1.5-3.55M13 2.5v3h-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button className="ann-icon" title="断开：从本浏览器忘记访问令牌" aria-label="断开" onClick={ann.disconnect}>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6M10 11l3-3-3-3M13 8H6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <div className="seg ann-filter">
           {(
             [
               ["open", "待处理"],
@@ -246,36 +337,23 @@ export function AnnTab({ spec, mode, filter, onOpen }: { spec: Spec; mode: HexMo
           ).map(([k, label]) => (
             <button key={k} className={show === k ? "on" : ""} onClick={() => setShow(k)}>
               {label}
+              <span className="ann-count">{count[k]}</span>
             </button>
           ))}
         </div>
-        <div className="ann-row">
-          <button className="link" onClick={() => void ann.reload()}>
-            刷新
-          </button>
-          <button className="link" onClick={ann.disconnect} title="从本浏览器忘记访问令牌">
-            断开
-          </button>
-        </div>
       </div>
-      {list.length === 0 && <div className="muted ann-note">没有符合条件的批注。在正文中悬停段落，点左侧 ✎ 添加。</div>}
-      {list.map((a) => {
-        const node = spec.node(a.node);
-        return (
-          <div key={a.id} className={`ann-entry s-${a.status}`} onClick={() => node && onOpen(a)} title={node ? "跳转到该段" : "该章节在当前数据集中不存在"}>
-            <div className="ann-meta">
-              <code>{a.key}</code>
-              {node && <span className="ann-where">{spec.label(node, mode)}</span>}
-            </div>
-            <div className="ann-excerpt">{a.body}</div>
-            <div className="ann-meta">
-              <b>{a.author}</b>
-              <span className="muted">{fmtTime(a.createdAt)}</span>
-              <span className={`ann-state s-${a.status}`}>{a.status === "open" ? "待处理" : "已处理"}</span>
-            </div>
-          </div>
-        );
-      })}
+      {list.length === 0 && (
+        <div className="ann-empty">
+          <b>{emptyText}</b>
+          <p>在正文中悬停段落，点左侧 ✎ 添加批注。</p>
+        </div>
+      )}
+      {!group && list.map(entry)}
+      {groups.map(([ch, items]) => (
+        <FoldGroup key={ch || "-"} id={`${foldKey}${ch}`} title={ch ? spec.label(spec.node(ch)!, mode) : "（章节已不存在）"} count={items.length} fold={fold} force={!!f}>
+          {items.map(entry)}
+        </FoldGroup>
+      ))}
     </div>
   );
 }

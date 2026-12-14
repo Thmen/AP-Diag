@@ -32,7 +32,7 @@ uv run --project scripts scripts/unpack_markdown_images.py --stem ISO_13400-2-20
 
 ## 数据
 
-阅读器按 `public/data/catalog.json` 加载数据集，每份规范一个目录（`public/data/<stem>/`）。数据集由脚本生成、进 Git，不要手改；缩进排版，可直接打开阅读或看 diff。英文和中文放在同一条记录里：章节有 `title` / `titleZh`，正文块有 `en` / `zh`，NRC 有 `name` / `nameZh`。两份规范都已带上中文；没有服务 / NRC 的规范（如 13400-2）不显示“服务”“NRC”标签和矩阵。
+阅读器按 `public/data/catalog.json` 加载数据集，每份规范一个目录（`public/data/<stem>/`）。数据集由脚本生成、进 Git，不要手改；缩进排版，可直接打开阅读或看 diff。英文和中文放在同一条记录里：章节有 `title` / `titleZh`，正文块有 `en` / `zh`，NRC 有 `name` / `nameZh`。两份规范都已带上中文；没有服务 / NRC 的规范（如 13400-2）不显示“服务”“NRC”标签；“速查”标签只列当前规范可用的汇总页，一个都没有时不显示。
 
 | 文件（`public/data/ISO_14229-1-2020/`） | 内容 |
 |------|------|
@@ -94,7 +94,7 @@ uv run --project scripts scripts/build_iso_viewer_index.py ISO_13400-2-2019 # Do
 
 ## 中文译文
 
-顶栏可切换 **EN / 中文 / 对照**。中文模式下未译段落保留英文并标“未译”；对照模式下每段英文后紧跟中文。PDF 定位、回跳始终按英文原文块匹配，与语言无关。
+顶栏可切换 **EN / 中文 / 对照**（没有译文的页面，如速查页，该切换置灰）。中文模式下未译段落保留英文并标“未译”；对照模式下每段英文后紧跟中文。PDF 定位、回跳始终按英文原文块匹配，与语言无关。
 
 译文的人工维护源是**每份规范各一个翻译记忆库** `viewer/i18n/<规范 id>/`（`ISO_14229-1-2020`、`ISO_13400-2-2019`）；`build` 把它写进 `viewer/public/data/<规范 id>/` 的中文字段。分目录是因为块键（如 `10.2#3`）在两份规范里会重复，含义完全不同。
 
@@ -180,7 +180,7 @@ npx --yes pnpm@10 serve
 
 “活跃”只看最近有没有动作：阅读器只在打开或切换章节时上报，停在一页不动的人会在窗口过后掉出实时计数。
 
-接口：`GET /api/visits` 是页脚用的公开计数；`GET /api/visits/live?minutes=1|5|30` 与 `GET /api/visits/stats?days=7|30|90|180` 返回统计页数据，带有效的批注令牌（`Authorization: Bearer`）时附带明细，令牌错误返回 401 并计入锁定次数。聚合在 `server/stats.ts`，页面在 `src/components/VisitStats.tsx`（图表与控件 `charts.tsx`，无第三方依赖）。
+接口：`GET /api/visits` 是页脚用的公开计数；`GET /api/visits/live?scale=hour|day|month`（最近 1 小时每分钟 / 24 小时每小时 / 30 天每天，北京时间） 与 `GET /api/visits/stats?days=7|30|90|180` 返回统计页数据，带有效的批注令牌（`Authorization: Bearer`）时附带明细，令牌错误返回 401 并计入锁定次数。聚合在 `server/stats.ts`，页面在 `src/components/VisitStats.tsx`（图表与控件 `charts.tsx`，无第三方依赖）。
 
 **接口**（均要求 `Authorization: Bearer <令牌>`，JSON）：
 
@@ -248,16 +248,17 @@ src/
   data.ts        数据集加载与 Spec 模型：节点索引、阅读单元、中英文切换、十六进制格式化
   search.ts      MiniSearch 全文索引 + 快捷跳转解析（SID / NRC / 章节号 / 表图号 / 页码）
   hast.ts        rehype 插件：十六进制显示、检索词高亮
-  route.ts       hash 路由：#/n/<章节>?a=<锚点>&q=<检索词>、#/matrix
+  route.ts       hash 路由：#/n/<章节>?a=<锚点>&q=<检索词>、#/<速查页 id>（如 #/matrix）
   annotations.tsx  批注状态与接口客户端（令牌 / 昵称、列表、增删改）
   components/
-    SidePanel    目录树 / 服务 / NRC / 表与图 / 批注 五个标签页
+    SidePanel    目录树 / 服务 / NRC / 表与图 / 速查 / 批注 六个标签页
+    Summaries    速查页清单（跨章节汇总数据的整页视图；新增速查页在此登记）
     Annotations  批注面板、令牌连接表单、批注列表
     Reader       章节阅读（滚动联动、交叉引用与术语悬停、段落定位按钮）
     ServiceCard  服务卡片（SID 流转、会话支持、子功能、NRC、请求/响应字节布局）
     PdfPane      pdf.js 单页渲染 + 文本层高亮 / 段落定位 / 点击回跳正文
     Palette      Ctrl+K 搜索与跳转面板
-    Matrix       服务 × NRC 矩阵
+    Matrix       服务 × NRC 矩阵（速查页）
     VisitStats   页脚计数与统计页（charts.tsx：堆叠柱状图、构成条、排行列表、热力图、分段控件与标签）
 ```
 
@@ -272,6 +273,8 @@ src/
 | 勾选 PDF 栏“跟随” | 滚动正文时 PDF 按段落所在页跟随（跨页表跟随到当前行） |
 | 悬停正文段落左侧 `✎` | 给该段添加批注 / 查看、处理已有批注；有批注的段落左侧带色条 |
 | 侧栏“批注”标签 | 本数据集全部批注（待处理/已处理/全部），点击跳到对应段落 |
+| 点击正文插图 | 页内看图：滚轮缩放、拖动平移、双击放大 / 还原，`0` 适配、`Esc` 关闭 |
+| 顶栏左、右两端的面板图标 | 收起 / 展开侧栏、PDF 栏（状态记在本浏览器） |
 
 ## 已知限制
 

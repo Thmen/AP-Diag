@@ -7,7 +7,8 @@ import { SidePanel } from "./components/SidePanel";
 import { Reader } from "./components/Reader";
 import { PdfPane } from "./components/PdfPane";
 import { Palette } from "./components/Palette";
-import { Matrix } from "./components/Matrix";
+import { summariesOf } from "./components/Summaries";
+import { SpecPicker } from "./components/SpecPicker";
 import { AnnProvider, type Annotation } from "./annotations";
 import { VisitStats } from "./components/VisitStats";
 import { reportVisit } from "./visits";
@@ -62,25 +63,37 @@ export default function App() {
       cancel = true;
     };
   }, [specId]);
+  const ready = !!spec;
+  useEffect(() => {
+    if (!ready || !catalog) return;
+    const id = setTimeout(() => {
+      for (const c of catalog) loadSpec(`/data/${c.id}`).catch(() => undefined);
+    }, 1500);
+    return () => clearTimeout(id);
+  }, [ready, catalog]);
   if (err) return <div className="error pad">{err}（请先运行 pnpm index 生成数据）</div>;
-  if (!spec || spec.data.meta.id !== specId) return <div className="muted pad">正在加载规范索引…</div>;
+  if (!spec) return <div className="muted pad">正在加载规范索引…</div>;
+  const shown = spec.data.meta.id;
   return (
-    <AnnProvider dataset={specId}>
-      <Viewer spec={spec} specId={specId} catalog={catalog ?? []} />
-    </AnnProvider>
+    <>
+      {shown !== specId && <div className="spec-loading" role="progressbar" aria-label="正在加载规范" />}
+      <AnnProvider dataset={shown} key={shown}>
+        <Viewer spec={spec} specId={shown} pending={specId} catalog={catalog ?? []} />
+      </AnnProvider>
+    </>
   );
 }
 
-function Viewer({ spec, specId, catalog }: { spec: Spec; specId: string; catalog: CatalogEntry[] }) {
-  const search = useMemo(() => new SpecSearch(spec), [spec]);
+function Viewer({ spec, specId, pending, catalog }: { spec: Spec; specId: string; pending: string; catalog: CatalogEntry[] }) {
+  const search = SpecSearch.of(spec);
   const [route, go] = useRoute(specId, FALLBACK);
   const entry = catalog.find((c) => c.id === specId);
-  const uds = spec.data.services.length > 0;
   const [mode, setMode] = usePersisted<HexMode>("viewer.hex", "0x");
   const [langPref, setLang] = usePersisted<Lang>("viewer.lang", "en");
   const lang: Lang = spec.zh ? langPref : "en";
   spec.lang = lang;
   const [showPdf, setShowPdf] = usePersisted("viewer.pdf", true);
+  const [showSide, setShowSide] = usePersisted("viewer.side", true);
   const [follow, setFollow] = usePersisted("viewer.follow", true);
   const [sideW, setSideW] = usePersisted("viewer.sideW", 320);
   const [pdfW, setPdfW] = usePersisted("viewer.pdfW", 560);
@@ -102,8 +115,7 @@ function Viewer({ spec, specId, catalog }: { spec: Spec; specId: string; catalog
   const q = route.view === "node" ? route.q ?? "" : "";
   const terms = useMemo(() => search.highlightTerms(q), [q, search]);
   const nodeId = route.view === "node" && spec.node(route.id) ? route.id : "1";
-  const lastNodeId = useRef(nodeId);
-  if (route.view === "node") lastNodeId.current = nodeId;
+  const summary = route.view === "summary" ? summariesOf(spec).find((s) => s.id === route.id) : undefined;
   /** Set before a route change that must leave the PDF on its current page (PDF text → reader jumps). */
   const keepPdfPage = useRef(false);
 
@@ -113,11 +125,12 @@ function Viewer({ spec, specId, catalog }: { spec: Spec; specId: string; catalog
     addEventListener("resize", on);
     return () => removeEventListener("resize", on);
   }, []);
-  const room = vw - (showPdf ? 8 : 4) - MIN_MAIN;
-  let sideCol = sideW;
+  const room = vw - (showSide ? 4 : 0) - (showPdf ? 4 : 0) - MIN_MAIN;
+  let sideCol = showSide ? sideW : 0;
   let pdfCol = showPdf ? pdfW : 0;
   if (showPdf && sideCol + pdfCol > room) pdfCol = Math.max(PDF_MIN, room - sideCol);
-  if (sideCol + pdfCol > room) sideCol = Math.max(SIDE_MIN, room - pdfCol);
+  if (showSide && sideCol + pdfCol > room) sideCol = Math.max(SIDE_MIN, room - pdfCol);
+  const langOff = !!summary && !summary.translated;
 
   useEffect(() => {
     if (route.view !== "node") return;
@@ -181,87 +194,106 @@ function Viewer({ spec, specId, catalog }: { spec: Spec; specId: string; catalog
     reportVisit(visitUrl);
   }, [visitUrl]);
   return (
-    <div className="app" style={{ gridTemplateColumns: `${sideCol}px 4px minmax(0, 1fr) ${showPdf ? `4px ${pdfCol}px` : ""}` }}>
-      <header className="top">
-        <div className="brand">
-          {catalog.length > 1 ? (
-            <select
-              className="spec-pick"
-              value={specId}
-              title={entry?.title ?? spec.data.meta.title}
-              aria-label="选择规范"
-              onChange={(e) => {
-                const id = e.target.value;
-                const h = `#/s/${encodeURIComponent(id)}/n/1`;
-                if (location.hash !== h) location.hash = h;
-              }}
-            >
-              {catalog.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.short}
-                </option>
-              ))}
-            </select>
-          ) : (
-            <b>{spec.data.meta.short}</b>
-          )}
-          <span className="muted"> {entry?.subtitle ?? spec.data.meta.subtitle ?? ""}</span>
-        </div>
-        <button className="search-btn" title="搜索或跳转" aria-label="搜索或跳转" onClick={() => setPalette(q)}>
-          <svg className="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M10.2 10.2 L13.2 13.2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-          <kbd>Ctrl K</kbd>
-        </button>
-        <div className="seg" title="十六进制显示方式">
-          <button className={mode === "0x" ? "on" : ""} onClick={() => setMode("0x")}>
-            0x00
+    <div className="app" style={{ gridTemplateColumns: `${showSide ? `${sideCol}px 4px ` : ""}minmax(0, 1fr)${showPdf ? ` 4px ${pdfCol}px` : ""}` }}>
+      <header className="top" style={{ "--side-col": showSide ? `${sideCol + 4}px` : "auto" } as React.CSSProperties}>
+        <div className="top-left">
+          <button
+            className={`icon-btn${showSide ? " on" : ""}`}
+            title={showSide ? "收起侧栏" : "展开侧栏"}
+            aria-label="侧栏"
+            aria-pressed={showSide}
+            onClick={() => setShowSide(!showSide)}
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M6 2.75v10.5" stroke="currentColor" strokeWidth="1.4" />
+              {showSide && <rect x="2.5" y="3.5" width="3.5" height="9" rx="1" fill="currentColor" opacity="0.35" />}
+            </svg>
           </button>
-          <button className={mode === "iso" ? "on" : ""} onClick={() => setMode("iso")}>
-            00<sub>16</sub>
+          <SpecPicker
+            catalog={catalog}
+            value={pending}
+            fallback={{ short: spec.data.meta.short, subtitle: entry?.subtitle ?? spec.data.meta.subtitle, title: entry?.title ?? spec.data.meta.title }}
+            onPick={(id) => {
+              const h = `#/s/${encodeURIComponent(id)}/n/1`;
+              if (location.hash !== h) location.hash = h;
+            }}
+          />
+        </div>
+        <div className="top-center">
+          <button className="search-btn" title="搜索或跳转（Ctrl K 或 /）" aria-label="搜索或跳转" onClick={() => setPalette(q)}>
+            <svg className="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M10.2 10.2 L13.2 13.2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <span className="search-hint">
+              搜索全文，或跳转 {spec.data.services.length ? "0x27 · 10.4.1 · 表 23" : "6.2.1 · 表 5 · p 30"}
+            </span>
+            <kbd>Ctrl K</kbd>
           </button>
         </div>
-        {spec.zh && (
-          <div className="seg" title="正文语言：EN 原文 / 中文（未译段落保留英文）/ 中英对照">
-            {(
-              [
-                ["en", "EN"],
-                ["zh", "中文"],
-                ["bi", "对照"],
-              ] as [Lang, string][]
-            ).map(([k, label]) => (
-              <button key={k} className={lang === k ? "on" : ""} onClick={() => setLang(k)}>
-                {label}
-              </button>
-            ))}
+        <div className="top-right">
+          <div className="seg" title="十六进制写法：0x27 或 27₁₆">
+            <span className="seg-label">HEX</span>
+            <button className={mode === "0x" ? "on" : ""} onClick={() => setMode("0x")}>
+              0x00
+            </button>
+            <button className={mode === "iso" ? "on" : ""} onClick={() => setMode("iso")}>
+              00<sub>16</sub>
+            </button>
           </div>
-        )}
-        {uds && (
-          <button className={`tool${route.view === "matrix" ? " on" : ""}`} onClick={() => go(route.view === "matrix" ? { view: "node", id: lastNodeId.current } : { view: "matrix" })}>
-            服务×NRC 矩阵
+          {spec.zh && (
+            <div className={`seg${langOff ? " off" : ""}`} title={langOff ? "本页没有译文" : "正文语言：EN 原文 / 中文（未译段落保留英文）/ 中英对照"}>
+              <span className="seg-label">语言</span>
+              {(
+                [
+                  ["en", "EN"],
+                  ["zh", "中文"],
+                  ["bi", "对照"],
+                ] as [Lang, string][]
+              ).map(([k, label]) => (
+                <button key={k} className={lang === k ? "on" : ""} disabled={langOff} onClick={() => setLang(k)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          <span className="top-sep" />
+          <button
+            className={`icon-btn${showPdf ? " on" : ""}`}
+            title={showPdf ? "收起 PDF 原文" : "显示 PDF 原文"}
+            aria-label="PDF 原文"
+            aria-pressed={showPdf}
+            onClick={() => setShowPdf(!showPdf)}
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M10 2.75v10.5" stroke="currentColor" strokeWidth="1.4" />
+              {showPdf && <rect x="10" y="3.5" width="3.5" height="9" rx="1" fill="currentColor" opacity="0.35" />}
+            </svg>
+            <span>PDF</span>
           </button>
-        )}
-        <button className={`tool${showPdf ? " on" : ""}`} onClick={() => setShowPdf(!showPdf)}>
-          PDF 原文
-        </button>
+        </div>
       </header>
 
       <SidePanel
+        hidden={!showSide}
         spec={spec}
         mode={mode}
         lang={lang}
         activeId={route.view === "node" ? activeId : null}
+        summary={summary?.id}
         onOpen={open}
+        onSummary={(id) => go({ view: "summary", id })}
         onAnnotation={(a: Annotation) => {
           setAnnFocus({ key: a.key, seq: Date.now() });
           go({ view: "node", id: a.node });
         }}
       />
-      <Splitter value={sideCol} sign={1} min={SIDE_MIN} max={560} onChange={setSideW} />
+      {showSide && <Splitter value={sideCol} sign={1} min={SIDE_MIN} max={560} onChange={setSideW} />}
       <main className="main">
-        {uds && route.view === "matrix" ? (
-          <Matrix spec={spec} mode={mode} onOpen={open} />
+        {summary ? (
+          <summary.page spec={spec} mode={mode} onOpen={open} />
         ) : (
           <Reader
             spec={spec}
@@ -316,20 +348,27 @@ function Viewer({ spec, specId, catalog }: { spec: Spec; specId: string; catalog
       )}
 
       <footer className="foot muted">
-        <VisitStats />
-        <span className="foot-text">
-        来源：{spec.data.meta.pdf}（书签 {st.outlineEntries} 条 → 章节 {st.nodes}）· {spec.data.meta.markdown}（对齐 {st.alignedNodes}/
-        {st.nodes}）· 表 {st.tables} / 图 {st.figures} · 生成于 {spec.data.meta.generated.slice(0, 10)}
-        {spec.zh &&
-          ` · 中文译文：标题 ${spec.zh.stats.titles}/${st.nodes}，正文 ${spec.zh.stats.blocks}/${spec.zh.stats.blocksTotal} 块，已审 ${spec.zh.stats.reviewed ?? 0} 块`}
-        {" "}· 正文为机器转换、译文仅供参考，以 PDF 为准 · ISO 授权副本，仅限本机与受控局域网使用，勿暴露公网
+        <span
+          className="foot-text"
+          title={[
+            `来源：${spec.data.meta.pdf}（书签 ${st.outlineEntries} 条 → 章节 ${st.nodes}）`,
+            `正文：${spec.data.meta.markdown}（对齐 ${st.alignedNodes}/${st.nodes}）`,
+            `表 ${st.tables} / 图 ${st.figures}`,
+            ...(spec.zh
+              ? [`中文译文：标题 ${spec.zh.stats.titles}/${st.nodes}，正文 ${spec.zh.stats.blocks}/${spec.zh.stats.blocksTotal} 块，已审 ${spec.zh.stats.reviewed ?? 0} 块`]
+              : []),
+          ].join("\n")}
+        >
+          生成于 {spec.data.meta.generated.slice(0, 10)} · 以 PDF 为准，译文仅供参考
         </span>
+        <VisitStats />
       </footer>
 
       {notice && <div className="notice">{notice}</div>}
 
       {palette !== null && (
         <Palette
+          spec={spec}
           search={search}
           mode={mode}
           lang={lang}

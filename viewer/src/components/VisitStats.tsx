@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { fmtTime, useAnnotations } from "../annotations";
-import { loadLive, loadStats, loadSummary, type LiveData, type StatsData, type VisitSummary } from "../visits";
+import { loadLive, loadStats, loadSummary, type LiveData, type LiveScale, type StatsData, type VisitSummary } from "../visits";
 import { BarChart, Composition, Heatmap, Legend, Meter, RankList, Segmented, Tabs, fmtNum, useInterval, type Series } from "./charts";
 
 const C = { navy: "#0f2147", teal: "#2dd4bf", amber: "#f59e0b", red: "#ef4444", gray: "#9ca3af" };
-const LIVE_MS = 10_000;
 const STATS_MS = 60_000;
+const SCALE: Record<LiveScale, { label: string; span: string; chart: string; refresh: number }> = {
+  hour: { label: "小时", span: "最近 1 小时", chart: "最近 1 小时，每分钟", refresh: 10_000 },
+  day: { label: "日", span: "最近 24 小时", chart: "最近 24 小时，每小时", refresh: 60_000 },
+  month: { label: "月", span: "最近 30 天", chart: "最近 30 天，每天", refresh: 60_000 },
+};
 
 /** Footer control: public totals; opens the stats page. */
 export function VisitStats() {
@@ -27,9 +31,12 @@ export function VisitStats() {
 
   return (
     <>
-      <button className="visit-open" onClick={() => setOpen(true)} title="访问与调用统计">
-        访问量：{summary ? fmtNum(summary.views) : "…"}
-        {summary?.kb && <> · MCP：{fmtNum(summary.kb.mcp.calls)}</>}
+      <button
+        className="visit-open"
+        onClick={() => setOpen(true)}
+        title={summary ? `访问量 ${fmtNum(summary.views)}${summary.kb ? ` · MCP 调用 ${fmtNum(summary.kb.mcp.calls)}` : ""}` : "访问与调用统计"}
+      >
+        访问统计
       </button>
       {open && <StatsPage onClose={() => setOpen(false)} />}
     </>
@@ -74,7 +81,7 @@ const KIND: Record<string, string> = {
   toc: "目录",
   term: "术语",
   specs: "规范",
-  matrix: "矩阵",
+  summary: "速查",
   home: "起始页",
 };
 
@@ -110,15 +117,15 @@ function Card({ title, right, className = "", children }: { title?: React.ReactN
 function StatsPage({ onClose }: { onClose: () => void }) {
   const ann = useAnnotations();
   const tokenReady = ann.conn === "ok";
-  const [minutes, setMinutes] = useState(5);
+  const [scale, setScale] = useState<LiveScale>("hour");
   const [days, setDays] = useState(30);
   const [live, setLive] = useState<LiveData | null>(null);
   const [data, setData] = useState<StatsData | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   const pullLive = useCallback(() => {
-    loadLive(minutes, tokenReady).then(setLive, (e: Error) => setErr(e.message));
-  }, [minutes, tokenReady]);
+    loadLive(scale, tokenReady).then(setLive, (e: Error) => setErr(e.message));
+  }, [scale, tokenReady]);
   const pullStats = useCallback(() => {
     loadStats(days, tokenReady).then(
       (d) => {
@@ -130,7 +137,7 @@ function StatsPage({ onClose }: { onClose: () => void }) {
   }, [days, tokenReady]);
   useEffect(pullLive, [pullLive]);
   useEffect(pullStats, [pullStats]);
-  useInterval(pullLive, LIVE_MS);
+  useInterval(pullLive, SCALE[scale].refresh);
   useInterval(pullStats, STATS_MS);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -164,7 +171,7 @@ function StatsPage({ onClose }: { onClose: () => void }) {
             </div>
           </div>
           <div className="st-head-right">
-            <Segmented options={(live?.windows ?? [1, 5, 30]).map((m) => ({ key: m, label: `${m} 分钟` }))} value={minutes} onChange={setMinutes} />
+            <Segmented options={(live?.scales ?? (Object.keys(SCALE) as LiveScale[])).map((s) => ({ key: s, label: SCALE[s].label }))} value={scale} onChange={setScale} />
             <button className="st-close" onClick={onClose} title="关闭（Esc）" aria-label="关闭">
               ×
             </button>
@@ -200,12 +207,13 @@ function StatsPage({ onClose }: { onClose: () => void }) {
 
 function Live({ live, go }: { live: LiveData; go: (href: string | null) => void }) {
   const [side, setSide] = useState<"clients" | "specs" | "ips">("clients");
+  const sc = SCALE[live.scale];
   const series: Series[] = [
-    { key: "views", label: "页面访问", color: C.navy, values: live.perMinute.map((m) => m.views) },
+    { key: "views", label: "页面访问", color: C.navy, values: live.buckets.map((m) => m.views) },
     ...(live.kbAvailable
       ? [
-          { key: "mcp", label: "MCP 调用", color: C.teal, values: live.perMinute.map((m) => m.mcp) },
-          { key: "rest", label: "REST 调用", color: C.amber, values: live.perMinute.map((m) => m.rest) },
+          { key: "mcp", label: "MCP 调用", color: C.teal, values: live.buckets.map((m) => m.mcp) },
+          { key: "rest", label: "REST 调用", color: C.amber, values: live.buckets.map((m) => m.rest) },
         ]
       : []),
   ];
@@ -221,7 +229,9 @@ function Live({ live, go }: { live: LiveData; go: (href: string | null) => void 
           <div className="live-now">
             <div className="lbl">活跃访客</div>
             <div className="big">{fmtNum(live.active.total)}</div>
-            <div className="muted">最近 {live.minutes} 分钟</div>
+            <div className="muted">
+              {sc.span} · 页面访问 {fmtNum(live.views)} 次
+            </div>
             <Composition
               parts={[
                 { key: "pages", label: "浏览页面", value: live.active.pages, color: C.navy },
@@ -235,19 +245,19 @@ function Live({ live, go }: { live: LiveData; go: (href: string | null) => void 
             />
           </div>
           <div className="live-chart">
-            <div className="lbl">最近一小时，每分钟</div>
-            <BarChart labels={live.perMinute.map((m) => m.t)} series={series} height={190} />
+            <div className="lbl">{sc.chart}</div>
+            <BarChart labels={live.buckets.map((m) => m.t)} series={series} height={190} tipTitle={(i) => live.buckets[i].tip} />
             <Legend series={series} />
           </div>
         </div>
       </Card>
 
       <div className="st-grid live-grid">
-        <Card title={live.full ? "正在查看的页面" : "正在阅读的规范"}>
+        <Card title={live.full ? "访问的页面" : "阅读的规范"}>
           {live.full ? (
             <RankList
-              column="标签页"
-              empty={`最近 ${live.minutes} 分钟没有人翻页`}
+              column="访问"
+              empty={`${sc.span}没有人翻页`}
               items={(live.pages ?? []).map((p) => ({
                 key: p.key,
                 label: p.label,
@@ -257,12 +267,12 @@ function Live({ live, go }: { live: LiveData; go: (href: string | null) => void 
               }))}
             />
           ) : (
-            <RankList column="标签页" empty={`最近 ${live.minutes} 分钟没有人翻页`} items={live.specs.map((s) => ({ key: s.spec, label: s.label, value: s.n }))} />
+            <RankList column="访问" empty={`${sc.span}没有人翻页`} items={live.specs.map((s) => ({ key: s.spec, label: s.label, value: s.n }))} />
           )}
         </Card>
         <Card title={<Tabs options={sideTabs} value={side} onChange={setSide} />}>
           {side === "clients" && <RankList column="访客" items={live.clients.map((c) => ({ key: c.name, label: c.name, value: c.n }))} />}
-          {side === "specs" && <RankList column="标签页" items={live.specs.map((s) => ({ key: s.spec, label: s.label, value: s.n }))} />}
+          {side === "specs" && <RankList column="访问" items={live.specs.map((s) => ({ key: s.spec, label: s.label, value: s.n }))} />}
           {side === "ips" && (
             <RankList
               column="活动"

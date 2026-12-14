@@ -40,10 +40,28 @@ const tokenize = (s: string) =>
 
 const isCjk = (t: string) => /[\u3400-\u9fff]/.test(t);
 
+const nextIdle = () =>
+  new Promise<void>((r) => (typeof requestIdleCallback === "function" ? requestIdleCallback(() => r(), { timeout: 500 }) : setTimeout(r, 0)));
+const yieldToPage = () => new Promise<void>((r) => setTimeout(r, 0));
+
+const searches = new WeakMap<Spec, SpecSearch>();
+
 export class SpecSearch {
-  private ms: MiniSearch;
-  constructor(private spec: Spec) {
-    this.ms = new MiniSearch({
+  /** Indexing all of ISO 14229-1 takes ~0.7 s, so it runs in idle slices and is finished on demand by the first query. */
+  private ms: MiniSearch | null = null;
+
+  static of(spec: Spec): SpecSearch {
+    let s = searches.get(spec);
+    if (!s) searches.set(spec, (s = new SpecSearch(spec)));
+    return s;
+  }
+
+  private constructor(private spec: Spec) {
+    void this.warm();
+  }
+
+  private create(): MiniSearch {
+    return new MiniSearch({
       fields: ["label", "text", "labelZh", "textZh"],
       storeFields: [],
       tokenize,
@@ -55,15 +73,39 @@ export class SpecSearch {
         combineWith: "AND",
       },
     });
-    this.ms.addAll(
-      spec.data.nodes.map((n) => ({
-        id: n.id,
-        label: `${n.num} ${n.title}`,
-        text: spec.text(n.id),
-        labelZh: spec.zh?.titles[n.id] ?? "",
-        textZh: spec.textZh(n.id),
-      })),
-    );
+  }
+
+  private doc(n: Spec["data"]["nodes"][number]) {
+    return {
+      id: n.id,
+      label: `${n.num} ${n.title}`,
+      text: this.spec.text(n.id),
+      labelZh: this.spec.zh?.titles[n.id] ?? "",
+      textZh: this.spec.textZh(n.id),
+    };
+  }
+
+  private async warm() {
+    await nextIdle();
+    const ms = this.create();
+    const nodes = this.spec.data.nodes;
+    let i = 0;
+    while (i < nodes.length && !this.ms) {
+      const until = performance.now() + 12;
+      do ms.add(this.doc(nodes[i++]));
+      while (i < nodes.length && performance.now() < until);
+      await yieldToPage();
+    }
+    this.ms ??= ms;
+  }
+
+  private index(): MiniSearch {
+    if (!this.ms) {
+      const ms = this.create();
+      ms.addAll(this.spec.data.nodes.map((n) => this.doc(n)));
+      this.ms = ms;
+    }
+    return this.ms;
   }
 
   /** Terms to highlight in the reader (hex queries map back to `27₁₆` form; Chinese words are kept whole). */
@@ -147,7 +189,7 @@ export class SpecSearch {
   search(q: string, mode: HexMode, limit = 40): Hit[] {
     if (q.trim().length < 2) return [];
     const terms = this.highlightTerms(q).map((t) => t.toLowerCase());
-    return this.ms
+    return this.index()
       .search(q)
       .slice(0, limit)
       .map((r) => {

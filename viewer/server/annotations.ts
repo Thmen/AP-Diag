@@ -26,7 +26,7 @@ import path from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import type { Plugin } from "vite";
 import { KbStats } from "./kbStats";
-import { LIVE_WINDOWS, PERIODS, Stats } from "./stats";
+import { LIVE_SCALES, PERIODS, Stats, type LiveScale } from "./stats";
 
 export interface AnnotationOptions {
   /** Directory for the database and the token file (git-ignored). */
@@ -527,9 +527,9 @@ class Service {
         full = true;
       }
       if (path === "/live") {
-        const minutes = Number(url.searchParams.get("minutes") ?? 5);
-        if (!(LIVE_WINDOWS as readonly number[]).includes(minutes)) throw new HttpError(400, `minutes 只能取 ${LIVE_WINDOWS.join(" / ")}`);
-        return send(res, 200, this.stats.live(minutes, full));
+        const scale = (url.searchParams.get("scale") ?? "hour") as LiveScale;
+        if (!LIVE_SCALES.includes(scale)) throw new HttpError(400, `scale 只能取 ${LIVE_SCALES.join(" / ")}`);
+        return send(res, 200, this.stats.live(scale, full));
       }
       const days = Number(url.searchParams.get("days") ?? 30);
       if (!(PERIODS as readonly number[]).includes(days)) throw new HttpError(400, `days 只能取 ${PERIODS.join(" / ")}`);

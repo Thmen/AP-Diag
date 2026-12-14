@@ -161,8 +161,9 @@ export function rehypeTables(options: { pages?: (k: number, rows: string[]) => n
           k = Number(c.properties?.dataK);
           continue;
         }
-        if (c.tagName === "table") tables.push({ table: c, k });
-        else collect(c);
+        if (c.tagName === "table") {
+          if (!hasClass(c, "abbr-table")) tables.push({ table: c, k });
+        } else collect(c);
       }
     };
     collect(tree);

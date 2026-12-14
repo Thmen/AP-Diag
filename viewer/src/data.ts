@@ -46,6 +46,68 @@ export function plainText(md: string): string {
     .trim();
 }
 
+const decodeEntities = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+
+/**
+ * Entries of a symbols / abbreviations list in clause 4: a two-column HTML table, or `TOKEN meaning` per line
+ * joined with Markdown hard breaks.
+ */
+function abbrRows(md: string): [string, string][] | null {
+  const s = md.trim();
+  if (s.startsWith("<table")) {
+    const trs = s.match(/<tr>[\s\S]*?<\/tr>/g) ?? [];
+    const rows = trs.map((tr) => [...tr.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((m) => decodeEntities(m[1].trim())));
+    return rows.length >= 3 && rows.every((r) => r.length === 2 && r[0]) ? rows.map((r) => [r[0], r[1]]) : null;
+  }
+  const lines = md.split("\n");
+  if (lines.length < 3 || !lines.slice(0, -1).every((l) => / {2,}$/.test(l))) return null;
+  const rows = lines.map((l) => /^(\S+)\s+(\S.*?)\s*$/.exec(l));
+  return rows.every(Boolean) ? rows.map((m) => [m![1], m![2]]) : null;
+}
+
+const cellHtml = (s: string) =>
+  s
+    .replace(/\\([\\`*_{}[\]()#+\-.!|<>~])/g, "$1")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+/**
+ * The line-per-entry abbreviations block as a table: two columns for one language, three for bilingual.
+ * Null when the block is not such a list, or the translation does not line up entry by entry.
+ */
+function abbrTable(
+  en: string,
+  zh: string | undefined,
+  lang: Lang,
+  first: string,
+  rowPages: (rows: string[]) => number[] | null,
+): string | null {
+  const er = abbrRows(en);
+  if (!er) return null;
+  const pages = rowPages(er.map(([t, m]) => `${t} ${m}`));
+  let rows: string[][] = er;
+  let head = [first, "含义"];
+  if (zh !== undefined && lang !== "en") {
+    const zr = abbrRows(zh);
+    if (!zr || zr.length !== er.length || zr.some(([t], i) => cellHtml(t) !== cellHtml(er[i][0]))) return null;
+    if (lang === "zh") rows = zr;
+    else {
+      head = [first, "英文", "中文"];
+      // The Chinese line repeats the English expansion in brackets; the English column already shows it.
+      rows = er.map(([t, e], i) => {
+        const z = zr[i][1];
+        const m = /^(.*?)（([^（）]+)）$/.exec(z);
+        return [t, e, m && e.toLowerCase().startsWith(m[2].toLowerCase()) ? m[1] : z];
+      });
+    }
+  }
+  const tr = (cells: string[], tag: string, page?: number) =>
+    `<tr${page ? ` data-page="${page}"` : ""}>${cells.map((c) => `<${tag}>${cellHtml(c)}</${tag}>`).join("")}</tr>`;
+  const body = rows.map((r, i) => tr(r, "td", pages && pages[i] !== pages[i - 1] ? pages[i] : undefined)).join("");
+  return `<table class="abbr-table"><thead>${tr(head, "th")}</thead><tbody>${body}</tbody></table>`;
+}
+
 export class Spec {
   readonly data: SpecData;
   readonly byId = new Map<string, SpecNode>();
@@ -214,11 +276,15 @@ export class Spec {
    */
   nodeMd(id: string, lang: Lang): string {
     const zh = lang !== "en" ? this.zh?.blocks[id] ?? {} : {};
+    const title = this.byId.get(id)?.title ?? "";
+    const abbrHead = /^symbols$/i.test(title) ? "符号" : /^abbreviated terms$/i.test(title) ? "缩略语" : /abbreviated terms/i.test(title) ? "符号 / 缩略语" : null;
     return this.blocks(id)
       .map((b, i) => {
         if (PG_RE.test(b) || !b.trim()) return b;
         const marker = `<div class="bk" data-k="${i}"></div>`;
         const t = zh[String(i)];
+        const table = abbrHead ? abbrTable(b, t, lang, abbrHead, (rows) => this.tableRowPages(id, i, rows)) : null;
+        if (table) return `${marker}\n\n${lang === "zh" && t === undefined ? `<div class="untr">\n\n${table}\n\n</div>` : table}`;
         if (lang === "en") return `${marker}\n\n${b}`;
         const passThrough = /^!\[/.test(b) || /^<p class="caption"[^>]*>[\s\S]*<\/p>$/.test(b.trim());
         if (lang === "zh")
@@ -374,8 +440,21 @@ async function getJson<T>(url: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-/** Loads a dataset directory (index.json, pages.json, clauses/*.json; see scripts/iso_viewer_dataset.py). */
-export async function loadSpec(base: string): Promise<Spec> {
+const specs = new Map<string, Promise<Spec>>();
+
+/** Loads a dataset directory once per page session; switching back to a spec reuses the parsed result. */
+export function loadSpec(base: string): Promise<Spec> {
+  let p = specs.get(base);
+  if (!p) {
+    p = fetchSpec(base);
+    p.catch(() => specs.delete(base));
+    specs.set(base, p);
+  }
+  return p;
+}
+
+/** Reads a dataset directory (index.json, pages.json, clauses/*.json; see scripts/iso_viewer_dataset.py). */
+async function fetchSpec(base: string): Promise<Spec> {
   const index = await getJson<StoredIndex>(`${base}/index.json`);
   const [pages, chapters] = await Promise.all([
     getJson<{ pages: { page: number; lines: string[] }[] }>(`${base}/pages.json`),

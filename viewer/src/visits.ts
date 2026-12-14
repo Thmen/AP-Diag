@@ -84,13 +84,18 @@ export interface StatsData {
 }
 
 /** GET /api/visits/live (server/stats.ts `live`). `pages` / `ips` need the annotation token. */
+export type LiveScale = "hour" | "day" | "month";
+
 export interface LiveData {
-  minutes: number;
-  windows: number[];
+  scale: LiveScale;
+  scales: LiveScale[];
   generatedAt: string;
   kbAvailable: boolean;
+  /** Page views in the span. */
+  views: number;
   active: { total: number; pages: number; mcp: number; rest: number };
-  perMinute: { t: string; views: number; mcp: number; rest: number }[];
+  /** Per minute (hour), per hour (day) or per day (month), China time; `tip` is the full bucket time. */
+  buckets: { t: string; tip: string; views: number; mcp: number; rest: number }[];
   specs: { spec: string; label: string; n: number }[];
   clients: { name: string; n: number }[];
   full: boolean;
@@ -156,8 +161,8 @@ export function loadStats(days: number, withToken: boolean): Promise<StatsData> 
   return getStats<StatsData>(`/api/visits/stats?days=${days}`, withToken);
 }
 
-export function loadLive(minutes: number, withToken: boolean): Promise<LiveData> {
-  return getStats<LiveData>(`/api/visits/live?minutes=${minutes}`, withToken);
+export function loadLive(scale: LiveScale, withToken: boolean): Promise<LiveData> {
+  return getStats<LiveData>(`/api/visits/live?scale=${scale}`, withToken);
 }
 
 async function getStats<T>(url: string, withToken: boolean): Promise<T> {
