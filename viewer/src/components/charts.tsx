@@ -122,7 +122,7 @@ export function BarChart({ labels, series, height = 200, tipTitle }: { labels: s
                   const top = y(acc + v);
                   const hgt = y(acc) - top;
                   acc += v;
-                  return <rect key={s.key} x={x0} y={top} width={bw} height={Math.max(1, hgt)} rx={Math.min(2, bw / 3)} fill={s.color} />;
+                  return <rect key={s.key} x={x0} y={top} width={bw} height={Math.max(1, hgt)} rx={Math.min(2, bw / 3)} style={{ fill: s.color }} />;
                 })}
               </g>
             );
@@ -254,7 +254,7 @@ export function RankList({ items, column, empty = "暂无数据", limit = 10, ti
 const WEEK = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
 
 /** Hour × weekday grid (China time). */
-export function Heatmap({ grid, rgb, unit }: { grid: number[][]; rgb: [number, number, number]; unit: string }) {
+export function Heatmap({ grid, color, unit }: { grid: number[][]; color: string; unit: string }) {
   const max = Math.max(1, ...grid.flat());
   const total = grid.flat().reduce((a, b) => a + b, 0);
   const byHour = Array.from({ length: 24 }, (_, hr) => grid.reduce((s, row) => s + row[hr], 0));
@@ -276,7 +276,7 @@ export function Heatmap({ grid, rgb, unit }: { grid: number[][]; rgb: [number, n
                 key={hr}
                 className="heat-cell"
                 title={`${WEEK[d]} ${hr}:00–${hr + 1}:00　${v} ${unit}`}
-                style={{ background: v ? `rgba(${rgb.join(",")}, ${0.15 + (0.85 * v) / max})` : undefined }}
+                style={{ background: v ? `color-mix(in srgb, ${color} ${Math.round(15 + (85 * v) / max)}%, transparent)` : undefined }}
               />
             ))}
           </Fragment>

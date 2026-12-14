@@ -3,7 +3,7 @@ import { fmtTime, useAnnotations } from "../annotations";
 import { loadLive, loadStats, loadSummary, type LiveData, type LiveScale, type StatsData, type VisitSummary } from "../visits";
 import { BarChart, Composition, Heatmap, Legend, Meter, RankList, Segmented, Tabs, fmtNum, useInterval, type Series } from "./charts";
 
-const C = { navy: "#0f2147", teal: "#2dd4bf", amber: "#f59e0b", red: "#ef4444", gray: "#9ca3af" };
+const C = { navy: "var(--st-series)", teal: "#2dd4bf", amber: "#f59e0b", red: "#ef4444", gray: "#9ca3af" };
 const STATS_MS = 60_000;
 const SCALE: Record<LiveScale, { label: string; span: string; chart: string; refresh: number }> = {
   hour: { label: "小时", span: "最近 1 小时", chart: "最近 1 小时，每分钟", refresh: 10_000 },
@@ -158,9 +158,9 @@ function StatsPage({ onClose }: { onClose: () => void }) {
         <header className="st-head">
           <div className="st-logo" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22">
-              <rect x="3" y="12" width="4" height="8" rx="1" fill={C.teal} />
-              <rect x="10" y="7" width="4" height="13" rx="1" fill={C.navy} />
-              <rect x="17" y="3" width="4" height="17" rx="1" fill={C.navy} />
+              <rect x="3" y="12" width="4" height="8" rx="1" style={{ fill: C.teal }} />
+              <rect x="10" y="7" width="4" height="13" rx="1" style={{ fill: C.navy }} />
+              <rect x="17" y="3" width="4" height="17" rx="1" style={{ fill: C.navy }} />
             </svg>
           </div>
           <div className="st-title">
@@ -456,7 +456,7 @@ function History({ data, go }: { data: StatsData; go: (href: string | null) => v
             )
           }
         >
-          {heatOf === "views" ? <Heatmap grid={data.heat.views} rgb={[15, 33, 71]} unit="次访问" /> : <Heatmap grid={data.heat.kb} rgb={[20, 184, 166]} unit="次调用" />}
+          {heatOf === "views" ? <Heatmap grid={data.heat.views} color={C.navy} unit="次访问" /> : <Heatmap grid={data.heat.kb} color="#14b8a6" unit="次调用" />}
         </Card>
       </div>
 
@@ -493,7 +493,7 @@ function ToolTable({ data }: { data: StatsData }) {
           {data.tools.map((t) => (
             <tr key={`${t.iface}:${t.tool}`}>
               <td className="nowrap">
-                <span className="fillcell" style={{ width: `${(100 * t.calls) / max}%`, background: t.iface === "mcp" ? "#dff7f2" : "#fdf0d5" }} />
+                <span className="fillcell" style={{ width: `${(100 * t.calls) / max}%`, background: t.iface === "mcp" ? "var(--sid-soft)" : "var(--warn-soft)" }} />
                 <span className={`badge ${t.iface}`}>{t.iface.toUpperCase()}</span> <span className="mono">{t.tool}</span>
               </td>
               <td className="r b">{fmtNum(t.calls)}</td>

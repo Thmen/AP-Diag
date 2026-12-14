@@ -95,6 +95,10 @@ function Viewer({ spec, specId, pending, catalog }: { spec: Spec; specId: string
   const [showPdf, setShowPdf] = usePersisted("viewer.pdf", true);
   const [showSide, setShowSide] = usePersisted("viewer.side", true);
   const [follow, setFollow] = usePersisted("viewer.follow", true);
+  const [theme, setTheme] = usePersisted<"light" | "dark">("viewer.theme", document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
   const [sideW, setSideW] = usePersisted("viewer.sideW", 320);
   const [pdfW, setPdfW] = usePersisted("viewer.pdfW", 560);
   const [pdfPage, setPdfPage] = useState(1);
@@ -258,6 +262,29 @@ function Viewer({ spec, specId, pending, catalog }: { spec: Spec; specId: string
               ))}
             </div>
           )}
+          <button
+            className="icon-btn"
+            title={theme === "dark" ? "切换到亮色模式" : "切换到暗色模式"}
+            aria-label="暗色模式"
+            aria-pressed={theme === "dark"}
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          >
+            {theme === "dark" ? (
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                <path
+                  d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+              </svg>
+            )}
+          </button>
           <span className="top-sep" />
           <button
             className={`icon-btn${showPdf ? " on" : ""}`}
