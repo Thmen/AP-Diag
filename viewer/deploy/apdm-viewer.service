@@ -1,4 +1,5 @@
-# Install: copy to /etc/systemd/system/, adjust User, the /srv/apdm-viewer paths and PATH, then
+# Optional bare-metal path. Containers / hosts without systemd: use ./start.sh instead
+# (see README). Install: copy to /etc/systemd/system/, adjust User, paths and PATH, then
 #   systemctl daemon-reload && systemctl enable --now apdm-viewer
 # One port (5180) serves the reader, /api (annotations, visit stats) and proxies /kb, /mcp to the query
 # service on 127.0.0.1:5181, which the viewer starts itself with `uv run`.

@@ -53,6 +53,7 @@ TEMPLATE_MAP = {
     "gitignore": ".gitignore",
     "gitattributes": ".gitattributes",
     "update.sh": "update.sh",
+    "start.sh": "start.sh",
     "apdm-viewer.service": "apdm-viewer.service",
 }
 # Never touched in the deploy repo: git metadata, installs and build output, server runtime data.
@@ -222,7 +223,8 @@ def main() -> None:
     if not (a.commit or a.push):
         return
     git("add", "-A", cwd=dest)
-    git("update-index", "--chmod=+x", "update.sh", cwd=dest)  # a Windows checkout has no exec bit to copy
+    # a Windows checkout has no exec bit to copy
+    git("update-index", "--chmod=+x", "update.sh", "start.sh", cwd=dest)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=dest).returncode == 0:
         print("部署仓没有变化，不提交。")
     else:
