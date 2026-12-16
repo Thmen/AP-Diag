@@ -118,7 +118,8 @@ let lastSent = "";
 function sessionId(): string {
   let s = sessionStorage.getItem(SESSION_KEY) ?? "";
   if (!/^[A-Za-z0-9_-]{8,32}$/.test(s)) {
-    s = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+    // Not randomUUID: browsers only expose it on HTTPS or localhost, and the LAN reader is plain http://<ip>.
+    s = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
     sessionStorage.setItem(SESSION_KEY, s);
   }
   return s;
