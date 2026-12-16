@@ -13,50 +13,84 @@
 | `autosar/dm/markdown/<stem>/images/` | 数据集实际引用的插图（不是全部转换产物） |
 | `scripts/iso_kb/`、`iso_kb_serve.py`、`pyproject.toml`、`uv.lock` | 规范查询服务（`/kb` REST、`/mcp` MCP） |
 | `viewer/i18n/*/ISSUES.md` | 查询服务附带返回的登记问题 |
-| `update.sh`、`start.sh`、`apdm-viewer.service` | 更新脚本、无 systemd 进程托管、systemd 单元（裸机可选） |
+| `update.sh`、`start.sh`、`apdm-viewer.service` | 更新脚本、容器（无 systemd）进程托管、KVM 虚机的 systemd 单元 |
+| `env.sh`、`deploy.env.example` | 两个脚本共用的环境准备（读 `deploy.env`、补 PATH、加载 nvm）、每台服务器的配置模板 |
 
 目录结构与主仓一致，这是代码里相对路径的前提，不要挪动。
 
 ## 服务器要求（Linux）
 
-- Node.js ≥ 22.13（需要内置 `node:sqlite`；建议与开发机同一 LTS 大版本）和 npm（`update.sh` 用 `npx pnpm@10`）
-- [uv](https://docs.astral.sh/uv/)，装在运行账号下（查询服务由阅读器以 `uv run` 拉起；Python 由 uv 按 `pyproject.toml` 准备）
-- git；能访问 npm、PyPI（或内网镜像）
-- 无 systemd 的容器环境还需要：`bash`、`setsid`（util-linux，用于 `start.sh` 脱离终端）
+- Node.js ≥ 22.13（需要内置 `node:sqlite`）。没有或版本太低时，只要装了 [nvm](https://github.com/nvm-sh/nvm)，`update.sh` 会用 nvm 从镜像装 Node（默认 24，`VIEWER_NODE_VERSION` 可改）
+- [uv](https://docs.astral.sh/uv/)，装在运行账号下（通常在 `~/.local/bin`）。Python ≥ 3.11 由 uv 准备：系统里没有合适版本时，uv 从 Python 镜像下载
+- git；能访问下面「镜像源」里的 npm、Node.js、PyPI、Python 镜像（默认华为内网镜像）
+- 无 systemd 的容器环境还需要：`bash` ≥ 4、`setsid`（util-linux，用于 `start.sh` 脱离终端）、`/proc`；有 `ss`（iproute2）更好，没有时用 bash 自带的 `/dev/tcp` 探测端口
+
+## 配置（deploy.env）
+
+每台服务器自己的设置写在部署仓根目录的 `deploy.env`（已 gitignore，`git pull` 不会动它），从模板开始：
+
+```bash
+cp deploy.env.example deploy.env    # 按需取消注释并修改
+```
+
+`start.sh`、`update.sh` 都会读它，systemd 单元通过 `EnvironmentFile` 读。格式是每行一个 `KEY=value`，不加 `export`，`=` 两边不留空格。也可以直接用同名环境变量，环境变量优先级低于 `deploy.env`。
+
+| 变量 | 默认 | 说明 |
+|------|------|------|
+| `VIEWER_PORT` | `28888` | 网页端口（页面、`/api`、`/kb`、`/mcp` 都在这一个端口上） |
+| `VIEWER_ALLOWED_HOSTS` | 空 | 按主机名访问时列出主机名，逗号分隔；IP 访问总是允许 |
+| `KB_PUBLIC_URL` | 空 | 查询服务返回的链接用的固定地址，如 `http://apdm-viewer.example.lan:28888` |
+| `ANNOTATION_TOKEN`、`KB_TOKEN` | 空 | 固定令牌；不设时首次启动自动生成 |
+| `VIEWER_NODE_VERSION` | `24` | `update.sh` 通过 nvm 安装的 Node 版本 |
+
+查询服务自己的端口 `KB_PORT` 默认是网页端口加 1（即 `127.0.0.1:28889`），只在本机回环上、不对外，跟着 `VIEWER_PORT` 走，一般不用单独设；与本机其他服务冲突时再改。
+
+### 镜像源
+
+`update.sh` 安装依赖时用下面的源。不设时用华为内网镜像；设成空值（如 `UV_DEFAULT_INDEX=`）则回到工具自己的默认值和配置文件（`~/.npmrc`、`uv.toml` 等）。所在网络访问不到华为镜像时（例如开发用的 KVM 虚机），在 `deploy.env` 里改成能访问的源或置空。
+
+| 变量 | 默认 | 用于 |
+|------|------|------|
+| `npm_config_registry` | `https://mirrors.tools.huawei.com/npm` | `npx pnpm@10` 与 `pnpm install` |
+| `NVM_NODEJS_ORG_MIRROR` | `https://mirrors.tools.huawei.com/nodejs` | `nvm install` 下载 Node |
+| `NVM_IOJS_ORG_MIRROR` | `https://mirrors.tools.huawei.com/iojs` | 同上（io.js） |
+| `UV_DEFAULT_INDEX` | `https://mirrors.tools.huawei.com/pypi/simple` | Python 依赖 |
+| `UV_PYTHON_INSTALL_MIRROR` | `https://uv.tool.huawei.com` | uv 下载 Python 解释器 |
+
+`uv.lock` 里记录的是 `files.pythonhosted.org` 的下载地址，`uv sync --frozen` 不管配置什么源都会直接去那里下载，所以 `update.sh` 改为先用 `uv export` 导出锁定版本（带哈希），再用 `uv pip sync --require-hashes` 从上面的源安装：版本和文件哈希仍以 `uv.lock` 为准。运行时（`start.sh` 与 systemd 单元）设了 `UV_NO_SYNC=1`、`UV_FROZEN=1`，查询服务只用装好的环境，不会再联网同步或改写 `uv.lock`。
 
 ## 进程怎么跑
 
-对外一个端口 **5180**（页面、`/api`、代理 `/kb` 与 `/mcp`）。`vite preview` 启动时由插件再拉起查询服务（默认 `127.0.0.1:5181`）。
+对外一个端口 **28888**（`VIEWER_PORT`；页面、`/api`、代理 `/kb` 与 `/mcp`）。`vite preview` 启动时由插件再拉起查询服务（`127.0.0.1:28889`，即网页端口加 1）。`start.sh` 启动前会确认这两个端口都空闲。
 
-两种托管方式（二选一）：
+同一份部署仓支持两种环境，按环境二选一托管方式，不要在同一台机器上混用：
 
-| 方式 | 适用 | 启停 |
+| 环境 | 托管方式 | 启停 |
 |------|------|------|
-| **`./start.sh`**（推荐用于容器 / 无 systemd） | k8s 等改不了镜像、没有 systemd 的环境 | `start` / `stop` / `restart` / `status`；用 `setsid` 脱离终端，SSH / `kubectl exec` 断开后进程仍在 |
-| **`apdm-viewer.service`** | 有 root、可装 systemd 的裸机/虚机 | `systemctl enable --now apdm-viewer` |
+| KVM 虚机（有 systemd、有 root） | `apdm-viewer.service` | `systemctl enable --now apdm-viewer`；崩溃由 systemd 拉起 |
+| KVM 宿主机上的 Kubernetes 容器（无 systemd） | `./start.sh` | `start` / `stop` / `restart` / `status`；`setsid` 脱离终端，SSH / `kubectl exec` 断开后进程仍在；vite 崩溃由脚本拉起（连续崩溃时间隔从 3 秒翻倍到最多 60 秒） |
 
-`update.sh` 默认自动选择：已安装该 unit 则 `systemctl restart`，否则 `./start.sh restart`。可强制：
+`update.sh` 默认自动选择：能用 `systemctl` 且已安装该 unit 则 `systemctl restart`，否则 `./start.sh restart`（容器里通常没有 `systemctl`，或有但 PID 1 不是 systemd，都会落到 `start.sh`）。可强制：
 
 ```bash
 ./update.sh --script    # 一律用 start.sh
 ./update.sh --systemd   # 一律用 systemctl
 ```
 
-## 首次部署（容器 / 无 systemd）
+## 首次部署（Kubernetes 容器 / 无 systemd）
 
-在容器内把本仓库放到固定路径（示例 `/srv/apdm-viewer`；需持久化时把整个目录或至少 `viewer/data/` 挂卷）：
+在容器内把本仓库放到固定路径（示例 `/srv/apdm-viewer`；需持久化时把整个目录或至少 `viewer/data/`、`deploy.env` 挂卷）：
 
 ```bash
 git clone <部署仓地址> /srv/apdm-viewer
 cd /srv/apdm-viewer
-chmod +x start.sh update.sh
+cp deploy.env.example deploy.env      # 按需改端口、主机名、镜像源
 ./update.sh --no-pull --no-restart --script
-# 可选环境变量：VIEWER_ALLOWED_HOSTS、KB_PUBLIC_URL、ANNOTATION_TOKEN、KB_TOKEN
 ./start.sh start
 ./start.sh status
 ```
 
-访问 `http://<主机>:5180/`。按主机名访问时须在 `VIEWER_ALLOWED_HOSTS` 里列出该主机名（IP 访问总是允许）。
+访问 `http://<主机>:28888/`（或 `deploy.env` 里设的端口）。按主机名访问时须在 `VIEWER_ALLOWED_HOSTS` 里列出该主机名（IP 访问总是允许）。
 
 常用命令：
 
@@ -67,7 +101,13 @@ chmod +x start.sh update.sh
 tail -f viewer/data/viewer.log          # 业务日志（脱离终端后不在 kubectl logs 里）
 ```
 
-PID 与日志默认在 `viewer/data/viewer.pid`、`viewer/data/viewer.log`（超过约 10 MiB 轮转到 `.1`）。可用环境变量改：`VIEWER_DATA_DIR`、`VIEWER_PID_FILE`、`VIEWER_LOG_FILE`、`VIEWER_LOG_MAX_BYTES`。
+PID 与日志默认在 `viewer/data/viewer.pid`、`viewer/data/viewer.log`。日志每 60 秒检查一次，超过约 10 MiB 时复制到 `.1` 并清空原文件（只留一份旧日志）。可用环境变量改：`VIEWER_DATA_DIR`、`VIEWER_PID_FILE`、`VIEWER_LOG_FILE`、`VIEWER_LOG_MAX_BYTES`、`VIEWER_LOG_CHECK_SECS`。
+
+`viewer/data/` 挂了持久卷时，Pod 重建后 PID 文件还在，里面的号可能已被别的进程占用。`start.sh` 只在 `/proc` 显示该进程确实是本部署目录的守护进程时才认它，所以不会误判“已在运行”，也不会误杀别的进程。
+
+`start.sh` 启动前若发现端口已被占用（例如同一环境里 systemd 单元在跑，或有残留的 vite），会拒绝启动并提示，先停掉占用者再启动。
+
+`kubectl exec` 与 `postStart` 不经过登录 shell，不会读 `~/.bashrc`。`start.sh`、`update.sh` 会自动把运行账号的 `~/.local/bin`、`~/.cargo/bin` 加进 PATH，找不到合适的 node 时加载 `~/.nvm/nvm.sh`（`NVM_DIR` 可改）。node 或 uv 装在别处时，请在容器环境变量里设好 PATH。
 
 ### 容器重启后进程会丢
 
@@ -86,27 +126,28 @@ lifecycle:
 
 SQLite 批注/审计库不要多副本并行写：保持单实例。
 
-## 首次部署（systemd 裸机）
+## 首次部署（KVM 虚机 / systemd）
 
 ```bash
 sudo useradd -r -m apdm                       # 运行账号，可换成现有账号
 sudo mkdir -p /srv/apdm-viewer && sudo chown apdm: /srv/apdm-viewer
 sudo -iu apdm git clone <部署仓地址> /srv/apdm-viewer   # 需要时为服务器配置凭据（SSH 部署公钥或 HTTPS 令牌）
+sudo -iu apdm cp /srv/apdm-viewer/deploy.env.example /srv/apdm-viewer/deploy.env   # 按需修改
 sudo -iu apdm /srv/apdm-viewer/update.sh --no-pull --no-restart
 
 sudo cp /srv/apdm-viewer/apdm-viewer.service /etc/systemd/system/
-sudo systemctl edit --full apdm-viewer        # 按实际修改 User、路径、PATH、VIEWER_ALLOWED_HOSTS
+sudo systemctl edit --full apdm-viewer        # 按实际修改 User、路径、PATH（nvm 装的 node 要把其 bin 目录加进来）
 sudo systemctl daemon-reload && sudo systemctl enable --now apdm-viewer
 ```
 
-访问 `http://<服务器>:5180/`。按主机名访问时须在 `VIEWER_ALLOWED_HOSTS` 里列出该主机名（IP 访问总是允许）。
+访问 `http://<服务器>:28888/`（或 `deploy.env` 里设的端口）。按主机名访问时须在 `VIEWER_ALLOWED_HOSTS` 里列出该主机名（IP 访问总是允许）。
 
 ## 令牌
 
 令牌在首次启动时生成，位于 `viewer/data/`：批注令牌 `annotation-token.txt`，查询服务令牌 `kb-token.txt`（也可用环境变量 `ANNOTATION_TOKEN`、`KB_TOKEN` 指定）。查看或轮换查询服务令牌：
 
 ```bash
-cd /srv/apdm-viewer && uv run --project scripts --extra kb scripts/iso_kb_serve.py token [--rotate]
+cd /srv/apdm-viewer && uv run --no-sync --project scripts scripts/iso_kb_serve.py token [--rotate]
 ```
 
 ## 日常更新
@@ -123,7 +164,7 @@ uv run --project scripts scripts/sync_viewer_deploy.py --commit --push
 cd /srv/apdm-viewer
 ./update.sh                 # git pull → pnpm install/build → uv sync → 自动重启
 ./update.sh --script        # 容器内强制走 start.sh
-# 裸机已装 unit 且自动检测到时：systemctl restart；也可 ./update.sh --systemd
+# KVM 虚机已装 unit 时自动 systemctl restart；也可 ./update.sh --systemd
 ```
 
 `git pull` 只传有变化的文件；依赖未变时 `pnpm install`、`uv sync` 几乎不耗时。
@@ -140,6 +181,6 @@ git checkout main && ./update.sh                      # 回到最新
 
 ## 运行时数据
 
-`viewer/data/` 保存服务器自己的批注与访问统计库（`annotations.sqlite`）、查询服务审计库（`kb.sqlite`）、令牌，以及 `start.sh` 的 PID/日志；已 gitignore，更新不会动它。它和开发机本地的批注库是两份独立数据；备份请直接复制该目录（服务停止时复制，或用 `sqlite3 .backup`）。
+`viewer/data/` 保存服务器自己的批注与访问统计库（`annotations.sqlite`）、查询服务审计库（`kb.sqlite`）、令牌，以及 `start.sh` 的 PID/日志；已 gitignore，更新不会动它。根目录的 `deploy.env` 同样只属于这台服务器，备份时一并带上。它和开发机本地的批注库是两份独立数据；备份请直接复制该目录（服务停止时复制，或用 `sqlite3 .backup`）。
 
 批注按 `节#块序号` 锚定，数据集重建后块序号可能漂移，更新数据集后留意批注位置。

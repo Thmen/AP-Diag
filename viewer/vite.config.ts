@@ -73,8 +73,10 @@ function viewerVersion(): string {
 // open it by hostname with VIEWER_ALLOWED_HOSTS=name1,name2 (IP addresses are always accepted).
 const host = process.env.VIEWER_HOST || undefined;
 const allowedHosts = process.env.VIEWER_ALLOWED_HOSTS?.split(",").map((s) => s.trim()).filter(Boolean);
-// strictPort: never drift to 5181 (the query service's port) when 5180 is still held during a config reload.
-const net = { port: 5180, strictPort: true, host, proxy: kbProxy(), ...(allowedHosts?.length ? { allowedHosts } : {}) };
+// VIEWER_PORT: the deployment scripts default it to 28888; local dev keeps 5180.
+const port = Number(process.env.VIEWER_PORT) || 5180;
+// strictPort: never drift onto the query service's port (ours + 1) when ours is still held during a config reload.
+const net = { port, strictPort: true, host, proxy: kbProxy(), ...(allowedHosts?.length ? { allowedHosts } : {}) };
 
 export default defineConfig({
   plugins: [react(), specFiles(), annotations({ dataDir: path.resolve(__dirname, "data") }), kbService(path.resolve(__dirname, ".."))],

@@ -5,13 +5,14 @@
  * The service checks its own token, limits and audit; Vite only contributes the host check (allowedHosts)
  * and X-Forwarded-For (xfwd), from which the service takes the client IP.
  *
- * Environment: KB_PORT (default 5181), KB_SERVICE=0 (do not start it; the proxy still forwards).
+ * Environment: KB_PORT (default: the viewer port + 1, i.e. 5181 in dev and 28889 behind the deployment's 28888),
+ * KB_SERVICE=0 (do not start it; the proxy still forwards).
  */
 
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import type { Plugin, ProxyOptions } from "vite";
 
-export const KB_PORT = Number(process.env.KB_PORT || 5181);
+export const KB_PORT = Number(process.env.KB_PORT) || (Number(process.env.VIEWER_PORT) || 5180) + 1;
 const TARGET = `http://127.0.0.1:${KB_PORT}`;
 
 export function kbProxy(): Record<string, ProxyOptions> {

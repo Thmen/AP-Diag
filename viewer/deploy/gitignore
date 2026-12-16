@@ -6,3 +6,5 @@ __pycache__/
 *.py[cod]
 # Server runtime data: annotation / visit database, query-service audit, access tokens. Never commit.
 viewer/data/
+# Per-server settings (port, hosts, package mirrors); start from deploy.env.example
+deploy.env

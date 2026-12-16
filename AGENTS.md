@@ -57,7 +57,7 @@ AP-DM/
 │   ├── server/annotations.ts          # 批注 REST 服务（Vite 中间件；node:sqlite；令牌鉴权 + 限流）
 │   ├── server/kb.ts                   # 规范查询服务的 Vite 代理（/kb、/mcp）与随 viewer 启动
 │   ├── KB_SERVICE_DESIGN.md           # 规范查询服务（REST + MCP）设计、接口与评测基线
-│   ├── deploy/                        # 部署仓模板（README、update.sh、start.sh、systemd 单元、gitignore/gitattributes）
+│   ├── deploy/                        # 部署仓模板（README、update.sh、start.sh、env.sh、deploy.env.example、systemd 单元、gitignore/gitattributes）
 │   └── data/                          # 批注库 annotations.sqlite*、annotation-token.txt，查询服务 kb.sqlite、kb-token.txt（运行时生成；gitignore，勿提交）
 ├── scripts/                           # 唯一 Python 项目根（勿在仓库顶层再建 .venv）
 │   ├── pyproject.toml / uv.lock       # uv 依赖锁（pypdf + pdfplumber；可选分组 kb = fastapi/uvicorn/mcp；dev 分组 = pytest）
@@ -268,7 +268,7 @@ uv run --project scripts scripts/sync_viewer_deploy.py --commit --push    # 提�
 - 插图优先取本地 `images/`，没有则从 `images.tar.xz` 读；PDF 不能是 LFS 指针。
 - 远端分工：主仓只关联 GitHub（`origin` = `Thmen/AP-Diag`）；部署仓只关联 Gitee（`origin` = `git@gitee.com:platform-software-yu/iso-viewer.git`；账号开了两步验证，HTTPS 需私人令牌，故用 SSH）。
 - 部署仓含 ISO 授权副本：`iso-viewer` 是企业内部 Gitee 仓库（用户已确认可推送）；不要再给部署仓加其他远端。
-- 服务器侧（Linux；Node ≥ 22.13、uv、npm）用部署仓里的 `update.sh`；容器 / 无 systemd 用 `start.sh`，裸机可选 `apdm-viewer.service`，步骤见 `viewer/deploy/README.md`。服务器的 `viewer/data/`（批注库、审计库、令牌、start.sh 的 PID/日志）是独立运行时数据，不进任何仓库。
+- 服务器侧（Linux；Node ≥ 22.13、uv、npm）用部署仓里的 `update.sh`（自动选择重启方式）；KVM 虚机（有 systemd）用 `apdm-viewer.service`，Kubernetes 容器（无 systemd）用 `start.sh`，步骤见 `viewer/deploy/README.md`。部署默认网页端口 28888（`VIEWER_PORT`；本地 `pnpm dev`/`serve` 仍是 5180），查询服务回环端口默认为其加 1（28889 / 5181，`KB_PORT` 可单独设）；安装依赖默认走华为内网镜像（npm、nvm 的 Node、PyPI、uv 的 Python），每台服务器在部署仓根目录的 `deploy.env` 里改端口与镜像源。Python 依赖不用 `uv sync --frozen`（它无视镜像、直连 `uv.lock` 里的 pythonhosted 地址），而是 `uv export` 后 `uv pip sync --require-hashes`。服务器的 `viewer/data/`（批注库、审计库、令牌、start.sh 的 PID/日志）与 `deploy.env` 是独立运行时数据，不进任何仓库。
 - 部署内容变化（新增运行时依赖文件、新规范）时改 `sync_viewer_deploy.py` 的清单，并按上面的 `vite preview` 方式在部署仓里实测一次。
 
 ## 领域术语（写作时保持一致）

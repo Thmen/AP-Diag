@@ -54,10 +54,12 @@ TEMPLATE_MAP = {
     "gitattributes": ".gitattributes",
     "update.sh": "update.sh",
     "start.sh": "start.sh",
+    "env.sh": "env.sh",
+    "deploy.env.example": "deploy.env.example",
     "apdm-viewer.service": "apdm-viewer.service",
 }
-# Never touched in the deploy repo: git metadata, installs and build output, server runtime data.
-KEEP = (".git", "viewer/node_modules", "viewer/dist", "viewer/data", "scripts/.venv")
+# Never touched in the deploy repo: git metadata, installs and build output, server runtime data and settings.
+KEEP = (".git", "viewer/node_modules", "viewer/dist", "viewer/data", "scripts/.venv", "deploy.env")
 IMAGE_RE = re.compile(r"images/([A-Za-z0-9_.-]+\.(?:jpe?g|png|gif|webp|svg))")
 LFS_POINTER = b"version https://git-lfs"
 

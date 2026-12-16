@@ -1,30 +1,51 @@
 #!/usr/bin/env bash
-# Manage the viewer without systemd (containers / hosts with no unit installed).
+# Run the viewer without systemd (Kubernetes containers, or any host with no unit installed).
 #   ./start.sh start|stop|restart|status
 #
-# start detaches from the calling terminal (setsid + closed fds) so SSH / kubectl exec
-# can exit without killing the process. PID and logs live under viewer/data/ (same
-# directory as sqlite / tokens — keep that volume persistent).
+# start detaches via setsid with stdin/stdout/stderr redirected, so SSH / kubectl exec can exit
+# without killing the process. PID and log live under viewer/data/ next to the sqlite databases
+# and tokens. That directory is usually a persistent volume, so after a pod restart the PID file
+# can name an unrelated process: a recorded PID is trusted only while /proc shows it is this
+# deployment's supervisor (which also rules out zombies left behind by a non-reaping PID 1).
 #
-# The daemon is a small supervise loop around `vite preview`; the query service on
-# :5181 is still spawned by the Vite plugin. SIGTERM to the daemon is forwarded to
-# vite so kb.ts can stop the uv child.
+# The daemon is a small supervise loop around `vite preview`; the query service on 127.0.0.1:KB_PORT
+# (default VIEWER_PORT + 1) is still spawned by the Vite plugin. stop signals the whole process group, which includes that uv child.
+# Settings (port, hosts, tokens) come from the environment or deploy.env; see deploy.env.example.
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$(dirname "$0")" && pwd -P)"
 cd "$ROOT"
+SELF="$ROOT/start.sh"
+# deploy.env, plus uv and nvm's node on PATH
+. "$ROOT/env.sh"
 
 DATA_DIR="${VIEWER_DATA_DIR:-$ROOT/viewer/data}"
 PID_FILE="${VIEWER_PID_FILE:-$DATA_DIR/viewer.pid}"
 LOG_FILE="${VIEWER_LOG_FILE:-$DATA_DIR/viewer.log}"
-LOG_MAX_BYTES="${VIEWER_LOG_MAX_BYTES:-10485760}" # 10 MiB; keep one rotated copy (.1)
-RESTART_DELAY="${VIEWER_RESTART_DELAY:-3}"
+LOG_MAX_BYTES="${VIEWER_LOG_MAX_BYTES:-10485760}" # 10 MiB; one rotated copy (.1)
+LOG_CHECK_SECS="${VIEWER_LOG_CHECK_SECS:-60}"
+RESTART_DELAY="${VIEWER_RESTART_DELAY:-3}"        # doubles while vite keeps crashing quickly
+RESTART_MAX_DELAY="${VIEWER_RESTART_MAX_DELAY:-60}"
 STOP_TIMEOUT="${VIEWER_STOP_TIMEOUT:-15}"
-PORT="${VIEWER_PORT:-5180}"
 VITE_BIN="${VITE_BIN:-$ROOT/viewer/node_modules/.bin/vite}"
 
-# Ensure LAN bind when started via this script (systemd unit sets the same).
+# Same defaults as the systemd unit: LAN bind, port 28888 (read by vite.config.ts), and a query service
+# that runs on the environment update.sh prepared instead of re-syncing it from the lockfile.
 export VIEWER_HOST="${VIEWER_HOST:-0.0.0.0}"
+export VIEWER_PORT="${VIEWER_PORT:-28888}"
+export UV_NO_SYNC=1 UV_FROZEN=1
+PORT=$VIEWER_PORT
+valid_port() { [[ "$1" =~ ^[0-9]+$ ]] && (($1 >= 1 && $1 <= 65535)); }
+if ! valid_port "$PORT"; then
+  echo "invalid VIEWER_PORT=$PORT (1-65535)" >&2
+  exit 2
+fi
+# server/kb.ts derives the same default; exported so both sides agree when only VIEWER_PORT is set
+export KB_PORT="${KB_PORT:-$((PORT + 1))}"
+if ! valid_port "$KB_PORT" || [[ "$KB_PORT" == "$PORT" ]]; then
+  echo "invalid KB_PORT=$KB_PORT (1-65535, different from VIEWER_PORT=$PORT)" >&2
+  exit 2
+fi
 
 usage() {
   echo "usage: $0 start|stop|restart|status" >&2
@@ -33,7 +54,6 @@ usage() {
 
 [[ $# -ge 1 ]] || usage
 cmd=$1
-shift || true
 case "$cmd" in
   start|stop|restart|status|__supervise) ;;
   *) usage ;;
@@ -41,9 +61,20 @@ esac
 
 mkdir -p "$DATA_DIR"
 
-is_pid_running() {
-  local pid=$1
-  [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null
+# Running and not a zombie.
+pid_alive() {
+  local pid=$1 stat
+  [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+  stat=$(cat "/proc/$pid/stat" 2>/dev/null) || return 1
+  stat=${stat##*) }
+  [[ "${stat%% *}" != [ZX] ]]
+}
+
+is_daemon() {
+  local pid=$1 cmdline
+  pid_alive "$pid" || return 1
+  cmdline=$(tr '\0' ' ' 2>/dev/null <"/proc/$pid/cmdline") || return 1
+  [[ "$cmdline" == *"$SELF __supervise"* ]]
 }
 
 read_pid() {
@@ -53,13 +84,20 @@ read_pid() {
 }
 
 port_listening() {
+  local port=${1:-$PORT}
   if command -v ss >/dev/null 2>&1; then
-    ss -ltn "sport = :$PORT" 2>/dev/null | grep -q ":$PORT"
-  elif command -v curl >/dev/null 2>&1; then
-    curl -sS -o /dev/null --connect-timeout 1 "http://127.0.0.1:$PORT/" 2>/dev/null
+    ss -ltn "sport = :$port" 2>/dev/null | grep -q ":$port"
   else
-    return 1
+    (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null
   fi
+}
+
+wait_ports_free() {
+  local i=0
+  while { port_listening || port_listening "$KB_PORT"; } && ((i < STOP_TIMEOUT)); do
+    sleep 1
+    i=$((i + 1))
+  done
 }
 
 rotate_log() {
@@ -67,122 +105,132 @@ rotate_log() {
   local size
   size=$(wc -c <"$LOG_FILE" | tr -d ' ')
   if [[ "${size:-0}" -ge "$LOG_MAX_BYTES" ]]; then
-    mv -f "$LOG_FILE" "${LOG_FILE}.1"
+    # Copy then truncate: the daemon and vite keep writing through O_APPEND descriptors on this file.
+    { cp -f "$LOG_FILE" "$LOG_FILE.1" && : >"$LOG_FILE"; } || echo "[start.sh] log rotation failed" >&2
   fi
 }
 
-stop_pid_tree() {
-  local pid=$1
-  is_pid_running "$pid" || return 0
-  # Negative PID: signal the whole process group (setsid makes the supervise pid the PGID).
-  kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true
-  local i=0
-  while is_pid_running "$pid" && [[ $i -lt $STOP_TIMEOUT ]]; do
-    sleep 1
-    i=$((i + 1))
-  done
-  if is_pid_running "$pid"; then
-    echo "viewer pid $pid did not exit in ${STOP_TIMEOUT}s; sending SIGKILL" >&2
-    kill -KILL -- "-$pid" 2>/dev/null || kill -KILL "$pid" 2>/dev/null || true
-    sleep 1
-  fi
-}
+stamp() { date '+%F %T'; }
 
 do_status() {
   local pid
   pid=$(read_pid)
-  if is_pid_running "$pid"; then
-    if port_listening; then
-      echo "viewer running (pid $pid, :$PORT listening)"
-    else
-      echo "viewer running (pid $pid, :$PORT not listening yet or unreachable)"
-    fi
+  if is_daemon "$pid"; then
+    local web=listening kb=listening
+    port_listening || web="not listening yet; see $LOG_FILE"
+    port_listening "$KB_PORT" || kb="not listening (/kb, /mcp unavailable; see $LOG_FILE)"
+    echo "viewer running (pid $pid, :$PORT $web; query service 127.0.0.1:$KB_PORT $kb)"
     return 0
   fi
-  if [[ -n "${pid:-}" ]]; then
-    echo "viewer not running (stale pid file: $pid)"
-    return 3
+  if port_listening; then
+    echo "viewer not managed by start.sh, but :$PORT is in use (systemd unit, or a leftover vite?)"
+  else
+    echo "viewer not running"
   fi
-  echo "viewer not running"
   return 3
 }
 
 do_stop() {
-  local pid
+  local pid i=0
   pid=$(read_pid)
-  if ! is_pid_running "$pid"; then
+  if ! is_daemon "$pid"; then
     rm -f "$PID_FILE"
     echo "viewer not running"
     return 0
   fi
   echo "stopping viewer (pid $pid)…"
-  stop_pid_tree "$pid"
+  # setsid made the supervisor its own process group leader: signal vite and uv with it.
+  kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true
+  while pid_alive "$pid" && ((i < STOP_TIMEOUT)); do
+    sleep 1
+    i=$((i + 1))
+  done
+  if pid_alive "$pid"; then
+    echo "viewer pid $pid did not exit in ${STOP_TIMEOUT}s; sending SIGKILL" >&2
+    kill -KILL -- "-$pid" 2>/dev/null || kill -KILL "$pid" 2>/dev/null || true
+    sleep 1
+  fi
   rm -f "$PID_FILE"
   echo "stopped"
 }
 
-# Internal: runs as the detached daemon (new session). Do not call directly.
+# Internal: the detached daemon (new session, stdout/stderr on LOG_FILE). Do not call directly.
 do_supervise() {
-  local child=0 stopping=0
-  # Record the real daemon pid after setsid (more reliable than $! from the parent).
+  local child=0 rotator=0 sleeper=0 stopping=0 delay=$RESTART_DELAY started ec
   echo $$ >"$PID_FILE"
 
   cleanup() {
+    set +e
     stopping=1
-    if [[ "$child" -gt 0 ]] && is_pid_running "$child"; then
-      kill -TERM "$child" 2>/dev/null || true
+    ((sleeper > 0)) && kill "$sleeper" 2>/dev/null
+    ((rotator > 0)) && kill "$rotator" 2>/dev/null
+    if ((child > 0)) && pid_alive "$child"; then
+      kill -TERM "$child" 2>/dev/null
       local i=0
-      while is_pid_running "$child" && [[ $i -lt $STOP_TIMEOUT ]]; do
+      while pid_alive "$child" && ((i < STOP_TIMEOUT)); do
         sleep 1
         i=$((i + 1))
       done
-      is_pid_running "$child" && kill -KILL "$child" 2>/dev/null || true
+      pid_alive "$child" && kill -KILL "$child" 2>/dev/null
     fi
-    rm -f "$PID_FILE"
+    [[ "$(read_pid)" == "$$" ]] && rm -f "$PID_FILE"
+    echo "[start.sh] $(stamp) supervisor $$ stopped"
     exit 0
   }
   trap cleanup TERM INT HUP
 
-  if [[ ! -x "$VITE_BIN" && ! -f "$VITE_BIN" ]]; then
-    echo "vite not found at $VITE_BIN; run ./update.sh --no-restart first" >&2
-    exit 1
-  fi
+  # Foreground `sleep` would hold off the trap until it returns; waiting on a background one does not.
+  nap() {
+    sleep "$1" &
+    sleeper=$!
+    wait "$sleeper" || true
+    sleeper=0
+  }
 
-  echo "[start.sh] supervise started (pid $$) VIEWER_HOST=$VIEWER_HOST port=$PORT"
-  while [[ "$stopping" -eq 0 ]]; do
+  # Rotate on a timer so the log stays bounded while vite runs for weeks.
+  (
+    while sleep "$LOG_CHECK_SECS"; do
+      pid_alive "$$" || exit 0
+      rotate_log
+    done
+  ) &
+  rotator=$!
+
+  echo "[start.sh] $(stamp) supervisor pid $$, VIEWER_HOST=$VIEWER_HOST port=$PORT"
+  while ((stopping == 0)); do
     rotate_log
-    (
-      cd "$ROOT/viewer"
-      exec "$VITE_BIN" preview
-    ) &
+    (cd "$ROOT/viewer" && exec "$VITE_BIN" preview) &
     child=$!
-    echo "[start.sh] vite preview pid $child"
-    set +e
-    wait "$child"
-    local ec=$?
-    set -e
+    started=$SECONDS
+    echo "[start.sh] $(stamp) vite preview pid $child"
+    ec=0
+    wait "$child" || ec=$?
     child=0
-    if [[ "$stopping" -ne 0 ]]; then
-      break
+    ((stopping == 0)) || break
+    if ((SECONDS - started >= 60)); then
+      delay=$RESTART_DELAY
     fi
-    echo "[start.sh] vite exited (code $ec); restarting in ${RESTART_DELAY}s" >&2
-    sleep "$RESTART_DELAY"
+    echo "[start.sh] $(stamp) vite exited (code $ec); restarting in ${delay}s" >&2
+    nap "$delay"
+    delay=$((delay * 2 > RESTART_MAX_DELAY ? RESTART_MAX_DELAY : delay * 2))
   done
 }
 
 do_start() {
-  local pid
+  local pid i=0
   pid=$(read_pid)
-  if is_pid_running "$pid"; then
-    echo "viewer already running (pid $pid)"
+  if is_daemon "$pid"; then
     do_status || true
     return 0
   fi
   rm -f "$PID_FILE"
-  chmod +x "$ROOT/start.sh" 2>/dev/null || true
 
   if [[ ! -f "$VITE_BIN" ]]; then
     echo "vite not found at $VITE_BIN; run ./update.sh --no-pull --no-restart first" >&2
+    exit 1
+  fi
+  if ! node_ok; then
+    echo "node not found on PATH or through nvm (need Node.js >= 22.13); ./update.sh installs it with nvm" >&2
     exit 1
   fi
   if ! command -v setsid >/dev/null 2>&1; then
@@ -192,15 +240,23 @@ do_start() {
   if ! command -v uv >/dev/null 2>&1; then
     echo "warning: uv not on PATH; /kb and /mcp will be unavailable until it is" >&2
   fi
+  if port_listening; then
+    echo ":$PORT is already in use by a process start.sh does not manage" >&2
+    echo "(systemd unit apdm-viewer, or a vite left behind?); stop it first" >&2
+    exit 1
+  fi
+  # The Vite plugin would proxy to whatever answers there, e.g. a query service left over from older code.
+  if port_listening "$KB_PORT"; then
+    echo "query service port 127.0.0.1:$KB_PORT is already in use; stop that process or set KB_PORT" >&2
+    exit 1
+  fi
 
   rotate_log
-  # New session, no controlling tty; stdin from /dev/null; logs to file.
-  # The supervise process writes PID_FILE with its own $$ after start.
-  setsid "$ROOT/start.sh" __supervise </dev/null >>"$LOG_FILE" 2>&1 &
-  local i=0
-  while [[ $i -lt 50 ]]; do
+  # Through bash so the exec bit does not matter; is_daemon matches this command line.
+  setsid bash "$SELF" __supervise </dev/null >>"$LOG_FILE" 2>&1 &
+  while ((i < 50)); do
     pid=$(read_pid)
-    if is_pid_running "$pid"; then
+    if is_daemon "$pid"; then
       echo "viewer started (pid $pid)"
       echo "  log: $LOG_FILE"
       echo "  open http://<host>:$PORT/  (set VIEWER_ALLOWED_HOSTS when using a hostname)"
@@ -216,9 +272,8 @@ do_start() {
 }
 
 do_restart() {
-  do_stop || true
-  # Brief wait so :5180 / :5181 can be released after vite/kb teardown.
-  sleep 1
+  do_stop
+  wait_ports_free
   do_start
 }
 
