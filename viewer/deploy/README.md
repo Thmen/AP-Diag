@@ -47,15 +47,20 @@ cp deploy.env.example deploy.env    # 按需取消注释并修改
 
 ### 镜像源
 
-`update.sh` 安装依赖时用下面的源。不设时用华为内网镜像；设成空值（如 `UV_DEFAULT_INDEX=`）则回到工具自己的默认值和配置文件（`~/.npmrc`、`uv.toml` 等）。所在网络访问不到华为镜像时（例如开发用的 KVM 虚机），在 `deploy.env` 里改成能访问的源或置空。
+`update.sh` 安装依赖时的来源由总开关 `VIEWER_USE_MIRRORS` 决定：
 
-| 变量 | 默认 | 用于 |
+- `VIEWER_USE_MIRRORS=1`（默认）：用下表的镜像地址，不改时就是华为内网镜像。某一项设成空值（如 `VIEWER_MIRROR_PYTHON=`）时，只有那一个工具回到它自己的默认源。
+- `VIEWER_USE_MIRRORS=0`：不设置任何镜像，各工具用自己的默认源，即官方源（npmjs、nodejs.org、PyPI、GitHub 上的 Python 构建）。如果这台机器本来就有 `~/.npmrc`、`uv.toml` 等配置，以那些配置为准。访问不到华为镜像的网络（例如开发用的 KVM 虚机）用这个。
+
+| 镜像变量（仅开关为 1 时生效） | 默认 | 用于 |
 |------|------|------|
-| `npm_config_registry` | `https://mirrors.tools.huawei.com/npm` | `npx pnpm@10` 与 `pnpm install` |
-| `NVM_NODEJS_ORG_MIRROR` | `https://mirrors.tools.huawei.com/nodejs` | `nvm install` 下载 Node |
-| `NVM_IOJS_ORG_MIRROR` | `https://mirrors.tools.huawei.com/iojs` | 同上（io.js） |
-| `UV_DEFAULT_INDEX` | `https://mirrors.tools.huawei.com/pypi/simple` | Python 依赖 |
-| `UV_PYTHON_INSTALL_MIRROR` | `https://uv.tool.huawei.com` | uv 下载 Python 解释器 |
+| `VIEWER_MIRROR_NPM` | `https://mirrors.tools.huawei.com/npm` | `npx pnpm@10` 与 `pnpm install`（设为 `npm_config_registry`） |
+| `VIEWER_MIRROR_NODEJS` | `https://mirrors.tools.huawei.com/nodejs` | `nvm install` 下载 Node（`NVM_NODEJS_ORG_MIRROR`） |
+| `VIEWER_MIRROR_IOJS` | `https://mirrors.tools.huawei.com/iojs` | 同上，io.js（`NVM_IOJS_ORG_MIRROR`） |
+| `VIEWER_MIRROR_PYPI` | `https://mirrors.tools.huawei.com/pypi/simple` | Python 依赖（`UV_DEFAULT_INDEX`） |
+| `VIEWER_MIRROR_PYTHON` | `https://uv.tool.huawei.com` | uv 下载 Python 解释器（`UV_PYTHON_INSTALL_MIRROR`） |
+
+`update.sh` 开头会打印这次用的是镜像还是工具默认源，以及每一项实际地址。
 
 `uv.lock` 里记录的是 `files.pythonhosted.org` 的下载地址，`uv sync --frozen` 不管配置什么源都会直接去那里下载，所以 `update.sh` 改为先用 `uv export` 导出锁定版本（带哈希），再用 `uv pip sync --require-hashes` 从上面的源安装：版本和文件哈希仍以 `uv.lock` 为准。运行时（`start.sh` 与 systemd 单元）设了 `UV_NO_SYNC=1`、`UV_FROZEN=1`，查询服务只用装好的环境，不会再联网同步或改写 `uv.lock`。
 

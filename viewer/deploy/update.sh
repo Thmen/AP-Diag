@@ -8,27 +8,42 @@
 #   ./update.sh --script        # force ./start.sh restart (containers / no systemd)
 #   ./update.sh --systemd       # force systemctl restart
 # Environment (or deploy.env): PNPM (default "npx --yes pnpm@10"), SERVICE (default apdm-viewer),
-# VIEWER_NODE_VERSION and the package mirrors listed in deploy.env.example.
+# VIEWER_NODE_VERSION, and VIEWER_USE_MIRRORS / VIEWER_MIRROR_* for package sources (see deploy.env.example).
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$(pwd -P)"
 # deploy.env, plus uv and nvm's node on PATH
 . "$ROOT/env.sh"
 
-# Package sources. Unset: the Huawei mirrors below. Set to an empty value: the tool's own default and config.
-: "${npm_config_registry=https://mirrors.tools.huawei.com/npm}"
-: "${NVM_NODEJS_ORG_MIRROR=https://mirrors.tools.huawei.com/nodejs}"
-: "${NVM_IOJS_ORG_MIRROR=https://mirrors.tools.huawei.com/iojs}"
-: "${UV_DEFAULT_INDEX=https://mirrors.tools.huawei.com/pypi/simple}"
-: "${UV_PYTHON_INSTALL_MIRROR=https://uv.tool.huawei.com}"
+# Package sources. VIEWER_USE_MIRRORS=1 (default): the VIEWER_MIRROR_* URLs (Huawei mirrors unless set; an
+# empty one skips that tool). 0: no mirror is set, so each tool uses its own default (the official registries,
+# or whatever ~/.npmrc, uv.toml and the like on this host say).
 for var in npm_config_registry NVM_NODEJS_ORG_MIRROR NVM_IOJS_ORG_MIRROR UV_DEFAULT_INDEX UV_PYTHON_INSTALL_MIRROR; do
-  if [ -n "${!var}" ]; then
-    export "$var"
-    echo "source: $var=${!var}"
-  else
-    unset "$var"
-  fi
+  [ -n "${!var:-}" ] || unset "$var" # an empty value would break npm
 done
+case "${VIEWER_USE_MIRRORS:-1}" in
+  1|on|true|yes)
+    echo "package sources: mirrors (VIEWER_USE_MIRRORS=${VIEWER_USE_MIRRORS:-1})"
+    for pair in \
+      "npm_config_registry=${VIEWER_MIRROR_NPM-https://mirrors.tools.huawei.com/npm}" \
+      "NVM_NODEJS_ORG_MIRROR=${VIEWER_MIRROR_NODEJS-https://mirrors.tools.huawei.com/nodejs}" \
+      "NVM_IOJS_ORG_MIRROR=${VIEWER_MIRROR_IOJS-https://mirrors.tools.huawei.com/iojs}" \
+      "UV_DEFAULT_INDEX=${VIEWER_MIRROR_PYPI-https://mirrors.tools.huawei.com/pypi/simple}" \
+      "UV_PYTHON_INSTALL_MIRROR=${VIEWER_MIRROR_PYTHON-https://uv.tool.huawei.com}"; do
+      if [ -n "${pair#*=}" ]; then
+        export "${pair?}"
+        echo "  ${pair}"
+      fi
+    done
+    ;;
+  0|off|false|no)
+    echo "package sources: tool defaults (VIEWER_USE_MIRRORS=$VIEWER_USE_MIRRORS)"
+    ;;
+  *)
+    echo "VIEWER_USE_MIRRORS must be 1 or 0, got: $VIEWER_USE_MIRRORS" >&2
+    exit 2
+    ;;
+esac
 
 PNPM="${PNPM:-npx --yes pnpm@10}"
 SERVICE="${SERVICE:-apdm-viewer}"
