@@ -15,7 +15,7 @@ Hex = Literal["0x", "sub16"]
 SpecId = Annotated[str, Path(description="规范 id，如 ISO_14229-1-2020；也接受 14229、13400、uds、doip")]
 
 # Only declares the scheme so /kb/docs shows an "Authorize" button; the guard does the actual check.
-_bearer = HTTPBearer(auto_error=False, description="查询服务访问令牌")
+_bearer = HTTPBearer(auto_error=False, description="口令（阅读器管理面板签发，读者及以上角色）")
 
 
 def health_router(store: Store) -> APIRouter:

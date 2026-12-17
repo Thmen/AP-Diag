@@ -12,14 +12,14 @@ import json
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import APIRouter, FastAPI, Request
 from fastapi.responses import JSONResponse
 from mcp.server.transport_security import TransportSecuritySettings
 
 from . import context
 from .api import health_router, rest_router
 from .mcp_server import build_mcp
-from .security import Security
+from .security import Security, bind_principal
 from .store import KbError, Store
 
 MCP_BODY_LIMIT = 64 * 1024
@@ -52,7 +52,8 @@ def _base_url(scope, public_url: str | None) -> str:
 
 
 class Guard:
-    """Pure ASGI middleware (streaming-safe): request facts into the context, token and rate checks on /kb/v1 and /mcp."""
+    """Pure ASGI middleware (streaming-safe): request facts into the context, token and rate checks on /kb/v1,
+    /kb/admin and /mcp; the admin routes also need the admin role."""
 
     def __init__(self, app, sec: Security, public_url: str | None):
         self.app = app
@@ -70,12 +71,19 @@ class Guard:
         )
         token = context.bind(info)
         try:
-            if iface == "mcp" or path.startswith("/kb/v1"):
+            if iface == "mcp" or path.startswith("/kb/v1") or path.startswith("/kb/admin"):
                 try:
-                    self.sec.admit(info.ip, _header(scope, b"authorization"))
+                    who = self.sec.admit(info.ip, _header(scope, b"authorization"))
+                    if path.startswith("/kb/admin") and who.role != "admin":
+                        raise KbError("forbidden", "需要管理员口令", 403)
                 except KbError as e:
                     self.sec.audit(ip=info.ip, iface=iface, tool=path, args=None, status=e.code, user_agent=info.user_agent)
                     return await _send_error(send, e)
+                inner = bind_principal(who)
+                try:
+                    return await self.app(scope, receive, send)
+                finally:
+                    context.reset(inner)
             await self.app(scope, receive, send)
         finally:
             context.reset(token)
@@ -121,5 +129,21 @@ def create_app(store: Store, sec: Security, public_url: str | None = None):
 
     api.include_router(health_router(store))
     api.include_router(rest_router(store, sec))
+    api.include_router(admin_router(sec))
     api.mount("/", mcp_app)
     return Guard(api, sec, public_url)
+
+
+def admin_router(sec: Security) -> APIRouter:
+    """Lockouts and busy tokens, for the viewer's admin panel (the guard has already required an admin token)."""
+    r = APIRouter(prefix="/kb/admin", include_in_schema=False)
+
+    @r.get("/locks")
+    def locks() -> dict:
+        return sec.locks()
+
+    @r.delete("/locks/{ip}")
+    def unlock(ip: str) -> dict:
+        return {"unlocked": sec.unlock(ip)}
+
+    return r

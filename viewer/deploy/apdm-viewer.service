@@ -1,7 +1,9 @@
-# Install: copy to /etc/systemd/system/, adjust User, the /srv/apdm-viewer paths and PATH, then
+# For hosts with systemd (KVM VMs). Kubernetes containers have no systemd: use ./start.sh there
+# (see README). Install: copy to /etc/systemd/system/, adjust User, paths and PATH, then
 #   systemctl daemon-reload && systemctl enable --now apdm-viewer
-# One port (5180) serves the reader, /api (annotations, visit stats) and proxies /kb, /mcp to the query
-# service on 127.0.0.1:5181, which the viewer starts itself with `uv run`.
+# One port (VIEWER_PORT, default 28888) serves the reader, /api (annotations, visit stats) and proxies
+# /kb, /mcp to the query service on 127.0.0.1:KB_PORT (default VIEWER_PORT + 1, i.e. 28889), which the
+# viewer starts itself with `uv run`.
 [Unit]
 Description=AP-DM spec viewer (vite preview + iso-kb query service)
 After=network-online.target
@@ -11,13 +13,16 @@ Wants=network-online.target
 Type=simple
 User=apdm
 WorkingDirectory=/srv/apdm-viewer/viewer
-# node (>= 22.13, for node:sqlite) and uv must both be found on this PATH
+# node (>= 22.13, for node:sqlite) and uv must both be found on this PATH. Node installed with nvm
+# lives in ~/.nvm/versions/node/<version>/bin: add that directory (update.sh prints the version).
 Environment=PATH=/home/apdm/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=VIEWER_HOST=0.0.0.0
-# Needed when the reader is opened by host name instead of IP (comma-separated):
-#Environment=VIEWER_ALLOWED_HOSTS=apdm-viewer.example.lan
-# Fixed host in links returned by the query service:
-#Environment=KB_PUBLIC_URL=http://apdm-viewer.example.lan:5180
+Environment=VIEWER_PORT=28888
+# Run the query service on the environment update.sh prepared; never re-sync or re-lock it at start.
+Environment=UV_NO_SYNC=1 UV_FROZEN=1
+# Per-server settings (VIEWER_PORT, VIEWER_ALLOWED_HOSTS, KB_PUBLIC_URL, proxy) override the lines above;
+# see deploy.env.example. The leading "-" makes the file optional.
+EnvironmentFile=-/srv/apdm-viewer/deploy.env
 ExecStart=/srv/apdm-viewer/viewer/node_modules/.bin/vite preview
 Restart=on-failure
 RestartSec=5

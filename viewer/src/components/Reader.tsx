@@ -438,11 +438,22 @@ function KeyPanel({ top, meta, memory, onClose }: { top: number; meta: BlockMeta
   const [copied, setCopied] = useState("");
   const header = `@@ ${meta.key}${meta.hash ? ` ${meta.hash}` : ""}`;
   const locate = `rg -n "^@@ ${meta.key} " ${memory}/blocks`;
-  const copy = (label: string, text: string) =>
+  const copy = (label: string, text: string) => {
+    // navigator.clipboard only exists on HTTPS or localhost; the LAN reader is plain http://<ip>.
+    if (!navigator.clipboard) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.append(area);
+      area.select();
+      setCopied(document.execCommand("copy") ? label : "复制失败");
+      area.remove();
+      return;
+    }
     navigator.clipboard.writeText(text).then(
       () => setCopied(label),
       () => setCopied("复制失败"),
     );
+  };
   return (
     <div className="key-panel" style={{ top }} onClick={(e) => e.stopPropagation()}>
       <div className="key-row">

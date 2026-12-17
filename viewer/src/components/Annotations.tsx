@@ -15,8 +15,8 @@ export interface NoteTarget {
 }
 
 /**
- * Connection form: access token and nickname are both required on first connect.
- * When a token is already stored but no nickname is set, only the nickname is asked for.
+ * Connection form. First the token (nickname optional); a personal token signs as its holder and is done.
+ * A token a group shares still needs a nickname: then only the nickname is asked for.
  */
 export function AnnAccess({ card = false }: { card?: boolean }) {
   const ann = useAnnotations();
@@ -27,8 +27,8 @@ export function AnnAccess({ card = false }: { card?: boolean }) {
   const [reveal, setReveal] = useState(false);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!nick.trim()) return;
-    if (!needToken) return ann.setNick(nick.trim());
+    if (!needToken) return nick.trim() && ann.setNick(nick.trim());
+    if (!token.trim()) return;
     setBusy(true);
     await ann.connect(token, nick);
     setBusy(false);
@@ -43,27 +43,33 @@ export function AnnAccess({ card = false }: { card?: boolean }) {
             ✎
           </span>
           <b>{needToken ? "连接批注服务" : "设置批注昵称"}</b>
-          <InfoTip text={needToken ? "批注保存在服务端，团队共享。连接后可以浏览、添加和处理批注。" : "之后添加和处理批注都会记在这个昵称下。"} />
+          <InfoTip
+            text={
+              needToken
+                ? "批注保存在服务端，团队共享。输入管理员发给你的口令后可以浏览批注；批注者口令还能添加和处理批注。"
+                : `这是「${ann.me?.group ?? ""}」共用的口令，批注会记为“昵称（${ann.me?.group ?? "群组"}）”。`
+            }
+          />
         </div>
       ) : (
-        <div className="muted ann-note">{needToken ? "添加批注前，请先连接批注服务。" : "添加批注前，请先填写昵称。"}</div>
+        <div className="muted ann-note">{needToken ? "查看和添加批注前，请先输入口令。" : `这是「${ann.me?.group ?? ""}」共用的口令，请填写昵称。`}</div>
       )}
       {needToken && (
         <label className="ann-field">
           <span className="ann-field-label">
-            访问令牌
-            <InfoTip text="令牌请联系管理员获取。" align="start" />
+            口令
+            <InfoTip text="口令请联系管理员获取（管理面板签发）。个人口令自动用持有人姓名署名。" align="start" />
           </span>
           <span className="ann-secret">
             <input
               type={reveal ? "text" : "password"}
               autoComplete="off"
               spellCheck={false}
-              placeholder="粘贴访问令牌"
+              placeholder="粘贴口令（ivw_…）"
               value={token}
               onChange={(e) => setToken(e.target.value)}
             />
-            <button type="button" className="ann-eye" title={reveal ? "隐藏令牌" : "显示令牌"} aria-label={reveal ? "隐藏令牌" : "显示令牌"} onClick={() => setReveal(!reveal)}>
+            <button type="button" className="ann-eye" title={reveal ? "隐藏口令" : "显示口令"} aria-label={reveal ? "隐藏口令" : "显示口令"} onClick={() => setReveal(!reveal)}>
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
                 <path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8s-2.4 4.5-6.5 4.5S1.5 8 1.5 8z" fill="none" stroke="currentColor" strokeWidth="1.3" />
                 <circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" strokeWidth="1.3" />
@@ -74,11 +80,11 @@ export function AnnAccess({ card = false }: { card?: boolean }) {
         </label>
       )}
       <label className="ann-field">
-        <span>昵称</span>
-        <input value={nick} maxLength={32} placeholder="显示在你的批注上" onChange={(e) => setNickInput(e.target.value)} />
+        <span>{needToken ? "昵称（群组共用口令需要）" : "昵称"}</span>
+        <input value={nick} maxLength={32} placeholder={needToken ? "个人口令可不填" : "显示在你的批注上"} onChange={(e) => setNickInput(e.target.value)} />
       </label>
       {error && <div className="ann-err">{error}</div>}
-      <button type="submit" className="ann-connect" disabled={connecting || !nick.trim() || (needToken && !token.trim())}>
+      <button type="submit" className="ann-connect" disabled={connecting || (needToken ? !token.trim() : !nick.trim())}>
         {connecting ? "正在连接…" : needToken ? "连接" : "保存昵称"}
       </button>
     </form>
@@ -109,20 +115,23 @@ function NickBar({ compact = false }: { compact?: boolean }) {
   const ann = useAnnotations();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
+  const role = ann.me ? `${ann.me.roleName}口令${ann.me.shared ? "（群组共用）" : "（个人）"}` : "";
   if (!editing)
     return (
-      <div className="ann-nickbar" title={compact ? "批注身份：新增和处理批注都记在这个昵称下" : undefined}>
+      <div className="ann-nickbar" title={compact ? `批注身份：新增和处理批注都记在这个名字下 · ${role}` : role}>
         {!compact && <span className="muted">批注身份：</span>}
-        <b>{ann.nick}</b>
-        <button
-          className="link"
-          onClick={() => {
-            setDraft(ann.nick);
-            setEditing(true);
-          }}
-        >
-          修改
-        </button>
+        <b>{ann.identity}</b>
+        {ann.me?.shared && (
+          <button
+            className="link"
+            onClick={() => {
+              setDraft(ann.nick);
+              setEditing(true);
+            }}
+          >
+            修改
+          </button>
+        )}
       </div>
     );
   const save = () => {
@@ -158,7 +167,7 @@ function Item({ a, hashNow, onError }: { a: Annotation; hashNow: string | null; 
   const [busy, setBusy] = useState(false);
   const changed = !!a.sourceHash && !!hashNow && a.sourceHash !== hashNow;
   const run = async (fn: () => Promise<string | null>) => {
-    if (!ann.nick.trim()) return onError("请先填写昵称");
+    if (!ann.ready) return onError("请先填写昵称");
     setBusy(true);
     const e = await fn();
     setBusy(false);
@@ -177,6 +186,7 @@ function Item({ a, hashNow, onError }: { a: Annotation; hashNow: string | null; 
         )}
       </div>
       <div className="ann-body">{a.body}</div>
+      {ann.canWrite && (
       <div className="ann-ops">
         <button className="link" disabled={busy} onClick={() => run(() => ann.setStatus(a.id, a.status === "open" ? "resolved" : "open"))}>
           {a.status === "open" ? "标记已处理" : "重新打开"}
@@ -189,6 +199,7 @@ function Item({ a, hashNow, onError }: { a: Annotation; hashNow: string | null; 
           删除
         </button>
       </div>
+      )}
     </div>
   );
 }
@@ -212,7 +223,7 @@ export function AnnPanel({ top, target, onClose }: { top: number; target: NoteTa
   }, [onClose]);
 
   const submit = async () => {
-    if (!ann.nick.trim()) return setErr("请先填写昵称");
+    if (!ann.ready) return setErr("请先填写昵称");
     if (!text.trim()) return;
     setBusy(true);
     const e = await ann.add({ key: target.key, sourceHash: target.hash, page: target.page, lang: target.lang, body: text });
@@ -232,8 +243,16 @@ export function AnnPanel({ top, target, onClose }: { top: number; target: NoteTa
           ×
         </button>
       </div>
-      {ann.conn !== "ok" || !ann.nick.trim() ? (
+      {!ann.ready ? (
         <AnnAccess />
+      ) : !ann.canWrite ? (
+        <>
+          {list.length === 0 && <div className="muted ann-note">这一段还没有批注。</div>}
+          {list.map((a) => (
+            <Item key={a.id} a={a} hashNow={target.hash} onError={setErr} />
+          ))}
+          <div className="muted ann-note">你的口令是「读者」，只能查看批注；需要添加或处理批注请向管理员申请批注者口令。</div>
+        </>
       ) : (
         <>
           {list.length === 0 && <div className="muted ann-note">这一段还没有批注。</div>}
@@ -275,7 +294,7 @@ type Show = "open" | "resolved" | "all";
 export function AnnTab({ spec, mode, onOpen, filter, desc, group, fold, foldKey }: { spec: Spec; mode: HexMode; onOpen: (a: Annotation) => void } & ListProps) {
   const ann = useAnnotations();
   const [show, setShow] = useState<Show>("open");
-  if (ann.conn !== "ok" || !ann.nick.trim()) return <AnnAccess card />;
+  if (!ann.ready) return <AnnAccess card />;
   const f = filter.trim().toLowerCase();
   const dir = desc ? -1 : 1;
   const count: Record<Show, number> = { open: ann.openCount, resolved: ann.items.length - ann.openCount, all: ann.items.length };
@@ -313,7 +332,7 @@ export function AnnTab({ spec, mode, onOpen, filter, desc, group, fold, foldKey 
       <div className="ann-head">
         <div className="ann-who">
           <span className="ann-avatar" aria-hidden="true">
-            {[...ann.nick.trim()][0]?.toUpperCase()}
+            {[...ann.identity][0]?.toUpperCase()}
           </span>
           <NickBar compact />
           <button className="ann-icon" title="刷新" aria-label="刷新" onClick={() => void ann.reload()}>
@@ -321,7 +340,7 @@ export function AnnTab({ spec, mode, onOpen, filter, desc, group, fold, foldKey 
               <path d="M13 8a5 5 0 1 1-1.5-3.55M13 2.5v3h-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-          <button className="ann-icon" title="断开：从本浏览器忘记访问令牌" aria-label="断开" onClick={ann.disconnect}>
+          <button className="ann-icon" title="断开：从本浏览器忘记口令" aria-label="断开" onClick={ann.disconnect}>
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
               <path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6M10 11l3-3-3-3M13 8H6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -345,7 +364,7 @@ export function AnnTab({ spec, mode, onOpen, filter, desc, group, fold, foldKey 
       {list.length === 0 && (
         <div className="ann-empty">
           <b>{emptyText}</b>
-          <p>在正文中悬停段落，点左侧 ✎ 添加批注。</p>
+          <p>{ann.canWrite ? "在正文中悬停段落，点左侧 ✎ 添加批注。" : "你的口令是「读者」，只能查看批注。"}</p>
         </div>
       )}
       {!group && list.map(entry)}

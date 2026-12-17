@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { loadSpec, textKey, type Spec } from "./data";
 import { specFromHash, useRoute } from "./route";
 import { SpecSearch } from "./search";
@@ -11,7 +11,11 @@ import { summariesOf } from "./components/Summaries";
 import { SpecPicker } from "./components/SpecPicker";
 import { AnnProvider, type Annotation } from "./annotations";
 import { VisitStats } from "./components/VisitStats";
+import { Banner } from "./components/Banner";
 import { reportVisit } from "./visits";
+
+const AdminPanel = lazy(() => import("./components/AdminPanel"));
+const isAdminHash = () => /^#\/admin(\/|$)/.test(location.hash);
 
 const DEFAULT_SPEC = "ISO_14229-1-2020";
 const FALLBACK: Route = { view: "node", id: "1" };
@@ -34,6 +38,27 @@ function usePersisted<T>(key: string, init: T): [T, (v: T) => void] {
 }
 
 export default function App() {
+  const [admin, setAdmin] = useState(isAdminHash);
+  useEffect(() => {
+    const on = () => setAdmin(isAdminHash());
+    addEventListener("hashchange", on);
+    return () => removeEventListener("hashchange", on);
+  }, []);
+  return (
+    <>
+      <Banner />
+      {admin ? (
+        <Suspense fallback={<div className="muted pad">正在加载管理面板…</div>}>
+          <AdminPanel />
+        </Suspense>
+      ) : (
+        <SpecApp />
+      )}
+    </>
+  );
+}
+
+function SpecApp() {
   const [catalog, setCatalog] = useState<CatalogEntry[] | null>(null);
   const [specId, setSpecId] = useState(() => specFromHash(location.hash, DEFAULT_SPEC));
   const [spec, setSpec] = useState<Spec | null>(null);
@@ -388,6 +413,9 @@ function Viewer({ spec, specId, pending, catalog }: { spec: Spec; specId: string
         >
           {import.meta.env.VITE_VIEWER_VERSION} · 数据生成于 {spec.data.meta.generated.slice(0, 10)} · 以 PDF 为准，译文仅供参考
         </span>
+        <a className="foot-admin" href="#/admin" title="管理面板（需要管理员口令）">
+          管理
+        </a>
         <VisitStats />
       </footer>
 

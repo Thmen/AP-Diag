@@ -15,7 +15,7 @@
 ## 2. 部署前提
 
 - **部署范围**：受控局域网，配合内网私有模型使用（已确认，查询结果不出内网）。服务只读，不暴露公网。
-- **访问控制**：与 viewer 页面不同，查询服务**每个请求都要令牌**。已定为**共用一个令牌**（与批注令牌分开），追溯靠来源 IP 与审计流水；以后要追溯到人，再改成一人一个（审计表结构不用变）。
+- **访问控制**：与 viewer 页面不同，查询服务**每个请求都要口令**。口令在阅读器管理面板签发（`viewer/ADMIN_PANEL_DESIGN.md`），读者及以上角色都能访问；口令可以发给个人或群组共用，审计记录口令编号，追溯到人或群组。（2026-12-16 起取代原来的共用令牌。）
 
 ## 3. 总体架构
 
@@ -23,12 +23,13 @@
 局域网用户 ──HTTP──▶ viewer（vite dev / preview，5180）
                        ├── /            阅读器页面（现状不变）
                        ├── /spec/**     PDF 与插图（现状不变）
-                       ├── /api/**      批注 / 访问统计（现状不变）
+                       ├── /api/**      批注 / 访问统计 / 管理面板（写 viewer/data/access.sqlite）
                        └── /kb/**、/mcp ──proxy──▶ iso-kb（FastAPI + uvicorn，127.0.0.1:5181）
                                                      ├── REST  /kb/v1/...、/kb/health、/kb/docs
                                                      ├── MCP   /mcp（Streamable HTTP，无状态，JSON 响应）
                                                      ├── 读取  viewer/public/data/<spec>/**
-                                                     └── 写入  viewer/data/kb.sqlite（审计）、kb-token.txt
+                                                     ├── 只读  viewer/data/access.sqlite（口令哈希）
+                                                     └── 写入  viewer/data/kb.sqlite（审计）
 ```
 
 - iso-kb **只监听 127.0.0.1**，外部只能经 viewer 端口访问。局域网用户仍只需一个地址，防火墙与 `VIEWER_ALLOWED_HOSTS` 规则不变。
@@ -41,13 +42,13 @@
 
 ```
 scripts/
-├── iso_kb_serve.py          入口：serve / token / eval 子命令
+├── iso_kb_serve.py          入口：serve / eval 子命令（token 已停用，口令在管理面板签发）
 └── iso_kb/
     ├── store.py             加载数据集、建索引、结构化查询（核心，无 Web 依赖）
     ├── normalize.py         SID / NRC / 十六进制 / 章节号 / 表图号 / 页码归一化
     ├── text.py              正文块标记 → Agent 文本 / 检索用纯文本
     ├── context.py           每个请求的来源 IP、访问地址（中间件写入，工具读取）
-    ├── security.py          令牌、锁定、限流、配额、审计
+    ├── security.py          口令校验（只读 access.sqlite）、锁定、按口令限流与配额、审计；管理面板用的锁定查询
     ├── api.py               FastAPI 路由（REST）
     ├── mcp_server.py        MCP 工具、资源、提示模板、服务说明
     ├── app.py               组装：守卫中间件 + FastAPI + MCP
@@ -62,7 +63,6 @@ scripts/
 
 ```powershell
 uv run --project scripts --extra kb scripts/iso_kb_serve.py serve        # 单独启动（通常由 viewer 拉起）
-uv run --project scripts --extra kb scripts/iso_kb_serve.py token        # 查看令牌
 uv run --project scripts --extra kb scripts/iso_kb_serve.py eval -v      # 标准问答集评测
 uv run --project scripts --extra kb pytest -q scripts                    # 单元测试
 ```
@@ -187,18 +187,18 @@ REST 与 MCP 一一对应，参数相同。`spec` 取数据集 id（`ISO_14229-1
 
 | 项 | 实现 |
 |------|------|
-| 令牌 | 共用一个：`KB_TOKEN`（≥8 字符），否则 `viewer/data/kb-token.txt`（首次启动生成）。与批注令牌相互独立。`token --rotate` 换新令牌，重启后生效 |
-| 传递方式 | `Authorization: Bearer <令牌>`，REST（`/kb/v1/**`）与 MCP（`/mcp`）在同一个守卫中间件校验；常量时间比较 |
-| 防暴力猜测 | 同批注服务：同一 IP 10 分钟内令牌错误 8 次，锁定 10 分钟（429，带 `Retry-After`） |
-| 限流 | 因令牌共用，**按来源 IP** 计：每分钟 60 次（`KB_RATE_PER_MIN`） |
-| 配额 | 按来源 IP、北京时间自然日：返回内容合计 50 万字符（`KB_DAILY_CHARS`）；超出返回 429 `quota_exceeded`，次日恢复；防止整本批量导出 |
-| 审计 | `viewer/data/kb.sqlite`（`KB_DB` 可改）表 `requests`：时间、来源 IP、接口（rest / mcp）、工具名、参数（截至 500 字符）、状态、返回字符数、耗时、User-Agent；被拒的请求也记。保留 180 天。不记录返回正文 |
-| 使用统计 | viewer 的访问统计（页脚与弹窗）只读这张表，按接口分开显示调用次数；明细（来源 IP、工具、参数）要批注令牌，见 README“访问统计” |
+| 口令 | 阅读器管理面板签发，存在 `viewer/data/access.sqlite`（只存 sha256；`VIEWER_ACCESS_DB` 可改）。本服务只读打开，读者 / 批注者 / 管理员口令都接受，已吊销或已过期的拒绝。校验结果缓存 30 秒，所以吊销最多 30 秒后在这里生效。口令库不存在或版本不符时所有请求 401，启动日志说明原因 |
+| 传递方式 | `Authorization: Bearer <口令>`，REST（`/kb/v1/**`）、MCP（`/mcp`）与管理接口（`/kb/admin/**`，要管理员口令）在同一个守卫中间件校验；按哈希查找 |
+| 防暴力猜测 | 同批注服务：同一 IP 10 分钟内口令错误 8 次，锁定 10 分钟（429，带 `Retry-After`）；管理面板可查看并解锁（`GET /kb/admin/locks`、`DELETE /kb/admin/locks/<ip>`） |
+| 限流 | **按口令**计：口令自己的“每分钟请求数”，未设时每分钟 60 次（`KB_RATE_PER_MIN`） |
+| 配额 | **按口令**、北京时间自然日：口令自己的“每日字符配额”，未设时返回内容合计 50 万字符（`KB_DAILY_CHARS`）；群组共用口令由组内共享；超出返回 429 `quota_exceeded`，次日恢复；防止整本批量导出 |
+| 审计 | `viewer/data/kb.sqlite`（`KB_DB` 可改）表 `requests`：时间、来源 IP、口令（`token_id`，被拒在口令校验前的为空）、接口（rest / mcp）、工具名、参数（截至 500 字符）、状态、返回字符数、耗时、User-Agent；被拒的请求也记。保留 180 天。不记录返回正文 |
+| 使用统计 | viewer 的访问统计（页脚与弹窗）只读这张表，按接口分开显示调用次数；明细（各口令用量与配额、来源 IP、工具、参数）要管理员口令，见 README“访问统计” |
 | 主机名校验 | 由 Vite 的 `allowedHosts` 负责（代理之前执行）；MCP SDK 自带的 Host / Origin 校验关闭，否则经代理带来的局域网 `Host` 会被拒 |
 | 请求体 | MCP 请求体上限 64 KB |
-| 数据位置 | `viewer/data/` 已 gitignore；令牌、审计库禁止提交，禁止写进分析文档 |
+| 数据位置 | `viewer/data/` 已 gitignore（`VIEWER_DATA_DIR` 可改）；口令库、审计库禁止提交，禁止写进分析文档 |
 
-局域网内是明文 HTTP，令牌在网络上可被嗅探。这与批注服务的取舍相同，只适用于受控局域网。
+局域网内是明文 HTTP，口令在网络上可被嗅探。这与批注服务的取舍相同，只适用于受控局域网。
 
 ## 10. 客户端接入（示例）
 
@@ -208,8 +208,8 @@ Cursor（`.cursor/mcp.json` 或用户级 `mcp.json`）：
 {
   "mcpServers": {
     "iso-kb": {
-      "url": "http://<viewer 主机>:5180/mcp",
-      "headers": { "Authorization": "Bearer <令牌>" }
+      "url": "http://<viewer 主机>:<端口>/mcp",
+      "headers": { "Authorization": "Bearer <口令>" }
     }
   }
 }
@@ -218,20 +218,25 @@ Cursor（`.cursor/mcp.json` 或用户级 `mcp.json`）：
 Claude Code：
 
 ```powershell
-claude mcp add --transport http iso-kb http://<viewer 主机>:5180/mcp --header "Authorization: Bearer <令牌>"
+claude mcp add --transport http iso-kb http://<viewer 主机>:<端口>/mcp --header "Authorization: Bearer <口令>"
 ```
 
 REST 调试：
 
 ```powershell
-curl.exe -H "Authorization: Bearer <令牌>" "http://<viewer 主机>:5180/kb/v1/ISO_14229-1-2020/services/27"
+curl.exe -H "Authorization: Bearer <口令>" "http://<viewer 主机>:<端口>/kb/v1/ISO_14229-1-2020/services/27"
+```
+
+端口：本地开发 5180，服务器部署默认 28888。管理面板签发口令后会直接给出 MCP 配置片段。
+
+```powershell
 ```
 
 局域网地址若走公司代理，需按 AGENTS.md 的做法把主机 IP 加进 `NO_PROXY`。
 
 ## 11. 测试与评测
 
-- **单元测试**（`scripts/iso_kb/tests/`，77 项）：归一化对照用例、数据加载与块页码、各查询的结果与错误、分页、标记清理、十六进制写法、段落链接、服务名 / 中文别名 / 中文 NRC 名跳转、ISSUES.md 位置解析与随结果返回；HTTP 层的令牌、锁定、限流、配额、审计、代理 IP 取值、MCP 握手 / 工具 / 资源 / 提示模板。另有一项回归测试要求标准问答集 hit@5 ≥ 90%。
+- **单元测试**（`scripts/iso_kb/tests/`，83 项）：归一化对照用例、数据加载与块页码、各查询的结果与错误、分页、标记清理、十六进制写法、段落链接、服务名 / 中文别名 / 中文 NRC 名跳转、ISSUES.md 位置解析与随结果返回；HTTP 层的口令（读 access.sqlite；吊销、过期、口令库缺失）、各角色可访问、管理接口只认管理员、锁定与解锁、按口令限流与配额、审计口令编号、代理 IP 取值、MCP 握手 / 工具 / 资源 / 提示模板。另有一项回归测试要求标准问答集 hit@5 ≥ 90%。
 - **标准问答集** `eval/questions.json`：61 题（UDS 41、DoIP 18、不限规范 2），含中文查询（6 题用服务中文别名或 NRC 中文名）与结构化查询。期望条款取自 PDF 书签和表标题，不取检索结果。
 - **指标**：`search` 的 hit@1 / hit@5（排名依次是结构化命中、全文命中；落在期望条款子树内算命中）。
 
@@ -240,6 +245,7 @@ curl.exe -H "Authorization: Bearer <令牌>" "http://<viewer 主机>:5180/kb/v1/
 | 2026-12-03 | 第一、二期基线 | 56 | 50（89%） | 55（98%） | 未命中：`例程控制`（中文里没有这个服务名） |
 | 2026-12-03 | 第三期：查询含服务名即跳转、中文别名、中文 NRC 名 | 56 | 52（93%） | 56（100%） | 同一题集对比 |
 | 2026-12-03 | 第三期：题集加 5 道中文别名 / NRC 题 | 61 | 57（93%） | 61（100%） | 排第 2–5 的 4 题见下 |
+| 2026-12-16 | 口令改造（管理面板）后复测 | 61 | 57（93%） | 61（100%） | 检索未改，结果不变 |
 
 排名不在第一的题：`suppressPosRspMsgIndicationBit`（#5，报文流示例里反复出现，压过 9.2.2 的定义）；`blockSequenceCounter`（#2，第一名是 NRC `wrongBlockSequenceCounter` 的跳转，本身合理）；`种子 密钥`（#2，17.3.1.2 也讲 seed/key）；`payload type overview`（#2，9.4 排在 9.2 前）。
 
@@ -252,11 +258,12 @@ curl.exe -H "Authorization: Bearer <令牌>" "http://<viewer 主机>:5180/kb/v1/
 | 一 | `store.py` + `normalize.py` + REST；单元测试；标准问答集初版 | 已完成：测试全过，基线见上表 |
 | 二 | MCP 接口；令牌、限流、配额、审计；Vite 代理与随 viewer 启动；README 接入说明 | 已完成：经 Vite 代理用 MCP SDK 客户端验证了握手、工具调用、错误与审计；预览模式代理与主机名校验已验证 |
 | 三 | 阅读器段落级链接；ISSUES.md 疑点随结果返回；中文服务名别名；根据评测调整排序 | 已完成：段落链接已在浏览器验证（滚到阅读区中部）；排序调整见第 5、11 节 |
+| 四 | 口令改由管理面板签发（个人 / 群组共用、角色、过期、按口令配额），审计记口令；管理面板查看与解锁锁定 IP | 已完成：单元测试覆盖；本地与 linux-dev 经阅读器代理实测 |
 
 后续可扩展：AUTOSAR AP SWS Diagnostics R19–R25（按 `[SWS_DM_xxxxx]` 查需求、跨版本对比）。需先把这些文档构建成 viewer 数据集格式。
 
 ## 13. 待确认事项
 
-1. 配额默认值（每 IP 每天 50 万字符、每分钟 60 次）是否合适。
+1. 配额默认值（每个口令每天 50 万字符、每分钟 60 次）是否合适；群组共用口令签发时可单独调大。
 
-（令牌：已定为暂用统一令牌。）
+（口令：2026-12-16 起由管理面板签发，取代统一令牌。）

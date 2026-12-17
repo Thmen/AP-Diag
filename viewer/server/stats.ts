@@ -7,13 +7,14 @@
  * logs keep 180 days, which stays small enough. Days and hours are China time (UTC+8).
  *
  * Public part: counts only (totals, daily series, hour × weekday, per spec, per tool, status, client families).
- * With the annotation token: also pages and clauses, what the query service was asked for, search terms,
+ * With an admin token: also pages and clauses, what the query service was asked for, search terms, per-token and
  * per-IP activity with today's quota use, and the latest activity.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
+import type { Access } from "./access";
 import type { KbStats } from "./kbStats";
 
 export const PERIODS = [7, 30, 90, 180] as const;
@@ -41,6 +42,7 @@ interface KbRow {
   chars: number;
   ms: number | null;
   user_agent: string | null;
+  token_id: number | null;
 }
 
 // --------------------------------------------------------------------------- time
@@ -290,6 +292,7 @@ export class Stats {
     private visits: DatabaseSync,
     private kb: KbStats,
     dataRoot: string,
+    private access: Access | null = null,
   ) {
     this.titles = new Titles(dataRoot);
   }
@@ -303,7 +306,7 @@ export class Stats {
       .prepare("SELECT at, path, session, source_ip, user_agent FROM visits WHERE at >= ? ORDER BY id LIMIT ?")
       .all(dayStartUtc(prevFrom), ROW_CAP) as unknown as VisitRow[];
     const kbAll = this.kb.rows<KbRow>(
-      "SELECT at, day, source_ip, iface, tool, args, status, chars, ms, user_agent FROM requests WHERE day >= ? ORDER BY id LIMIT ?",
+      `SELECT at, day, source_ip, iface, tool, args, status, chars, ms, user_agent, ${this.kb.tokenColumn()} FROM requests WHERE day >= ? ORDER BY id LIMIT ?`,
       prevFrom,
       ROW_CAP,
     );
@@ -514,19 +517,47 @@ export class Stats {
         chars: s.chars, todayChars: s.todayChars, last: s.last, clients: top(s.clients, 3).map(([k]) => k),
       }));
 
+    // Query-service use per token (quota is per token since the admin panel); rows from before carry no token.
+    const labels = this.access?.labels() ?? new Map();
+    type Tok = { calls: number; errors: number; chars: number; todayChars: number; ips: Set<string>; last: string };
+    const tok = new Map<number, Tok>();
+    for (const r of kbCur) {
+      if (r.token_id === null || r.token_id === undefined || !isCall(r)) continue;
+      const id = Number(r.token_id);
+      const s = tok.get(id) ?? (tok.set(id, { calls: 0, errors: 0, chars: 0, todayChars: 0, ips: new Set(), last: "" }), tok.get(id)!);
+      s.calls++;
+      if (r.status !== "ok") s.errors++;
+      s.chars += r.chars || 0;
+      if (r.day === today) s.todayChars += r.chars || 0;
+      s.ips.add(r.source_ip);
+      const iso = new Date(Date.parse(r.at)).toISOString();
+      if (iso > s.last) s.last = iso;
+    }
+    const tokens = [...tok]
+      .map(([id, s]) => {
+        const l = labels.get(id);
+        return {
+          tokenId: id, label: l?.label ?? `口令 #${id}`, group: l?.group ?? "", role: l?.role ?? null, shared: l ? !l.holder : false,
+          calls: s.calls, errors: s.errors, chars: s.chars, todayChars: s.todayChars, quota: l?.dailyChars ?? null, ips: s.ips.size, last: s.last,
+        };
+      })
+      .sort((a, b) => b.calls - a.calls)
+      .slice(0, 60);
+    const whoOf = (id: number | null) => (id === null || id === undefined ? "" : labels.get(Number(id))?.label ?? `口令 #${id}`);
+
     const recentPages = cur.slice(-150).map((v) => {
       const t = pageTarget(this.titles, v.path);
-      return { at: new Date(Date.parse(v.at)).toISOString(), kind: "page" as const, ip: v.source_ip, client: browserFamily(v.user_agent), what: t.label, spec: t.spec ? specName(t.spec) : "", href: t.href, status: "ok", chars: null as number | null, ms: null as number | null };
+      return { at: new Date(Date.parse(v.at)).toISOString(), kind: "page" as const, ip: v.source_ip, who: "", client: browserFamily(v.user_agent), what: t.label, spec: t.spec ? specName(t.spec) : "", href: t.href, status: "ok", chars: null as number | null, ms: null as number | null };
     });
     const recentKb = kbCur.slice(-150).map((r) => {
       const a = parseArgs(r.args);
       const t = isCall(r) ? kbTarget(this.titles, r.tool, a) : null;
       const what = !isCall(r) ? `被拒：${r.tool}` : r.tool === "search" ? `search “${String(a.q ?? "")}”` : `${r.tool.replace(/^get_/, "")} ${t?.label ?? ""}`.trim();
-      return { at: new Date(Date.parse(r.at)).toISOString(), kind: (r.iface === "mcp" ? "mcp" : "rest") as "mcp" | "rest", ip: r.source_ip, client: clientFamily(r.user_agent), what, spec: t?.spec ? specName(t.spec) : "", href: t?.href ?? null, status: r.status, chars: isCall(r) ? r.chars : null, ms: r.ms };
+      return { at: new Date(Date.parse(r.at)).toISOString(), kind: (r.iface === "mcp" ? "mcp" : "rest") as "mcp" | "rest", ip: r.source_ip, who: whoOf(r.token_id), client: clientFamily(r.user_agent), what, spec: t?.spec ? specName(t.spec) : "", href: t?.href ?? null, status: r.status, chars: isCall(r) ? r.chars : null, ms: r.ms };
     });
     const recent = [...recentPages, ...recentKb].sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 150);
 
-    return { ...pub, full: true as const, pages, targets, terms, sources, recent };
+    return { ...pub, full: true as const, pages, targets, terms, tokens, sources, recent };
   }
 
   /**
@@ -541,7 +572,7 @@ export class Stats {
       .prepare("SELECT at, path, session, source_ip, user_agent FROM visits WHERE at >= ? ORDER BY id LIMIT ?")
       .all(new Date(start).toISOString(), ROW_CAP) as unknown as VisitRow[]).filter((v) => Date.parse(v.at) >= start);
     const kbRaw = this.kb.rows<KbRow>(
-      "SELECT at, day, source_ip, iface, tool, args, status, chars, ms, user_agent FROM requests WHERE day >= ? ORDER BY id LIMIT ?",
+      `SELECT at, day, source_ip, iface, tool, args, status, chars, ms, user_agent, ${this.kb.tokenColumn()} FROM requests WHERE day >= ? ORDER BY id LIMIT ?`,
       new Date(start + CHINA_MS).toISOString().slice(0, 10),
       ROW_CAP,
     );
