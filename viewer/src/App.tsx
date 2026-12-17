@@ -9,7 +9,7 @@ import { PdfPane } from "./components/PdfPane";
 import { Palette } from "./components/Palette";
 import { summariesOf } from "./components/Summaries";
 import { SpecPicker } from "./components/SpecPicker";
-import { AnnProvider, type Annotation } from "./annotations";
+import { AnnProvider, useAnnotations, type Annotation } from "./annotations";
 import { VisitStats } from "./components/VisitStats";
 import { Banner } from "./components/Banner";
 import { reportVisit } from "./visits";
@@ -400,22 +400,22 @@ function Viewer({ spec, specId, pending, catalog }: { spec: Spec; specId: string
       )}
 
       <footer className="foot muted">
-        <span
-          className="foot-text"
-          title={[
-            `来源：${spec.data.meta.pdf}（书签 ${st.outlineEntries} 条 → 章节 ${st.nodes}）`,
-            `正文：${spec.data.meta.markdown}（对齐 ${st.alignedNodes}/${st.nodes}）`,
-            `表 ${st.tables} / 图 ${st.figures}`,
-            ...(spec.zh
-              ? [`中文译文：标题 ${spec.zh.stats.titles}/${st.nodes}，正文 ${spec.zh.stats.blocks}/${spec.zh.stats.blocksTotal} 块，已审 ${spec.zh.stats.reviewed ?? 0} 块`]
-              : []),
-          ].join("\n")}
-        >
-          {import.meta.env.VITE_VIEWER_VERSION} · 数据生成于 {spec.data.meta.generated.slice(0, 10)} · 以 PDF 为准，译文仅供参考
-        </span>
-        <a className="foot-admin" href="#/admin" title="管理面板（需要管理员口令）">
-          管理
-        </a>
+        <div className="foot-left">
+          <AdminLink />
+          <span
+            className="foot-text"
+            title={[
+              `来源：${spec.data.meta.pdf}（书签 ${st.outlineEntries} 条 → 章节 ${st.nodes}）`,
+              `正文：${spec.data.meta.markdown}（对齐 ${st.alignedNodes}/${st.nodes}）`,
+              `表 ${st.tables} / 图 ${st.figures}`,
+              ...(spec.zh
+                ? [`中文译文：标题 ${spec.zh.stats.titles}/${st.nodes}，正文 ${spec.zh.stats.blocks}/${spec.zh.stats.blocksTotal} 块，已审 ${spec.zh.stats.reviewed ?? 0} 块`]
+                : []),
+            ].join("\n")}
+          >
+            {import.meta.env.VITE_VIEWER_VERSION} · 数据生成于 {spec.data.meta.generated.slice(0, 10)} · 以 PDF 为准，译文仅供参考
+          </span>
+        </div>
         <VisitStats />
       </footer>
 
@@ -443,6 +443,28 @@ function Viewer({ spec, specId, pending, catalog }: { spec: Spec; specId: string
         />
       )}
     </div>
+  );
+}
+
+/** Footer entry to the admin panel: a shield left of the version line, filled once an admin token is in use. */
+function AdminLink() {
+  const ann = useAnnotations();
+  const admin = ann.me?.role === "admin" ? ann.me : null;
+  const title = admin ? `管理面板 · 已登录：${admin.holder ?? admin.label}（${admin.group}）` : "管理面板（需要管理员口令）";
+  return (
+    <a className={`foot-admin${admin ? " on" : ""}`} href="#/admin" title={title} aria-label={title}>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <path
+          d="M8 1.7 13.3 3.9v4c0 3.1-2.2 5.5-5.3 6.4-3.1-.9-5.3-3.3-5.3-6.4v-4Z"
+          fill="currentColor"
+          fillOpacity={admin ? 0.16 : 0}
+          stroke="currentColor"
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+        {admin && <path d="m5.6 8 1.7 1.7 3.1-3.3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />}
+      </svg>
+    </a>
   );
 }
 

@@ -3128,12 +3128,31 @@ a.xref {
   transform: none;
   box-shadow: none;
 }
+.foot-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
 .foot-admin {
   flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 18px;
   color: var(--faint);
+  border-radius: 5px;
   text-decoration: none;
 }
 .foot-admin:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+/* An admin token is in use in this browser: filled shield with a check mark. */
+.foot-admin.on {
+  color: var(--accent);
+}
+.foot-admin.on:hover {
   color: var(--accent);
 }
 .adm .st-logo {
