@@ -3,47 +3,45 @@
  *
  * Storage: one SQLite file (node:sqlite, no native dependency)
  *   annotations        one row per annotation, soft-deleted via deleted_at
- *   annotation_events  append-only audit trail (create / resolve / reopen / delete) with actor, IP and time
- *   visits             one row per page view (path, session, source IP, time); counts are public, IP detail needs the token
+ *   annotation_events  append-only audit trail (create / resolve / reopen / delete) with actor, token, IP and time
+ *   visits             one row per page view (path, session, source IP, time); counts are public, IP detail is admin-only
  * The visit endpoints also report query-service (MCP / REST) calls, read-only from its audit log (kbStats.ts);
  * GET /api/visits/stats and /api/visits/live build the stats page (stats.ts).
  *
- * Access: every request needs `Authorization: Bearer <shared token>`. The token comes from
- * ANNOTATION_TOKEN or, if unset, from <dataDir>/annotation-token.txt (generated on first start).
- * The server records the source IP and user agent of each write; the API never returns them.
+ * Access (tokens from access.ts, roles in viewer/ADMIN_PANEL_DESIGN.md §4.2): reading annotations needs a reader
+ * token, writing an annotator token; the stats detail needs an admin token. A personal token signs as its holder;
+ * a token shared by a group signs as "nickname（group）" with the nickname the browser sends. The server records the
+ * source IP, user agent and token of each write; the API never returns them.
  *
  * Abuse limits (per client IP, in memory): 240 requests/min, 20 writes/min, and a 10 minute lock
  * after 8 failed token checks within 10 minutes. Request bodies are capped at 8 KB.
  *
- * Environment: ANNOTATIONS_DB (database file), ANNOTATION_TOKEN, ANNOTATION_TRUST_PROXY=1
+ * Environment: ANNOTATIONS_DB (database file), ANNOTATION_TRUST_PROXY=1
  * (take the client IP from X-Forwarded-For; only behind a proxy you control).
  */
 
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import fs from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import type { Plugin } from "vite";
+import type { Access, Principal } from "./access";
+import { authorize, bad, clientIp, handler, HttpError, readJson, send, type Limits } from "./http";
 import { KbStats } from "./kbStats";
 import { LIVE_SCALES, PERIODS, Stats, type LiveScale } from "./stats";
 
 export interface AnnotationOptions {
-  /** Directory for the database and the token file (git-ignored). */
+  /** Directory for the database (git-ignored). */
   dataDir: string;
+  access: Access;
+  limits: Limits;
 }
 
-const MOUNT = "/api/annotations";
-const VISITS = "/api/visits";
 const BODY_LIMIT = 8 * 1024;
 const MAX_TEXT = 2000;
 const MAX_NAME = 32;
 const LIST_LIMIT = 5000;
 const REQ_PER_MIN = 240;
 const WRITES_PER_MIN = 20;
-const FAILS_BEFORE_LOCK = 8;
-const FAIL_WINDOW_MS = 10 * 60_000;
-const LOCK_MS = 10 * 60_000;
 
 const KEY_RE = /^[A-Za-z0-9:_.-]{1,64}#\d{1,5}$/;
 const DATASET_RE = /^[A-Za-z0-9_.-]{1,64}$/;
@@ -92,86 +90,12 @@ CREATE TABLE IF NOT EXISTS visits (
 );
 CREATE INDEX IF NOT EXISTS ix_visits_at ON visits (at);
 CREATE INDEX IF NOT EXISTS ix_visits_session ON visits (session, path);
-PRAGMA user_version = 2;
 `;
+const SCHEMA_VERSION = 3;
 
 /** Bucket a stored UTC timestamp into a calendar day in China (UTC+8), where this viewer is used. */
 const DAY = "date(replace(substr(at, 1, 19), 'T', ' '), '+8 hours')";
 const KEEP_DAYS = 180;
-
-class HttpError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-    readonly headers: Record<string, string> = {},
-  ) {
-    super(message);
-  }
-}
-
-// --------------------------------------------------------------------------- token
-
-function loadToken(dataDir: string): { token: string; where: string; created: boolean } {
-  const fromEnv = process.env.ANNOTATION_TOKEN?.trim();
-  if (fromEnv) {
-    if (fromEnv.length < 8) throw new Error("ANNOTATION_TOKEN must be at least 8 characters");
-    return { token: fromEnv, where: "环境变量 ANNOTATION_TOKEN", created: false };
-  }
-  const file = path.join(dataDir, "annotation-token.txt");
-  if (fs.existsSync(file)) {
-    const token = fs.readFileSync(file, "utf8").trim();
-    if (token.length >= 16) return { token, where: file, created: false };
-  }
-  fs.mkdirSync(dataDir, { recursive: true });
-  const token = randomBytes(18).toString("base64url");
-  fs.writeFileSync(file, token + "\n", { mode: 0o600 });
-  return { token, where: file, created: true };
-}
-
-const digest = (s: string) => createHash("sha256").update(s).digest();
-
-function tokenOk(header: string | undefined, token: string): boolean {
-  const m = /^Bearer (.+)$/.exec(header ?? "");
-  return !!m && timingSafeEqual(digest(m[1]), digest(token));
-}
-
-// --------------------------------------------------------------------------- rate limits
-
-class Limits {
-  private hits = new Map<string, number[]>();
-  private fails = new Map<string, { times: number[]; until: number }>();
-
-  allow(bucket: string, limit: number, windowMs: number, now: number): boolean {
-    const recent = (this.hits.get(bucket) ?? []).filter((t) => now - t < windowMs);
-    if (recent.length >= limit) {
-      this.hits.set(bucket, recent);
-      return false;
-    }
-    recent.push(now);
-    this.hits.set(bucket, recent);
-    return true;
-  }
-
-  lockedFor(ip: string, now: number): number {
-    return Math.max(0, Math.ceil(((this.fails.get(ip)?.until ?? 0) - now) / 1000));
-  }
-
-  fail(ip: string, now: number): void {
-    const f = this.fails.get(ip) ?? { times: [], until: 0 };
-    f.times = f.times.filter((t) => now - t < FAIL_WINDOW_MS);
-    f.times.push(now);
-    if (f.times.length >= FAILS_BEFORE_LOCK) {
-      f.until = now + LOCK_MS;
-      f.times = [];
-    }
-    this.fails.set(ip, f);
-  }
-
-  prune(now: number): void {
-    for (const [k, v] of this.hits) if (!v.some((t) => now - t < 60_000)) this.hits.delete(k);
-    for (const [k, v] of this.fails) if (v.until < now && !v.times.some((t) => now - t < FAIL_WINDOW_MS)) this.fails.delete(k);
-  }
-}
 
 // --------------------------------------------------------------------------- store
 
@@ -223,6 +147,12 @@ class Store {
     this.db = new DatabaseSync(file);
     this.db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 3000;");
     this.db.exec(SCHEMA);
+    // v3: which token wrote each annotation / event (NULL for rows from the shared-token days)
+    for (const table of ["annotations", "annotation_events"]) {
+      const cols = this.db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
+      if (!cols.some((c) => c.name === "token_id")) this.db.exec(`ALTER TABLE ${table} ADD COLUMN token_id INTEGER`);
+    }
+    this.db.exec(`PRAGMA user_version = ${SCHEMA_VERSION}`);
     const cutoff = new Date(Date.now() - KEEP_DAYS * 86_400_000).toISOString();
     this.db.prepare("DELETE FROM visits WHERE at < ?").run(cutoff);
   }
@@ -268,8 +198,11 @@ class Store {
     return this.db.prepare(sql).run(...args);
   }
 
-  private event(id: number, action: string, actor: string, at: string, ip: string, detail: string | null) {
-    this.run("INSERT INTO annotation_events (annotation_id, action, actor, at, source_ip, detail) VALUES (?, ?, ?, ?, ?, ?)", id, action, actor, at, ip, detail);
+  private event(id: number, action: string, actor: string, tokenId: number, at: string, ip: string, detail: string | null) {
+    this.run(
+      "INSERT INTO annotation_events (annotation_id, action, actor, token_id, at, source_ip, detail) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      id, action, actor, tokenId, at, ip, detail,
+    );
   }
 
   list(dataset: string | null, status: string | null): Row[] {
@@ -292,33 +225,33 @@ class Store {
     return this.db.prepare(`SELECT ${COLUMNS} FROM annotations WHERE id = ? AND deleted_at IS NULL`).get(id) as unknown as Row | undefined;
   }
 
-  create(a: NewAnnotation, ip: string, userAgent: string | null): Row {
+  create(a: NewAnnotation, tokenId: number, ip: string, userAgent: string | null): Row {
     const now = new Date().toISOString();
     return this.tx(() => {
       const r = this.run(
-        `INSERT INTO annotations (dataset, root, node, block, key, source_hash, page, lang, body, author, created_at, updated_at, source_ip, user_agent)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        a.dataset, a.root, a.node, a.block, a.key, a.sourceHash, a.page, a.lang, a.body, a.author, now, now, ip, userAgent,
+        `INSERT INTO annotations (dataset, root, node, block, key, source_hash, page, lang, body, author, token_id, created_at, updated_at, source_ip, user_agent)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        a.dataset, a.root, a.node, a.block, a.key, a.sourceHash, a.page, a.lang, a.body, a.author, tokenId, now, now, ip, userAgent,
       );
       const id = Number(r.lastInsertRowid);
-      this.event(id, "create", a.author, now, ip, a.key);
+      this.event(id, "create", a.author, tokenId, now, ip, a.key);
       return this.get(id)!;
     });
   }
 
-  update(id: number, change: { status?: "open" | "resolved"; deleted?: boolean }, actor: string, ip: string): Row | undefined {
+  update(id: number, change: { status?: "open" | "resolved"; deleted?: boolean }, actor: string, tokenId: number, ip: string): Row | undefined {
     const now = new Date().toISOString();
     return this.tx(() => {
       const cur = this.get(id);
       if (!cur) return undefined;
       if (change.deleted) {
         this.run("UPDATE annotations SET deleted_at = ?, updated_at = ? WHERE id = ?", now, now, id);
-        this.event(id, "delete", actor, now, ip, null);
+        this.event(id, "delete", actor, tokenId, now, ip, null);
         return cur;
       }
       if (change.status && change.status !== cur.status) {
         this.run("UPDATE annotations SET status = ?, updated_at = ? WHERE id = ?", change.status, now, id);
-        this.event(id, change.status === "resolved" ? "resolve" : "reopen", actor, now, ip, null);
+        this.event(id, change.status === "resolved" ? "resolve" : "reopen", actor, tokenId, now, ip, null);
       }
       return this.get(id);
     });
@@ -340,7 +273,12 @@ interface NewAnnotation {
   author: string;
 }
 
-const bad = (message: string) => new HttpError(400, message);
+/** A personal token signs as its holder; a shared one as "nickname（group）" with the nickname the client sends. */
+function signer(who: Principal, nick: unknown): string {
+  if (who.holder) return who.holder;
+  if (nick === undefined || nick === null || nick === "") throw bad("这是群组共用口令，请先填写昵称");
+  return `${text(nick, "昵称", MAX_NAME, false)}（${who.group}）`;
+}
 
 function text(v: unknown, field: string, max: number, multiline: boolean): string {
   if (typeof v !== "string") throw bad(`${field} 必须是文本`);
@@ -351,7 +289,7 @@ function text(v: unknown, field: string, max: number, multiline: boolean): strin
   return s;
 }
 
-function parseNew(raw: unknown): NewAnnotation {
+function parseNew(raw: unknown, who: Principal): NewAnnotation {
   if (!raw || typeof raw !== "object") throw bad("请求体必须是 JSON 对象");
   const o = raw as Record<string, unknown>;
   const key = typeof o.key === "string" ? o.key : "";
@@ -375,7 +313,7 @@ function parseNew(raw: unknown): NewAnnotation {
     page,
     lang,
     body: text(o.body, "批注内容", MAX_TEXT, true),
-    author: text(o.author, "昵称", MAX_NAME, false),
+    author: signer(who, o.author),
   };
 }
 
@@ -391,7 +329,7 @@ function parseVisit(raw: unknown): { path: string; session: string } {
   return { path: pathText, session };
 }
 
-function parseUpdate(raw: unknown): { change: { status?: "open" | "resolved"; deleted?: boolean }; actor: string } {
+function parseUpdate(raw: unknown, who: Principal): { change: { status?: "open" | "resolved"; deleted?: boolean }; actor: string } {
   if (!raw || typeof raw !== "object") throw bad("请求体必须是 JSON 对象");
   const o = raw as Record<string, unknown>;
   const change: { status?: "open" | "resolved"; deleted?: boolean } = {};
@@ -404,61 +342,31 @@ function parseUpdate(raw: unknown): { change: { status?: "open" | "resolved"; de
     change.deleted = true;
   }
   if (change.status === undefined && !change.deleted) throw bad("没有可更新的字段");
-  return { change, actor: text(o.actor, "昵称", MAX_NAME, false) };
+  return { change, actor: signer(who, o.actor) };
 }
 
 // --------------------------------------------------------------------------- http
 
-function send(res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}) {
-  const payload = JSON.stringify(body);
-  res.statusCode = status;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
-  res.end(payload);
-}
-
-function readJson(req: IncomingMessage): Promise<unknown> {
-  if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) return Promise.reject(new HttpError(415, "Content-Type 必须是 application/json"));
-  return new Promise((resolve, reject) => {
-    const chunks: Buffer[] = [];
-    let size = 0;
-    req.on("data", (c: Buffer) => {
-      size += c.length;
-      if (size <= BODY_LIMIT) chunks.push(c);
-    });
-    req.on("end", () => {
-      if (size > BODY_LIMIT) return reject(new HttpError(413, `请求体不能超过 ${BODY_LIMIT / 1024} KB`));
-      try {
-        resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
-      } catch {
-        reject(bad("请求体不是有效的 JSON"));
-      }
-    });
-    req.on("error", reject);
-  });
-}
-
-class Service {
+export class AnnotationService {
   private store: Store;
-  private kb: KbStats;
+  readonly kb: KbStats;
   private stats: Stats;
-  private limits = new Limits();
-  private token: string;
+  private access: Access;
+  private limits: Limits;
   private trustProxy = process.env.ANNOTATION_TRUST_PROXY === "1";
   private timer: NodeJS.Timeout;
+  private dataRoot: string;
   readonly dbFile: string;
-  readonly tokenInfo: { where: string; created: boolean; token: string };
 
   constructor(opts: AnnotationOptions) {
-    this.tokenInfo = loadToken(opts.dataDir);
-    this.token = this.tokenInfo.token;
+    this.access = opts.access;
+    this.limits = opts.limits;
     this.dbFile = process.env.ANNOTATIONS_DB ? path.resolve(process.env.ANNOTATIONS_DB) : path.join(opts.dataDir, "annotations.sqlite");
     this.store = new Store(this.dbFile);
     // viewer/data -> repository root, where the query service runs.
     this.kb = new KbStats(opts.dataDir, path.resolve(opts.dataDir, "../.."));
-    this.stats = new Stats(this.store.db, this.kb, path.resolve(opts.dataDir, "../public/data"));
+    this.dataRoot = path.resolve(opts.dataDir, "../public/data");
+    this.stats = new Stats(this.store.db, this.kb, this.dataRoot, this.access);
     this.timer = setInterval(() => this.limits.prune(Date.now()), 60_000);
     this.timer.unref();
   }
@@ -469,35 +377,29 @@ class Service {
     this.kb.close();
   }
 
-  private ip(req: IncomingMessage): string {
-    let ip = req.socket.remoteAddress ?? "unknown";
-    if (this.trustProxy) {
-      const fwd = String(req.headers["x-forwarded-for"] ?? "").split(",")[0].trim();
-      if (fwd) ip = fwd;
-    }
-    return ip.replace(/^::ffff:/, "").slice(0, 64);
+  /** Closes the database before a restore replaces the file (backup.ts) and opens it again afterwards. */
+  suspend(): () => void {
+    this.store.close();
+    this.kb.close();
+    return () => {
+      this.store = new Store(this.dbFile);
+      this.stats = new Stats(this.store.db, this.kb, this.dataRoot, this.access);
+    };
   }
 
-  handle = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
-    try {
-      await this.route(req, res);
-    } catch (e) {
-      if (e instanceof HttpError) return send(res, e.status, { error: e.message }, e.headers);
-      console.error("[annotations]", e);
-      send(res, 500, { error: "服务器内部错误" });
-    }
-  };
+  /** Read-only handle on the annotation database, for backups and the overview. */
+  get db(): DatabaseSync {
+    return this.store.db;
+  }
 
-  /** Page-view counter. Recording is open to every visitor; the IP list requires the shared token. */
-  handleVisits = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
-    try {
-      await this.routeVisits(req, res);
-    } catch (e) {
-      if (e instanceof HttpError) return send(res, e.status, { error: e.message }, e.headers);
-      console.error("[visits]", e);
-      send(res, 500, { error: "服务器内部错误" });
-    }
-  };
+  ip(req: IncomingMessage): string {
+    return clientIp(req, this.trustProxy);
+  }
+
+  handle = handler("annotations", (req, res) => this.route(req, res));
+
+  /** Page-view counter. Recording is open to every visitor; the detail (pages, IPs, queries) needs an admin token. */
+  handleVisits = handler("visits", (req, res) => this.routeVisits(req, res));
 
   private async routeVisits(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const now = Date.now();
@@ -508,7 +410,7 @@ class Service {
     const method = req.method ?? "GET";
 
     if (method === "POST" && path === "/") {
-      const v = parseVisit(await readJson(req));
+      const v = parseVisit(await readJson(req, BODY_LIMIT));
       const ua = String(req.headers["user-agent"] ?? "").slice(0, 200) || null;
       this.store.recordVisit(v.path, v.session, ip, ua, new Date().toISOString());
       return send(res, 200, { ok: true });
@@ -516,16 +418,9 @@ class Service {
 
     if (method === "GET" && path === "/") return send(res, 200, { ...this.store.visitSummary(), kb: this.kb.summary() });
 
-    // Counts for everyone; with a valid annotation token also pages, queries, source IPs and recent activity.
+    // Counts for everyone; with an admin token also pages, queries, tokens, source IPs and recent activity.
     if (method === "GET" && (path === "/stats" || path === "/live")) {
-      let full = false;
-      if (req.headers.authorization) {
-        if (!tokenOk(req.headers.authorization, this.token)) {
-          this.limits.fail(ip, now);
-          throw new HttpError(401, "访问令牌无效");
-        }
-        full = true;
-      }
+      const full = !!req.headers.authorization && !!authorize(req, ip, this.access, this.limits, "admin");
       if (path === "/live") {
         const scale = (url.searchParams.get("scale") ?? "hour") as LiveScale;
         if (!LIVE_SCALES.includes(scale)) throw new HttpError(400, `scale 只能取 ${LIVE_SCALES.join(" / ")}`);
@@ -542,19 +437,14 @@ class Service {
   private async route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const now = Date.now();
     const ip = this.ip(req);
-    const locked = this.limits.lockedFor(ip, now);
-    if (locked > 0) throw new HttpError(429, `令牌错误次数过多，请 ${Math.ceil(locked / 60)} 分钟后再试`, { "Retry-After": String(locked) });
     if (!this.limits.allow(`req:${ip}`, REQ_PER_MIN, 60_000, now)) throw new HttpError(429, "请求过于频繁，请稍后再试", { "Retry-After": "30" });
-    if (!tokenOk(req.headers.authorization, this.token)) {
-      this.limits.fail(ip, now);
-      throw new HttpError(401, "访问令牌无效");
-    }
+    const method = req.method ?? "GET";
+    const who = authorize(req, ip, this.access, this.limits, method === "GET" ? "reader" : "annotator");
 
     const url = new URL(req.url ?? "/", "http://local");
     const m = /^\/(\d+)?\/?$/.exec(url.pathname);
     if (!m) throw new HttpError(404, "接口不存在");
     const id = m[1] ? Number(m[1]) : null;
-    const method = req.method ?? "GET";
 
     if (method === "GET" && id === null) {
       const dataset = url.searchParams.get("dataset");
@@ -566,15 +456,15 @@ class Service {
 
     if (method === "POST" && id === null) {
       this.writeGate(ip, now);
-      const a = parseNew(await readJson(req));
-      const row = this.store.create(a, ip, String(req.headers["user-agent"] ?? "").slice(0, 200) || null);
+      const a = parseNew(await readJson(req, BODY_LIMIT), who);
+      const row = this.store.create(a, who.tokenId, ip, String(req.headers["user-agent"] ?? "").slice(0, 200) || null);
       return send(res, 201, { annotation: toApi(row) });
     }
 
     if (method === "PATCH" && id !== null) {
       this.writeGate(ip, now);
-      const { change, actor } = parseUpdate(await readJson(req));
-      const row = this.store.update(id, change, actor, ip);
+      const { change, actor } = parseUpdate(await readJson(req, BODY_LIMIT), who);
+      const row = this.store.update(id, change, actor, who.tokenId, ip);
       if (!row) throw new HttpError(404, "批注不存在或已删除");
       return send(res, 200, { annotation: toApi(row) });
     }
@@ -585,26 +475,4 @@ class Service {
   private writeGate(ip: string, now: number) {
     if (!this.limits.allow(`write:${ip}`, WRITES_PER_MIN, 60_000, now)) throw new HttpError(429, "提交过于频繁，请稍后再试", { "Retry-After": "30" });
   }
-}
-
-// --------------------------------------------------------------------------- plugin
-
-type Host = { middlewares: { use: (path: string, fn: (req: IncomingMessage, res: ServerResponse) => void) => void }; httpServer?: { once: (e: string, fn: () => void) => void } | null; config: { logger: { info: (m: string) => void } } };
-
-export function annotations(opts: AnnotationOptions): Plugin {
-  const mount = (server: Host) => {
-    const svc = new Service(opts);
-    server.middlewares.use(MOUNT, (req, res) => void svc.handle(req, res));
-    server.middlewares.use(VISITS, (req, res) => void svc.handleVisits(req, res));
-    server.httpServer?.once("close", () => svc.close());
-    const log = server.config.logger.info;
-    log(`  批注：数据库 ${svc.dbFile}`);
-    log(`  批注：访问令牌来自 ${svc.tokenInfo.where}`);
-    if (svc.tokenInfo.created) log(`  批注：已生成新令牌 ${svc.tokenInfo.token}（请只发给需要批注的人）`);
-  };
-  return {
-    name: "annotations",
-    configureServer: (server) => mount(server as unknown as Host),
-    configurePreviewServer: (server) => mount(server as unknown as Host),
-  };
 }

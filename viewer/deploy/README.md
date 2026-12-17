@@ -2,7 +2,7 @@
 
 本仓库由 AP-DM 主仓的 `scripts/sync_viewer_deploy.py` 自动生成，**不要在这里改文件**，改动在主仓完成后重新同步。`DEPLOY_SOURCE` 记录对应的主仓提交（`dirty=yes` 表示同步时主仓有未提交改动）。
 
-> ISO 14229-1 / ISO 13400-2 为授权副本：本仓库只托管在企业内部仓库，阅读器只在受控局域网提供，**不得暴露公网**。页面本身不做访问控制，批注接口与规范查询服务需要令牌。
+> ISO 14229-1 / ISO 13400-2 为授权副本：本仓库只托管在企业内部仓库，阅读器只在受控局域网提供，**不得暴露公网**。页面本身不做访问控制，批注、统计明细、规范查询服务和管理面板需要口令（管理面板签发）。
 
 ## 内容
 
@@ -14,6 +14,7 @@
 | `scripts/iso_kb/`、`iso_kb_serve.py`、`pyproject.toml`、`uv.lock` | 规范查询服务（`/kb` REST、`/mcp` MCP） |
 | `viewer/i18n/*/ISSUES.md` | 查询服务附带返回的登记问题 |
 | `update.sh`、`start.sh`、`apdm-viewer.service` | 更新脚本、容器（无 systemd）进程托管、KVM 虚机的 systemd 单元 |
+| `upgrade.sh` | 切换到某个发布版本（管理面板“版本”页调用，也可手动执行） |
 | `env.sh`、`deploy.env.example` | 两个脚本共用的环境准备（读 `deploy.env`、补 PATH、加载 nvm）、每台服务器的配置模板 |
 
 目录结构与主仓一致，这是代码里相对路径的前提，不要挪动。
@@ -40,7 +41,6 @@ cp deploy.env.example deploy.env    # 按需取消注释并修改
 | `VIEWER_PORT` | `28888` | 网页端口（页面、`/api`、`/kb`、`/mcp` 都在这一个端口上） |
 | `VIEWER_ALLOWED_HOSTS` | 空 | 按主机名访问时列出主机名，逗号分隔；IP 访问总是允许 |
 | `KB_PUBLIC_URL` | 空 | 查询服务返回的链接用的固定地址，如 `http://apdm-viewer.example.lan:28888` |
-| `ANNOTATION_TOKEN`、`KB_TOKEN` | 空 | 固定令牌；不设时首次启动自动生成 |
 | `VIEWER_NODE_VERSION` | `24` | `update.sh` 通过 nvm 安装的 Node 版本 |
 
 查询服务自己的端口 `KB_PORT` 默认是网页端口加 1（即 `127.0.0.1:28889`），只在本机回环上、不对外，跟着 `VIEWER_PORT` 走，一般不用单独设；与本机其他服务冲突时再改。
@@ -147,13 +147,31 @@ sudo systemctl daemon-reload && sudo systemctl enable --now apdm-viewer
 
 访问 `http://<服务器>:28888/`（或 `deploy.env` 里设的端口）。按主机名访问时须在 `VIEWER_ALLOWED_HOSTS` 里列出该主机名（IP 访问总是允许）。
 
-## 令牌
+## 口令与管理面板
 
-令牌在首次启动时生成，位于 `viewer/data/`：批注令牌 `annotation-token.txt`，查询服务令牌 `kb-token.txt`（也可用环境变量 `ANNOTATION_TOKEN`、`KB_TOKEN` 指定）。查看或轮换查询服务令牌：
+口令统一在管理面板签发（`http://<主机>:28888/#/admin`，页脚“管理”），角色有读者、批注者、管理员，可以发给个人或一个群组共用。详见 `viewer/README.md`“口令与管理面板”。
+
+- **首次启动**会生成初始管理员口令，写在 `viewer/data/admin-token.txt`（权限 600），启动日志会提示位置。用它登录面板，签发自己的管理员口令后，在概览页删除这个文件。
+- **找回**：所有管理员口令都丢了时，在部署目录执行 `./start.sh admin-token`，新口令写进同一个文件（KVM 虚机上同样可用，只要 node 在 PATH 里）。
+- **从旧版本升级**：旧的共享令牌（`annotation-token.txt`、`kb-token.txt`、`ANNOTATION_TOKEN`、`KB_TOKEN`）升级后立即失效，两个文件会被改名为 `*.retired`。升级前用公告通知大家，升级后在面板里给批注的人和 MCP / REST 客户端重新签发口令；客户端只需替换 `Authorization: Bearer` 后面的值。
+
+管理面板里还能：发布公告横幅、备份与恢复数据库（每天定时备份，默认北京时间凌晨 3 点、保留 14 天）、查看运行状态和日志、重启查询服务或阅读器、解锁被锁定的 IP、升级或回退版本。
+
+**面板升级的前提**：
+
+- 部署目录是部署仓的 git 检出，阅读器由 `start.sh` 或 systemd 托管。
+- 阅读器进程的环境里能访问 Gitee（`git fetch`）和依赖源。`linux-dev` 这类机器上，代理变量在 `~/.bashrc` 里，所以要从登录 shell 启动阅读器（`bash -lc './start.sh start'`）；容器 `postStart` 或 systemd 启动时环境里没有这些变量，需要时写进 `deploy.env`（含凭据时把文件权限设为 600）。
+- systemd 托管且运行账号不是 root 时，需要一条只允许 `systemctl restart apdm-viewer` 的 sudoers 规则，否则升级只完成构建，需要手动重启。
+
+升级流程：先自动备份 → 可选发布“正在升级”公告 → `git fetch` → 切到目标版本 → `update.sh --no-pull --no-restart` → 重启。输出写在 `viewer/data/upgrade.log`，面板实时显示；重启后新进程确认版本并撤下公告。也可以手动执行同样的流程：
 
 ```bash
-cd /srv/apdm-viewer && uv run --no-sync --project scripts scripts/iso_kb_serve.py token [--rotate]
+cd /srv/apdm-viewer
+./upgrade.sh latest          # 回到 main 的最新版本
+./upgrade.sh v2026.12.16     # 切到某个版本（回退），HEAD 停在该标签
 ```
+
+回退到 v2026.12.16 及更早的版本会回到共享令牌模式（那些版本没有管理面板）。
 
 ## 日常更新
 
@@ -180,12 +198,12 @@ cd /srv/apdm-viewer
 
 ```bash
 git -C /srv/apdm-viewer tag -n                        # 各版本及其来源提交
-cd /srv/apdm-viewer && git checkout v2026.12.14 && ./update.sh --no-pull   # 回退到某版
-git checkout main && ./update.sh                      # 回到最新
+cd /srv/apdm-viewer && ./upgrade.sh v2026.12.14      # 回退到某版（或在管理面板“版本”页操作）
+./upgrade.sh latest                                   # 回到最新
 ```
 
 ## 运行时数据
 
-`viewer/data/` 保存服务器自己的批注与访问统计库（`annotations.sqlite`）、查询服务审计库（`kb.sqlite`）、令牌，以及 `start.sh` 的 PID/日志；已 gitignore，更新不会动它。根目录的 `deploy.env` 同样只属于这台服务器，备份时一并带上。它和开发机本地的批注库是两份独立数据；备份请直接复制该目录（服务停止时复制，或用 `sqlite3 .backup`）。
+`viewer/data/` 保存服务器自己的批注与访问统计库（`annotations.sqlite`）、口令库（`access.sqlite`，只存哈希）、查询服务审计库（`kb.sqlite`）、数据库备份（`backups/`）、`start.sh` 的 PID/日志和升级日志；已 gitignore，更新不会动它。根目录的 `deploy.env` 同样只属于这台服务器，备份时一并带上。它和开发机本地的批注库是两份独立数据；备份用管理面板的“备份”页（服务不停，可下载）；要异地保存，把 `viewer/data/backups/` 挂到别的卷或定期拷走。
 
 批注按 `节#块序号` 锚定，数据集重建后块序号可能漂移，更新数据集后留意批注位置。

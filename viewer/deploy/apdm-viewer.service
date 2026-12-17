@@ -20,7 +20,7 @@ Environment=VIEWER_HOST=0.0.0.0
 Environment=VIEWER_PORT=28888
 # Run the query service on the environment update.sh prepared; never re-sync or re-lock it at start.
 Environment=UV_NO_SYNC=1 UV_FROZEN=1
-# Per-server settings (VIEWER_PORT, VIEWER_ALLOWED_HOSTS, KB_PUBLIC_URL, tokens) override the lines above;
+# Per-server settings (VIEWER_PORT, VIEWER_ALLOWED_HOSTS, KB_PUBLIC_URL, proxy) override the lines above;
 # see deploy.env.example. The leading "-" makes the file optional.
 EnvironmentFile=-/srv/apdm-viewer/deploy.env
 ExecStart=/srv/apdm-viewer/viewer/node_modules/.bin/vite preview

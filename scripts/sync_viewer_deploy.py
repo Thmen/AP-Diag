@@ -54,6 +54,7 @@ TEMPLATE_MAP = {
     "gitattributes": ".gitattributes",
     "update.sh": "update.sh",
     "start.sh": "start.sh",
+    "upgrade.sh": "upgrade.sh",
     "env.sh": "env.sh",
     "deploy.env.example": "deploy.env.example",
     "apdm-viewer.service": "apdm-viewer.service",
@@ -226,7 +227,7 @@ def main() -> None:
         return
     git("add", "-A", cwd=dest)
     # a Windows checkout has no exec bit to copy
-    git("update-index", "--chmod=+x", "update.sh", "start.sh", cwd=dest)
+    git("update-index", "--chmod=+x", "update.sh", "start.sh", "upgrade.sh", cwd=dest)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=dest).returncode == 0:
         print("部署仓没有变化，不提交。")
     else:

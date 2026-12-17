@@ -116,7 +116,7 @@ function Card({ title, right, className = "", children }: { title?: React.ReactN
 
 function StatsPage({ onClose }: { onClose: () => void }) {
   const ann = useAnnotations();
-  const tokenReady = ann.conn === "ok";
+  const tokenReady = ann.me?.role === "admin";
   const [scale, setScale] = useState<LiveScale>("hour");
   const [days, setDays] = useState(30);
   const [live, setLive] = useState<LiveData | null>(null);
@@ -180,7 +180,7 @@ function StatsPage({ onClose }: { onClose: () => void }) {
 
         {err && <div className="st-note err">读取统计失败：{err}</div>}
         {data && !full && (
-          <div className="st-note">只显示计数。在侧栏“批注”里连接访问令牌后，可查看具体页面、查询内容与检索词、来源 IP 与配额，以及最近活动。</div>
+          <div className="st-note">只显示计数。用管理员口令登录后（侧栏“批注”或页脚“管理”），可查看具体页面、查询内容与检索词、各口令用量与配额、来源 IP，以及最近活动。</div>
         )}
 
         {live && <Live live={live} go={go} />}
@@ -462,7 +462,10 @@ function History({ data, go }: { data: StatsData; go: (href: string | null) => v
 
       {data.full && (
         <>
-          <Card title="来源" right={<span className="muted">每个 IP 每天配额 {fmtChars(data.quotaChars)}（北京时间）</span>}>
+          <Card title="口令用量" right={<span className="muted">查询服务配额按口令计算，默认每天 {fmtChars(data.quotaChars)}（北京时间）</span>}>
+            <TokenTable data={data} />
+          </Card>
+          <Card title="来源 IP">
             <SourceTable data={data} />
           </Card>
           <Card title="最近活动">
@@ -510,6 +513,54 @@ function ToolTable({ data }: { data: StatsData }) {
   );
 }
 
+function TokenTable({ data }: { data: StatsData }) {
+  const rows = data.tokens ?? [];
+  if (!rows.length) return <div className="rank-empty">本时段没有用口令调用查询服务</div>;
+  return (
+    <div className="tb-wrap">
+      <table className="tb">
+        <thead>
+          <tr>
+            <th>口令</th>
+            <th>群组</th>
+            <th className="r">调用</th>
+            <th className="r">出错</th>
+            <th className="r">返回内容</th>
+            <th>今日配额</th>
+            <th className="r">IP 数</th>
+            <th className="r">最近活动</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((s) => {
+            const quota = s.quota ?? data.quotaChars;
+            return (
+              <tr key={s.tokenId}>
+                <td className="b nowrap">
+                  {s.label}
+                  {s.shared && <span className="muted"> · 共用</span>}
+                </td>
+                <td className="muted nowrap">{s.group}</td>
+                <td className="r">{fmtNum(s.calls)}</td>
+                <td className={`r${s.errors ? " warn" : " muted"}`}>{pct(s.errors, s.calls)}</td>
+                <td className="r muted">{fmtChars(s.chars)}</td>
+                <td className="nowrap">
+                  <Meter value={s.todayChars} max={quota} />
+                  <span className="muted">{pct(s.todayChars, quota)}</span>
+                </td>
+                <td className="r muted">{s.ips}</td>
+                <td className="r muted" title={fmtTime(s.last)}>
+                  {ago(s.last)}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function SourceTable({ data }: { data: StatsData }) {
   const rows = data.sources ?? [];
   if (!rows.length) return <div className="rank-empty">暂无数据</div>;
@@ -525,7 +576,7 @@ function SourceTable({ data }: { data: StatsData }) {
             <th className="r">REST</th>
             <th className="r">出错 / 被拒</th>
             <th className="r">返回内容</th>
-            <th>今日配额</th>
+            <th className="r">今日返回</th>
             <th>客户端</th>
             <th className="r">最近活动</th>
           </tr>
@@ -542,10 +593,7 @@ function SourceTable({ data }: { data: StatsData }) {
                 {s.errors} / {s.denied}
               </td>
               <td className="r muted">{fmtChars(s.chars)}</td>
-              <td className="nowrap">
-                <Meter value={s.todayChars} max={data.quotaChars} />
-                <span className="muted">{pct(s.todayChars, data.quotaChars)}</span>
-              </td>
+              <td className="r muted">{fmtChars(s.todayChars)}</td>
               <td className="muted nowrap" title={s.clients.join("、")}>
                 {s.clients[0]}
                 {s.clients.length > 1 && ` 等 ${s.clients.length} 种`}
@@ -578,13 +626,13 @@ function Recent({ data, go }: { data: StatsData; go: (href: string | null) => vo
   const rows = all.filter(
     (r) =>
       (kind === "all" || (kind === "error" ? r.status !== "ok" : r.kind === kind)) &&
-      (!q || `${r.ip} ${r.what} ${r.spec} ${r.client}`.toLowerCase().includes(q.toLowerCase())),
+      (!q || `${r.ip} ${r.who} ${r.what} ${r.spec} ${r.client}`.toLowerCase().includes(q.toLowerCase())),
   );
   return (
     <>
       <div className="recent-bar">
         <Tabs options={[...FILTERS]} value={kind} onChange={setKind} />
-        <input className="recent-filter" placeholder="按 IP、内容、客户端筛选" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="recent-filter" placeholder="按 IP、口令、内容、客户端筛选" value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="muted">
           {rows.length} / {all.length} 条（本时段最近 150 条）
         </span>
@@ -612,7 +660,8 @@ function Recent({ data, go }: { data: StatsData; go: (href: string | null) => vo
                   <span className={`badge ${r.kind}`}>{r.kind === "page" ? "页面" : r.kind.toUpperCase()}</span>
                 </td>
                 <td className="nowrap">
-                  <span className="mono">{r.ip}</span> <span className="muted">{r.client}</span>
+                  <span className="mono">{r.ip}</span> {r.who && <b>{r.who} </b>}
+                  <span className="muted">{r.client}</span>
                 </td>
                 <td>
                   {r.spec && <span className="muted">{shortSpec(r.spec)} </span>}

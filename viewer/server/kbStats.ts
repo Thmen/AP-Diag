@@ -63,6 +63,12 @@ export class KbStats {
     return this.rows<T>(sql, ...args) ?? [];
   }
 
+  /** `token_id` when the audit log has it (query service with per-token access), else NULL, for SELECT lists. */
+  tokenColumn(): string {
+    const cols = this.rows<{ name: string }>("PRAGMA table_info(requests)") ?? [];
+    return cols.some((c) => c.name === "token_id") ? "token_id" : "NULL AS token_id";
+  }
+
   /** Rows of a query, or null when the query service has never run (no database or no table yet). */
   rows<T>(sql: string, ...args: SQLInputValue[]): T[] | null {
     const db = this.open();

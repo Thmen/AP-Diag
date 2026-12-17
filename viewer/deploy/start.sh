@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run the viewer without systemd (Kubernetes containers, or any host with no unit installed).
 #   ./start.sh start|stop|restart|status
+#   ./start.sh admin-token        # issue a new admin token into viewer/data/admin-token.txt (lost all admin tokens)
 #
 # start detaches via setsid with stdin/stdout/stderr redirected, so SSH / kubectl exec can exit
 # without killing the process. PID and log live under viewer/data/ next to the sqlite databases
@@ -47,15 +48,18 @@ if ! valid_port "$KB_PORT" || [[ "$KB_PORT" == "$PORT" ]]; then
   exit 2
 fi
 
+# Tell the viewer how it is supervised and where its log is (the admin panel's restart and log pages).
+export VIEWER_SUPERVISOR=start.sh VIEWER_LOG_FILE="$LOG_FILE"
+
 usage() {
-  echo "usage: $0 start|stop|restart|status" >&2
+  echo "usage: $0 start|stop|restart|status|admin-token" >&2
   exit 2
 }
 
 [[ $# -ge 1 ]] || usage
 cmd=$1
 case "$cmd" in
-  start|stop|restart|status|__supervise) ;;
+  start|stop|restart|status|admin-token|__supervise) ;;
   *) usage ;;
 esac
 
@@ -277,10 +281,16 @@ do_restart() {
   do_start
 }
 
+do_admin_token() {
+  node_ok || { echo "node not found (need Node.js >= 22.13)" >&2; exit 1; }
+  node --experimental-strip-types --no-warnings "$ROOT/viewer/server/access.ts" admin-token "$DATA_DIR"
+}
+
 case "$cmd" in
   start) do_start ;;
   stop) do_stop ;;
   restart) do_restart ;;
   status) do_status ;;
+  admin-token) do_admin_token ;;
   __supervise) do_supervise ;;
 esac

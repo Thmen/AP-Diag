@@ -16,6 +16,9 @@ class RequestInfo:
     base_url: str = ""  # e.g. http://10.24.1.2:5180, used for viewer links and image URLs
     iface: str = "local"  # rest | mcp | local
     user_agent: str = ""
+    token_id: int | None = None  # set by the guard once the token checked out
+    role: str | None = None
+    daily_chars: int | None = None  # the token's own quota; None = service default
 
 
 _current: ContextVar[RequestInfo] = ContextVar("iso_kb_request", default=RequestInfo())

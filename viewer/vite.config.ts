@@ -4,10 +4,12 @@ import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { annotations } from "./server/annotations";
 import { kbProxy, kbService } from "./server/kb";
+import { backend } from "./server/plugin";
 
 const SPEC_ROOT = path.resolve(__dirname, "../autosar/dm");
+// Runtime data (databases, tokens, backups, logs); the query service reads the same variable.
+const DATA_DIR = process.env.VIEWER_DATA_DIR ? path.resolve(process.env.VIEWER_DATA_DIR) : path.resolve(__dirname, "data");
 
 const MIME: Record<string, string> = {
   ".pdf": "application/pdf",
@@ -79,7 +81,7 @@ const port = Number(process.env.VIEWER_PORT) || 5180;
 const net = { port, strictPort: true, host, proxy: kbProxy(), ...(allowedHosts?.length ? { allowedHosts } : {}) };
 
 export default defineConfig({
-  plugins: [react(), specFiles(), annotations({ dataDir: path.resolve(__dirname, "data") }), kbService(path.resolve(__dirname, ".."))],
+  plugins: [react(), specFiles(), backend({ dataDir: DATA_DIR, root: path.resolve(__dirname, "..") }), kbService(path.resolve(__dirname, ".."))],
   server: net,
   preview: net,
   define: { "import.meta.env.VITE_VIEWER_VERSION": JSON.stringify(viewerVersion()) },

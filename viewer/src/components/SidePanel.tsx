@@ -79,7 +79,7 @@ export function SidePanel({ spec, mode, activeId, summary, onOpen, onSummary, on
   const view = viewOf(tab);
   const info = TAB_INFO[tab];
   const list: ListProps = { ...view, filter, fold, foldKey: `${tab}:` };
-  const tools = tab !== "notes" || (ann.conn === "ok" && !!ann.nick.trim());
+  const tools = tab !== "notes" || ann.ready;
   return (
     <aside className="side" hidden={hidden}>
       <nav className="tabs">

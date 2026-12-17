@@ -1,4 +1,4 @@
-import { storedToken } from "./annotations";
+import { storedToken } from "./auth";
 
 /** Query-service calls of one interface (tool calls; `denied` = refused before reaching a tool). */
 export interface KbIfaceSummary {
@@ -19,7 +19,7 @@ export interface VisitSummary {
   kb: { mcp: KbIfaceSummary; rest: KbIfaceSummary } | null;
 }
 
-/** GET /api/visits/stats (server/stats.ts). The `full` part needs the annotation token. */
+/** GET /api/visits/stats (server/stats.ts). The `full` part needs an admin token. */
 export interface StatsData {
   period: { days: number; from: string; to: string; periods: number[] };
   generatedAt: string;
@@ -56,6 +56,21 @@ export interface StatsData {
   pages?: (StatsTarget & { views: number; ips: number })[];
   targets?: (StatsTarget & { calls: number; mcp: number })[];
   terms?: { q: string; n: number; last: string; specLabel: string }[];
+  tokens?: {
+    tokenId: number;
+    label: string;
+    group: string;
+    role: string | null;
+    shared: boolean;
+    calls: number;
+    errors: number;
+    chars: number;
+    todayChars: number;
+    /** The token's own daily quota; null = the default `quotaChars`. */
+    quota: number | null;
+    ips: number;
+    last: string;
+  }[];
   sources?: {
     ip: string;
     views: number;
@@ -73,6 +88,8 @@ export interface StatsData {
     at: string;
     kind: "page" | "mcp" | "rest";
     ip: string;
+    /** Label of the token a query-service call used ("" for pages and refused calls). */
+    who: string;
     client: string;
     what: string;
     spec: string;
@@ -83,7 +100,7 @@ export interface StatsData {
   }[];
 }
 
-/** GET /api/visits/live (server/stats.ts `live`). `pages` / `ips` need the annotation token. */
+/** GET /api/visits/live (server/stats.ts `live`). `pages` / `ips` need an admin token. */
 export type LiveScale = "hour" | "day" | "month";
 
 export interface LiveData {
@@ -155,8 +172,8 @@ export async function loadSummary(): Promise<VisitSummary | null> {
 }
 
 /**
- * Stats for the last `days` days. With the annotation token (when `withToken`) the response carries the detail
- * part; a rejected token falls back to the public counts so the page still shows something.
+ * Stats for the last `days` days. With an admin token (when `withToken`) the response carries the detail part; a
+ * rejected or non-admin token falls back to the public counts so the page still shows something.
  */
 export function loadStats(days: number, withToken: boolean): Promise<StatsData> {
   return getStats<StatsData>(`/api/visits/stats?days=${days}`, withToken);
@@ -170,7 +187,7 @@ async function getStats<T>(url: string, withToken: boolean): Promise<T> {
   const token = withToken ? storedToken() : null;
   const get = (auth: boolean) => fetch(url, auth && token ? { headers: { Authorization: `Bearer ${token}` } } : undefined);
   let res = await get(true);
-  if (res.status === 401 && token) res = await get(false);
+  if ((res.status === 401 || res.status === 403) && token) res = await get(false);
   if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? `HTTP ${res.status}`);
   return (await res.json()) as T;
 }

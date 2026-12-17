@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { api, ApiError, fetchMe, storedToken, storeToken, TOKEN_EVENT, type Me } from "./auth";
 
 /** One reviewer note on a source block, as returned by /api/annotations (see viewer/server/annotations.ts). */
 export interface Annotation {
@@ -32,8 +33,17 @@ export type Conn = "no-token" | "loading" | "ok" | "error";
 interface Ctx {
   conn: Conn;
   error: string;
+  /** Who the token belongs to (role, group, holder); null until it checked out. */
+  me: Me | null;
+  /** Nickname; only used with a token a group shares (a personal token signs as its holder). */
   nick: string;
   setNick: (v: string) => void;
+  /** The name new notes and status changes are signed with; empty while a shared token still lacks a nickname. */
+  identity: string;
+  /** Connected and able to sign. */
+  ready: boolean;
+  /** The token's role may write (annotator or admin); readers only see the notes. */
+  canWrite: boolean;
   items: Annotation[];
   byKey: Map<string, Annotation[]>;
   openCount: number;
@@ -47,41 +57,10 @@ interface Ctx {
   remove: (id: number) => Promise<string | null>;
 }
 
-const TOKEN_KEY = "viewer.ann.token";
 const NICK_KEY = "viewer.ann.nick";
 const REFRESH_MS = 15_000;
 
-/** The shared annotation token stored in this browser, if the user has connected. */
-export function storedToken(): string {
-  return localStorage.getItem(TOKEN_KEY) ?? "";
-}
-
-class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message);
-  }
-}
-
-async function request<T>(token: string, method: string, path: string, body?: unknown): Promise<T> {
-  let res: Response;
-  try {
-    res = await fetch(`/api/annotations${path}`, {
-      method,
-      headers: { Authorization: `Bearer ${token}`, ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
-  } catch {
-    throw new ApiError(0, "无法连接批注服务");
-  }
-  if (!(res.headers.get("content-type") ?? "").includes("application/json"))
-    throw new ApiError(res.status, "批注服务不可用：需用 pnpm dev / pnpm serve 启动（纯静态托管没有这组接口）");
-  const data = (await res.json()) as { error?: string };
-  if (!res.ok) throw new ApiError(res.status, data.error ?? `请求失败（${res.status}）`);
-  return data as T;
-}
+const request = <T,>(token: string, method: string, path: string, body?: unknown) => api<T>(`/api/annotations${path}`, { method, body, token });
 
 const AnnContext = createContext<Ctx | null>(null);
 
@@ -92,7 +71,8 @@ export function useAnnotations(): Ctx {
 }
 
 export function AnnProvider({ dataset, children }: { dataset: string; children: ReactNode }) {
-  const tokenRef = useRef(localStorage.getItem(TOKEN_KEY) ?? "");
+  const tokenRef = useRef(storedToken());
+  const [me, setMe] = useState<Me | null>(null);
   const [nick, setNickState] = useState(() => localStorage.getItem(NICK_KEY) ?? "");
   const [items, setItems] = useState<Annotation[]>([]);
   const [conn, setConn] = useState<Conn>(tokenRef.current ? "loading" : "no-token");
@@ -101,10 +81,11 @@ export function AnnProvider({ dataset, children }: { dataset: string; children: 
   const connRef = useRef(conn);
   connRef.current = conn;
 
-  /** A 401 means the stored token is wrong or was rotated: forget it and ask again. */
+  /** A 401 means the stored token is wrong, revoked or expired: forget it and ask again. */
   const dropToken = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
     tokenRef.current = "";
+    storeToken(null);
+    setMe(null);
     setItems([]);
     setConn("no-token");
   }, []);
@@ -116,7 +97,9 @@ export function AnnProvider({ dataset, children }: { dataset: string; children: 
         return false;
       }
       try {
+        const who = await fetchMe(token);
         const d = await request<{ annotations: Annotation[] }>(token, "GET", `?dataset=${encodeURIComponent(dataset)}`);
+        setMe(who);
         setItems(d.annotations);
         setConn("ok");
         setError("");
@@ -128,7 +111,7 @@ export function AnnProvider({ dataset, children }: { dataset: string; children: 
           if (token === tokenRef.current) dropToken();
           else setConn(tokenRef.current ? "ok" : "no-token");
         } else setConn("error");
-        setError(err.status === 401 ? "访问令牌无效" : err.message);
+        setError(err.status === 401 ? "口令无效、已吊销或已过期" : err.message);
         return false;
       }
     },
@@ -137,6 +120,23 @@ export function AnnProvider({ dataset, children }: { dataset: string; children: 
 
   useEffect(() => {
     if (tokenRef.current) void load(tokenRef.current);
+  }, [load]);
+
+  // Another part of the page (the admin panel's sign-in) stored or dropped the token.
+  useEffect(() => {
+    const on = () => {
+      const t = storedToken();
+      if (t === tokenRef.current) return;
+      tokenRef.current = t;
+      setMe(null);
+      setItems([]);
+      if (t) {
+        setConn("loading");
+        void load(t);
+      } else setConn("no-token");
+    };
+    addEventListener(TOKEN_EVENT, on);
+    return () => removeEventListener(TOKEN_EVENT, on);
   }, [load]);
 
   // Pick up other people's notes when the window regains focus (throttled).
@@ -158,13 +158,13 @@ export function AnnProvider({ dataset, children }: { dataset: string; children: 
     async (raw: string, nickIn: string) => {
       const t = raw.trim();
       const n = nickIn.trim();
-      if (!t || !n) return false;
+      if (!t) return false;
       setConn("loading");
       const ok = await load(t);
       if (ok) {
-        localStorage.setItem(TOKEN_KEY, t);
         tokenRef.current = t;
-        setNick(n);
+        storeToken(t);
+        if (n) setNick(n);
       }
       return ok;
     },
@@ -189,7 +189,7 @@ export function AnnProvider({ dataset, children }: { dataset: string; children: 
         const err = e as ApiError;
         if (err.status === 401) {
           dropToken();
-          return "访问令牌已失效，请重新输入";
+          return "口令已失效，请重新输入";
         }
         return err.message;
       }
@@ -202,25 +202,25 @@ export function AnnProvider({ dataset, children }: { dataset: string; children: 
   const add = useCallback(
     (n: NewNote) =>
       mutate(async (t) => {
-        const r = await request<{ annotation: Annotation }>(t, "POST", "", { ...n, dataset, author: nick });
+        const r = await request<{ annotation: Annotation }>(t, "POST", "", { ...n, dataset, author: me?.holder ? undefined : nick });
         setItems((prev) => [...prev, r.annotation]);
       }),
-    [mutate, dataset, nick],
+    [mutate, dataset, nick, me],
   );
 
   const setStatus = useCallback(
     (id: number, status: Annotation["status"]) =>
-      mutate(async (t) => replace((await request<{ annotation: Annotation }>(t, "PATCH", `/${id}`, { status, actor: nick })).annotation)),
-    [mutate, nick],
+      mutate(async (t) => replace((await request<{ annotation: Annotation }>(t, "PATCH", `/${id}`, { status, actor: me?.holder ? undefined : nick })).annotation)),
+    [mutate, nick, me],
   );
 
   const remove = useCallback(
     (id: number) =>
       mutate(async (t) => {
-        await request(t, "PATCH", `/${id}`, { deleted: true, actor: nick });
+        await request(t, "PATCH", `/${id}`, { deleted: true, actor: me?.holder ? undefined : nick });
         setItems((prev) => prev.filter((x) => x.id !== id));
       }),
-    [mutate, nick],
+    [mutate, nick, me],
   );
 
   const byKey = useMemo(() => {
@@ -229,12 +229,17 @@ export function AnnProvider({ dataset, children }: { dataset: string; children: 
     return m;
   }, [items]);
 
+  const identity = me ? (me.holder ?? (nick.trim() ? `${nick.trim()}（${me.group}）` : "")) : "";
   const value = useMemo<Ctx>(
     () => ({
       conn,
       error,
+      me,
       nick,
       setNick,
+      identity,
+      ready: conn === "ok" && !!identity,
+      canWrite: !!me && me.role !== "reader",
       items,
       byKey,
       openCount: items.filter((a) => a.status === "open").length,
@@ -245,7 +250,7 @@ export function AnnProvider({ dataset, children }: { dataset: string; children: 
       setStatus,
       remove,
     }),
-    [conn, error, nick, setNick, items, byKey, connect, disconnect, reload, add, setStatus, remove],
+    [conn, error, me, nick, setNick, identity, items, byKey, connect, disconnect, reload, add, setStatus, remove],
   );
   return <AnnContext.Provider value={value}>{children}</AnnContext.Provider>;
 }
