@@ -447,7 +447,7 @@ export class Stats {
       period: { days, from, to: today, periods: PERIODS },
       generatedAt: new Date().toISOString(),
       kbAvailable: kbOn,
-      quotaChars: Number(process.env.KB_DAILY_CHARS || 500_000),
+      quotaChars: Number(process.env.KB_DAILY_CHARS || 2_000_000),
       totals,
       daily: [...daily.values()].map((d) => ({ day: d.day, views: d.views, ips: d.ips.size, sessions: d.sessions.size, mcp: d.mcp, rest: d.rest, errors: d.errors })),
       heat: { views: heatViews, kb: heatKb },

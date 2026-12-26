@@ -8,7 +8,7 @@ Successful checks are cached for 30 seconds, so a revocation reaches this servic
 Limits:
   - 8 failed token checks within 10 minutes lock the source IP for 10 minutes (as the viewer API does);
   - requests per minute and characters of returned content per China calendar day are counted per token, using the
-    token's own values when set, else KB_RATE_PER_MIN (default 60) and KB_DAILY_CHARS (default 500 000).
+    token's own values when set, else KB_RATE_PER_MIN (default 240) and KB_DAILY_CHARS (default 2 000 000).
 Audit: <state>/kb.sqlite, one row per request (who, which token, what, how much), kept 180 days; returned text is
 not stored.
 """
@@ -136,8 +136,8 @@ class AccessStore:
 class Security:
     def __init__(self, state_dir: Path, *, access_path: Path | None = None, rate_per_min: int | None = None,
                  daily_chars: int | None = None, db_path: Path | None = None):
-        self.rate_per_min = rate_per_min if rate_per_min is not None else _env_int("KB_RATE_PER_MIN", 60)
-        self.daily_chars = daily_chars if daily_chars is not None else _env_int("KB_DAILY_CHARS", 500_000)
+        self.rate_per_min = rate_per_min if rate_per_min is not None else _env_int("KB_RATE_PER_MIN", 240)
+        self.daily_chars = daily_chars if daily_chars is not None else _env_int("KB_DAILY_CHARS", 2_000_000)
         self.access = AccessStore(access_path or Path(os.environ.get("VIEWER_ACCESS_DB") or state_dir / "access.sqlite"))
         path = db_path or Path(os.environ.get("KB_DB") or state_dir / "kb.sqlite")
         path.parent.mkdir(parents=True, exist_ok=True)

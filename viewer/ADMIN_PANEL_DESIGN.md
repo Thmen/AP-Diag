@@ -246,7 +246,7 @@ CREATE TABLE admin_events (                                        -- 管理操�
 2. 读者可以只读查看批注（`annotations.ts` `route`）。
 3. 共用口令写批注要填昵称，署名「昵称（群组名）」（`annotations.ts` `signer`）。
 4. 管理操作记录保留（`access.ts` `admin_events`）。
-5. 默认配额沿用每分钟 60 次、每天 50 万字符（`KB_RATE_PER_MIN`、`KB_DAILY_CHARS`）；共用口令没有单独默认值，签发时按需调大。
+5. 默认配额为每分钟 240 次、每天 200 万字符（`KB_RATE_PER_MIN`、`KB_DAILY_CHARS`）；共用口令没有单独默认值，签发时按需调大。
 6. 定时备份默认北京时间凌晨 3 点、保留 14 天、升级前备份另保留 5 份（`backup.ts` `DEFAULT_SCHEDULE`，面板可改）。
 
 ## 15. 实现记录

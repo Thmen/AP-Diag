@@ -558,7 +558,7 @@ function Tokens({ me }: { me: Me }) {
   const [editing, setEditing] = useState<{ id: number; f: TokenForm } | null>(null);
   const [err, setErr] = useState("");
   const [filter, setFilter] = useState({ group: "", state: "active", q: "" });
-  const defaults = tokens.data?.defaults ?? { dailyChars: 500_000, ratePerMin: 60 };
+  const defaults = tokens.data?.defaults ?? { dailyChars: 2_000_000, ratePerMin: 240 };
   const gl = groups.data?.groups ?? [];
 
   const body = (f: TokenForm) => ({

@@ -251,7 +251,7 @@ curl.exe -H "Authorization: Bearer <口令>" "http://localhost:5180/kb/v1/14229/
 curl.exe -H "Authorization: Bearer <口令>" "http://localhost:5180/kb/v1/search?q=routing%20activation&spec=doip"
 ```
 
-**限制与审计**：口令错误 10 分钟内 8 次锁定该 IP 10 分钟；限流和配额**按口令**计，口令自己设了就用自己的，否则每分钟 60 次请求（`KB_RATE_PER_MIN`）、每天返回内容合计 50 万字符（`KB_DAILY_CHARS`，北京时间自然日）；群组共用口令的配额由组内所有人共享。每次请求（含被拒的）记入 `viewer/data/kb.sqlite` 的 `requests` 表：时间、来源 IP、口令、工具、参数、状态、返回字符数，保留 180 天，不存返回正文。链接里的主机地址取自请求，固定地址可设 `KB_PUBLIC_URL`。
+**限制与审计**：口令错误 10 分钟内 8 次锁定该 IP 10 分钟；限流和配额**按口令**计，口令自己设了就用自己的，否则每分钟 240 次请求（`KB_RATE_PER_MIN`）、每天返回内容合计 200 万字符（`KB_DAILY_CHARS`，北京时间自然日）；群组共用口令的配额由组内所有人共享。每次请求（含被拒的）记入 `viewer/data/kb.sqlite` 的 `requests` 表：时间、来源 IP、口令、工具、参数、状态、返回字符数，保留 180 天，不存返回正文。链接里的主机地址取自请求，固定地址可设 `KB_PUBLIC_URL`。
 
 **结果说明**：英文原文为准，中文是未审阅的辅助译文（`lang=zh|both`）。十六进制默认写成 `0x27`，`hex=sub16` 保留原文 `27₁₆`。服务卡片和表格来自机器转换，有疑点用 `get_page_text` 按页核对。
 

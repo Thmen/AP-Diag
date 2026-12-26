@@ -133,7 +133,7 @@ export class Admin {
     }
 
     // ---- tokens
-    if (is("GET", "tokens")) return send(res, 200, { tokens: access.listTokens(), defaults: { dailyChars: Number(process.env.KB_DAILY_CHARS || 500_000), ratePerMin: Number(process.env.KB_RATE_PER_MIN || 60) } });
+    if (is("GET", "tokens")) return send(res, 200, { tokens: access.listTokens(), defaults: { dailyChars: Number(process.env.KB_DAILY_CHARS || 2_000_000), ratePerMin: Number(process.env.KB_RATE_PER_MIN || 240) } });
     if (is("POST", "tokens")) return send(res, 201, access.issue(access.parseIssue(await this.body(req)), actor));
     if (is("PATCH", "tokens", "*")) return send(res, 200, { token: access.update(id(1), await this.body(req), actor) });
     if (is("POST", "tokens", "*", "rotate")) return send(res, 200, access.rotate(id(1), actor));
