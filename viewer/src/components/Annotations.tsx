@@ -3,6 +3,7 @@ import { fmtTime, useAnnotations, type Annotation } from "../annotations";
 import type { Spec } from "../data";
 import type { HexMode } from "../types";
 import { FoldGroup, groupBy, type ListProps } from "./SideList";
+import { InfoTip } from "./InfoTip";
 
 const MAX_BODY = 2000;
 
@@ -88,25 +89,6 @@ export function AnnAccess({ card = false }: { card?: boolean }) {
         {connecting ? "正在连接…" : needToken ? "连接" : "保存昵称"}
       </button>
     </form>
-  );
-}
-
-/** An ⓘ that shows `text` on hover, or on click until it loses focus. */
-function InfoTip({ text, align = "center" }: { text: string; align?: "center" | "start" }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <span className={`info-tip ${align}${open ? " open" : ""}`}>
-      <button type="button" aria-label="说明" aria-expanded={open} onClick={() => setOpen(!open)} onBlur={() => setOpen(false)}>
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-          <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.3" />
-          <path d="M8 7.2v4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <circle cx="8" cy="4.9" r="0.85" fill="currentColor" />
-        </svg>
-      </button>
-      <span className="info-pop" role="tooltip">
-        {text}
-      </span>
-    </span>
   );
 }
 

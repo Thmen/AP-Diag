@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNo
 import { fmtTime } from "../annotations";
 import { api, ApiError, copyText, fetchMe, ROLE_LABEL, storedToken, storeToken, TOKEN_EVENT, type Me, type Role } from "../auth";
 import { fmtNum, Segmented, useInterval } from "./charts";
+import { InfoTip } from "./InfoTip";
 
 /** Admin panel (viewer/ADMIN_PANEL_DESIGN.md §6): `#/admin/<page>`, needs an admin token. Talks to /api/admin (server/admin.ts). */
 
@@ -187,55 +188,65 @@ export default function AdminPanel() {
     location.hash = `#/admin/${p}`;
   };
 
+  const signedIn = !!me && me.role === "admin";
   return (
-    <div className="st adm">
-      <div className="st-wrap">
-        <header className="st-head">
-          <div className="st-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22">
-              <path d="M12 2.5 20 6v6c0 4.6-3.3 8.3-8 9.5-4.7-1.2-8-4.9-8-9.5V6Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-              <path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+    <div className={`st adm${signedIn ? "" : " adm-gate"}`}>
+      {!signedIn ? (
+        <div className="adm-modal" role="dialog" aria-modal="true" aria-labelledby="adm-modal-title">
+          <a className="adm-modal-x" href="#/" title="返回阅读" aria-label="返回阅读">
+            ×
+          </a>
+          <div className="adm-modal-head">
+            <div className="st-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M12 2.5 20 6v6c0 4.6-3.3 8.3-8 9.5-4.7-1.2-8-4.9-8-9.5V6Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                <path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+            <div className="adm-modal-title">
+              <h1 id="adm-modal-title">规范阅读器 · 管理</h1>
+              <p className="muted">管理员登录</p>
+            </div>
           </div>
-          <div className="st-title">
-            <h1>规范阅读器 · 管理</h1>
-            {me && (
+          {checking ? <div className="muted adm-modal-wait">正在验证口令…</div> : <SignIn me={me} />}
+        </div>
+      ) : (
+        <div className="st-wrap">
+          <header className="st-head">
+            <div className="st-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M12 2.5 20 6v6c0 4.6-3.3 8.3-8 9.5-4.7-1.2-8-4.9-8-9.5V6Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                <path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+            <div className="st-title">
+              <h1>规范阅读器 · 管理</h1>
               <div className="muted adm-who">
                 {me.holder ?? me.label}（{me.group}）· {me.roleName}
               </div>
-            )}
-          </div>
-          <div className="st-head-right">
-            {me && (
+            </div>
+            <div className="st-head-right">
               <button className="adm-btn" onClick={() => storeToken(null)}>
                 退出
               </button>
-            )}
-            <a className="st-close adm-back" href="#/" title="返回阅读">
-              ×
-            </a>
-          </div>
-        </header>
-        {checking ? (
-          <div className="muted">正在验证口令…</div>
-        ) : !me || me.role !== "admin" ? (
-          <SignIn me={me} />
-        ) : (
-          <>
-            <nav className="adm-nav">
-              <Segmented options={[...PAGES]} value={page} onChange={(k) => go(k as Page)} />
-            </nav>
-            {page === "overview" && <Overview go={go} />}
-            {page === "tokens" && <Tokens me={me} />}
-            {page === "groups" && <Groups />}
-            {page === "banner" && <BannerPage />}
-            {page === "backups" && <Backups />}
-            {page === "ops" && <Ops />}
-            {page === "versions" && <Versions />}
-            {page === "events" && <Events />}
-          </>
-        )}
-      </div>
+              <a className="st-close adm-back" href="#/" title="返回阅读">
+                ×
+              </a>
+            </div>
+          </header>
+          <nav className="adm-nav">
+            <Segmented options={[...PAGES]} value={page} onChange={(k) => go(k as Page)} />
+          </nav>
+          {page === "overview" && <Overview go={go} />}
+          {page === "tokens" && <Tokens me={me} />}
+          {page === "groups" && <Groups />}
+          {page === "banner" && <BannerPage />}
+          {page === "backups" && <Backups />}
+          {page === "ops" && <Ops />}
+          {page === "versions" && <Versions />}
+          {page === "events" && <Events />}
+        </div>
+      )}
     </div>
   );
 }
@@ -249,6 +260,7 @@ function SignIn({ me }: { me: Me | null }) {
     const t = token.trim();
     if (!t) return;
     setBusy(true);
+    setErr("");
     try {
       const who = await fetchMe(t);
       if (who.role !== "admin") setErr(`这是「${who.roleName}」口令，管理面板需要管理员口令`);
@@ -259,22 +271,33 @@ function SignIn({ me }: { me: Me | null }) {
     setBusy(false);
   };
   return (
-    <Card title="管理员登录" className="adm-signin">
+    <form onSubmit={submit} className="adm-signin">
       {me && <Note>当前浏览器保存的是「{me.roleName}」口令（{me.label}），没有管理权限。用管理员口令登录会替换它。</Note>}
-      <form onSubmit={submit} className="adm-form">
-        <label>
-          <span>管理员口令</span>
-          <input type="password" autoComplete="off" spellCheck={false} placeholder="ivw_…" value={token} onChange={(e) => setToken(e.target.value)} autoFocus />
-        </label>
-        <button className="adm-btn primary" disabled={busy || !token.trim()}>
-          {busy ? "正在验证…" : "登录"}
-        </button>
-      </form>
+      <div className="adm-field">
+        <div className="adm-field-label">
+          <label htmlFor="adm-token">管理员口令</label>
+          <InfoTip
+            align="end"
+            wide
+            text="首次部署时，初始管理员口令写在服务器的 viewer/data/admin-token.txt。所有管理员口令都丢失时，在部署目录执行 ./start.sh admin-token 重新签发。"
+          />
+        </div>
+        <input
+          id="adm-token"
+          type="password"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="ivw_…"
+          value={token}
+          onChange={(e) => setToken(e.target.value)}
+          autoFocus
+        />
+      </div>
       {err && <div className="adm-err">{err}</div>}
-      <p className="muted adm-help">
-        首次部署时，初始管理员口令写在服务器的 <code>viewer/data/admin-token.txt</code>。所有管理员口令都丢失时，在部署目录执行 <code>./start.sh admin-token</code> 重新签发。
-      </p>
-    </Card>
+      <button className="adm-btn primary adm-submit" disabled={busy || !token.trim()}>
+        {busy ? "正在验证…" : "登录"}
+      </button>
+    </form>
   );
 }
 
@@ -351,9 +374,57 @@ function Overview({ go }: { go: (p: Page) => void }) {
 
 // --------------------------------------------------------------------------- tokens
 
+/** MCP clients the panel writes a snippet for, in the order the tabs are shown. */
+const MCP_CLIENTS: { key: McpClient; label: string }[] = [
+  { key: "opencode", label: "OpenCode" },
+  { key: "cursor", label: "Cursor" },
+  { key: "grok", label: "Grok Build" },
+  { key: "claude", label: "Claude" },
+  { key: "codex", label: "Codex" },
+];
+type McpClient = "opencode" | "cursor" | "grok" | "claude" | "codex";
+
+/** One token as five client configs: same server and header, each client's own file and field names. */
+function mcpSnippet(client: McpClient, url: string, secret: string): { file: string; code: string; hint?: string } {
+  const auth = `Bearer ${secret}`;
+  switch (client) {
+    case "opencode":
+      return {
+        file: "opencode.json（项目根目录）或 ~/.config/opencode/opencode.json",
+        code: JSON.stringify({ $schema: "https://opencode.ai/config.json", mcp: { servers: { "iso-kb": { type: "remote", url, oauth: false, headers: { Authorization: auth } } } } }, null, 2),
+        hint: "远程服务器默认走 OAuth；这里用口令头，所以 oauth 设为 false。",
+      };
+    case "cursor":
+      return {
+        file: ".cursor/mcp.json（项目）或 ~/.cursor/mcp.json（全局）",
+        code: JSON.stringify({ mcpServers: { "iso-kb": { url, headers: { Authorization: auth } } } }, null, 2),
+      };
+    case "grok":
+      return {
+        file: "~/.grok/config.toml（或项目 .grok/config.toml）",
+        code: `[mcp_servers.iso-kb]\nurl = "${url}"\nheaders = { Authorization = "${auth}" }`,
+        hint: `也可以直接执行：grok mcp add --transport http iso-kb ${url} --header "Authorization: ${auth}"`,
+      };
+    case "claude":
+      return {
+        file: ".mcp.json（项目）或 ~/.claude.json（全局）",
+        code: JSON.stringify({ mcpServers: { "iso-kb": { type: "http", url, headers: { Authorization: auth } } } }, null, 2),
+        hint: `也可以直接执行：claude mcp add --transport http iso-kb ${url} --header "Authorization: ${auth}"`,
+      };
+    case "codex":
+      return {
+        file: "~/.codex/config.toml",
+        code: `[mcp_servers.iso-kb]\nurl = "${url}"\nhttp_headers = { Authorization = "${auth}" }`,
+        hint: "较旧的 Codex 版本要在配置顶部加 experimental_use_rmcp_client = true 才能连 Streamable HTTP。",
+      };
+  }
+}
+
 function SecretBox({ secret, token, onDone }: { secret: string; token: Token; onDone: () => void }) {
   const [copied, setCopied] = useState("");
-  const mcp = JSON.stringify({ mcpServers: { "iso-kb": { url: `${location.origin}/mcp`, headers: { Authorization: `Bearer ${secret}` } } } }, null, 2);
+  const [client, setClient] = useState<McpClient>("opencode");
+  const snippet = mcpSnippet(client, `${location.origin}/mcp`, secret);
+  const clientLabel = MCP_CLIENTS.find((c) => c.key === client)?.label ?? client;
   const copy = async (what: string, text: string) => setCopied((await copyText(text)) ? what : "复制失败，请手动选择");
   return (
     <Card title={`口令已生成：${token.label}`} className="adm-secret">
@@ -364,17 +435,41 @@ function SecretBox({ secret, token, onDone }: { secret: string; token: Token; on
           复制口令
         </button>
       </div>
-      <div className="muted adm-help">
-        {token.holder ? `个人口令，批注署名为“${token.holder}”。` : `群组「${token.group}」共用口令，批注时需填昵称，署名为“昵称（${token.group}）”。`}
-        角色：{ROLE_LABEL[token.role]}。
-      </div>
-      <details>
+      <details open>
         <summary>MCP 客户端配置</summary>
-        <pre className="adm-pre">{mcp}</pre>
-        <button className="adm-btn small" onClick={() => copy("MCP 配置", mcp)}>
-          复制配置
-        </button>
+        <div className="adm-mcp">
+          <div className="adm-mcp-tabs" role="tablist" aria-label="MCP 客户端">
+            {MCP_CLIENTS.map((c) => (
+              <button
+                key={c.key}
+                type="button"
+                role="tab"
+                aria-selected={c.key === client}
+                className={c.key === client ? "on" : ""}
+                onClick={() => setClient(c.key)}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+          <div className="muted adm-mcp-file">
+            写入 <code>{snippet.file}</code>
+            {snippet.hint && <InfoTip align="start" wide text={snippet.hint} />}
+          </div>
+          <pre className="adm-pre">{snippet.code}</pre>
+          <button className="adm-btn small" onClick={() => copy(`${clientLabel} 的 MCP 配置`, snippet.code)}>
+            复制配置
+          </button>
+        </div>
       </details>
+      <div className="muted adm-help">
+        {token.holder ? `个人口令，批注署名为“${token.holder}”。` : `群组「${token.group}」共用口令，批注时需填昵称。`}
+        <InfoTip
+          align="start"
+          wide
+          text={`${token.holder ? `个人口令以持有人姓名署名：${token.holder}。` : `群组共用口令在写批注时填昵称，署名为“昵称（${token.group}）”。`}角色是「${ROLE_LABEL[token.role]}」。`}
+        />
+      </div>
       <div className="adm-row">
         {copied && <span className="muted">已复制{copied}</span>}
         <button className="adm-btn" onClick={onDone}>
@@ -907,7 +1002,14 @@ function Backups() {
       {msg && <Note kind={msg.kind}>{msg.text}</Note>}
       <div className="st-grid">
         <Card title="立即备份">
-          <p className="muted adm-help">把批注与访问统计、口令与公告、查询审计三个数据库各做一份一致快照，服务不停。备份放在服务器的 {data?.dir ?? "viewer/data/backups"}。</p>
+          <div className="muted adm-help">
+            把三个数据库各做一份一致快照，服务不停。
+            <InfoTip
+              align="start"
+              wide
+              text={`批注与访问统计、口令与公告、查询审计各做一份一致快照，服务不停。备份放在服务器的 ${data?.dir ?? "viewer/data/backups"}。`}
+            />
+          </div>
           <button className="adm-btn primary" disabled={busy} onClick={() => act(async () => `已备份：${(await api<{ backup: Backup }>("/api/admin/backups", { method: "POST" })).backup.id}`)}>
             {busy ? "处理中…" : "立即备份"}
           </button>
@@ -1346,7 +1448,7 @@ function Versions() {
           <div className="muted adm-help">
             当前运行 <b>{d.current.version}</b>（来源 {d.current.commit}）
             {d.head && `；工作区 ${d.head}${d.branch ? `（分支 ${d.branch}）` : "（固定在某个版本）"}`}
-            。回退到 v2026.12.16 及更早的版本会回到共享令牌模式（没有管理面板）。
+            <InfoTip align="start" wide text="回退到 v2026.12.16 及更早的版本会回到共享令牌模式（没有管理面板）。" />
           </div>
           {d.releases && (
             <div className="tb-wrap">

@@ -2084,6 +2084,15 @@ a.xref {
   left: -6px;
   transform: none;
 }
+.info-tip.end .info-pop {
+  right: -6px;
+  left: auto;
+  transform: none;
+}
+.info-tip.wide .info-pop {
+  width: 300px;
+  text-align: left;
+}
 .info-tip:hover .info-pop,
 .info-tip.open .info-pop {
   opacity: 1;
@@ -3190,8 +3199,12 @@ a.adm-back {
 }
 .adm-btn.primary {
   color: #fff;
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+}
+.adm-btn.primary:hover:not(:disabled) {
+  border-color: var(--accent-fill);
+  filter: brightness(1.08);
 }
 .adm-btn.danger {
   color: var(--bad);
@@ -3301,7 +3314,118 @@ label.check {
   font-family: var(--font-mono);
 }
 .adm-signin {
-  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Sign-in gate: not a full page — a small modal centered over the page background. */
+.st.adm-gate {
+  display: flex;
+  padding: 24px;
+  background:
+    radial-gradient(90% 70% at 50% -10%, var(--accent-soft) 0%, transparent 70%),
+    var(--st-bg);
+}
+.adm-modal {
+  position: relative;
+  width: min(420px, 100%);
+  margin: auto;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--st-line);
+  border-radius: 18px;
+  box-shadow:
+    0 24px 60px -22px var(--shadow),
+    0 2px 6px var(--shadow-weak);
+  animation: adm-modal-in 0.16s ease-out;
+}
+@keyframes adm-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+}
+.adm-modal-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--st-muted);
+  text-decoration: none;
+  border-radius: 8px;
+}
+.adm-modal-x:hover {
+  color: var(--st-ink);
+  background: var(--st-soft);
+}
+.adm-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.adm-modal-title h1 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  color: var(--st-navy);
+}
+.adm-modal-title p {
+  margin: 2px 0 0;
+  font-size: var(--fs-md);
+}
+.adm-modal-wait {
+  padding: 8px 0 4px;
+  font-size: var(--fs-md);
+}
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.adm-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  color: var(--st-muted);
+}
+.adm-field input {
+  width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: var(--fs-base);
+  color: var(--st-ink);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.adm-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+.adm-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 14px;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  border-radius: 10px;
+}
+.adm-signin .st-note {
+  margin-bottom: 0;
 }
 .adm-kpis {
   display: grid;
@@ -3441,6 +3565,50 @@ tr.adm-current td {
 }
 .adm-log {
   max-height: 520px;
+}
+/* MCP snippets: one client per tab, each with its own file and field names. */
+.adm-mcp {
+  margin-top: 6px;
+}
+.adm-mcp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border-bottom: 1px solid var(--st-line);
+}
+.adm-mcp-tabs button {
+  padding: 6px 12px;
+  margin-bottom: -1px;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--st-muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+}
+.adm-mcp-tabs button:hover {
+  color: var(--st-ink);
+}
+.adm-mcp-tabs button.on {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.adm-mcp-file {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+.adm-mcp-file code {
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+.adm-inline-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 details summary {
   cursor: pointer;

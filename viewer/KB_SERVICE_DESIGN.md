@@ -227,7 +227,7 @@ REST 调试：
 curl.exe -H "Authorization: Bearer <口令>" "http://<viewer 主机>:<端口>/kb/v1/ISO_14229-1-2020/services/27"
 ```
 
-端口：本地开发 5180，服务器部署默认 28888。管理面板签发口令后会直接给出 MCP 配置片段。
+端口：本地开发 5180，服务器部署默认 28888。管理面板签发口令后按客户端页签直接给出 MCP 配置片段：OpenCode（`opencode.json` 的 `mcp.servers`，`type: "remote"` + `oauth: false`）、Cursor（`.cursor/mcp.json` 的 `mcpServers`）、Grok Build（`~/.grok/config.toml` 的 `[mcp_servers.*]`）、Claude（`.mcp.json`，需 `type: "http"`）、Codex（`~/.codex/config.toml`，头字段是 `http_headers`）。
 
 ```powershell
 ```

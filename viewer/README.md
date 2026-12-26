@@ -240,6 +240,8 @@ npx --yes pnpm@10 serve
 { "mcpServers": { "iso-kb": { "url": "http://<viewer 主机>:<端口>/mcp", "headers": { "Authorization": "Bearer <口令>" } } } }
 ```
 
+管理面板签发口令后，"MCP 客户端配置" 按 OpenCode / Cursor / Grok Build / Claude / Codex 五个页签给出各自格式（`opencode.json` 的 `mcp.servers`、`.cursor/mcp.json`、`~/.grok/config.toml`、`.mcp.json` 的 `type: "http"`、`~/.codex/config.toml` 的 `http_headers`），可直接复制。
+
 工具：`list_specs`、`search`、`get_toc`、`get_clause`、`get_service`、`get_nrc`、`get_term`、`get_table`、`get_page_text`；另有资源 `iso://{spec}/clause/{id}`、`iso://{spec}/page/{n}` 和提示模板 `answer_with_citations`。Claude Code：`claude mcp add --transport http iso-kb http://<主机>:<端口>/mcp --header "Authorization: Bearer <口令>"`。端口本地开发是 5180，服务器部署默认 28888。
 
 **REST**：同样的查询在 `/kb/v1/...`，接口文档在 `http://<主机>:<端口>/kb/docs`（页面右上角 Authorize 填口令）。例：
@@ -291,6 +293,8 @@ curl.exe -H "Authorization: Bearer <口令>" "http://localhost:5180/kb/v1/search
 
 **颜色与主题**：组件只用 `:root` 里的颜色变量（`--bg` / `--panel` / `--subtle*` 面，`--line*` 线，`--text` / `--text-2` / `--muted` / `--faint` 四级文字，`--accent*`，以及 `--sid` `--ok` `--warn` `--bad` `--ann` `--violet` 各自的 `-soft` 底色与 `-line` 边框，统计页另有 `--st-*`）。暗色主题是 `:root[data-theme="dark"]` 里同名变量的另一组取值，所以新增样式只要用变量，就自动支持两种主题；写死颜色只留给两种主题下都应一样的内容：PDF 页面、正文插图的白底、看图浮层、pdf.js 高亮，以及实色按钮上的白字（按钮底色用 `--accent-fill`，不要用 `--accent`）。图表配色在组件里同样写成 `var(--…)`。主题记在本浏览器 `localStorage` 的 `viewer.theme`；没选过时跟随系统，`index.html` 在首屏渲染前就设好，避免闪白。
 
+**说明文字（ⓘ）**：解释某个输入框、口令或配置项的文字不要写成常驻段落，改用 `components/InfoTip.tsx` 的 `<InfoTip text="…" />`——一个小 ⓘ，悬停或点击弹出深色浮层（`--tip-bg`）。需要一两句话时加 `wide`，靠近右边界时用 `align="end"`。批注面板、管理面板登录页、MCP 客户端配置、备份与版本页都走这一个组件，不要另造按钮或内嵌灰框。
+
 ## 结构
 
 ```
@@ -317,6 +321,7 @@ src/
     SidePanel    目录树 / 服务 / NRC / 表与图 / 速查 / 批注 六个标签页
     Summaries    速查页清单（跨章节汇总数据的整页视图；新增速查页在此登记）
     Annotations  批注面板、口令连接表单、批注列表
+    InfoTip      统一的 ⓘ 说明浮层（批注面板、管理面板共用）
     AdminPanel   管理面板（#/admin，单独打包）
     Banner       公告横幅
     Reader       章节阅读（滚动联动、交叉引用与术语悬停、段落定位按钮）
