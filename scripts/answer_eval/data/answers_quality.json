@@ -1,0 +1,1931 @@
+{
+  "about": "Answer-quality set for the MCP vs. memory comparison. Derived from eval/questions.json (same ids and expected clauses) but rewritten as natural-language questions with an answer key: facts are verbatim-grounded claims extracted from the clause text in .tmp_eval/refs/, which came from the viewer dataset (i.e. the PDF). commonErrors lists what a model answering from memory typically gets wrong; it is used for qualitative analysis and by the blind judge, not by the rule-based scorer.",
+  "version": 1,
+  "source": "scripts/iso_kb/eval/questions.json + .tmp_eval/refs/ (viewer dataset = PDF text)",
+  "questions": [
+    {
+      "id": "uds-sprmib",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "9.2.2",
+        "8.7"
+      ],
+      "question": "UDS 请求报文里 SubFunction 参数字节的 suppressPosRspMsgIndicationBit 在哪个 bit？它置 1 和置 0 分别对服务器的正响应、负响应有什么要求？",
+      "facts": [
+        "SubFunction 参数字节的 bit 7 是 suppressPosRspMsgIndicationBit，bit 6-0 是 SubFunction 参数值（0x00 至 0x7F）",
+        "该位为 '0' 表示不抑制正响应，服务器应发送正响应",
+        "该位为 '1' 表示服务器不应发送正响应，但负响应仍按 8.7 的规则发送",
+        "即使 SPRMIB 为 TRUE，服务执行仍须完整完成",
+        "服务器对其支持的每个服务、每个 SubFunction 值都必须同时支持 SPRMIB 的 '0' 和 '1'"
+      ],
+      "pages": [
+        43,
+        44
+      ],
+      "clauses": [
+        "9.2.2"
+      ],
+      "commonErrors": [
+        "把 SPRMIB 说成 bit 0 或 bit 6",
+        "声称置 1 后连负响应也不发送",
+        "把 SPRMIB 与功能寻址的响应抑制规则混为一谈"
+      ]
+    },
+    {
+      "id": "uds-tester-present",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "10.7"
+      ],
+      "question": "TesterPresent（0x3E）服务的请求与正响应报文结构是什么？zeroSubFunction 的取值有哪些，SPRMIB 置 1 时服务器行为如何？",
+      "facts": [
+        "TesterPresent 请求 SID 为 0x3E，正响应 SID 为 0x7E",
+        "请求报文字节 #2 的 SubFunction 为 zeroSubFunction，取值 0x00（SPRMIB=0）或 0x80（SPRMIB=1）",
+        "zeroSubFunction 表示该服务除 SPRMIB 外不支持任何其他 SubFunction 值",
+        "SubFunction 值 0x01 至 0x7F 为 ISOSAEReserved",
+        "该服务请求报文中不支持任何 data-parameter，支持的 NRC 为 0x12 和 0x13"
+      ],
+      "pages": [
+        120,
+        121,
+        122
+      ],
+      "clauses": [
+        "10.7.2.1",
+        "10.7.3.1"
+      ],
+      "commonErrors": [
+        "把正响应 SID 写成 0x3E 或 0x7F",
+        "编造 zeroSubFunction 之外的 SubFunction 取值",
+        "声称该服务带 data-parameter"
+      ]
+    },
+    {
+      "id": "uds-s3",
+      "spec": "ISO_14229-1-2020",
+      "category": "跨条款综合",
+      "expect": [
+        "17.3"
+      ],
+      "question": "ISO 14229-1:2020 第 17.3 节对服务器的重编程（reprogramming）提出了哪些要求？标准化的非易失存储器访问 routineIdentifier 是哪一个？",
+      "facts": [
+        "编程会话期间，服务器应尽可能把物理 I/O 引脚置于使电流消耗最小的预定义状态",
+        "bootSoftwareIdentification、applicationSoftwareIdentification、applicationDataIdentification 应包含在每个下载的模块中，对这些 DID 的写操作应被服务器拒绝",
+        "fingerprint 用于唯一标识擦除/重编程服务器软件或数据的编程工具，若支持应在任何软件/数据操作之前写入非易失存储器",
+        "0xFF00（eraseMemory）用于启动服务器存储器擦除例程，其 Control option 与状态记录格式由整车厂定义",
+        "用于非易失存储器访问的其他 routineIdentifier 数值由整车厂规定"
+      ],
+      "pages": [
+        391,
+        394,
+        395
+      ],
+      "clauses": [
+        "17.3.1",
+        "17.3.2",
+        "17.3.3"
+      ],
+      "commonErrors": [
+        "把 S3Server 超时（17.3 之外的内容）当成这一节的主题",
+        "编造 0xFF00 之外的标准化擦除例程号",
+        "声称 fingerprint 是可选且无需落盘"
+      ]
+    },
+    {
+      "id": "uds-p2",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "10.2"
+      ],
+      "question": "DiagnosticSessionControl（0x10）正响应的 sessionParameterRecord 中，P2Server_max 与 P2*Server_max 各占几个字节、分辨率是多少、取值范围多大？",
+      "facts": [
+        "DiagnosticSessionControl 请求 SID 为 0x10，正响应 SID 为 0x50",
+        "正响应 #3 至 #6 字节为 sessionParameterRecord：P2Server_max 高字节、低字节，P2*Server_max 高字节、低字节",
+        "P2Server_max 占 2 字节，分辨率 1 ms，范围 0 至 65 535 ms",
+        "P2*Server_max 占 2 字节，分辨率 10 ms，范围 0 至 655 350 ms",
+        "P2*Server_max 是服务器为该会话支持的增强（NRC 0x78）P2Server_max"
+      ],
+      "pages": [
+        54,
+        55
+      ],
+      "clauses": [
+        "10.2.3.2"
+      ],
+      "commonErrors": [
+        "把 P2*Server_max 的分辨率也说成 1 ms",
+        "把范围上限写成 65 535 ms 而忽略 10 ms 分辨率带来的 655 350 ms",
+        "搞错两个参数在 sessionParameterRecord 中的先后顺序"
+      ]
+    },
+    {
+      "id": "uds-seed-key",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "10.4"
+      ],
+      "question": "SecurityAccess（0x27）服务的 requestSeed 与 sendKey 子功能，子功能值有什么配对关系？两者的请求报文分别包含哪些字段？",
+      "facts": [
+        "SecurityAccess 请求 SID 为 0x27，正响应 SID 为 0x67",
+        "requestSeed 子功能值取 0x01、0x03、0x05、0x07 至 0x7D；sendKey 取 0x02、0x04、0x06、0x08 至 0x7E",
+        "requestSeed 子功能值应始终为奇数，同一安全级别的 sendKey 值等于 requestSeed 值加一",
+        "requestSeed 请求 #1 为 SID、#2 为子功能、#3 至 #n 为可选的 securityAccessDataRecord",
+        "sendKey 请求 #3 至 #n 为 securityKey，首字节为高字节、末字节为低字节",
+        "未先收到 requestSeed 就收到 sendKey 时，服务器返回 NRC 0x24（requestSequenceError）"
+      ],
+      "pages": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "clauses": [
+        "10.4.1",
+        "10.4.2"
+      ],
+      "commonErrors": [
+        "把 sendKey 说成 0x03",
+        "声称 requestSeed 与 sendKey 是任意两个不相关的子功能值",
+        "混淆正响应 SID 0x67 与请求 SID 0x27"
+      ]
+    },
+    {
+      "id": "uds-attempts",
+      "spec": "ISO_14229-1-2020",
+      "category": "跨条款综合",
+      "expect": [
+        "10.4",
+        "I",
+        "A.1"
+      ],
+      "question": "SecurityAccess 中错误密钥尝试超限涉及哪几个 NRC？延时定时器（delay timer）在什么条件下被激活和清除？",
+      "facts": [
+        "NRC 0x36（exceededNumberOfAttempts）在密钥不匹配且本次请求激活了延时定时器时发送",
+        "NRC 0x35（invalidKey）在密钥不匹配但本次请求未激活延时定时器时发送",
+        "NRC 0x37（requiredTimeDelayNotExpired）在收到 requestSeed 而该安全级别延时定时器仍激活时发送",
+        "延时定时器可在达到整车厂规定的错误尝试次数后激活，或在服务器上电/复位且此前有错误尝试失败时激活",
+        "成功执行 sendKey 后应清除用于上电/复位时触发延时的内部指示信息"
+      ],
+      "pages": [
+        60,
+        63,
+        402
+      ],
+      "clauses": [
+        "10.4.1",
+        "10.4.4",
+        "A.1"
+      ],
+      "commonErrors": [
+        "把 0x35 与 0x36 的触发条件对调",
+        "声称 0x37 用于密钥错误",
+        "漏掉上电/复位后延时定时器的行为"
+      ]
+    },
+    {
+      "id": "uds-pown",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "10.6"
+      ],
+      "question": "Authentication（0x29）的 APCE 单向认证流程中，proofOfOwnership 子功能由谁发送、请求报文包含哪些参数、服务器用什么校验？",
+      "facts": [
+        "Authentication 服务支持基于 PKI 证书交换（APCE）与基于挑战-响应（ACR）两种安全概念",
+        "proofOfOwnership 子功能值为 0x03（LEV_AT_POWN）",
+        "客户端用服务器给出的 challenge server 构造认证令牌并签名，得到 proof of ownership client，经 proofOfOwnership 子功能发送",
+        "服务器使用收到的 certificate client 中的公钥校验 proof of ownership client",
+        "proofOfOwnership 请求报文 #3/#4 为 lengthOfProofOfOwnershipClient，#5 至 #m+4 为 proofOfOwnershipClient",
+        "单向认证时服务器不对客户端做认证，因此客户端无法确认对端是否为正确的服务器"
+      ],
+      "pages": [
+        71,
+        72,
+        73,
+        84
+      ],
+      "clauses": [
+        "10.6.1",
+        "10.6.2",
+        "10.6.5.1"
+      ],
+      "commonErrors": [
+        "把 proofOfOwnership 子功能值说成 0x04 或 0x05",
+        "声称单向认证中服务器也向客户端证明身份",
+        "混淆 challenge client 与 challenge server 的方向"
+      ]
+    },
+    {
+      "id": "uds-verify-uni",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "10.6"
+      ],
+      "question": "Authentication（0x29）的 verifyCertificateUnidirectional 子功能：子功能值是多少，请求与正响应报文各包含哪些参数？",
+      "facts": [
+        "verifyCertificateUnidirectional 子功能值为 0x01（LEV_AT_VCU），仅在使用 APCE 时可用",
+        "请求报文 #3 为 communicationConfiguration，#4/#5 为 lengthOfCertificateClient，#6 至 #m+5 为 certificateClient，随后为 lengthOfChallengeClient 与可选 challengeClient",
+        "lengthOfChallengeClient 等于 0x0000 时 challengeClient 不传输",
+        "正响应 SID 为 0x69，包含 returnValue、lengthOfChallengeServer、challengeServer 以及可选 ephemeralPublicKeyServer",
+        "单向认证只认证客户端对服务器，服务器不向客户端证明自身身份",
+        "proofOfOwnership 未先成功执行 verifyCertificateUnidirectional/Bidirectional 时返回 NRC 0x24"
+      ],
+      "pages": [
+        72,
+        73,
+        83,
+        90,
+        91
+      ],
+      "clauses": [
+        "10.6.2",
+        "10.6.5.1",
+        "10.6.6.1"
+      ],
+      "commonErrors": [
+        "把子功能值说成 0x02",
+        "把正响应 SID 说成 0x69 之外的值",
+        "声称 lengthOfChallengeClient 为 0 时仍要传输 challengeClient"
+      ]
+    },
+    {
+      "id": "uds-acr",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "10.6.3",
+        "10.6"
+      ],
+      "question": "Authentication with Challenge-Response（ACR）单向认证流程中，客户端与服务器各承担哪些步骤？非对称与对称密码下 POWN 分别怎么生成？",
+      "facts": [
+        "ACR 不依赖 PKI 证书，可使用非对称密码加软件认证令牌，或使用对称密码",
+        "非对称场景要求客户端私钥在客户端、客户端公钥在服务器；对称场景要求双方预共享同一对称密钥",
+        "客户端通过 requestChallengeForAuthentication 发起认证并指示所用算法及是否建立会话密钥",
+        "非对称场景下 POWN 为含 token authority、authentication、rights/roles、服务器挑战信息等内容的令牌签名，签名用客户端私钥计算",
+        "对称场景下 POWN 为使用预共享密钥对服务器挑战（及可选客户端挑战、附加参数）计算的签名，如 HMAC/CMAC/GMAC",
+        "单向认证时客户端经 verifyProofOfOwnershipUnidirectional（0x06）发送 POWN；双向认证经 verifyProofOfOwnershipBidirectional（0x07）"
+      ],
+      "pages": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "clauses": [
+        "10.6.1",
+        "10.6.3"
+      ],
+      "commonErrors": [
+        "把 ACR 说成也需要证书",
+        "把 0x06/0x07 的方向或用途写反",
+        "声称对称场景也使用私钥签名"
+      ]
+    },
+    {
+      "id": "uds-comm-type",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "B.1",
+        "10.5"
+      ],
+      "question": "CommunicationControl（0x28）的 communicationType 参数字节如何按位编码？低半字节与高半字节分别表示什么？",
+      "facts": [
+        "communicationType 是 1 字节值，低半字节（bit 1-0）按位编码表示要控制的通信类型",
+        "bit 1-0 取值 0x1 为 normalCommunicationMessages，0x2 为 networkManagementCommunicationMessages，0x3 为两者同时",
+        "bit 1-0 取值 0x0 为 ISOSAEReserved；bit 3-2 取值 0x0 至 0x3 亦为 ISOSAEReserved",
+        "高半字节（bit 7-4）定义接收节点上哪些子网被禁用/启用：0x0 为指定 communicationType，0x1 至 0xE 为按 subnet number 指定的子网，0xF 为请求所在的网络",
+        "CommunicationControl 请求 SID 为 0x28，正响应 SID 为 0x68",
+        "communicationType 或 nodeIdentificationNumber 有错时服务器返回 NRC 0x31"
+      ],
+      "pages": [
+        412,
+        66,
+        67,
+        68,
+        69
+      ],
+      "clauses": [
+        "B.1",
+        "10.5.2.1"
+      ],
+      "commonErrors": [
+        "把高半字节说成通信类型、低半字节说成子网",
+        "漏掉 0xF 表示请求所在网络的特殊含义",
+        "把正响应 SID 说成 0x28 之外的值"
+      ]
+    },
+    {
+      "id": "uds-dtc-setting",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "10.8"
+      ],
+      "question": "ControlDTCSetting（0x85）服务的 DTCSettingType 有哪些取值？置 off 后 DTC 状态位的更新在什么条件下恢复？",
+      "facts": [
+        "ControlDTCSetting 请求 SID 为 0x85，正响应 SID 为 0xC5",
+        "DTCSettingType 0x01 为 on（恢复按正常条件更新 DTC 状态位），0x02 为 off（停止更新）",
+        "DTCSettingType 0x00 与 0x03 至 0x3F 为 ISOSAEReserved，0x40 至 0x5F 为整车厂特定，0x60 至 0x7E 为系统供应商特定",
+        "收到 off 请求后服务器应冻结 DTC 状态位当前值，直到功能重新使能",
+        "DTC 状态位更新在收到 on 请求，或切换到不支持 ControlDTCSetting 的会话（如会话层超时回 defaultSession、ECU 复位）时恢复",
+        "即使请求的 DTC 设置状态已处于激活状态，服务器仍应发送正响应",
+        "ClearDiagnosticInformation（0x14）不受 ControlDTCSetting 限制，仍可复位 DTC 状态位"
+      ],
+      "pages": [
+        122,
+        123,
+        124
+      ],
+      "clauses": [
+        "10.8.1",
+        "10.8.2.1",
+        "10.8.2.2"
+      ],
+      "commonErrors": [
+        "把 on/off 的取值 0x01/0x02 写反",
+        "声称 off 期间 ClearDiagnosticInformation 也被阻止",
+        "编造 on/off 之外的标准化取值"
+      ]
+    },
+    {
+      "id": "uds-roe",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "10.9"
+      ],
+      "question": "ResponseOnEvent（0x86）服务的 onDTCStatusChange 事件：eventType 值是多少，eventTypeRecord 多长，DTC 状态变化的判定规则是什么？",
+      "facts": [
+        "ResponseOnEvent 请求 SID 为 0x86，正响应 SID 为 0xC6",
+        "onDTCStatusChange 的 eventType 值为 0x01，eventTypeRecord 长度为 1 字节，用于携带 DTCStatusMask",
+        "事件判定为 DTC status 与 DTCStatusMask 做逻辑 AND，若新旧 DTC 状态不同则触发事件",
+        "由 ClearDiagnosticInformation（0x14）或 aging 引起的 DTC 状态变化不触发事件",
+        "eventType 字节的 bit 6 为 storageState：0 为 doNotStoreEvent，1 为 storeEvent；storeEvent 只允许与无限 eventWindowTime 组合",
+        "eventWindowTime 值为 0x02 表示无限事件窗口"
+      ],
+      "pages": [
+        126,
+        133,
+        134,
+        139
+      ],
+      "clauses": [
+        "10.9.1",
+        "10.9.2.1",
+        "10.9.2.2"
+      ],
+      "commonErrors": [
+        "把 eventType 说成 0x00",
+        "声称 ClearDiagnosticInformation 也会触发该事件",
+        "把 storageState 说成独立字节而不是 eventType 的 bit 6"
+      ]
+    },
+    {
+      "id": "uds-link-baud",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "10.10",
+        "B.3"
+      ],
+      "question": "LinkControl（0x87）把数据链路切换到更高波特率时，为什么要分成 verify 与 transition 两步？各步的 linkControlType 取值是什么？",
+      "facts": [
+        "LinkControl 请求 SID 为 0x87，正响应 SID 为 0xC7",
+        "linkControlType 0x01 为 verifyModeTransitionWithFixedParameter，0x02 为 verifyModeTransitionWithSpecificParameter，0x03 为 transitionMode",
+        "第一步只验证切换能否执行并告知机制，不实际执行模式切换，每个服务器都应以 SPRMIB=FALSE 正响应",
+        "第二步才真正请求模式切换，且仅可在第一步成功后请求",
+        "未先做验证步骤就直接请求模式切换时返回 NRC 0x24（requestSequenceError）",
+        "该服务绑定非默认会话；会话层定时器超时或 ECUReset（0x11）会把服务器切回正常模式"
+      ],
+      "pages": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163
+      ],
+      "clauses": [
+        "10.10.1",
+        "10.10.2.1",
+        "10.10.4"
+      ],
+      "commonErrors": [
+        "把 transitionMode 说成 0x01",
+        "声称两步可以合并或顺序可颠倒",
+        "漏掉未验证就切换会返回 NRC 0x24"
+      ]
+    },
+    {
+      "id": "uds-rdbi",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "11.2"
+      ],
+      "question": "ReadDataByIdentifier（0x22）服务的请求与正响应报文结构是什么？一次请求多个 dataIdentifier 时服务器如何处理？",
+      "facts": [
+        "ReadDataByIdentifier 请求 SID 为 0x22，正响应 SID 为 0x62",
+        "请求报文 #2/#3 起为一个或多个 2 字节 dataIdentifier，首字节为 MSB、次字节为 LSB",
+        "该服务不使用 SubFunction 参数",
+        "请求报文可重复包含同一个 dataIdentifier，服务器应把每个 dataIdentifier 当作独立参数并按其出现次数逐一返回数据",
+        "正响应在 SID 之后依次为 dataIdentifier 回显与对应 dataRecord",
+        "所有请求的 DID 均不支持时返回 NRC 0x31；DID 受安全保护且未解锁时返回 NRC 0x33"
+      ],
+      "pages": [
+        165,
+        166,
+        167
+      ],
+      "clauses": [
+        "11.2.1",
+        "11.2.2.1",
+        "11.2.4"
+      ],
+      "commonErrors": [
+        "声称该服务带 SubFunction 参数",
+        "声称重复的 DID 会被合并或拒绝",
+        "把正响应 SID 写成 0x62 之外的值"
+      ]
+    },
+    {
+      "id": "uds-periodic-rate",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "C.4",
+        "11.5"
+      ],
+      "question": "ReadDataByPeriodicIdentifier（0x2A）服务中 transmissionMode 的四个取值分别是什么含义？stopSending 有什么特殊行为？",
+      "facts": [
+        "transmissionMode 0x01 为 sendAtSlowRate（SASR），0x02 为 sendAtMediumRate（SAMR），0x03 为 sendAtFastRate（SAFR），0x04 为 stopSending（SS）",
+        "slow/medium/fast 的具体重复周期由整车厂规定并在服务器中预定义",
+        "transmissionMode 0x00 与 0x05 至 0xFF 为 ISOSAEReserved",
+        "ReadDataByPeriodicIdentifier 请求 SID 为 0x2A，初始正响应 SID 为 0x6A，且仅含服务标识符",
+        "stopSending 时可省略 periodicDataIdentifier 以停止全部 PDID",
+        "每个 periodicDataIdentifier 对应 1 字节，代表 F2XX 范围 dataIdentifier 的低字节（例如 0xE3 对应 0xF2E3）"
+      ],
+      "pages": [
+        432,
+        433,
+        184,
+        185,
+        188
+      ],
+      "clauses": [
+        "C.4",
+        "11.5.1",
+        "11.5.2.1"
+      ],
+      "commonErrors": [
+        "把 0x04 说成 sendAtFastRate",
+        "声称 slow/medium/fast 的周期由标准统一规定",
+        "漏掉 stopSending 可省略 PDID 停止全部"
+      ]
+    },
+    {
+      "id": "uds-dddi",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "11.6"
+      ],
+      "question": "DynamicallyDefineDataIdentifier（0x2C）的 defineByMemoryAddress 子功能请求报文如何编码？addressAndLengthFormatIdentifier 如何决定地址与长度字段的字节数？",
+      "facts": [
+        "DynamicallyDefineDataIdentifier 请求 SID 为 0x2C，正响应 SID 为 0x6C",
+        "definitionType 0x01 为 defineByIdentifier，0x02 为 defineByMemoryAddress，0x03 为 clearDynamicallyDefinedDataIdentifier",
+        "defineByMemoryAddress 请求 #3/#4 为 dynamicallyDefinedDataIdentifier，高字节为 0xF2 或 0xF3",
+        "addressAndLengthFormatIdentifier 只在请求开头出现一次，规定整个请求中每个内存引用所用地址与长度字节数",
+        "addressAndLengthFormatIdentifier 高半字节（bit 7-4）为 memorySize 字节数，低半字节（bit 3-0）为 memoryAddress 字节数",
+        "memoryAddress 的最后一个字节始终是所引用地址的最低有效字节"
+      ],
+      "pages": [
+        203,
+        204,
+        205,
+        206
+      ],
+      "clauses": [
+        "11.6.1",
+        "11.6.2.1",
+        "11.6.2.2"
+      ],
+      "commonErrors": [
+        "把 ALFID 的高低半字节含义写反",
+        "声称 ALFID 在每个内存引用前都要出现",
+        "把 definitionType 0x02 说成 clear"
+      ]
+    },
+    {
+      "id": "uds-alfid",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "H",
+        "11.3",
+        "11.8",
+        "15.2",
+        "C"
+      ],
+      "question": "addressAndLengthFormatIdentifier（ALFID）参数字节的高低半字节各表示什么？0x24 与 0x12 分别代表多大的地址与长度字段？",
+      "facts": [
+        "ALFID 是 1 字节值，两个半字节分别编码",
+        "bit 7-4（高半字节）表示 memorySize 参数的字节数",
+        "bit 3-0（低半字节）表示 memoryAddress 参数的字节数",
+        "0x24 表示 memorySize 占 2 字节、memoryAddress 占 4 字节，可寻址 4 GB - 1",
+        "0x12 表示 memorySize 占 1 字节、memoryAddress 占 2 字节，可寻址 64 KB - 1",
+        "ALFID 为 0x00，或任一半字节标注为 not applicable 的取值，均不允许使用",
+        "ALFID 也用于 ReadMemoryByAddress（0x23）、WriteMemoryByAddress（0x3D）、RequestDownload（0x34）等服务的请求报文"
+      ],
+      "pages": [
+        460,
+        172,
+        230,
+        334
+      ],
+      "clauses": [
+        "H",
+        "11.3.2.3",
+        "15.2.2.3"
+      ],
+      "commonErrors": [
+        "把高半字节说成地址字节数",
+        "把 0x24 读成 2 字节地址 4 字节长度",
+        "声称 ALFID 0x00 合法"
+      ]
+    },
+    {
+      "id": "uds-clear-dtc",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "12.2",
+        "D.1"
+      ],
+      "question": "ClearDiagnosticInformation（0x14）服务的 groupOfDTC 参数如何编码？0xFFFFFF 与 0xFFFF33 分别代表什么？",
+      "facts": [
+        "ClearDiagnosticInformation 请求 SID 为 0x14，正响应 SID 为 0x54",
+        "请求报文 #2 至 #4 为 3 字节 groupOfDTC，依次为高字节、中字节、低字节；#5 为可选的 MemorySelection",
+        "groupOfDTC 0xFFFFFF 表示 All Groups（所有 DTC）",
+        "0xFFFF00 至 0xFFFFFE 范围内低字节为 FunctionalGroupIdentifier，例如 0xFFFF33 为 Emissions Group",
+        "0x000000 至 0x0000FF 预留给未来法规要求",
+        "即使未存储任何 DTC，服务器也应返回正响应；正响应不含任何数据参数",
+        "指定的 groupOfDTC 不受支持时返回 NRC 0x31"
+      ],
+      "pages": [
+        235,
+        236,
+        237
+      ],
+      "clauses": [
+        "12.2.1",
+        "12.2.2.1",
+        "12.2.4"
+      ],
+      "commonErrors": [
+        "把 groupOfDTC 说成 2 字节",
+        "把 0xFFFF33 的语义说错（不是全部 DTC）",
+        "声称没有 DTC 时应返回负响应"
+      ]
+    },
+    {
+      "id": "uds-dtc-by-mask",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "12.3"
+      ],
+      "question": "ReadDTCInformation（0x19）的 reportDTCByStatusMask 子功能如何按 DTCStatusMask 筛选 DTC？正响应报文的结构是什么？",
+      "facts": [
+        "ReadDTCInformation 请求 SID 为 0x19，正响应 SID 为 0x59",
+        "reportDTCByStatusMask 子功能值为 0x02，reportNumberOfDTCByStatusMask 为 0x01",
+        "服务器对每个 DTC 的 statusOfDTC 与 DTCStatusMask 做按位 AND，返回 (statusOfDTC & DTCStatusMask) != 0 的全部 DTC",
+        "客户端给出的 mask 中含服务器不支持的位时，服务器只用其支持的位处理",
+        "正响应依次为 reportType、DTCStatusAvailabilityMask，然后每个匹配 DTC 的 3 字节 DTC 号加 1 字节 statusOfDTC",
+        "无 DTC 匹配时，DTCStatusAvailabilityMask 字节之后不再提供任何 DTC 或状态信息"
+      ],
+      "pages": [
+        241,
+        242,
+        251,
+        262
+      ],
+      "clauses": [
+        "12.3.1.3",
+        "12.3.2.1"
+      ],
+      "commonErrors": [
+        "把 0x02 说成 reportNumberOfDTCByStatusMask",
+        "把筛选规则说成相等匹配而非按位 AND",
+        "漏掉 DTCStatusAvailabilityMask 字段"
+      ]
+    },
+    {
+      "id": "uds-tfoc",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "D.2"
+      ],
+      "question": "DTC 状态位的 testFailedThisOperationCycle（bit 1）定义是什么？它在什么条件下置位、什么条件下复位，ClearDiagnosticInformation 之后是什么状态？",
+      "facts": [
+        "bit 1 为 testFailedThisOperationCycle（TFTOC），Cvt 为 U",
+        "该位表示当前操作循环内是否曾报告过 testFailed，或当前循环内上次 ClearDiagnosticInformation 之后是否报告过",
+        "新操作循环开始或调用 ClearDiagnosticInformation 后该位复位为逻辑 '0'",
+        "该位一旦置 '1'，应保持为 '1' 直到新的操作循环开始",
+        "bit 0 为 testFailed，bit 2 为 pendingDTC，bit 3 为 confirmedDTC",
+        "pendingDTC 与 TFTOC 置位条件相同，区别在于 TFTOC 在每个操作循环开始时被清除"
+      ],
+      "pages": [
+        437,
+        438,
+        439,
+        442
+      ],
+      "clauses": [
+        "D.2.3"
+      ],
+      "commonErrors": [
+        "把 TFTOC 说成 bit 0",
+        "声称该位跨操作循环保持",
+        "把 TFTOC 与 testFailedSinceLastClear 混淆"
+      ]
+    },
+    {
+      "id": "uds-aging",
+      "spec": "ISO_14229-1-2020",
+      "category": "跨条款综合",
+      "expect": [
+        "D.7",
+        "D.2"
+      ],
+      "question": "DTCAgingCounter 如何工作？aging 计数器与 confirmedDTC 位在什么条件下被清零？",
+      "facts": [
+        "DTCAgingCounter 统计的是自故障最近一次失败以来经过的 driving cycle 数量",
+        "在一个 test 未失败的 operation cycle 完成后，DTCAgingCounter 递增",
+        "当 aging 判据完全满足（例如 DTCAgingCounter 达到某一特定值）时，confirmedDTC 被清为 0",
+        "aging threshold 的示例取值为 40 次 warm-up cycle，达到后 confirmedDTC 由 1 变 0",
+        "pendingDTC 在一个 test 完成且未失败的 operation cycle 后清 0",
+        "testFailedSinceLastClear 是否因 aging 判据或 fault memory 溢出而复位，由整车厂规定"
+      ],
+      "pages": [
+        454,
+        455,
+        436
+      ],
+      "clauses": [
+        "D.7",
+        "D.2.1"
+      ],
+      "commonErrors": [
+        "把 aging 计数单位说成时间而非 driving/warm-up cycle",
+        "声称 aging 同时清除 pendingDTC 与 confirmedDTC 的时机相同",
+        "编造标准化的 aging threshold 数值"
+      ]
+    },
+    {
+      "id": "uds-fdc",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "D.6"
+      ],
+      "question": "非排放相关服务器的 DTCFaultDetectionCounter 如何增减？计数器到达 -128 和 127 时 DTC 状态位如何变化？",
+      "facts": [
+        "DTCFaultDetectionCounter 的取值为最小 -128、最大 127",
+        "计数器到达最小值 -128 或最大值 127 时 test 完成，testNotCompletedSinceLastClear 与 testNotCompletedThisOperationCycle 位由 1 变 0",
+        "计数器到达最大值 127 表示故障条件完全成熟，testFailed、testFailedThisOperationCycle、testFailedSinceLastClear 位由 0 变 1",
+        "单个 failed 的 test sample 总是使计数器增加到 0 以上",
+        "计数器再次到达最小值 -128 时，testFailed 位由 1 变 0"
+      ],
+      "pages": [
+        452,
+        453,
+        454
+      ],
+      "clauses": [
+        "D.6"
+      ],
+      "commonErrors": [
+        "把范围说成 0 至 255",
+        "把 -128 与 127 对应的状态位变化对调",
+        "声称计数器只在 0 处翻转状态"
+      ]
+    },
+    {
+      "id": "uds-ioc",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "13.2",
+        "E"
+      ],
+      "question": "InputOutputControlByIdentifier（0x2F）的 inputOutputControlParameter 有哪些取值？returnControlToECU 与 shortTermAdjustment 的语义和 controlState 字节要求分别是什么？",
+      "facts": [
+        "inputOutputControlParameter 0x00 = returnControlToECU（RCTECU），表示 client 不再控制该 DID 引用的输入/内部参数/输出",
+        "returnControlToECU 在请求中携带 0 个 controlState 字节，在正响应中 controlState 字节数等于该 DID dataRecord 的大小和格式",
+        "inputOutputControlParameter 0x03 = shortTermAdjustment（STA），请求与正响应中 controlState 字节数均等于该 DID dataRecord 的大小和格式",
+        "0x01 = resetToDefault（RTD）、0x02 = freezeCurrentState（FCS）",
+        "0x04 至 0xFF 为 ISOSAEReserved",
+        "即使 DID 当前不在 tester 控制下，服务器对 returnControlToECU 请求也应发送正响应"
+      ],
+      "pages": [
+        309,
+        322,
+        456
+      ],
+      "clauses": [
+        "13.2.1",
+        "E"
+      ],
+      "commonErrors": [
+        "把 shortTermAdjustment 说成 0x01",
+        "声称 returnControlToECU 请求也要带 controlState",
+        "漏掉 controlMask 全 1 归还控制权的用法"
+      ]
+    },
+    {
+      "id": "uds-routine",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "14.2"
+      ],
+      "question": "RoutineControl（0x31）的 routineControlType 有哪些取值？startRoutine、stopRoutine、requestRoutineResults 分别在什么情况下返回 NRC 0x24？",
+      "facts": [
+        "RoutineControl 请求 SID 为 0x31，响应 SID 为 0x71",
+        "routineControlType 0x01 = startRoutine（STR）、0x02 = stopRoutine（STPR）、0x03 = requestRoutineResults（RRR）",
+        "0x00 和 0x04 至 0x7F 为 ISOSAEReserved",
+        "NRC 0x24 requestSequenceError 在三种情况返回：routine 正在运行且不能重启、routine 未运行却收到 stopRoutine、routine 结果不可用",
+        "routineIdentifier 为 2 字节（byte#1 MSB、byte#2 LSB）",
+        "NRC 0x72 GeneralProgrammingFailure 在 routine 访问服务器内部存储器（如擦写 Flash）出错时返回"
+      ],
+      "pages": [
+        323,
+        325,
+        327
+      ],
+      "clauses": [
+        "14.2.1",
+        "14.2.2",
+        "14.2.4"
+      ],
+      "commonErrors": [
+        "把 requestRoutineResults 说成 0x04",
+        "漏掉 NRC 0x24 的三种触发情形之一",
+        "把响应 SID 写成 0x71 之外的值"
+      ]
+    },
+    {
+      "id": "uds-block-len",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "15.2",
+        "15.3",
+        "15.6"
+      ],
+      "question": "RequestDownload/RequestUpload/RequestFileTransfer 正响应中的 maxNumberOfBlockLength 与 lengthFormatIdentifier 如何编码？该长度是否包含 SID 和参数？",
+      "facts": [
+        "maxNumberOfBlockLength 表示 client 在每个 TransferData 请求中应包含的数据字节数，该长度反映完整报文长度，包含 service identifier 和数据参数",
+        "lengthFormatIdentifier 为 1 字节：bit 7-4 为 maxNumberOfBlockLength 的字节数，bit 3-0 保留须置 '0'",
+        "RequestDownload 正响应 SID 为 0x74、RequestUpload 为 0x75、RequestFileTransfer 为 0x78",
+        "服务器必须接受长度等于其报告的 maxNumberOfBlockLength 的 TransferData 请求",
+        "一个 block 内最后一个 TransferData 请求可以短于 maxNumberOfBlockLength",
+        "服务器不得写入 TransferData 报文中未包含的额外填充字节"
+      ],
+      "pages": [
+        335,
+        339,
+        359
+      ],
+      "clauses": [
+        "15.2.3.2",
+        "15.3.3.2",
+        "15.6.3.2"
+      ],
+      "commonErrors": [
+        "声称 maxNumberOfBlockLength 只算数据不算 SID",
+        "把 lengthFormatIdentifier 的高低半字节含义写反",
+        "把 RequestUpload 正响应 SID 说成 0x74"
+      ]
+    },
+    {
+      "id": "uds-bsc",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "15.4"
+      ],
+      "question": "TransferData（0x36）中的 blockSequenceCounter 如何初始化、递增与回绕？重复收到同一 BSC 时服务器如何处理？",
+      "facts": [
+        "服务器的 blockSequenceCounter 在收到 RequestDownload(0x34)、RequestUpload(0x35) 或 RequestFileTransfer(0x38) 时初始化为 1",
+        "blockSequenceCounter 从第一个 TransferData 请求的 0x01 开始，每个后续请求加 1；到达 0xFF 后回绕，下一个请求从 0x00 开始",
+        "TransferData 请求 SID 为 0x36，正响应 SID 为 0x76",
+        "NRC 0x73 wrongBlockSequenceCounter 在服务器检测到 BSC 序列错误时返回",
+        "重复发送与上一请求相同 blockSequenceCounter 的 TransferData 请求，服务器应接受",
+        "NRC 0x24 requestSequenceError 在 RequestDownload/Upload/FileTransfer 未激活时返回"
+      ],
+      "pages": [
+        342,
+        343,
+        344
+      ],
+      "clauses": [
+        "15.4.1",
+        "15.4.2",
+        "15.4.4"
+      ],
+      "commonErrors": [
+        "把回绕规则说成 0xFF 之后回到 0x01",
+        "声称重复的 BSC 会被拒绝并返回 0x73",
+        "把初始化值说成 0x00"
+      ]
+    },
+    {
+      "id": "uds-file",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "15.6"
+      ],
+      "question": "RequestFileTransfer（0x38）的 modeOfOperation 取值范围是什么？哪些参数会随 modeOfOperation 变化而出现或缺省？",
+      "facts": [
+        "modeOfOperation 取值 0x01 至 0x06，请求与响应中均为必选（M），助记符 MOOP",
+        "filePathAndNameLength 为 2 字节（byte#1 MSB、byte#2 LSB），其值定义 filePathAndName 的字节长度",
+        "modeOfOperation = 0x02（DeleteFile）与 0x05（ReadDir）时，dataFormatIdentifier 不得出现在请求报文中",
+        "modeOfOperation = 0x02、0x04（ReadFile）或 0x05（ReadDir）时，fileSizeParameterLength、fileSizeUncompressed、fileSizeCompressed 均不得出现",
+        "modeOfOperation = 0x05（ReadDir）时 filePathAndName 表示要读取的目录，每个字节以 ASCII 编码",
+        "RequestFileTransfer 请求 SID 为 0x38、正响应 SID 为 0x78"
+      ],
+      "pages": [
+        356,
+        357,
+        360
+      ],
+      "clauses": [
+        "15.6.1",
+        "15.6.2"
+      ],
+      "commonErrors": [
+        "把正响应 SID 0x78 与 RequestUpload 混淆",
+        "声称所有 modeOfOperation 都带 fileSize 参数",
+        "编造 0x06 之外的取值"
+      ]
+    },
+    {
+      "id": "uds-secured",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "16"
+      ],
+      "question": "ISO 14229-1 的 security sub-layer 如何工作？SecuredDataTransmission（0x84）报文中 Administrative Parameter 各位的含义是什么？",
+      "facts": [
+        "security sub-layer 的用途是传输受保护、免遭第三方攻击的数据，须在 client 与 server 应用中实现以安全模式执行诊断服务",
+        "安全模式下 security sub-layer 使用 SecuredDataTransmission（0x84）请求报文承载整条诊断报文",
+        "SecuredDataTransmission 请求 SID 为 0x84，正响应 SID 为 0xC4",
+        "Administrative Parameter 为 16 bit 位串：bit 0 为请求报文、bit 3 为使用预置密钥、bit 4 为加密、bit 5 为签名、bit 6 为请求对响应签名",
+        "Signature/Encryption Calculation 取值 0x00-0x7F 为 VehicleManufacturerSpecific、0x80-0x8F 为 SystemSupplier、0x90-0xFF 为 ISOSAEReserved",
+        "Anti-replay Counter 为始终递增的计数器，达到最大值后复位为 0"
+      ],
+      "pages": [
+        365,
+        370,
+        371,
+        375
+      ],
+      "clauses": [
+        "16.1.1",
+        "16.1.2",
+        "16.2.2"
+      ],
+      "commonErrors": [
+        "把 0x84 说成 SecuredDataTransmission 之外的服务",
+        "把 Administrative Parameter 说成 1 字节",
+        "漏掉 anti-replay counter 的作用"
+      ]
+    },
+    {
+      "id": "uds-programming",
+      "spec": "ISO_14229-1-2020",
+      "category": "跨条款综合",
+      "expect": [
+        "17"
+      ],
+      "question": "ISO 14229-1 的非易失存储编程流程分几个 programming phase？phase #1 的 Pre-Programming step 要执行哪些动作？",
+      "facts": [
+        "编程序列分为两个 programming phase：phase #1 下载应用软件/数据，phase #2 为可选的服务器配置",
+        "步骤分为 Standardized steps（强制）、Optional/recommended steps、Vehicle manufacturer specific steps 三类",
+        "phase #1 的 Pre-Programming step 是可选的，用于为编程事件准备车辆网络",
+        "Pre-Programming step 中通过 DiagnosticSessionControl(0x10) 进入 extendedDiagnosticSession 等非默认会话",
+        "Pre-Programming step 中用 ControlDTCSetting(0x85) 且 DTCSettingType = off 关闭 DTC 设置，用 CommunicationControl(0x28) 禁用非诊断报文",
+        "每块连续数据下载须遵循 RequestDownload(0x34) → TransferData(0x36) → RequestTransferExit(0x37) 的服务序列"
+      ],
+      "pages": [
+        378,
+        379,
+        380,
+        381,
+        384
+      ],
+      "clauses": [
+        "17.1",
+        "17.2.1.1"
+      ],
+      "commonErrors": [
+        "把 programming phase 数说成 3 个或更多",
+        "把 Pre-Programming step 说成强制步骤",
+        "编造 0x34/0x36/0x37 之外的下载服务序列"
+      ]
+    },
+    {
+      "id": "uds-multi-client",
+      "spec": "ISO_14229-1-2020",
+      "category": "跨条款综合",
+      "expect": [
+        "J"
+      ],
+      "question": "ISO 14229-1:2020 附录 J 对多 client 环境推荐了怎样的实现方式？该附录是规范性还是资料性？",
+      "facts": [
+        "附录 J 的标题为 Recommended implementation for multiple client environments",
+        "该附录性质为 informative（资料性）",
+        "该附录位于 PDF 第 470 页",
+        "该附录正文仅有标题，本数据集未抽取到进一步的条文内容"
+      ],
+      "pages": [
+        470
+      ],
+      "clauses": [
+        "J"
+      ],
+      "commonErrors": [
+        "编造该附录的具体实现步骤",
+        "声称该附录是规范性（normative）的",
+        "给出与该附录无关的并行 client 处理方案"
+      ]
+    },
+    {
+      "id": "uds-sid-31",
+      "spec": "ISO_14229-1-2020",
+      "category": "事实查取",
+      "expect": [
+        "14.2"
+      ],
+      "question": "RoutineControl 服务的 SID 是 0x31 吗？它的请求与正响应报文按字节如何排列？",
+      "facts": [
+        "RoutineControl 请求 SID 为 0x31，助记符 RC",
+        "请求报文结构：#1 SID、#2 SubFunction（routineControlType）、#3-#4 routineIdentifier（MSB/LSB）、#5-#n routineControlOptionRecord",
+        "RoutineControl 正响应 SID 为 0x71，助记符 RCPR",
+        "正响应结构：#1 SID、#2 routineControlType、#3-#4 routineIdentifier、#5 routineInfo、#6-#n routineStatusRecord",
+        "routineControlOptionRecord 为可选，可承载 routine entry option、routine exit option 或 request Routine Results option 参数"
+      ],
+      "pages": [
+        325,
+        326,
+        327,
+        329
+      ],
+      "clauses": [
+        "14.2.1",
+        "14.2.2",
+        "14.2.3"
+      ],
+      "commonErrors": [
+        "把正响应 SID 写成 0x71 之外的值",
+        "漏掉 routineInfo 字节",
+        "把 routineIdentifier 说成 1 字节"
+      ]
+    },
+    {
+      "id": "uds-table-23",
+      "spec": "ISO_14229-1-2020",
+      "category": "表格数值",
+      "expect": [
+        "10.2.1"
+      ],
+      "question": "Table 23 规定了 defaultSession 与 non-defaultSession 下分别允许哪些服务？哪些服务在 defaultSession 中为 not applicable？",
+      "facts": [
+        "Table 23 标题为 Services allowed during default and non-default diagnostic session，位于 PDF 第 51 页",
+        "SecurityAccess 0x27、CommunicationControl 0x28、SecuredDataTransmission 0x84、ControlDTCSetting 0x85、LinkControl 0x87、ReadDataByPeriodicIdentifier 0x2A、InputOutputControlByIdentifier 0x2F 在 defaultSession 中为 not applicable",
+        "RequestDownload 0x34、RequestUpload 0x35、TransferData 0x36、RequestTransferExit 0x37、RequestFileTransfer 0x38 在 defaultSession 中均为 not applicable",
+        "DiagnosticSessionControl 0x10、ECUReset 0x11、TesterPresent 0x3E、Authentication 0x29、ClearDiagnosticInformation 0x14、ReadDTCInformation 0x19 在两个会话中均允许",
+        "脚注 b：受保护的 dataIdentifier 需要 SecurityAccess 服务，因此需要非默认诊断会话",
+        "每个 non-defaultSession 都绑定一个诊断会话定时器，须由 client 保持激活"
+      ],
+      "pages": [
+        50,
+        51
+      ],
+      "clauses": [
+        "10.2.1"
+      ],
+      "commonErrors": [
+        "声称 SecurityAccess 在 defaultSession 可用",
+        "把 TesterPresent 说成需要非默认会话",
+        "漏掉带脚注的条件允许（小写 x）与完全允许（大写 X）的区别"
+      ]
+    },
+    {
+      "id": "uds-zh-session",
+      "spec": "ISO_14229-1-2020",
+      "category": "中文提问",
+      "expect": [
+        "10.2"
+      ],
+      "question": "UDS 诊断会话（0x10）里 P2Server_max 和 P2*Server_max 怎么编码？非默认会话的定时器怎么维持？",
+      "facts": [
+        "sessionParameterRecord 由 4 字节组成：P2Server_max 高字节、P2Server_max 低字节、P2*Server_max 高字节、P2*Server_max 低字节",
+        "P2Server_max 占 2 字节，分辨率 1 ms，范围 0 至 65 535 ms",
+        "P2*Server_max 占 2 字节，分辨率 10 ms，范围 0 至 655 350 ms",
+        "每个 non-defaultSession 都绑定一个诊断会话定时器，须由 client 保持激活",
+        "defaultSession（0x01）不需要 TesterPresent 服务保持会话",
+        "服务器内任一时刻只存在一个激活的诊断会话，上电后总是先进入 defaultSession"
+      ],
+      "pages": [
+        48,
+        50,
+        52,
+        54
+      ],
+      "clauses": [
+        "10.2.1",
+        "10.2.2",
+        "10.2.3"
+      ],
+      "commonErrors": [
+        "把两个参数的分辨率都说成 1 ms",
+        "声称 defaultSession 也需要 TesterPresent 维持",
+        "把 sessionParameterRecord 说成 2 字节"
+      ]
+    },
+    {
+      "id": "uds-zh-seed",
+      "spec": "ISO_14229-1-2020",
+      "category": "中文提问",
+      "expect": [
+        "10.4"
+      ],
+      "question": "UDS 安全访问（0x27）的 seed 和 key 子功能编号有什么对应关系？服务器已解锁时返回什么 seed？",
+      "facts": [
+        "requestSeed 子功能值必须总是奇数，同一安全级别的 sendKey 值等于 requestSeed 值加 1",
+        "requestSeed 取值 0x01、0x03、0x05、0x07 至 0x7D；sendKey 取值 0x02、0x04、0x06、0x08 至 0x7E",
+        "requestSeed = 0x01 对应 sendKey = 0x02；requestSeed = 0x03 对应 sendKey = 0x04",
+        "若所请求的安全级别已解锁，对 requestSeed 应返回全零 seed；对处于锁定状态的安全级别绝不应返回全零 seed",
+        "任一时刻只应有一个安全级别处于激活状态",
+        "NRC 0x37 requiredTimeDelayNotExpired：收到 requestSeed 但该安全级别的 delay timer 仍处于激活"
+      ],
+      "pages": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "clauses": [
+        "10.4.1",
+        "10.4.2",
+        "10.4.4"
+      ],
+      "commonErrors": [
+        "声称已解锁时应返回随机 seed",
+        "把已解锁时的全零 seed 与锁定状态混淆",
+        "把 sendKey 说成 requestSeed 的任意偏移而非固定 +1"
+      ]
+    },
+    {
+      "id": "uds-zh-routine",
+      "spec": "ISO_14229-1-2020",
+      "category": "中文提问",
+      "expect": [
+        "14.2",
+        "14"
+      ],
+      "question": "UDS 例程控制（0x31）里的实现方法 A 和 B 有什么区别？RoutineControl 的 NRC 0x31 和 0x33 分别在什么情况返回？",
+      "facts": [
+        "Method \"A\" 假设例程由 client 启动后由 client 负责停止；client 可在例程停止后请求例程结果",
+        "Method \"B\" 假设例程由 client 启动后由 server 负责停止，server 按编程设定或预先初始化的时机停止例程",
+        "RoutineControl 请求 SID 为 0x31、正响应 SID 为 0x71",
+        "routineControlType：0x01 = startRoutine、0x02 = stopRoutine、0x03 = requestRoutineResults",
+        "NRC 0x31 requestOutOfRange：服务器不支持所请求的 routineIdentifier，或 routineControlOptionRecord 含该 RID 的无效数据",
+        "NRC 0x33 securityAccessDenied：client 对有效的 secure routineIdentifier 发请求且服务器安全功能当前激活",
+        "选择 Method A 或 B 及具体实现由整车厂与系统供应商负责"
+      ],
+      "pages": [
+        322,
+        323,
+        325,
+        327
+      ],
+      "clauses": [
+        "14",
+        "14.1",
+        "14.2"
+      ],
+      "commonErrors": [
+        "把 Method A/B 的停止责任方写反",
+        "把 NRC 0x33 说成序列错误",
+        "声称标准强制要求某一 Method"
+      ]
+    },
+    {
+      "id": "uds-zh-alias-sa",
+      "spec": "ISO_14229-1-2020",
+      "category": "中文提问",
+      "expect": [
+        "10.4"
+      ],
+      "question": "安全访问（SecurityAccess，0x27）的子功能 securityAccessType 取值是怎么定义的？NRC 0x24 在什么情况下返回？",
+      "facts": [
+        "SecurityAccess 请求 SID 为 0x27、正响应 SID 为 0x67",
+        "securityAccessType 用于指示该服务进行到哪一步、client 想访问的安全级别以及 seed/key 的格式",
+        "requestSeed 子功能值须为奇数，对应同一安全级别的 sendKey 值等于该值加 1",
+        "NRC 0x24 requestSequenceError：在未先收到 requestSeed 请求报文的情况下收到 sendKey 子功能",
+        "NRC 0x31 requestOutOfRange：user optional 的 securityAccessDataRecord 含有无效数据",
+        "需要安全访问的诊断功能须遵循 DiagnosticSessionControl → SecurityAccess → 受保护诊断服务 的服务顺序"
+      ],
+      "pages": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "clauses": [
+        "10.4.1",
+        "10.4.2",
+        "10.4.4"
+      ],
+      "commonErrors": [
+        "把 NRC 0x24 说成密钥错误",
+        "声称 securityAccessType 与安全级别无关",
+        "漏掉 0x43 至 0x5E 为保留区间"
+      ]
+    },
+    {
+      "id": "uds-zh-alias-dsc",
+      "spec": "ISO_14229-1-2020",
+      "category": "中文提问",
+      "expect": [
+        "10.2"
+      ],
+      "question": "诊断会话控制（DiagnosticSessionControl，0x10）的 diagnosticSessionType 有哪些取值？从非默认会话切回 defaultSession 时服务器要做哪些复位？",
+      "facts": [
+        "诊断会话控制请求 SID 为 0x10（DSC）、正响应 SID 为 0x50（DSCPR）",
+        "diagnosticSessionType 取值：0x01 = defaultSession、0x02 = ProgrammingSession、0x03 = extendedDiagnosticSession、0x04 = safetySystemDiagnosticSession",
+        "0x00、0x05 至 0x3F、0x7F 为 ISOSAEReserved；0x40 至 0x5F 为 vehicleManufacturerSpecific；0x60 至 0x7E 为 systemSupplierSpecific",
+        "切换到 defaultSession 时，已锁定的安全级别应在服务器中激活",
+        "切换到 defaultSession 时，CommunicationControl 与 ControlDTCSetting 的状态应被复位",
+        "从任一非默认会话切到另一个非默认会话时，security 应重新锁定"
+      ],
+      "pages": [
+        48,
+        49,
+        50,
+        52
+      ],
+      "clauses": [
+        "10.2.1",
+        "10.2.2"
+      ],
+      "commonErrors": [
+        "漏掉 0x04 safetySystemDiagnosticSession",
+        "声称切回 defaultSession 不重置 CommunicationControl",
+        "把正响应 SID 写成 0x50 之外的值"
+      ]
+    },
+    {
+      "id": "uds-zh-alias-rdtc",
+      "spec": "ISO_14229-1-2020",
+      "category": "中文提问",
+      "expect": [
+        "12.3"
+      ],
+      "question": "读取故障码（ReadDTCInformation，0x19）中 reportDTCByStatusMask 的掩码怎么运算？各 reportType 子功能号分别是什么？",
+      "facts": [
+        "ReadDTCInformation 请求 SID 为 0x19（RDTCI）、正响应 SID 为 0x59（RDTCIPR）",
+        "reportDTCByStatusMask 的 SubFunction 为 0x02，reportNumberOfDTCByStatusMask 为 0x01，两者请求均带 1 字节 DTCStatusMask",
+        "掩码判定为对 client 请求中的 mask 与每个 DTC 实际 status 做按位逻辑 AND，返回 AND 结果非零的 DTC",
+        "若 client 指定的状态掩码含服务器不支持的位，服务器仅用其支持的位处理",
+        "reportSupportedDTC = 0x0A、reportFirstTestFailedDTC = 0x0B、reportFirstConfirmedDTC = 0x0C",
+        "reportDTCFaultDetectionCounter = 0x14、reportDTCWithPermanentStatus = 0x15",
+        "reportDTCSnapshotIdentification = 0x03、reportDTCSnapshotRecordByDTCNumber = 0x04"
+      ],
+      "pages": [
+        239,
+        241,
+        242,
+        251,
+        261
+      ],
+      "clauses": [
+        "12.3.1",
+        "12.3.2",
+        "12.3.3"
+      ],
+      "commonErrors": [
+        "把 reportDTCByStatusMask 说成 0x01",
+        "把 0x0A 说成其他 reportType",
+        "把掩码规则说成相等比较"
+      ]
+    },
+    {
+      "id": "uds-zh-alias-clear",
+      "spec": "ISO_14229-1-2020",
+      "category": "中文提问",
+      "expect": [
+        "12.2"
+      ],
+      "question": "清除故障码（ClearDiagnosticInformation，0x14）会清除哪些 DTC 相关信息？groupOfDTC 和 MemorySelection 参数怎么编码？",
+      "facts": [
+        "ClearDiagnosticInformation 请求 SID 为 0x14（CDTCI）、正响应 SID 为 0x54（CDTCIPR）",
+        "groupOfDTC 为 3 字节值（High、Middle、Low），用于指定要清除的 DTC 组或特定 DTC",
+        "请求报文 #2 至 #4 为 groupOfDTC 三字节，#5 为可选的 Memory Selection（MEMYS）",
+        "清除内容包括 DTC status byte、captured DTC snapshot data、captured DTC extended data，以及 first/most recent DTC、flags、counters、timers",
+        "即使未存储任何 DTC，服务器也应发送正响应；服务完全处理完毕后才发正响应",
+        "NRC 0x31 requestOutOfRange：所指定的 groupOfDTC 参数不受支持"
+      ],
+      "pages": [
+        235,
+        236,
+        237
+      ],
+      "clauses": [
+        "12.2.1",
+        "12.2.2",
+        "12.2.4"
+      ],
+      "commonErrors": [
+        "把 groupOfDTC 说成 2 字节",
+        "声称 MemorySelection 为必选",
+        "漏掉清除 snapshot 与 extended data"
+      ]
+    },
+    {
+      "id": "uds-zh-nrc-pending",
+      "spec": "ISO_14229-1-2020",
+      "category": "中文提问",
+      "expect": [
+        "A.1"
+      ],
+      "question": "UDS 的 NRC 0x78（requestCorrectlyReceived-ResponsePending）是什么含义？NRC 取值范围如何分段？",
+      "facts": [
+        "NRC 0x78 的助记符为 RCRRP，含义是请求报文已正确接收且所有参数有效，但动作尚未完成、服务器尚不能接收另一请求",
+        "0x78 可在服务完成前被服务器重复发送，直到发出最终响应",
+        "使用 0x78 时服务器必须始终发送最终响应，不受 suppressPosRspMsgIndicationBit 值或功能寻址的抑制要求影响",
+        "NRC 范围划分：0x00 为 positiveResponse；0x01 至 0x7F 为通信相关 NRC；0x80 至 0xFF 为请求接收时刻条件不正确的专用 NRC",
+        "0x21 busyRepeatRequest 表示服务器暂时太忙，若服务器能执行但需更多时间准备响应应改用 NRC 0x78",
+        "0x11 serviceNotSupported 在 SID 未知、不受支持或为响应 SID 时发送"
+      ],
+      "pages": [
+        402
+      ],
+      "clauses": [
+        "A.1"
+      ],
+      "commonErrors": [
+        "把 0x78 说成错误响应",
+        "把 0x21 与 0x78 的用途混淆",
+        "声称 0x78 之后可以不发最终响应"
+      ]
+    },
+    {
+      "id": "uds-zh-dtc-status",
+      "spec": "ISO_14229-1-2020",
+      "category": "中文提问",
+      "expect": [
+        "D.2",
+        "12.3"
+      ],
+      "question": "UDS 的 statusOfDTC 状态字节 8 个 bit 分别是什么？各 bit 在 ClearDiagnosticInformation 之后是什么状态？",
+      "facts": [
+        "statusOfDTC bit 0 = testFailed、bit 1 = testFailedThisOperationCycle、bit 2 = pendingDTC、bit 3 = confirmedDTC",
+        "statusOfDTC bit 4 = testNotCompletedSinceLastClear、bit 5 = testFailedSinceLastClear、bit 6 = testNotCompletedThisOperationCycle、bit 7 = warningIndicatorRequested",
+        "confirmedDTC（bit 3）的 Cvt 为 M（强制），其余 bit 的 Cvt 为 U",
+        "成功执行 ClearDiagnosticInformation 后：bit 0、1、2、3、5、7 置为 '0'，而 bit 4 和 bit 6 置为 '1'",
+        "confirmedDTC 在 ClearDiagnosticInformation 之后或 aging threshold 满足之后复位为 '0'",
+        "若 warning indicator 对某 DTC 点亮，则 confirmedDTC 也应被置为 '1'"
+      ],
+      "pages": [
+        434,
+        436,
+        437,
+        440,
+        442
+      ],
+      "clauses": [
+        "D.2",
+        "D.2.1",
+        "D.2.3"
+      ],
+      "commonErrors": [
+        "把 bit 4/6 说成清除后置 0",
+        "把 bit 顺序记错（如 testFailed 放 bit 3）",
+        "声称全部 8 位都强制实现"
+      ]
+    },
+    {
+      "id": "doip-ra-request",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "12.5"
+      ],
+      "question": "DoIP 的 routing activation request（payload type 0x0005）报文在 Table 46 中的字段布局是什么？activation type 字段（Table 47）有哪些取值和必选性？",
+      "facts": [
+        "Table 46 中 Source address (SA) 位于 Pos. 0、Len. 2，Support condition 为 mandatory",
+        "Table 46 中 Activation type 位于 Pos. 2、Len. 1，用于指示可能需要不同 authentication 和/或 confirmation 的激活类型，mandatory",
+        "Table 46 中 Reserved by this document 位于 Pos. 3、Len. 4，默认值 0x0000；Reserved for VM-specific use 位于 Pos. 7、Len. 4，optional",
+        "Table 47 中 activation type 0x00（Default）与 0x01（Diagnostic communication required by regulation）的 Required action 均为 none，Support 为 mandatory",
+        "Table 47 中 0x02 到 0xDF 为 ISO/SAE reserved；0xE0（Central security）为 optional；0xE1 到 0xFF 留给 VM-specific 使用",
+        "routing activation 的 deactivation 不定义新 payload type，直接关闭 TCP_DATA socket 即可"
+      ],
+      "pages": [
+        73
+      ],
+      "clauses": [
+        "12.5"
+      ],
+      "commonErrors": [
+        "把 SA 说成 4 字节",
+        "把 activation type 0x01 说成 optional",
+        "编造 deactivation 专用 payload type"
+      ]
+    },
+    {
+      "id": "doip-ra-codes",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "12.5"
+      ],
+      "question": "DoIP 的 routing activation response（payload type 0x0006）中 routing activation response code 在报文哪个位置？Table 49 定义的各响应码分别代表什么、必选性如何？",
+      "facts": [
+        "Table 48 中 Routing activation response code 位于 Pos. 4、Len. 1，mandatory；routing activation denial 会导致 DoIP gateway 复位该 TCP_DATA 连接",
+        "Table 49 中 0x00（unknown source address）、0x01（并发 socket 均已注册并激活）、0x02（SA 与已激活 socket 的表项不同）、0x03（SA 已在另一 socket 上注册并激活）均为 mandatory，要求关闭该 socket",
+        "Table 49 中 0x04（missing authentication）为 optional，Required action 是 Do not activate routing and register，不关闭 socket",
+        "Table 49 中 0x06（unsupported routing activation type）为 mandatory；0x07（需要 secure TLS TCP_DATA socket）为 optional",
+        "Table 49 中 0x10（Routing successfully activated）为 mandatory；0x11（Routing is activated; confirmation required）为 optional",
+        "0x08 到 0x0F、0x12 到 0xDF、0xFF 为本文件保留；0xE0 到 0xFE 为 vehicle-manufacturer specific"
+      ],
+      "pages": [
+        74,
+        75,
+        76
+      ],
+      "clauses": [
+        "12.5"
+      ],
+      "commonErrors": [
+        "把 0x10 说成失败码",
+        "把 0x04 的处理动作说成关闭 socket",
+        "编造 0x05 之外并不存在的响应码"
+      ]
+    },
+    {
+      "id": "doip-announce",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "7.4"
+      ],
+      "question": "DoIP 的 vehicle announcement / vehicle identification response 报文（Table 5）包含哪些字段与字节偏移？announcement 要重复发送几次、目标地址如何设置？",
+      "facts": [
+        "Table 5 中 VIN 位于 Pos. 0、Len. 17（ASCII）；Logical Address 位于 Pos. 17、Len. 2，两者均 mandatory",
+        "Table 5 中 EID 位于 Pos. 19、Len. 6（若用 MAC 地址须符合 IEEE EUI-48）；GID 位于 Pos. 25、Len. 6，均 mandatory",
+        "Table 5 中 Further action required 位于 Pos. 31、Len. 1；VIN/GID sync. status 位于 Pos. 32、Len. 1，optional",
+        "每个 DoIP entity 在配置到有效 IP 地址后立即开始，按 A_DoIP_Announce_Num 次数、以 A_DoIP_Announce_Interval 为间隔发送 vehicle announcement 报文",
+        "vehicle announcement 的 UDP 目标 IPv4 地址必须设为 limited broadcast address；IPv6 目标地址为 link-local scope multicast 0xFF02::1",
+        "收到无参数的 vehicle identification request 后，延迟 A_DoIP_Announce_Wait 再发送 vehicle identification response"
+      ],
+      "pages": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "clauses": [
+        "7.4"
+      ],
+      "commonErrors": [
+        "把 VIN 长度说成 16 或 18",
+        "把 announcement 次数说成 1 次或 5 次",
+        "把目标地址说成特定单播地址"
+      ]
+    },
+    {
+      "id": "doip-further-action",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "7.4"
+      ],
+      "question": "DoIP vehicle announcement/identification response 中 further action code（Table 6）有哪些取值？收到 0x10 时客户端应如何反应？VIN/GID 同步状态码又如何定义？",
+      "facts": [
+        "Table 6 中 0x00 表示 no further action required，Support 为 mandatory；0x01 到 0x0F 为 reserved by this document",
+        "Table 6 中 0x10 表示 routing activation required to initiate central security，Support 为 optional；0x11 到 0xFF 为 VM-specific use",
+        "收到 further action code 为 0x10 的响应后，client DoIP entity 应向该 DoIP entity 发送 activation type 设为 0xE0 的 routing activation request",
+        "Table 5 中 Further action required 字段位于 Pos. 31、Len. 1",
+        "Table 7 中 VIN/GID sync status 0x00 表示已同步（mandatory），0x10 表示 incomplete: VIN and GID are not synchronized（mandatory）"
+      ],
+      "pages": [
+        31,
+        32
+      ],
+      "clauses": [
+        "7.4"
+      ],
+      "commonErrors": [
+        "把 0x10 说成 reserved",
+        "声称收到 0x10 后应关闭连接",
+        "把 sync status 与 further action code 混为一谈"
+      ]
+    },
+    {
+      "id": "doip-header-nack",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "9.2"
+      ],
+      "question": "DoIP generic header negative acknowledge（payload type 0x0000）的 NACK code 字段在报文哪个位置？Table 19 定义的各代码对应什么错误与 Required action？",
+      "facts": [
+        "Table 18 中 Generic DoIP header NACK code 位于 Pos. 0、Len. 1；NACK 报文本身也是 DoIP 报文，必须包含 generic header",
+        "Table 19 中 0x00 为 incorrect pattern format，Required action 是 close socket，mandatory",
+        "Table 19 中 0x01 unknown payload type、0x02 message too large、0x03 out of memory 的 Required action 均为 discard DoIP message",
+        "Table 19 中 0x04 invalid payload length 的 Required action 是 close socket；0x05 到 0xFF 为本文件保留",
+        "protocol version 或 inverse protocol version 与 Table 16 格式不符时，发送 NACK code 为 0x00 的 generic header NACK",
+        "每个 DoIP entity 应忽略收到的 generic header NACK；client DoIP entity 不得在收到错误 DoIP 报文时发送 generic header NACK"
+      ],
+      "pages": [
+        52,
+        53
+      ],
+      "clauses": [
+        "9.2"
+      ],
+      "commonErrors": [
+        "把 0x01 的处理动作说成 close socket",
+        "把 0x04 的处理动作说成 discard",
+        "编造 0x05 之外并不存在的 NACK 码"
+      ]
+    },
+    {
+      "id": "doip-payload-types",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "9.2"
+      ],
+      "question": "DoIP 的 generic header（Table 16）如何组织？Table 17 中各 payload type 对应的名称与承载端口分别是什么？",
+      "facts": [
+        "Table 16 中 Protocol version 位于 Pos. 0、Len. 1；Inverse protocol version 位于 Pos. 1、Len. 1，其值等于 Protocol_Version XOR 0xFF",
+        "Table 16 中 Payload type (GH_PT) 位于 Pos. 2、Len. 2；Payload length (GH_PL) 位于 Pos. 4、Len. 4，取值 0 到 4 294 967 295 字节；payload 从 Pos. 8 开始",
+        "Table 17 中 0x0001 vehicle identification request、0x0002（带 EID）、0x0003（带 VIN）、0x0004 vehicle announcement/identification response 均走 UDP_DISCOVERY",
+        "Table 17 中 0x0005 routing activation request、0x0006 routing activation response、0x0007 alive check request、0x0008 alive check response 均走 TCP_DATA，mandatory",
+        "Table 17 中 0x4001/0x4002 DoIP entity status request/response 为 optional；0x4003/0x4004 diagnostic power mode information request/response 为 mandatory",
+        "Table 17 中 0x8001 diagnostic message、0x8002 positive acknowledgement、0x8003 negative acknowledgement 均为 mandatory 且走 TCP_DATA"
+      ],
+      "pages": [
+        48,
+        49
+      ],
+      "clauses": [
+        "9.2"
+      ],
+      "commonErrors": [
+        "把 inverse protocol version 说成加法而非按位取反",
+        "把 routing activation 说成走 UDP",
+        "把 generic header 总长说成 6 或 10 字节"
+      ]
+    },
+    {
+      "id": "doip-diag-nack",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "9.5"
+      ],
+      "question": "DoIP diagnostic message negative acknowledgement（payload type 0x8003）的 NACK code 位于报文哪个字节？Table 26 中各 NACK code 的语义与必选性是什么？",
+      "facts": [
+        "Table 25 中 NACK code 位于 Pos. 4、Len. 1；Previous diagnostic message data 位于 Pos. 5，为 optional",
+        "Table 26 中 0x00 到 0x01 为本文件保留；0x02 Invalid source address、0x03 Unknown target address、0x04 Diagnostic message too large、0x05 Out of memory 均为 mandatory",
+        "Table 26 中 0x06 Target unreachable、0x07 Unknown network、0x08 Transport protocol error 均为 optional；0x09 到 0xFF 为本文件保留",
+        "诊断报文的 source address 未在该 TCP_DATA socket 上激活时，发送 NACK code 0x02 并关闭该 socket",
+        "诊断报文超过目标网络或目标服务器传输协议最大长度时发送 NACK code 0x04（示例为 CAN 上超过 4095 字节）"
+      ],
+      "pages": [
+        57,
+        58,
+        59
+      ],
+      "clauses": [
+        "9.5"
+      ],
+      "commonErrors": [
+        "把 NACK code 位置说成 Pos. 0",
+        "把 0x06 说成 mandatory",
+        "把 0x02 与 0x03 的语义对调"
+      ]
+    },
+    {
+      "id": "doip-alive",
+      "spec": "ISO_13400-2-2019",
+      "category": "事实查取",
+      "expect": [
+        "9.6",
+        "12.6.4"
+      ],
+      "question": "DoIP 的 alive check request / alive check response（payload type 0x0007/0x0008）报文结构是什么？T_TCP_Alive_Check 超时前后网关如何决定接受还是拒绝新的 routing activation？",
+      "facts": [
+        "alive check request 没有附加报文元素",
+        "alive check response 中 Source address (SA) 位于 Pos. 0、Len. 2，内容为该 TCP_DATA socket 上当前活动的 client DoIP entity 逻辑地址，mandatory",
+        "DoIP entity 通过 routing activation request 中 SA 当前所分配的 TCP_DATA socket 发送 alive check request",
+        "若在 T_TCP_Alive_Check 超时内未收到 alive check response，则关闭对应 TCP_DATA socket，并在收到该 routing activation request 的 socket 上接受激活请求",
+        "若在 T_TCP_Alive_Check 超时内收到 alive check response，则拒绝在该 TCP_DATA socket 上激活 routing",
+        "若 SA 已知但未分配给任何已建立 socket 且并发 socket 数已达上限，则向所有当前已建立的 TCP_DATA socket 发送 alive check request"
+      ],
+      "pages": [
+        59,
+        86
+      ],
+      "clauses": [
+        "9.6",
+        "12.6.4"
+      ],
+      "commonErrors": [
+        "把超时后与响应后的接受/拒绝规则写反",
+        "声称 alive check request 带 SA 字段",
+        "把 T_TCP_Alive_Check 说成秒级参数"
+      ]
+    },
+    {
+      "id": "doip-ports",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "9.4",
+        "11.1",
+        "11.2"
+      ],
+      "question": "DoIP 定义了哪些 TCP/UDP 端口？TCP_DATA 与 UDP_DISCOVERY 的端口号分别是多少，secured TLS 通信使用哪个端口？",
+      "facts": [
+        "TCP_DATA 使用 TCP（unicast）：未加密通信为端口 13400，secured（TLS）通信为端口 3496，Support 为 mandatory",
+        "UDP_DISCOVERY 使用 UDP 端口 13400，Support 为 mandatory",
+        "UDP_TEST_EQUIPMENT_REQUEST 端口为 Dynamically assigned，Support 为 mandatory",
+        "client DoIP entity 发送 UDP 报文时，源端口 UDP_TEST_EQUIPMENT_REQUEST 在动态端口范围 49 152 到 65 535 内分配",
+        "secured 通信只加密专用的 TCP_DATA TLS 端口 3496；vehicle discovery 及基于 UDP 的 DoIP 通信既不加密也不使用专用端口",
+        "基于 UDP 的 DoIP 通信不得加密"
+      ],
+      "pages": [
+        53,
+        65,
+        68,
+        69
+      ],
+      "clauses": [
+        "9.4",
+        "11.1",
+        "11.2"
+      ],
+      "commonErrors": [
+        "把 TLS 端口说成 13400",
+        "把 UDP_DISCOVERY 端口说成 13401",
+        "声称 UDP 通信也可加密"
+      ]
+    },
+    {
+      "id": "doip-timing",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "7.7"
+      ],
+      "question": "ISO 13400-2 的 Table 12 中，A_DoIP_Ctrl、A_DoIP_Announce_*、T_TCP_* 等 DoIP 时序与通信参数各自的规定取值是多少？",
+      "facts": [
+        "A_DoIP_Ctrl 为客户端等待先前发送的 UDP 报文响应的最大时间（含收集广播多个响应），Timeout 为 2 s",
+        "A_DoIP_Announce_Wait 为 0 到 500 ms 的随机时间；A_DoIP_Announce_Interval 为 500 ms；A_DoIP_Announce_Num 为重复 3 次",
+        "A_DoIP_Diagnostic_Message 的 ECU performance response time 为 50 ms，Timeout 为 2 s",
+        "T_TCP_General_Inactivity 为 5 min；T_TCP_Initial_Inactivity 为 2 s；T_TCP_Alive_Check 为 500 ms",
+        "A_Processing_Time 为 2 s",
+        "A_Vehicle_Discovery_Timer 为 5 s"
+      ],
+      "pages": [
+        36
+      ],
+      "clauses": [
+        "7.7"
+      ],
+      "commonErrors": [
+        "把 A_DoIP_Announce_Num 说成 2 次或 5 次",
+        "把 T_TCP_Alive_Check 说成 5 s",
+        "把 A_DoIP_Ctrl 说成 5 s"
+      ]
+    },
+    {
+      "id": "doip-power-mode",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "7.5"
+      ],
+      "question": "DoIP 的 diagnostic power mode information request/response（payload type 0x4003/0x4004）报文结构是什么？response 中 diagnostic power mode 字节有哪些取值？",
+      "facts": [
+        "diagnostic power mode information request 没有附加报文元素，Support 为 mandatory",
+        "Table 9 中 Diagnostic power mode 位于 Pos. 0、Len. 1，Support 为 mandatory",
+        "Table 9 中取值 0x00 表示 not ready，0x01 表示 ready，0x02 表示 not supported，0x03 到 0xFF 为本文件保留",
+        "DoIP entity 在收到该 request 后须在 A_DoIP_Ctrl（2 s）时间内给出 response",
+        "该 payload type 的用途是获取车辆的 diagnostic power mode，客户端可据此确认车辆是否处于可执行可靠诊断的状态"
+      ],
+      "pages": [
+        34
+      ],
+      "clauses": [
+        "7.5"
+      ],
+      "commonErrors": [
+        "把 0x01 说成 not ready",
+        "编造 0x02 之外的取值含义",
+        "把 payload type 说成 0x4001/0x4002"
+      ]
+    },
+    {
+      "id": "doip-entity-status",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "7.6"
+      ],
+      "question": "DoIP entity status response（payload type 0x4002）中 Node type、Max. concurrent TCP_DATA sockets、Currently open TCP_DATA sockets、Max. data size 各占哪个位置和长度？",
+      "facts": [
+        "Table 11 中 Node type (NT) 位于 Pos. 0、Len. 1：0x00 为 DoIP gateway，0x01 为 DoIP node，0x02 到 0xFF 为本文件保留，mandatory",
+        "Table 11 中 Max. concurrent TCP_DATA sockets (MCTS) 位于 Pos. 1、Len. 1，取值 1 到 255",
+        "Table 11 中 Currently open TCP_DATA sockets (NCTS) 位于 Pos. 2、Len. 1，取值 0 到 255",
+        "Table 11 中 Max. data size (MDS) 位于 Pos. 3、Len. 4，取值 0 到 4 GB，Support 为 optional",
+        "DoIP entity status request 与 response 都是可选实现（以 If supported 为前提）"
+      ],
+      "pages": [
+        35
+      ],
+      "clauses": [
+        "7.6"
+      ],
+      "commonErrors": [
+        "把 Node type 0x00 说成 DoIP node",
+        "把 MCTS 与 NCTS 的位置对调",
+        "声称该 payload type 是强制实现"
+      ]
+    },
+    {
+      "id": "doip-tls-cipher",
+      "spec": "ISO_13400-2-2019",
+      "category": "表格数值",
+      "expect": [
+        "10.2.3"
+      ],
+      "question": "ISO 13400-2 在 10.2.3 中要求 TLS 1.2 和 TLS 1.3 分别接受哪些 cipher suites？对仅认证（NULL 加密）套件有什么限制？",
+      "facts": [
+        "TLS 1.2 版本必须接受 Table 30 中列出的 cipher suites",
+        "Table 30（TLS 1.2）包含 TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256、AES_256_GCM_SHA384、CHACHA20_POLY1305_SHA256、AES_128_CCM、AES_128_CCM_8、AES_128_CBC_SHA256、AES_128_CBC_SHA384、NULL_SHA",
+        "TLS 1.3 版本必须接受 Table 31 中的 cipher suites：TLS_AES_128_GCM_SHA256、TLS_AES_256_GCM_SHA384、TLS_CHACHA20_POLY1305_SHA256、TLS_AES_128_CCM_SHA256、TLS_AES_128_CCM_8_SHA256",
+        "仅认证的 cipher suite（NULL 加密算法）只提供真实性与完整性校验，不提供机密性",
+        "仅认证套件建议在运行通信中禁用，且在 TLS 1.3 中已不再允许仅认证套件"
+      ],
+      "pages": [
+        62,
+        63
+      ],
+      "clauses": [
+        "10.2.3"
+      ],
+      "commonErrors": [
+        "声称 TLS 1.3 仍允许 NULL 加密套件",
+        "把 TLS 1.2 与 1.3 的套件清单混在一起",
+        "漏掉 CHACHA20_POLY1305"
+      ]
+    },
+    {
+      "id": "doip-inactivity",
+      "spec": "ISO_13400-2-2019",
+      "category": "事实查取",
+      "expect": [
+        "12.6.2"
+      ],
+      "question": "DoIP 的 general inactivity timer（12.6.2）如何为每个 TCP_DATA socket 计时？何时复位、超时后如何处理，客户端如何保持空闲连接？",
+      "facts": [
+        "每个 DoIP entity 须为每个受支持的 TCP_DATA socket 实现独立的 general inactivity timer",
+        "该定时器在 socket 首次进入 established 状态时、以及每次在该 socket 上收发数据时，都复位为初值 T_TCP_General_Inactivity",
+        "只要 TCP_DATA socket 处于 established 状态，general inactivity timer 就持续运行",
+        "定时器超时后须关闭对应的 TCP_DATA socket 并复位到 listen 状态",
+        "客户端若要保持当前空闲连接，应使用 alive check response 报文，它是能仅复位定时器而不触发其他动作的最小合法报文",
+        "T_TCP_General_Inactivity 的取值为 5 min"
+      ],
+      "pages": [
+        80,
+        81
+      ],
+      "clauses": [
+        "12.6.2"
+      ],
+      "commonErrors": [
+        "把定时器说成全局一个而非每 socket 一个",
+        "声称用 TesterPresent 保持 DoIP 空闲连接",
+        "把超时处理说成仅记录日志不关闭 socket"
+      ]
+    },
+    {
+      "id": "doip-gid-sync",
+      "spec": "ISO_13400-2-2019",
+      "category": "跨条款综合",
+      "expect": [
+        "7.3",
+        "7.4"
+      ],
+      "question": "DoIP 中 GID 与 VIN 的同步机制如何工作？为什么需要 VIN/GID master，参数未设置时使用哪些 invalidity value？",
+      "facts": [
+        "GID 是在同一车辆内标识多个 DoIP entity 的去中心化方案，存在一个 VIN/GID master，其余 DoIP entity 在同步过程中从它获取 VIN/GID",
+        "VIN/GID 同步的详细规范不在本文件范围内，留给车辆制造商自行决定",
+        "Table 1 中 VIN 长度 17、未设置值为 0x00 或 0xFF；Logical address 长度 2、未设置值为 0x0000 或 0xFFFF",
+        "Table 1 中 Entity ID (EID) 长度 6、未设置值为 0x00 或 0xFF；Group ID (GID) 长度 6、未设置值为 0x00 或 0xFF",
+        "Table 5 中 GID 位于 Pos. 25、Len. 6",
+        "Table 7 中 VIN/GID sync status 0x00 表示已同步，0x10 表示 incomplete"
+      ],
+      "pages": [
+        25,
+        31,
+        32
+      ],
+      "clauses": [
+        "7.3",
+        "7.4"
+      ],
+      "commonErrors": [
+        "声称标准规定了完整的 VIN/GID 同步协议",
+        "把未设置值说成 0xFF 之外的值",
+        "把 GID 说成 4 字节"
+      ]
+    },
+    {
+      "id": "doip-dhcp",
+      "spec": "ISO_13400-2-2019",
+      "category": "跨条款综合",
+      "expect": [
+        "9.1"
+      ],
+      "question": "ISO 13400-2 对 DoIP entity 的 IP 地址分配有什么要求？DHCP/AutoIP 如何并行进行、谁优先，DHCP 重试与 host name option 有哪些规定？",
+      "facts": [
+        "使用 IPv4 时每个 DoIP entity 须实现 IETF RFC 2131 的 DHCP client 行为；使用 IPv6 时须实现 RFC 3315 的 DHCPv6 client 行为",
+        "host name option 至少包含 DoIP-<manufacturer_specific>",
+        "在检测到数据链路连接或被远程调用时，并行执行 AutoIP（RFC 3927）与 DHCP 地址分配",
+        "DHCP 分配的 IP 地址优先于 AutoIP 分配的地址，收到 DHCP 地址后须覆盖此前配置的 link-local 地址",
+        "使用第一个 IP 不为 0.0.0.0 的 DHCP_OFFER 报文来配置 DHCP 地址；若总计 10 s 后仍无有效 DHCP 地址，则重新发起 DHCP_DISCOVER",
+        "Table 15 的推荐值比 RFC 3927 更快：PROBE_NUM 为 1 message、PROBE_MAX 为 1 s、ANNOUNCE_WAIT 与 ANNOUNCE_INTERVAL 均为 1 s"
+      ],
+      "pages": [
+        43,
+        44,
+        45
+      ],
+      "clauses": [
+        "9.1.1",
+        "9.1.2"
+      ],
+      "commonErrors": [
+        "声称 AutoIP 优先于 DHCP",
+        "声称两者是串行而非并行",
+        "把 host name 前缀说成 DoIP- 之外的值"
+      ]
+    },
+    {
+      "id": "doip-zh-routing",
+      "spec": "ISO_13400-2-2019",
+      "category": "中文提问",
+      "expect": [
+        "12.5"
+      ],
+      "question": "DoIP 的路由激活（routing activation）响应码都有哪些？0x10、0x11 分别什么含义，收到 0x00～0x07 时网关要求怎么处理这条 TCP_DATA 连接？",
+      "facts": [
+        "路由激活响应报文中，Routing activation response code 位于 Pos. 4、Len. 1；一旦拒绝激活，DoIP gateway 会复位该 TCP_DATA 连接",
+        "0x10 表示路由激活成功，要求在该 TCP_DATA socket 上激活路由并注册 SA，是 mandatory 响应码",
+        "0x11 表示路由已激活但需要车内确认，只有完成确认后才真正激活，该响应码为 optional",
+        "0x00（未知源地址）、0x01（并发 socket 已全部注册并激活）、0x02（SA 与已激活 socket 的表项不一致）、0x03（SA 已在另一 socket 上注册并激活）均为 mandatory，要求关闭该 socket",
+        "0x04（缺少认证）为 optional，要求不激活路由并保持注册，不关闭 socket；0x05（确认被拒绝）为 optional，要求关闭该 socket",
+        "0x06（不支持的激活类型）为 mandatory，须关闭该 socket；0x07（该激活类型要求安全 TLS 连接）为 optional，要求关闭这条非 TLS 的 TCP_DATA socket"
+      ],
+      "pages": [
+        74,
+        75,
+        76
+      ],
+      "clauses": [
+        "12.5"
+      ],
+      "commonErrors": [
+        "把 0x04 也说成要关闭 socket",
+        "把 0x10 与 0x11 的含义对调",
+        "漏掉 0x07 与 TLS 的关系"
+      ]
+    },
+    {
+      "id": "doip-zh-alive",
+      "spec": "ISO_13400-2-2019",
+      "category": "中文提问",
+      "expect": [
+        "9.6",
+        "12.6.4"
+      ],
+      "question": "DoIP 的存活检查（alive check）是怎么做的？alive check request 和 alive check response 报文里有什么，T_TCP_Alive_Check 超时前后网关对新连接该接受还是拒绝？",
+      "facts": [
+        "alive check request 报文没有附加报文元素；alive check response 报文只有一个字段 Source address (SA)，位于 Pos. 0、Len. 2",
+        "存活检查由 TCP_DATA socket handler 使用：当 SA 已分配给某个 socket 时，网关通过该 socket 发送 alive check request",
+        "若在 T_TCP_Alive_Check 超时内没有收到 alive check response，网关关闭对应的 TCP_DATA socket，并在收到该 routing activation request 的 socket 上接受激活",
+        "若在 T_TCP_Alive_Check 超时内收到了 alive check response，网关则拒绝在这条 TCP_DATA socket 上激活路由",
+        "若 SA 已知但尚未分配给任何已建立 socket、且并发 socket 数已达上限，网关会向所有当前已建立的 TCP_DATA socket 发送 alive check request",
+        "alive check response 还可由 client DoIP entity 主动发送以保持空闲连接存活"
+      ],
+      "pages": [
+        59,
+        86
+      ],
+      "clauses": [
+        "9.6",
+        "12.6.4"
+      ],
+      "commonErrors": [
+        "把超时与响应两种情形的处理结果说反",
+        "声称 alive check request 里带 SA",
+        "声称 alive check response 必须被动发送"
+      ]
+    },
+    {
+      "id": "any-doip-header",
+      "spec": "ISO_13400-2-2019",
+      "category": "跨条款综合",
+      "expect": [
+        "9.2"
+      ],
+      "question": "DoIP 的 generic header（Table 16）由哪几个字段组成，各自的字节位置与长度是什么？protocol version 字段有哪些取值，对 vehicle identification request 有什么特殊规定？",
+      "facts": [
+        "generic header 共 8 字节：Protocol version 位于 Pos. 0、Len. 1；Inverse protocol version 位于 Pos. 1、Len. 1",
+        "Inverse protocol version 为 protocol version 的按位取反，等于 Protocol_Version XOR 0xFF（例如 0x01 对应 0xFE）",
+        "Payload type (GH_PT) 位于 Pos. 2、Len. 2；Payload length (GH_PL) 位于 Pos. 4、Len. 4，表示不含 generic header 的 payload 字节数，取值 0 到 4 294 967 295",
+        "payload 相关的报文内容从 Pos. 8 开始",
+        "protocol version 取值：0x00 保留、0x01 为 ISO/DIS 13400-2:2010、0x02 为 ISO 13400-2:2012、0x03 为本文件、0x04 到 0xFE 保留、0xFF 为 vehicle identification request 报文的默认值",
+        "DoIP entity 必须支持 vehicle identification request 报文的 protocol version 默认值，即总是忽略该报文中的默认值"
+      ],
+      "pages": [
+        48
+      ],
+      "clauses": [
+        "9.2"
+      ],
+      "commonErrors": [
+        "把 inverse 说成补码而非按位取反",
+        "把 generic header 长度说成 6 或 4 字节",
+        "漏掉 0xFF 是 vehicle identification request 的默认值"
+      ]
+    },
+    {
+      "id": "any-nrc-78",
+      "spec": "ISO_14229-1-2020",
+      "category": "跨条款综合",
+      "expect": [
+        "A.1",
+        "8.7",
+        "10.2"
+      ],
+      "question": "UDS 的 NRC 0x78 requestCorrectlyReceived-ResponsePending 是什么含义？它与 P2*Server_max 的关系如何，在使用 SPRMIB 或功能寻址时最终响应有什么强制要求？",
+      "facts": [
+        "NRC 0x78 的助记符为 RCRRP，含义是请求报文已正确接收且所有参数有效，但动作尚未完成、服务器尚未准备好接收下一个请求",
+        "带 NRC 0x78 的否定响应可由服务器重复发送，直到请求的服务完成并发出最终响应",
+        "使用 NRC 0x78 时服务器必须始终发送最终响应，与 suppressPosRspMsgIndicationBit 的取值无关",
+        "在功能寻址下若已发送 NRC 0x78，则最终否定响应即使为 SNS、SNSIAS、SFNS、SFNSIAS 或 ROOR，也必须发送",
+        "P2*Server_max 即增强（NRC 0x78）的 P2Server_max，长度 2 字节、分辨率 10 ms、范围 0 至 655 350 ms",
+        "NRC 范围划分：0x00 为 positiveResponse；0x01 至 0x7F 为通信相关 NRC；0x80 至 0xFF 为条件不满足类 NRC"
+      ],
+      "pages": [
+        402,
+        35,
+        54
+      ],
+      "clauses": [
+        "A.1",
+        "8.7",
+        "10.2"
+      ],
+      "commonErrors": [
+        "把 0x78 说成终止性错误",
+        "声称 SPRMIB 为 1 时可跳过最终响应",
+        "把 P2*Server_max 的分辨率说成 1 ms"
+      ]
+    }
+  ]
+}

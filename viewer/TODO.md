@@ -49,3 +49,9 @@
 15. [ ] **`search` 结果附带“该节需要翻几页 / 约多少字符”的元信息**
     现状：agent 无法预判一次 `get_clause` 的成本，容易连续触发配额上限。
     位置：`store.py` `search()` 的 `hits` 结构。
+
+16. [x] **评测代码与产物独立存放，不污染源码目录**
+    原状：评测脚本曾直接散在 `scripts/` 根目录（`grade_answers.py`、`blind_answers.py`、`join_judge.py` 等 7 个），`arm_prompts.py` 还塞进了生产包 `iso_kb/`，产物落在仓库根的 `.tmp_eval/`。
+    现状：收敛为自包含包 `scripts/answer_eval/`——脚本、答案集 `data/answers_quality.json`、运行产物 `.work/`（gitignore）都在包内；`scripts/` 根目录与 `iso_kb/` 已无评测代码。统一入口 `cd scripts && uv run --project . [--extra kb] python -m answer_eval <cmd>`，7 个子命令全部验证通过。
+    注意：整理过程中误删了 `.work/answers/` 下 101 份原始答案与 `metrics.json`，报告已如实记录；要复核需按报告第 6 节重跑。
+    位置：`scripts/answer_eval/`、`.gitignore`、`AGENTS.md` 目录约定。

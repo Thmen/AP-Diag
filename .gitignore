@@ -4,6 +4,8 @@
 .tmp-*/
 .tmp_*/
 .tmp_audit/
+# Answer-quality evaluation run artefacts (scripts/answer_eval/.work/)
+scripts/answer_eval/.work/
 *.log
 *.bak
 # MinerU batch convert intermediates under markdown OutDir
@@ -49,6 +51,9 @@ viewer/i18n/*/_src/
 viewer/data/
 # Viewer deployment repo assembled by scripts/sync_viewer_deploy.py (a separate git repo)
 /deploy/
+
+# Local MCP client config: holds a plaintext viewer access token
+.cursor/mcp.json
 
 # OS / archives
 *.zip
