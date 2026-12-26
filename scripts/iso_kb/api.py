@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Path, Query
 from fastapi.security import HTTPBearer
 
 from .security import Security
-from .store import SEARCH_LIMIT, SEARCH_MAX, TOC_MAX_DEPTH, Store
+from .store import MAX_CHARS, MAX_CHARS_HARD, MIN_CHARS, SEARCH_LIMIT, SEARCH_MAX, TOC_MAX_DEPTH, Store
 
 Lang = Literal["en", "zh", "both"]
 Hex = Literal["0x", "sub16"]
@@ -58,16 +58,18 @@ def rest_router(store: Store, sec: Security) -> APIRouter:
     ) -> dict:
         return run("get_toc", {"spec": spec, "clause": clause, "depth": depth}, lambda: store.toc(spec, clause, depth))
 
-    @r.get("/{spec}/clauses/{clause}", summary="章节正文原文（按块分页，每页约 8000 字符）")
+    @r.get("/{spec}/clauses/{clause}", summary="章节正文原文（按块分页，默认每页约 8000 字符）")
     def clause(
         spec: SpecId,
         clause: Annotated[str, Path(description="章节号，如 10.4.1、A.1、front:foreword")],
         lang: Annotated[Lang, Query()] = "en",
         offset: Annotated[int, Query(ge=0)] = 0,
         hex: Annotated[Hex, Query()] = "0x",
+        maxChars: Annotated[int, Query(ge=MIN_CHARS, le=MAX_CHARS_HARD,
+                                       description="本次最多返回多少字符（默认 8000）")] = MAX_CHARS,
     ) -> dict:
-        args = {"spec": spec, "clause": clause, "lang": lang, "offset": offset, "hex": hex}
-        return run("get_clause", args, lambda: store.clause(spec, clause, lang, offset, hex))
+        args = {"spec": spec, "clause": clause, "lang": lang, "offset": offset, "hex": hex, "maxChars": maxChars}
+        return run("get_clause", args, lambda: store.clause(spec, clause, lang, offset, hex, maxChars))
 
     @r.get("/{spec}/services/{sid}", summary="UDS 服务卡片")
     def service(spec: SpecId, sid: Annotated[str, Path(description="SID，如 27、0x27")], hex: Annotated[Hex, Query()] = "0x") -> dict:

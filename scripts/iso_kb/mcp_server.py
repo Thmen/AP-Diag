@@ -11,7 +11,7 @@ from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from .security import Security
-from .store import SEARCH_LIMIT, SEARCH_MAX, TOC_MAX_DEPTH, KbError, Store
+from .store import MAX_CHARS, MAX_CHARS_HARD, MIN_CHARS, SEARCH_LIMIT, SEARCH_MAX, TOC_MAX_DEPTH, KbError, Store
 
 INSTRUCTIONS = """\
 本服务提供 ISO 诊断规范授权副本的只读查询：ISO 14229-1:2020（UDS 应用层）与 ISO 13400-2:2019（DoIP 传输与网络层）。
@@ -86,11 +86,14 @@ def build_mcp(store: Store, sec: Security) -> MCPServer:
         lang: Lang = "en",
         offset: Annotated[int, Field(ge=0, description="从第几块开始（上一次结果的 next.offset）")] = 0,
         hex: Hex = "0x",
+        max_chars: Annotated[int, Field(ge=MIN_CHARS, le=MAX_CHARS_HARD,
+                                        description="本次最多返回多少字符（默认 8000）。查一行 NRC 这类只想要局部内容时调小，省配额")] = MAX_CHARS,
     ) -> str:
-        """章节正文原文，按块返回（每块带块键 key 与 PDF 页码），每次约 8000 字符；next 不为空时用 next.offset 继续读。
-        同时返回上级路径、子章节列表、本页出现的交叉引用（xrefs）与阅读器链接。表格保留 HTML（含合并单元格）。"""
-        args = {"spec": spec, "clause": clause, "lang": lang, "offset": offset, "hex": hex}
-        return run("get_clause", args, lambda: store.clause(spec, clause, lang, offset, hex))
+        """章节正文原文，按块返回（每块带块键 key 与 PDF 页码），默认每次约 8000 字符；next 不为空时用 next.offset 继续读。
+        同时返回上级路径、子章节列表、本页出现的交叉引用（xrefs）与阅读器链接。表格保留 HTML（含合并单元格）。
+        单个块超过 maxChars 时仍整块返回，并标记 oversized=true、在 notes 里提示改用 get_table。"""
+        args = {"spec": spec, "clause": clause, "lang": lang, "offset": offset, "hex": hex, "maxChars": max_chars}
+        return run("get_clause", args, lambda: store.clause(spec, clause, lang, offset, hex, max_chars))
 
     @mcp.tool(annotations=READ_ONLY, structured_output=False)
     def get_service(

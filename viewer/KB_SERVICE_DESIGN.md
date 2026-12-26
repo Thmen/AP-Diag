@@ -113,11 +113,11 @@ REST 与 MCP 一一对应，参数相同。`spec` 取数据集 id（`ISO_14229-1
 |------|------|------|------|
 | `list_specs` | `GET /kb/v1/specs` | 规范列表、版本、页数、数据版本、翻译与审阅覆盖率 | — |
 | `get_toc` | `GET /kb/v1/{spec}/toc?clause=&depth=` | 章节目录，可只取某子树 | `depth` ≤ 4，最多 800 条 |
-| `get_clause` | `GET /kb/v1/{spec}/clauses/{id}?lang=&offset=&hex=` | 章节正文原文（按块），附上级路径、子章节、本页交叉引用 | 每页约 8000 字符，至少一整块；`next.offset` 翻页 |
-| `search` | `GET /kb/v1/search?q=&spec=&lang=&limit=&hex=` | 先给结构化命中（`jumps`，附建议调用的工具），再给全文命中片段（`hits`） | `limit` 默认 8、最大 20；片段 ≤ 240 字符 |
+| `get_clause` | `GET /kb/v1/{spec}/clauses/{id}?lang=&offset=&hex=&maxChars=` | 章节正文原文（按块），附上级路径、子章节、本页交叉引用 | 每页默认 8000 字符（`maxChars` 可调 500–40000），至少一整块；`next.offset` 翻页；单块超预算仍整块返回并标 `oversized` |
+| `search` | `GET /kb/v1/search?q=&spec=&lang=&limit=&hex=` | 先给结构化命中（`jumps`，附建议调用的工具），再给全文命中片段（`hits`，每条带 `size` 成本提示） | `limit` 默认 8、最大 20；片段 ≤ 240 字符 |
 | `get_service` | `GET /kb/v1/{spec}/services/{sid}` | 服务卡片：子功能、NRC、会话支持、请求 / 响应报文表（附表所在页） | 仅 14229-1；MCP 默认 `spec` 为 14229-1 |
 | `get_nrc` | `GET /kb/v1/{spec}/nrcs/{code}` | NRC 名称、mnemonic、定义、使用该 NRC 的服务、出处表 | 同上 |
-| `get_term` | `GET /kb/v1/{spec}/terms/{term}` | 术语 / 缩略语定义（第 3、4 章），先精确后部分匹配 | MCP 可不填 `spec`（查全部） |
+| `get_term` | `GET /kb/v1/{spec}/terms/{term}` | 术语 / 缩略语定义（第 3、4 章），先精确后部分匹配；不在术语表时回退全文检索，返回 `notInTerms` + `appearsIn` | MCP 可不填 `spec`（查全部） |
 | `get_table` | `GET /kb/v1/{spec}/captions/{kind}/{num}` | 表 / 图标题、所在章节、页码；表格本体，或插图链接 + 图例 | 单块超过 4 万字符截断 |
 | `get_page_text` | `GET /kb/v1/{spec}/pages/{n}` | PDF 文本层逐页原文，用来核对表格与粘连文字 | 单次 1 页 |
 

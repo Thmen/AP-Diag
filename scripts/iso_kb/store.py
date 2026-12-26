@@ -29,6 +29,8 @@ DEFAULT_DATA = REPO / "viewer/public/data"
 ALIASES = Path(__file__).with_name("service_aliases.tsv")
 
 MAX_CHARS = 8000  # body text per get_clause page
+MIN_CHARS = 500  # smallest maxChars a caller may ask for
+MAX_CHARS_HARD = 40000  # ceiling for maxChars; matches MAX_BLOCK
 MAX_BLOCK = 40000  # a single block longer than this is cut
 SEARCH_LIMIT = 8
 SEARCH_MAX = 20
@@ -324,7 +326,21 @@ class Store:
             if cand in spec.nodes:
                 return spec.nodes[cand]
         parent = q.rsplit(".", 1)[0] if "." in q else None
-        pool = spec.nodes[parent].children if parent and parent in spec.nodes else spec.roots
+        if parent and parent in spec.nodes:
+            pnode = spec.nodes[parent]
+            if not pnode.children:
+                # The parent exists but has no subclauses. Some standards cross-reference a sub-number
+                # they never define (ISO 13400-2 cites 12.5.1 / 12.5.2 while only 12.5 exists), so say
+                # that plainly instead of returning an empty candidate list.
+                raise KbError(
+                    "not_found",
+                    f"{spec.short} 只有章节 {parent}（{pnode.title}），未定义 {raw!r}；"
+                    f"规范正文可能引用了该子号但未给出小节（原文交叉引用不一致）",
+                    404, [f"{parent} {pnode.title}"],
+                )
+            pool = pnode.children
+        else:
+            pool = spec.roots
         raise KbError("not_found", f"{spec.short} 没有章节 {raw!r}", 404,
                       [f"{c} {spec.nodes[c].title}" for c in pool[:15]])
 
@@ -417,20 +433,35 @@ class Store:
             walk(nid, 1)
         return {**self._head(spec), "root": clause, "depth": depth, "entries": entries, "truncated": truncated}
 
-    def clause(self, spec_name: str, clause: str, lang: str = "en", offset: int = 0, hex_mode: str = "0x") -> dict:
+    def clause(self, spec_name: str, clause: str, lang: str = "en", offset: int = 0, hex_mode: str = "0x",
+               max_chars: int = MAX_CHARS) -> dict:
+        """Body text of one clause, paginated.
+
+        `max_chars` caps the returned text per page. A single block can exceed it (some tables are one
+        huge HTML block); when that happens the block is still returned whole — a truncated table is
+        worse than a long one — but `oversized` marks it and the notes point at `get_table`, which can
+        page a table row by row.
+        """
         _check(lang, ("en", "zh", "both"), "lang")
         _check(hex_mode, ("0x", "sub16"), "hex")
+        if not MIN_CHARS <= max_chars <= MAX_CHARS_HARD:
+            raise KbError("bad_argument", f"maxChars 取 {MIN_CHARS}–{MAX_CHARS_HARD}")
         spec = self.spec(spec_name)
         node = self._node(spec, clause)
         total = len(node.blocks)
         if offset < 0 or (offset >= total and total):
             raise KbError("bad_argument", f"offset 超出范围（本节共 {total} 块）")
         out, size, i = [], 0, offset
+        oversized = []
         while i < total:
             d = self._render(spec, node.blocks[i], lang, hex_mode)
             n = len(d.get("en", "")) + len(d.get("zh", ""))
-            if out and size + n > MAX_CHARS:
+            if out and size + n > max_chars:
                 break
+            if not out and n > max_chars:
+                # First block already over budget: return it whole but flag it.
+                oversized.append(d["key"])
+                d["oversized"] = True
             out.append(d)
             size += n
             i += 1
@@ -442,6 +473,10 @@ class Store:
         notes = self._notes(hex_mode)
         if not total and node.children:
             notes.insert(0, "本节没有直接正文，内容在 children 所列子章节中。")
+        if oversized:
+            tables = [b.key for b in node.blocks[offset:i] if "table" in b.en.lower()]
+            hint = "；这些块含表格，可用 get_table 按表号取，或减小 maxChars 分批读" if tables else ""
+            notes.insert(0, f"块 {', '.join(oversized)} 超过 maxChars（{max_chars}）仍整块返回{hint}。")
         return self._with_issues({
             **self._head(spec),
             "clause": {"id": node.id, "num": node.num, "title": node.title, "titleZh": node.title_zh,
@@ -449,6 +484,7 @@ class Store:
             "path": [{"clause": p.id, "title": p.title} for p in spec.path(node)],
             "children": [{"clause": c, "title": spec.nodes[c].title, "page": spec.nodes[c].page} for c in node.children],
             "offset": offset, "totalBlocks": total, "blocks": out,
+            "maxChars": max_chars,
             "next": {"offset": i} if i < total else None,
             "xrefs": refs, "viewerUrl": viewer_url(spec, node.id), "notes": notes,
         }, spec.issues_for(node=node.id))
@@ -604,6 +640,14 @@ class Store:
                 "page": b.page if b else n.page, "keys": [n.blocks[k].key for k in ks],
                 "snippet": snippet(zh if use_zh else en, marks), "snippetLang": "zh" if use_zh else "en",
                 "viewerUrl": block_url(s, b.key) if b else viewer_url(s, n.id),
+                # Cost hint: how much a get_clause on this section will return, so the caller can
+                # budget its daily quota instead of discovering an oversized clause after the fact.
+                "size": {
+                    "blocks": len(n.blocks),
+                    "chars": sum(len(x.en) for x in n.blocks),
+                    "pages": max(1, -(-sum(len(x.en) for x in n.blocks) // MAX_CHARS)),
+                    "hasTable": any("<table" in x.en.lower() for x in n.blocks),
+                },
             }
             if issue_ids := [i["id"] for i in s.issues_for(node=n.id)]:
                 hit["knownIssues"] = issue_ids
@@ -719,6 +763,24 @@ class Store:
                     partial.append(row)
         rows = exact or partial[:10]
         if not rows:
+            # Not in the terms/abbreviations chapters (3 and 4). Many identifiers people ask about —
+            # P2Server_max, S3Server, SPRMIB — only appear in the body, so fall back to full-text search
+            # and tell the caller where to read instead of failing with no lead at all.
+            where = self.search(q, spec=spec_name, limit=5)
+            if where["hits"] or where["jumps"]:
+                return {
+                    "query": term, "exact": False, "matches": [],
+                    "notInTerms": True,
+                    "appearsIn": [
+                        {"spec": h["spec"], "clause": h["clause"], "title": h["title"],
+                         "page": h["page"], "snippet": h["snippet"], "viewerUrl": h["viewerUrl"]}
+                        for h in where["hits"]
+                    ],
+                    "jumps": where["jumps"],
+                    "notes": [NOTE_AUTHORITY,
+                              f"{term!r} 不是第 3/4 章的术语或缩略语，但正文中出现；appearsIn 给出所在章节，"
+                              f"需要定义时用 get_clause 读该节。"],
+                }
             raise KbError("not_found", f"没有术语或缩略语 {term!r}", 404)
         return {
             "query": term, "exact": bool(exact),
