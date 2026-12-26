@@ -922,8 +922,15 @@ def _clean_cell(c: str) -> str:
     return c
 
 
+_P_CAPTION_RE = re.compile(r'<p class="caption"[^>]*>\s*(Table|Figure)\s+([\w.]+)\s+[—–-]\s*(.*?)</p>', re.S)
+
+
 def _caption_tables(md: str) -> list[tuple[str, list[list[str]]]]:
-    """(caption, rows) pairs for HTML / pipe tables directly preceded by a 'Table N — …' line."""
+    """(caption, rows) pairs for HTML / pipe tables directly preceded by a caption.
+
+    The caption can be either a bare `Table N — …` line or the `<p class="caption">` wrapper the
+    converter emits (the reader uses the latter, and most message tables are in that form).
+    """
     out = []
     lines = md.split("\n")
     for i, ln in enumerate(lines):
@@ -933,13 +940,25 @@ def _caption_tables(md: str) -> list[tuple[str, list[list[str]]]]:
         if is_pipe and i > 0 and lines[i - 1].startswith("|"):
             continue
         cap = next((lines[k].strip() for k in range(i - 1, max(-1, i - 3), -1) if lines[k].strip()), "")
+        # Unwrap <p class="caption">…</p> so the title is what the regexes below see.
+        if cap.startswith("<p"):
+            m = _P_CAPTION_RE.search(cap)
+            cap = f"{m.group(1)} {m.group(2)} — {m.group(3).strip()}" if m else cap
         if is_pipe:
             end = i
             while end < len(lines) and lines[end].startswith("|"):
                 end += 1
             block = "\n".join(lines[i:end])
         else:
-            block = ln
+            # A MinerU table can span many lines (`<table>` … rows … `</table>`), not just one; take
+            # the whole element so parse_tables sees every row.
+            end = i
+            if "</table>" not in lines[i]:
+                j = i + 1
+                while j < len(lines) and "</table>" not in lines[j]:
+                    j += 1
+                end = min(j + 1, len(lines))
+            block = "\n".join(lines[i:end])
         tables = parse_tables(block)
         if tables and CAPTION_RE.match(cap):
             out.append((cap, [[_clean_cell(c) for c in r] for r in tables[0]]))
@@ -1026,12 +1045,25 @@ def extract_service_cards(
         s["subfunctionNode"] = sf_node
 
         def messages(kind: str) -> list[dict]:
+            """Pull the "… message definition" tables of one direction out of the service subtree.
+
+            The caption is what carries the wording, and the standards are not consistent about it:
+            most services say `Positive response message definition`, Authentication says `Response
+            message definition`. Node titles are just clause numbers, so matching on them found
+            nothing. Examples (`… request message flow example #1`) are excluded on purpose — they are
+            illustrations, not the message layout.
+            """
             out = []
+            if kind == "Request":
+                # `Request` must not match `RequestRoutineResults`.
+                pat = re.compile(r"^\s*Request\s+message\s+definition\b", re.I)
+            else:
+                # `Positive response message definition` and `Response message definition`.
+                pat = re.compile(r"^\s*(?:Positive\s+)?Response\s+message\s+definition\b", re.I)
             for i in ids:
-                if not re.search(rf"{kind} message definition", nodes[i].title, re.I):
-                    continue
                 for cap, rows in _caption_tables(clean(nodes[i].md)):
-                    if not re.search(rf"{kind} message definition", cap, re.I):
+                    title = re.sub(r"^Table\s+[\w.]+\s*[—–-]\s*", "", cap).strip()
+                    if not pat.match(title):
                         continue
                     cm = CAPTION_RE.match(cap)
                     body = [r for r in rows[1:] if len(r) >= 4]
@@ -1043,7 +1075,7 @@ def extract_service_cards(
             return out
 
         s["requests"] = messages("Request")
-        s["responses"] = messages("Positive response")
+        s["responses"] = messages("Response")
 
 
 _BODY_CAPTION_RE = re.compile(

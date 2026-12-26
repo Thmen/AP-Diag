@@ -242,6 +242,8 @@ npx --yes pnpm@10 serve
 
 管理面板签发口令后，"MCP 客户端配置" 按 OpenCode / Cursor / Grok Build / Claude / Codex 五个页签给出各自格式（`opencode.json` 的 `mcp.servers`、`.cursor/mcp.json`、`~/.grok/config.toml`、`.mcp.json` 的 `type: "http"`、`~/.codex/config.toml` 的 `http_headers`），可直接复制。
 
+> **每个 agent 用单独的口令。** 限流与每日配额都按口令计，多个 agent 共用一个口令时会互相拖累：一个 agent 打满配额或触发锁定，其余全部失败（2026-12-17 的回答质量评测里就出现过这种情况，还有 agent 在失败后擅自改了 `.cursor/mcp.json` 换成管理员口令）。给自动化任务、每个长期使用的客户端各签发一个读者口令，并**不要把管理员口令配给任何自动化任务**——管理员口令能签发/吊销口令，泄漏面比查询本身大得多。
+
 工具：`list_specs`、`search`、`get_toc`、`get_clause`、`get_service`、`get_nrc`、`get_term`、`get_table`、`get_page_text`；另有资源 `iso://{spec}/clause/{id}`、`iso://{spec}/page/{n}` 和提示模板 `answer_with_citations`。Claude Code：`claude mcp add --transport http iso-kb http://<主机>:<端口>/mcp --header "Authorization: Bearer <口令>"`。端口本地开发是 5180，服务器部署默认 28888。
 
 **REST**：同样的查询在 `/kb/v1/...`，接口文档在 `http://<主机>:<端口>/kb/docs`（页面右上角 Authorize 填口令）。例：

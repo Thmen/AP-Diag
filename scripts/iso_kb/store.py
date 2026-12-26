@@ -383,6 +383,68 @@ class Store:
             out.append(NOTE_HEX)
         return out
 
+    # A table split point: the `<tr>` boundaries, so a page never cuts a row in half.
+    _TR_RE = re.compile(r"<tr\b.*?</tr>", re.S | re.I)
+
+    def _render_block_paged(self, spec: Spec, b: Block, lang: str, hex_mode: str, max_chars: int,
+                            start_row: int) -> tuple[dict, int, int | None]:
+        """Render a block that is too long for one page, slicing its table by `<tr>` rows.
+
+        Returns (block_dict, rows_consumed_this_page, next_row_or_None). When the block is not a table
+        with enough rows to split, it is returned whole with rows_consumed == 0 and next_row None.
+        """
+        whole = self._render(spec, b, lang, hex_mode)
+        if len(whole.get("en", "")) + len(whole.get("zh", "")) <= max_chars:
+            return whole, 0, None
+
+        rows = list(self._TR_RE.finditer(b.en))
+        if len(rows) < 2:
+            return whole, 0, None  # nothing sensible to split on
+
+        # Everything before the first <tr> (caption paragraph) is the preamble of every page.
+        head = b.en[: rows[0].start()]
+        # Leave room for the closing </table>, the newline join, and the fact that _render rewrites
+        # markup (so the rendered length differs slightly from the source length).
+        reserve = max(96, len(head) // 4)
+        budget = max_chars - len(head) - reserve
+        if budget <= 0:
+            return whole, 0, None
+
+        picked, size = [], 0
+        for m in rows[start_row:]:
+            seg = m.group(0)
+            if picked and size + len(seg) > budget:
+                break
+            picked.append(seg)
+            size += len(seg)
+        if not picked:
+            return whole, 0, None
+
+        consumed_to = start_row + len(picked)
+        more = consumed_to < len(rows)
+        text = head + "\n" + "\n".join(picked) + ("\n</table>" if more else "</table>")
+
+        # Reuse the normal renderer on a synthetic block so markup clean-up stays identical.
+        def render(rows_picked: list[str], upto: int) -> dict:
+            more_ = upto < len(rows)
+            body = head + "\n" + "\n".join(rows_picked) + ("\n</table>" if more_ else "</table>")
+            out = self._render(spec, Block(b.key, b.page, body, None, None, {}), "en", hex_mode)
+            out["rowSlice"] = {"from": start_row, "to": upto, "total": len(rows)}
+            return out
+
+        d = render(picked, consumed_to)
+        # Rendering rewrites markup, so the result can differ slightly in length. Drop trailing rows
+        # until it fits — but never below one row: a single row over budget is returned whole and
+        # flagged, the same rule the block level uses.
+        while len(d.get("en", "")) > max_chars and len(picked) > 1:
+            picked.pop()
+            consumed_to -= 1
+            more = consumed_to < len(rows)
+            d = render(picked, consumed_to)
+        if len(picked) == 1 and len(d.get("en", "")) > max_chars:
+            d["oversized"] = True
+        return d, len(picked), (consumed_to if more else None)
+
     @staticmethod
     def _with_issues(result: dict, found: list[dict]) -> dict:
         if found:
@@ -434,37 +496,60 @@ class Store:
         return {**self._head(spec), "root": clause, "depth": depth, "entries": entries, "truncated": truncated}
 
     def clause(self, spec_name: str, clause: str, lang: str = "en", offset: int = 0, hex_mode: str = "0x",
-               max_chars: int = MAX_CHARS) -> dict:
+               max_chars: int = MAX_CHARS, row_offset: int = 0) -> dict:
         """Body text of one clause, paginated.
 
         `max_chars` caps the returned text per page. A single block can exceed it (some tables are one
-        huge HTML block); when that happens the block is still returned whole — a truncated table is
-        worse than a long one — but `oversized` marks it and the notes point at `get_table`, which can
-        page a table row by row.
+        huge HTML block); when that happens the block is split by `<tr>` rows so it still fits: the first
+        slice is returned with `next.rowOffset`, and the caller passes `row_offset` to continue. Only a
+        single row longer than the budget is returned whole (flagged `oversized`), because a truncated
+        table row is worse than a long one. `notes` points at `get_table` for the table as a whole.
         """
         _check(lang, ("en", "zh", "both"), "lang")
         _check(hex_mode, ("0x", "sub16"), "hex")
         if not MIN_CHARS <= max_chars <= MAX_CHARS_HARD:
             raise KbError("bad_argument", f"maxChars 取 {MIN_CHARS}–{MAX_CHARS_HARD}")
+        if row_offset < 0:
+            raise KbError("bad_argument", "rowOffset 不能为负")
         spec = self.spec(spec_name)
         node = self._node(spec, clause)
         total = len(node.blocks)
         if offset < 0 or (offset >= total and total):
             raise KbError("bad_argument", f"offset 超出范围（本节共 {total} 块）")
         out, size, i = [], 0, offset
-        oversized = []
+        oversized: list[str] = []
+        next_row: dict | None = None
         while i < total:
-            d = self._render(spec, node.blocks[i], lang, hex_mode)
-            n = len(d.get("en", "")) + len(d.get("zh", ""))
+            blk = node.blocks[i]
+            if i == offset and row_offset:
+                # Resuming inside a long table block: skip the rows already delivered.
+                d, consumed, pending = self._render_block_paged(spec, blk, lang, hex_mode, max_chars, row_offset)
+                if pending is not None:
+                    next_row = {"offset": i, "rowOffset": pending}
+                n = len(d.get("en", "")) + len(d.get("zh", ""))
+            else:
+                d = self._render(spec, blk, lang, hex_mode)
+                n = len(d.get("en", "")) + len(d.get("zh", ""))
+                if n > max_chars:
+                    d, consumed, pending = self._render_block_paged(spec, blk, lang, hex_mode, max_chars, 0)
+                    n = len(d.get("en", "")) + len(d.get("zh", ""))
+                    if pending is not None:
+                        next_row = {"offset": i, "rowOffset": pending}
+                    if consumed == 0:
+                        oversized.append(d["key"])
+                        d["oversized"] = True
+                    if out:
+                        # A sliced table must not share a page with earlier blocks: its rowOffset
+                        # points into this block, and a caller that re-reads this page would get the
+                        # earlier blocks again. End the page here and resume at this block.
+                        break
             if out and size + n > max_chars:
                 break
-            if not out and n > max_chars:
-                # First block already over budget: return it whole but flag it.
-                oversized.append(d["key"])
-                d["oversized"] = True
             out.append(d)
             size += n
             i += 1
+            if next_row is not None:
+                break
         refs: list[dict] = []
         for b in node.blocks[offset:i]:
             for r in xrefs(b.en):
@@ -473,10 +558,17 @@ class Store:
         notes = self._notes(hex_mode)
         if not total and node.children:
             notes.insert(0, "本节没有直接正文，内容在 children 所列子章节中。")
-        if oversized:
+        if next_row is not None:
+            notes.insert(0, f"本节含超长表格，已按行切分；用 rowOffset={next_row['rowOffset']} "
+                            f"（配合 offset={next_row['offset']}）继续读后续行，或用 get_table 取整张表。")
+        if any(b.get("oversized") for b in out):
+            keys = [b["key"] for b in out if b.get("oversized")]
             tables = [b.key for b in node.blocks[offset:i] if "table" in b.en.lower()]
-            hint = "；这些块含表格，可用 get_table 按表号取，或减小 maxChars 分批读" if tables else ""
-            notes.insert(0, f"块 {', '.join(oversized)} 超过 maxChars（{max_chars}）仍整块返回{hint}。")
+            hint = "；该块含表格，可用 get_table 按表号取" if tables else ""
+            notes.insert(0, f"块 {', '.join(keys)} 的单行就超过 maxChars（{max_chars}），仍整行返回{hint}。")
+        nxt = {"offset": i} if i < total else None
+        if next_row is not None:
+            nxt = next_row
         return self._with_issues({
             **self._head(spec),
             "clause": {"id": node.id, "num": node.num, "title": node.title, "titleZh": node.title_zh,
@@ -484,8 +576,8 @@ class Store:
             "path": [{"clause": p.id, "title": p.title} for p in spec.path(node)],
             "children": [{"clause": c, "title": spec.nodes[c].title, "page": spec.nodes[c].page} for c in node.children],
             "offset": offset, "totalBlocks": total, "blocks": out,
-            "maxChars": max_chars,
-            "next": {"offset": i} if i < total else None,
+            "maxChars": max_chars, "rowOffset": row_offset,
+            "next": nxt,
             "xrefs": refs, "viewerUrl": viewer_url(spec, node.id), "notes": notes,
         }, spec.issues_for(node=node.id))
 

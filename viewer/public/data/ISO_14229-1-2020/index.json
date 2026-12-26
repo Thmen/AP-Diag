@@ -8,7 +8,7 @@
     "pdf": "autosar/dm/iso/ISO 14229-1-2020.pdf",
     "markdown": "autosar/dm/markdown/ISO_14229-1-2020/ISO_14229-1-2020.revised.md",
     "pageCount": 480,
-    "generated": "2026-12-09T04:27:55+00:00",
+    "generated": "2026-12-26T09:15:06+00:00",
     "stats": {
       "outlineEntries": 1300,
       "pagesCorrected": 186,
@@ -6986,7 +6986,10 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22"],
       "rsid": "50",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "yes"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {
           "code": "00",
@@ -7055,7 +7058,18 @@
         }
       ],
       "subfunctionNode": "10.2.2.2",
-      "requests": [],
+      "requests": [
+        {
+          "caption": "Table 24 — Request message definition",
+          "table": "table:24",
+          "node": "10.2.2.1",
+          "rows": [
+            ["#1", "DiagnosticSessionControl Request SID", "M", "10₁₆", "DSC"],
+            ["#2", "SubFunction = [ diagnosticSessionType ]", "M", "00₁₆ to FF₁₆", "LEV_DS_"]
+          ],
+          "notes": []
+        }
+      ],
       "responses": [
         {
           "caption": "Table 26 — Positive response message definition",
@@ -7079,7 +7093,10 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "33"],
       "rsid": "51",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "yes"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {
           "code": "00",
@@ -7149,8 +7166,37 @@
         }
       ],
       "subfunctionNode": "10.3.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 33 — Request message definition",
+          "table": "table:33",
+          "node": "10.3.2.1",
+          "rows": [
+            ["#1", "ECUReset Request SID", "M", "11₁₆", "ER"],
+            ["#2", "SubFunction = [ resetType ]", "M", "00₁₆ to FF₁₆", "LEV_RT_"]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 35 — Positive response message definition",
+          "table": "table:35",
+          "node": "10.3.3.1",
+          "rows": [
+            ["#1", "ECUReset Response SID", "M", "51₁₆", "ERPR"],
+            ["#2", "SubFunction = [ resetType ]", "M", "00₁₆ to 7F₁₆", "LEV_RT_"],
+            [
+              "#3",
+              "powerDownTime C: This parameter is present if the SubFunction parameter is set to the enableRapidPowerShutDown value (04₁₆);",
+              "C",
+              "00₁₆ to FF₁₆",
+              "PDT"
+            ]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "27",
@@ -7161,7 +7207,10 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "24", "31", "35", "36", "37"],
       "rsid": "67",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {
           "code": "00",
@@ -7215,8 +7264,75 @@
         }
       ],
       "subfunctionNode": "10.4.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 40 — Request message definition - SubFunction = requestSeed",
+          "table": "table:40",
+          "node": "10.4.2.1",
+          "rows": [
+            ["#1", "SecurityAcces Request SID", "M", "27₁₆", "SA"],
+            [
+              "#2",
+              "SubFunction = [securityAccessType = requestSeed ]",
+              "M",
+              "01₁₆, 03₁₆, 05₁₆, 07₁₆ to 7D₁₆",
+              "LEV_SAT_RSD"
+            ],
+            [
+              "#3：#n",
+              "securityAccessDataRecord[] = [parameter#1parameter#m ]",
+              "U：U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "SECACCDR_PARA1PARAm"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 41 — Request message definition - SubFunction = sendKey",
+          "table": "table:41",
+          "node": "10.4.2.1",
+          "rows": [
+            ["#1", "SecurityAcces Request SID", "M", "27₁₆", "SA"],
+            [
+              "#2",
+              "SubFunction = [ securityAccessType = sendKey ]",
+              "M",
+              "02₁₆, 04₁₆, 06₁₆, 08₁₆ to 7E₁₆",
+              "LEV_SAT_SK"
+            ],
+            [
+              "#3：#n",
+              "securityKey[] = [key#1 (high byte)key#m (low byte) ]",
+              "M:U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "SECKEY_KEY1HBKEYmLB"
+            ]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 44 — Positive response message definition",
+          "table": "table:44",
+          "node": "10.4.3.1",
+          "rows": [
+            ["#1", "SecurityAccess Response SID", "M", "67", "SAPR"],
+            ["#2", "SubFunction = [ securityAccessType ]", "M", "00-7F", "LEV_SAT_SK"],
+            [
+              "#3：#n",
+              "securitySeed[] = [seed#1 (high byte)seed#m (low byte) ]",
+              "C:C",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "SECSEEDSEED1HBSEEDmLB"
+            ]
+          ],
+          "notes": [
+            "C: The presence of this parameter depends on the securityAccessType parameter. It is mandatory to be present if the securityAccessType parameter indicates that the client wants to retrieve the seed from the server."
+          ]
+        }
+      ]
     },
     {
       "sid": "28",
@@ -7227,7 +7343,10 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "31"],
       "rsid": "68",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {"code": "00", "end": null, "name": "enableRxAndTx", "cvt": "U", "mnemonic": "ERXTX", "codes": null},
         {
@@ -7304,8 +7423,39 @@
         }
       ],
       "subfunctionNode": "10.5.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 53 — Request message definition",
+          "table": "table:53",
+          "node": "10.5.2.1",
+          "rows": [
+            ["#1", "CommunicationControl Request SID", "M", "28₁₆", "CC"],
+            ["#2", "SubFunction = [ controlType ]", "M", "00₁₆ to FF₁₆", "LEV_CTRLTP"],
+            ["#3", "communicationType", "M", "00₁₆ to FF₁₆", "CTP"],
+            ["#4", "nodeIdentificationNumber (high byte) Ca 00₁₆ to FF₁₆ NIN", "", "", ""],
+            [
+              "#5",
+              "nodeIdentificationNumber (low byte) Ca 00₁₆ to FF₁₆ NIN a The presence of the C parameter requires the controlType either being 04₁₆ or 05₁₆.",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 56 — Positive response message definition",
+          "table": "table:56",
+          "node": "10.5.3.1",
+          "rows": [
+            ["#1", "CommunicationControl Response SID", "M", "68₁₆", "CCPR"],
+            ["#2", "SubFunction = [ controlType ]", "M", "00₁₆ to 7F₁₆", "LEV_CTRLTP"]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "29",
@@ -7316,7 +7466,10 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "24"],
       "rsid": "69",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "yes"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {"code": "00", "end": null, "name": "deAuthenticate", "cvt": "M", "mnemonic": "DA", "codes": null},
         {
@@ -7395,6 +7548,138 @@
       "subfunctionNode": "10.6.5.2",
       "requests": [
         {
+          "caption": "Table 65 — Request message definition - SubFunction = deAuthenticate",
+          "table": "table:65",
+          "node": "10.6.5.1",
+          "rows": [
+            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
+            ["#2", "SubFunction = [ authenticationTask = deAuthenticate ]", "M", "00₁₆", "LEV_AT_DA"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 66 — Request message definition - SubFunction = verifyCertificateUnidirectional",
+          "table": "table:66",
+          "node": "10.6.5.1",
+          "rows": [
+            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [authenticationTask = verifyCertificateUnidirectional1",
+              "M",
+              "01₁₆",
+              "LEV_AT_VCU"
+            ],
+            ["#3", "communicationConfiguration [] = [ byte#1 ]", "M", "00₁₆ to FF₁₆", "COCO"],
+            [
+              "#4#5",
+              "lengthOfCertificateClient [] = [byte#1 (MSB)byte#2 (LSB)]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LOCECL"
+            ],
+            ["#6#m+5", "certificateClient [] = [byte#1byte#m ]", "M1M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CECL"],
+            [
+              "m+6 #m+7",
+              "lengthOfChallengeClient [] = [byte#1 (MSB)byte#2 (LSB)]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LOCHCL"
+            ],
+            ["#m+8:#n+m+7", "challengeClient [] = [byte#1byte#n]", "C•C", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CHCL"]
+          ],
+          "notes": [
+            "CThe presence of this parameter depends on the length information parameter of the lengthOfChallengeClient. If lengthOfChallengeClient is equal to 0000₁₆ then the parameter challengeClient will not be transmitted."
+          ]
+        },
+        {
+          "caption": "Table 67 — Request message definition - SubFunction = verifyCertificateBidirectional",
+          "table": "table:67",
+          "node": "10.6.5.1",
+          "rows": [
+            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [authenticationTask =verifyCertificateBidirectional ]",
+              "M",
+              "02₁₆",
+              "LEV_AT_VCB"
+            ],
+            ["#3", "communicationConfiguration [] = [ byte#1 ]", "M", "00₁₆ to FF₁₆", "COCO"],
+            [
+              "#4#5",
+              "lengthOfCertificateClient [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LOCECL"
+            ],
+            ["#6:#m+5", "certificateClient [] = [byte#1:byte#m ]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CECL"],
+            [
+              "m+6 #m+7",
+              "lengthOfChallengeClient [] = [byte#1 (MSB)byte#2 (LSB)]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LOCHCL"
+            ],
+            ["m+8 #n+m+7", "challengeClient [] = [byte#1：byte#n]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CHCL"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 68 — Request message definition - SubFunction = proofOfOwnership",
+          "table": "table:68",
+          "node": "10.6.5.1",
+          "rows": [
+            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
+            ["#2", "SubFunction = [authenticationTask = proofOfOwnership ]", "M", "03₁₆", "LEV_AT_POWN"],
+            [
+              "#3#4",
+              "lengthOfProofOfOwnershipClient[] = [byte#1 (MSB)byte#2 (LSB)]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LPOWNCL"
+            ],
+            [
+              "#5:#m+4",
+              "proofOfOwnershipClient [] = [byte#1•byte#m]",
+              "M:M",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "POWNCL"
+            ],
+            [
+              "m+5 m+6",
+              "lengthOfEphemeralPublicKeyClient [] = [byte#1 (MSB)byte#2 (LSB)]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LOEPKCL"
+            ],
+            ["#m+7", "ephemeralPublicKeyClient [] = [ byte#1", "C", "00₁₆ to FF₁₆", "EPKCL"],
+            ["#n+m+6", "", "• C", "00₁₆ to FF₁₆", ""]
+          ],
+          "notes": [
+            "byte#n] C The presence of this parameter depends on the length information parameter of the lengthOfEphemeralPublicKeyClient. If lengthOfEphemeralPublicKeyClient is equal to 0000₁₆ then the parameter ephemeralPublicKeyClient will not be transmitted."
+          ]
+        },
+        {
+          "caption": "Table 69 — Request message definition - SubFunction = transmitCertificate",
+          "table": "table:69",
+          "node": "10.6.5.1",
+          "rows": [
+            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
+            ["#2", "SubFunction = [authenticationTask = transmitCertificate ]", "M", "04₁₆", "LEV_AT_TC"],
+            ["#3#4", "certificateEvaluationId", "M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CEID"],
+            [
+              "#5#6",
+              "lengthOfCertificateData [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LOCEDA"
+            ],
+            ["#7:#m+6", "certificateData [] = [byte#1:byte#m]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "CEDA"]
+          ],
+          "notes": []
+        },
+        {
           "caption": "Table 70 — Request message definition - SubFunction = requestChallengeForAuthentication",
           "table": "table:70",
           "node": "10.6.5.1",
@@ -7413,9 +7698,453 @@
             ["#19", ":", "M", "00₁₆ to FF₁₆", ""]
           ],
           "notes": []
+        },
+        {
+          "caption": "Table 71 — Request message definition - SubFunction = verifyProofOfOwnershipUnidirectional",
+          "table": "table:71",
+          "node": "10.6.5.1",
+          "rows": [
+            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [ authenticationTask = verifyProofOfOwnershipUnidirectional ]",
+              "M",
+              "06₁₆",
+              "LEV_AT_VPOWNU"
+            ],
+            ["#3:#18", "algorithmIndicator [] = [byte#1:byte#16 ]", "M:M", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "AI"],
+            [
+              "#19#20",
+              "lengthOfProofOfOwnershipClient [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LPOWNCL"
+            ],
+            [
+              "#21:#m+20",
+              "proofOfOwnershipClient [] = [byte#1:byte#m ]",
+              "M:M",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "POWNCL"
+            ],
+            [
+              "#m+21#m+22",
+              "lengthOfChallengeClient [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOCHCL"
+            ],
+            [
+              "#m+23:#n+m+22",
+              "challengeClient [] = [byte#1:byte#n ]",
+              "C1:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "CHCL"
+            ],
+            [
+              "#n+m+23#n+m+24",
+              "lengthOfAdditionalParameter [] = [byte#1(MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOAP"
+            ],
+            [
+              "#n+m+25:#o+n+m+24",
+              "additionalParameter [] = [byte#1:byte#o ]",
+              "C2:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "AP"
+            ]
+          ],
+          "notes": [
+            "C1 The presence of this parameter depends on the length information parameter of the lengthOfChallengeClient. If lengthOfChallengeClient is equal to 0000₁₆ then the parameter challengeClient will not be transmitted",
+            "C2 The presence of this parameter depends on the length information parameter of the lengthOfAdditionalParameter. If lengthOfAdditionalParameter is equal to 0000₁₆ then the parameter additionalParameter will not be transmitted."
+          ]
+        },
+        {
+          "caption": "Table 72 — Request message definition - SubFunction = verifyProofOfOwnershipBidirectional",
+          "table": "table:72",
+          "node": "10.6.5.1",
+          "rows": [
+            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [authenticationTask =verifyProofOfOwnershipBidirectional]",
+              "M",
+              "07₁₆",
+              "LEV_AT_VPOWNB"
+            ],
+            ["#3:#18", "algorithmIndicator [] = [byte#1:byte#16]", "M:M", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "AI"],
+            [
+              "#19#20",
+              "lengthOfProofOfOwnershipClient [] = [byte#1 (MSB)byte#2 (LSB)]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LPOWNCL"
+            ],
+            [
+              "#21#m+20",
+              "proofOfOwnershipClient [] = [byte#1byte#m ]",
+              "M:M",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "POWNCL"
+            ],
+            [
+              "#m+21#m+22",
+              "lengthOfChallengeClient [] = [byte#1 (MSB)byte#2 (LSB)]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LOCHCL"
+            ],
+            [
+              "#m+23:#n+m+22",
+              "challengeClient [] = [byte#1:byte#n]",
+              "M:M",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "CHCL"
+            ],
+            [
+              "#n+m+23#n+m+24",
+              "lengthOfAdditionalParameter [] = [byte#1(MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LOAP"
+            ],
+            [
+              "#n+m+25#o+n+m+24",
+              "additionalParameter [] = [byte#1:byte#o]",
+              "C:C",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "AP"
+            ]
+          ],
+          "notes": [
+            "C The presence of this parameter depends on the length information parameter of the lengthOfAdditionalParameter. If lengthOfAdditionalParameter is equal to 0000₁₆ then the parameter additionalParameter will not be transmitted."
+          ]
+        },
+        {
+          "caption": "Table 73 — Request message definition - SubFunction = authenticationConfiguration",
+          "table": "table:73",
+          "node": "10.6.5.1",
+          "rows": [
+            ["#1", "Authentication Request SID", "M", "29₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [ authenticationTask = verifyCertificateUnidirectional ] M 01₁₆ LEV_AT_VCU",
+              "",
+              "",
+              ""
+            ],
+            ["#3", "communicationConfiguration [] = [ byte#1 ]", "M", "00₁₆ to FF₁₆", "COCO"]
+          ],
+          "notes": []
         }
       ],
-      "responses": []
+      "responses": [
+        {
+          "caption": "Table 76 — Response message definition - SubFunction = deAuthenticate",
+          "table": "table:76",
+          "node": "10.6.6.1",
+          "rows": [
+            ["#1", "Authentication Response SID", "M", "69₁₆", "ARS"],
+            ["#2", "SubFunction = [ authenticationTask = deAuthenticate ]", "M", "00₁₆", "LEV_AT_DA"],
+            [
+              "#3",
+              "returnValue [] = [ authenticationReturnParameter ] Ma 00₁₆ to FF₁₆ RV a AuthenticationReturnParameter shall be implemented as defined in B.5.",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 77 — Response message definition - SubFunction = verifyCertificateUnidirectional",
+          "table": "table:77",
+          "node": "10.6.6.1",
+          "rows": [
+            ["#1", "Authentication Response SID", "M", "69₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [ authenticationTask = verifyCertificateUnidirectional ]",
+              "M",
+              "01₁₆",
+              "LEV_AT_VCU"
+            ],
+            ["#3", "returnValue [] = [ authenticationReturnParameter ]", "Ma", "00₁₆ to FF₁₆", "RV"],
+            [
+              "#4#5",
+              "lengthOfChallengeServer [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOCHSE"
+            ],
+            ["#6:#m+5", "challengeServer [] = [byte#1:byte#m ]", "M:M", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "CHSE"],
+            [
+              "#m+6#m+7",
+              "lengthOfEphemeralPublicKeyServer [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOEPKSE"
+            ],
+            [
+              "#m+8:#n+m+7",
+              "ephemeralPublicKeyServer [] = [byte#1:byte#n ]",
+              "C:C",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "EPKSE"
+            ]
+          ],
+          "notes": [
+            "a AuthenticationReturnParameter shall be implemented as defined in B.5.",
+            "C The presence of this parameter depends on the length information parameter of the lengthOfEphemeralPublicKeyServer. If lengthOfEphemeralPublicKeyServer is equal to 0000₁₆ then the parameter ephemeralPublicKeyServer shall not be transmitted."
+          ]
+        },
+        {
+          "caption": "Table 78 — Response message definition - SubFunction = verifyCertificateBidirectional",
+          "table": "table:78",
+          "node": "10.6.6.1",
+          "rows": [
+            ["#1", "Authentication Response SID", "M", "69₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [ authenticationTask = verifyCertificateBidirectional ]",
+              "M",
+              "02₁₆",
+              "LEV_AT_VCB"
+            ],
+            ["#3", "returnValue [] = [ authenticationReturnParameter ]", "Ma", "00₁₆ to FF₁₆", "RV"],
+            [
+              "#4#5",
+              "lengthOfChallengeServer [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOCHSE"
+            ],
+            ["#6:#m+5", "challengeServer [] = [byte#1:byte#m ]", "M:M", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "CHSE"],
+            [
+              "#m+6#m+7",
+              "lengthOfCertificateServer [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOCESE"
+            ],
+            [
+              "#m+8:#n+m+7",
+              "certificateServer [] = [byte#1:byte#n ]",
+              "M:M",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "CESE"
+            ],
+            [
+              "#n+m+8#n+m+9",
+              "lengthOfProofOfOwnershipServer [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LPOWNSE"
+            ],
+            [
+              "#n+m+10:#o+n+m+9",
+              "proofOfOwnershipServer [] = [byte#1:byte#o ]",
+              "M:M",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "POWNSE"
+            ],
+            [
+              "#o+n+m+10#o+n+m+11",
+              "lengthOfEphemeralPublicKeyServer [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOEPKSE"
+            ],
+            [
+              "#o+n+m+12:#p+o+n+m+11",
+              "ephemeralPublicKeyServer [] = [byte#1:byte#p ]",
+              "C:C",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "EPKSE"
+            ]
+          ],
+          "notes": [
+            "a AuthenticationReturnParameter shall be implemented as defined in B.5.",
+            "C The presence of this parameter depends on the length information parameter of the lengthOfEphemeralPublicKeyServer. If lengthOfEphemeralPublicKeyServer is equal to 0000₁₆ then the parameter ephemeralPublicKeyServer shall not be transmitted."
+          ]
+        },
+        {
+          "caption": "Table 79 — Response message definition - SubFunction = proofOfOwnership",
+          "table": "table:79",
+          "node": "10.6.6.1",
+          "rows": [
+            ["#1", "Authentication Response SID", "M", "69₁₆", "ARS"],
+            ["#2", "SubFunction = [ authenticationTask = proofOfOwnership ]", "M", "03₁₆", "LEV_AT_POWN"],
+            ["#3", "returnValue [] = [ authenticationReturnParameter ]", "Ma", "00₁₆ to FF₁₆", "RV"],
+            [
+              "#4#5",
+              "lengthOfSessionKeyInfo [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOSKI"
+            ],
+            ["#6:#m+5", "sessionKeyInfo [] = [byte#1:byte#m ]", "C:C", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "SKI"]
+          ],
+          "notes": [
+            "a AuthenticationReturnParameter shall be implemented as defined in B.5.",
+            "C The presence of this parameter depends on the length information parameter of the lengthOfSessionKeyInfo. If lengthOfSessionKeyInfo is equal to 0000₁₆ then the parameter sessionKeyInfo shall not be transmitted."
+          ]
+        },
+        {
+          "caption": "Table 80 — Response message definition - SubFunction = transmitCertificate",
+          "table": "table:80",
+          "node": "10.6.6.1",
+          "rows": [
+            ["#1", "Authentication Response SID", "M", "69₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [ authenticationTask = verifyCertificateUnidirectional ] M 01₁₆ LEV_AT_VCU",
+              "",
+              "",
+              ""
+            ],
+            ["#3", "returnValue [] = [ authenticationReturnParameter ] Ma 00₁₆ to FF₁₆ RV", "", "", ""]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 81 — Response message definition - SubFunction = requestChallengeForAuthentication",
+          "table": "table:81",
+          "node": "10.6.6.1",
+          "rows": [
+            ["#1", "Authentication Response SID", "M", "69₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [ authenticationTask = requestChallengeForAuthentication ]",
+              "M",
+              "05₁₆",
+              "LEV_AT_RCFA"
+            ],
+            ["#3", "returnValue [] = [ authenticationReturnParameter ]", "Ma", "00₁₆ to FF₁₆", "RV"],
+            ["#4:#19", "algorithmIndicator [] = [byte#1:byte#16 ]", "M:M", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "AI"],
+            [
+              "#20#21",
+              "lengthOfChallengeServer [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOCHSE"
+            ],
+            ["#22:#m+21", "challengeServer [] = [byte#1:byte#m ]", "M:M", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "CHSE"],
+            [
+              "#m+22#m+23",
+              "lengthOfNeededAdditionalParameter [] = [byte#1(MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LONAP"
+            ],
+            [
+              "#m+24:#n+m+23",
+              "neededAdditionalParameter [] = [byte#1:byte #n ]",
+              "C:C",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "NAP"
+            ]
+          ],
+          "notes": [
+            "a AuthenticationReturnParameter shall be implemented as defined in B.5.",
+            "C The presence of this parameter depends on the length information parameter of the lengthOfNeededAdditionalParameter. If lengthOfNeededAdditionalParameter is equal to 0000₁₆ then the parameter neededAdditionalParameter shall not be transmitted.",
+            "The value of algorithmIndicator in the response message definition - SubFunction = requestChallengeForAuthentication (Table 81) shall be the same as the value of algorithmIndicator in the request message definition - SubFunction = requestChallengeForAuthentication (Table 70)."
+          ]
+        },
+        {
+          "caption": "Table 82 — Response message definition - SubFunction = verifyProofOfOwnershipUnidirectional",
+          "table": "table:82",
+          "node": "10.6.6.1",
+          "rows": [
+            ["#1", "Authentication Response SID", "M", "69₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [ authenticationTask = verifyProofOfOwnershipUnidirectional ]",
+              "M",
+              "06₁₆",
+              "LEV_AT_VPOWNU"
+            ],
+            ["#3", "returnValue [] = [ authenticationReturnParameter ]", "M1", "00₁₆ to FF₁₆", "RV"],
+            ["#4:#19", "algorithmIndicator [] = [byte#1:byte#16 ]", "M:M", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "AI"],
+            [
+              "#20#21",
+              "lengthOfSessionKeyInfo [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOSKI"
+            ],
+            ["#22:#m+21", "sessionKeyInfo [] = [byte#1:byte#m ]", "C:C", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "SKI"]
+          ],
+          "notes": [
+            "M1: AuthenticationReturnParameter shall be implemented as defined in B.5.",
+            "C: The presence of this parameter depends on the length information parameter of the lengthOfSessionKeyInfo. If lengthOfSessionKeyInfo is equal to 0000₁₆ then the parameter sessionKeyInfo shall not be transmitted.",
+            "The value of algorithmIndicator in the response message definition - SubFunction = verifyProofOfOwnershipBidirectional (Table 82) shall be the same as the value of algorithmIndicator in the request message definition - SubFunction = requestChallengeForAuthentication (Table 70)."
+          ]
+        },
+        {
+          "caption": "Table 83 — Response message definition - SubFunction = verifyProofOfOwnershipBidirectional",
+          "table": "table:83",
+          "node": "10.6.6.1",
+          "rows": [
+            ["#1", "Authentication Response SID", "M", "69₁₆", "ARS"],
+            [
+              "#2",
+              "SubFunction = [ authenticationTask = verifyProofOfOwnershipBidirectional ]",
+              "M",
+              "07₁₆",
+              "LEV_AT_VPOWNB"
+            ],
+            ["#3", "returnValue [] = [ authenticationReturnParameter ]", "M1", "00₁₆ to FF₁₆", "RV"],
+            ["#4:#19", "algorithmIndicator [] = [byte#1:byte#16 ]", "M:M", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "AI"],
+            [
+              "#20#21",
+              "lengthOfProofOfOwnershipServer [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LPOWNSE"
+            ],
+            [
+              "#22:#m+21",
+              "proofOfOwnershipServer [] = [byte#1:byte#m ]",
+              "M:M",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "POWNSE"
+            ],
+            [
+              "#m+22#m+23",
+              "lengthOfSessionKeyInfo [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "LOSKI"
+            ],
+            ["#m+24:#n+m+23", "sessionKeyInfo [] = [byte#1:byte#n ]", "C:C", "00₁₆ to FF₁₆:00₁₆ to FF₁₆", "SKI"]
+          ],
+          "notes": [
+            "M1: AuthenticationReturnParameter shall be implemented as defined in B.5.",
+            "C: The presence of this parameter depends on the length information parameter of the lengthOfSessionKeyInfo. If lengthOfSessionKeyInfo is equal to 0000₁₆ then the parameter sessionKeyInfo shall not be transmitted.",
+            "The value of algorithmIndicator in the response message definition - SubFunction = verifyProofOfOwnershipBidirectional (Table 83) shall be the same as the value of algorithmIndicator in the request message definition - SubFunction = requestChallengeForAuthentication (Table 70)."
+          ]
+        },
+        {
+          "caption": "Table 84 — Response message definition - SubFunction = authenticationConfiguration",
+          "table": "table:84",
+          "node": "10.6.6.1",
+          "rows": [
+            ["#1", "Authentication Response SID", "M", "69₁₆", "ARS"],
+            ["#2", "SubFunction = [ authenticationTask = transmitCertificate ]", "M", "04₁₆", "LEV_AT_TC"],
+            [
+              "#3",
+              "returnValue [] = [ authenticationReturnParameter ] Ma 00₁₆ to FF₁₆ RV a AuthenticationReturnParameter shall be implemented as defined in B.5.",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "3E",
@@ -7426,7 +8155,10 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13"],
       "rsid": "7E",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "yes"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {
           "code": "00",
@@ -7446,8 +8178,30 @@
         }
       ],
       "subfunctionNode": "10.7.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 119 — Request message definition",
+          "table": "table:119",
+          "node": "10.7.2.1",
+          "rows": [
+            ["#1", "TesterPresent Request SID", "M", "3E₁₆", "TP"],
+            ["#2", "SubFunction = [ zeroSubFunction ] M 00₁₆/8016 LEV_ZSUBF", "", "", ""]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 121 — Positive response message definition",
+          "table": "table:121",
+          "node": "10.7.3.1",
+          "rows": [
+            ["#1", "TesterPresent Response SID", "M", "7E₁₆", "TPPR"],
+            ["#2", "SubFunction = [ zeroSubFunction ]", "M", "00₁₆", "LEV_ZSUBF"]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "85",
@@ -7458,7 +8212,10 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "31"],
       "rsid": "C5",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {
           "code": "00",
@@ -7504,8 +8261,37 @@
         }
       ],
       "subfunctionNode": "10.8.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 127 — Request message definition",
+          "table": "table:127",
+          "node": "10.8.2.1",
+          "rows": [
+            ["#1", "ControlDTCSetting Request SID", "M", "85₁₆", "CDTCS"],
+            ["#2", "SubFunction = [ DTCSettingType ]", "M", "00₁₆ to FF₁₆", "LEV_DTCSTP_"],
+            [
+              "#3：#n",
+              "DTCSettingControlOptionRecord [] = [parameter#1parameter#m",
+              "U:U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCSCOR_PARA1PARAm"
+            ]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 130 — Positive response message definition",
+          "table": "table:130",
+          "node": "10.8.3.1",
+          "rows": [
+            ["#1", "ControlDTCSetting Response SID", "M", "C5₁₆", "CDTCSPR"],
+            ["#2", "DTCSettingType M 00-7F DTCSTP", "", "", ""]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "86",
@@ -7516,7 +8302,13 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "31"],
       "rsid": "C6",
-      "sessions": null,
+      "sessions": {
+        "default": {
+          "state": "cond",
+          "note": "It is implementation specific whether the ResponseOnEvent service is also allowed during the defaultSession."
+        },
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {
           "code": "00",
@@ -7608,8 +8400,111 @@
         }
       ],
       "subfunctionNode": "10.9.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 138 — Request message definition",
+          "table": "table:138",
+          "node": "10.9.2.1",
+          "rows": [
+            ["#1", "ResponseOnEvent Request SID", "M", "86₁₆", "ROE"],
+            ["#2", "SubFunction = [ eventType ]", "M", "00₁₆ to FF₁₆", "LEV_ETP"],
+            ["#3", "eventWindowTime", "M", "00₁₆ to FF₁₆", "EWT"],
+            [
+              "#4:#(m-1)+4",
+              "eventTypeRecord[] = [eventTypeParameter 1:eventTypeParameter m ]",
+              "C1:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "ETR_ETP1:ETPm"
+            ],
+            [
+              "#n-(r-1)-1#n-(r-1):#n",
+              "serviceToRespondToRecord[] = [serviceIdserviceParameter 1:serviceParameter r ]",
+              "C2C3:C3",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "STRTR_SISP1:SPr"
+            ]
+          ],
+          "notes": [
+            "C1: Present if the eventType requires additional parameters to be specified for the event to respond to.C2: Mandatory to be present if the SubFunction parameter is not equal to reportActivatedEvents, stopResponseOnEvent, startResponseOnEvent, ClearResponseOnEvent.C3: Present if the service request of the service to respond to requires additional service parameters."
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 145 — Positive response message definition for all SubFunctions but reportActivatedEvents",
+          "table": "table:145",
+          "node": "10.9.3.1",
+          "rows": [
+            ["#1", "ResponseOnEvent Response SID", "M", "C6₁₆", "ROEPR"],
+            ["#2", "eventType", "M", "00₁₆ to 7F₁₆", "ETP"],
+            ["#3", "numberOfIdentifiedEvents", "M", "00₁₆ to FF₁₆", "NOIE"],
+            ["#4", "eventWindowTime", "M", "00₁₆ to FF₁₆", "EWT"],
+            [
+              "#5:#(m-1)+5",
+              "eventTypeRecord[] = [eventTypeParameter 1:eventTypeParameter m ]",
+              "C1:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "ETR_ETP1:ETPm"
+            ],
+            [
+              "#n-(r-1)-1#n-(r-1):#n",
+              "serviceToRespondToRecord[] = [serviceIdserviceParameter 1:serviceParameter r ]",
+              "MC2:C2",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "STRTR_SISP1:SPr"
+            ]
+          ],
+          "notes": [
+            "C1: Present if the eventType required additional parameters to be specified for the event to respond to.C2: Present if the service request of the service to respond to required additional service parameters."
+          ]
+        },
+        {
+          "caption": "Table 146 — Positive response message definition for SubFunction = reportActivatedEvents",
+          "table": "table:146",
+          "node": "10.9.3.1",
+          "rows": [
+            ["#1", "ResponseOnEvent Response SID", "M", "C6₁₆", "ROEPR"],
+            ["#2", "eventType = reportActivatedEvents", "M", "04₁₆", "ETP_RAE"],
+            ["#3", "numberOfActivatedEvents", "M", "00₁₆ to FF₁₆", "NOIE"],
+            ["#4", "eventTypeOfActiveEvent#1", "C1", "00₁₆ to FF₁₆", "EVOAE"],
+            ["#5", "eventWindowTime#1", "C1", "00₁₆ to FF₁₆", "EWT"],
+            [
+              "#6:#(m-1)+6",
+              "eventTypeRecord#1[] = [eventTypeParameter 1:eventTypeParameter m ]",
+              "C2:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "ETR_ETP1:ETPm"
+            ],
+            [
+              "#p-(o-1)-1#p-(o-1):#p",
+              "serviceToRespondToRecord#1[] = [serviceIdserviceParameter 1:serviceParameter o ]",
+              "C3C4:C4",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "STRTR_SISP1:SPo"
+            ],
+            [":", ":", ":", ":", ":"],
+            ["#n-(r-1)-4-(q-1)", "eventTypeOfActiveEvent#k", "C1", "00₁₆ to FF₁₆", "EVOAE"],
+            ["#n-(r-1)-3-(q-1)", "eventWindowTime#k", "C1", "00₁₆ to FF₁₆", "EWT"],
+            [
+              "#n-(r-1)-2-(q-1):#n-(r-1)-2",
+              "eventTypeRecord#k[] = [eventTypeParameter 1:eventTypeParameter q ]",
+              "C2:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "ETR_ETP1:ETPm"
+            ],
+            [
+              "#n-(r-1)-1#n-(r-1):#n",
+              "serviceToRespondToRecord#k[] = [serviceIdserviceParameter 1:serviceParameter r ]",
+              "C3C4:C4",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "STRTR_SISP1:SPr"
+            ]
+          ],
+          "notes": [
+            "C1: Present if an active event is reported.C2: Present if the reported eventType of the active event (eventTypeOfActiveEvent) requires additional parameters to be specified for the event to respond to.C3: Mandatory to be present when reporting an active event.C4: Present if the reported service request of the service to respond to requires additional service parameters."
+          ]
+        }
+      ]
     },
     {
       "sid": "87",
@@ -7620,7 +8515,10 @@
       "unitTitle": "Diagnostic and communication management functional unit",
       "nrcs": ["12", "13", "22", "24", "31"],
       "rsid": "C7",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {
           "code": "00",
@@ -7681,8 +8579,58 @@
         }
       ],
       "subfunctionNode": "10.10.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 168 — Request message definition (linkControlType = verifyModeTransitionWithFixedParameter)",
+          "table": "table:168",
+          "node": "10.10.2.1",
+          "rows": [
+            ["#1", "LinkControl Request SID", "M", "87₁₆", "LC"],
+            ["#2", "SubFunction = [ linkControlType]", "M", "01₁₆", "LEV_LCTP_"],
+            ["#3", "linkControlModeIdentifier", "M", "00₁₆ to FF₁₆", "LCMI_"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 169 — Request message definition (linkControlType = verifyModeTransitionWithSpecificParameter)",
+          "table": "table:169",
+          "node": "10.10.2.1",
+          "rows": [
+            ["#1", "LinkControl Request SID", "M", "87₁₆", "LC"],
+            ["#2", "SubFunction = [ linkControlType]", "M", "02₁₆", "LEV_LCTP_"],
+            [
+              "#3#4#5",
+              "linkRecord[] = [modeParameterHighBytemodeParameterMiddleBytemodeParameterLowByte ]",
+              "MMM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "LBR_MPHBMPMBMPLB"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 170 — Request message definition (linkControlType = transitionMode)",
+          "table": "table:170",
+          "node": "10.10.2.1",
+          "rows": [
+            ["#1", "LinkControl Request SID", "M", "87₁₆", "LC"],
+            ["#2", "SubFunction = [ linkControlType]", "M", "02₁₆", "LEV_LCTP_"]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 173 — Positive response message definition",
+          "table": "table:173",
+          "node": "10.10.3.1",
+          "rows": [
+            ["#1", "LinkControl Response SID", "M", "C7₁₆", "LCPR"],
+            ["#2", "linkControlType", "M", "00₁₆ to 7F₁₆", "LCTP"]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "22",
@@ -7693,7 +8641,13 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "14", "22", "31", "33"],
       "rsid": "62",
-      "sessions": null,
+      "sessions": {
+        "default": {
+          "state": "cond",
+          "note": "Secured dataIdentifiers require a SecurityAccess service and therefore a non-default diagnostic session."
+        },
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "11.2.2.2",
       "requests": [
@@ -7714,7 +8668,40 @@
           "notes": []
         }
       ],
-      "responses": []
+      "responses": [
+        {
+          "caption": "Table 188 — Positive response message definition",
+          "table": "table:188",
+          "node": "11.2.3.1",
+          "rows": [
+            ["#1", "ReadDataByIdentifier Response SID", "M", "62₁₆", "RDBIPR"],
+            ["#2#3", "dataIdentifier[]#1 = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"],
+            [
+              "#4•#(k-1)+4",
+              "dataRecord[]#1 = [data#1data#k]",
+              "M1U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DREC_DATA_1DATA_k"
+            ],
+            ["", "•", "•", "", "•"],
+            [
+              "#n-(o-1)-2#n-(o-1)-1",
+              "dataIdentifier[]#m = [byte#1 (MSB)byte#2]",
+              "UU",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DID_HBLB"
+            ],
+            [
+              "#n-(o-1)#n",
+              "dataRecord[]#m = [data#1•data#o]",
+              "U:U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DREC_DATA_1DATA_0"
+            ]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "23",
@@ -7725,11 +8712,55 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "14", "22", "31", "33"],
       "rsid": "63",
-      "sessions": null,
+      "sessions": {
+        "default": {
+          "state": "cond",
+          "note": "Secured memory areas require a SecurityAccess service and therefore a non-default diagnostic session."
+        },
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "11.3.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 195 — Request message definition",
+          "table": "table:195",
+          "node": "11.3.2.1",
+          "rows": [
+            ["#1", "ReadMemoryByAddress Request SID", "M", "23₁₆", "RMBA"],
+            ["#2", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
+            [
+              "#3:#(m-1)+3",
+              "memoryAddress[] = [byte#1 (MSB):byte#m ]",
+              "M:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MA_B1:Bm"
+            ],
+            [
+              "#n-(k-1):#n",
+              "memorySize[] = [byte#1 (MSB):byte#k ]",
+              "M:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MS_B1:Bk"
+            ]
+          ],
+          "notes": [
+            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 197 — Positive response message definition",
+          "table": "table:197",
+          "node": "11.3.3.1",
+          "rows": [
+            ["#1", "ReadMemoryByAddress Response SID", "M", "63₁₆", "RMBAPR"],
+            ["#2：#n", "dataRecord[] = [data#1data#m]", "M:U", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DREC_DATA_1DATA_m"]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "24",
@@ -7740,11 +8771,64 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "22", "31", "33", "34"],
       "rsid": "64",
-      "sessions": null,
+      "sessions": {
+        "default": {
+          "state": "cond",
+          "note": "Secured dataIdentifiers require a SecurityAccess service and therefore a non-default diagnostic session."
+        },
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "11.4.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 206 — Request message definition",
+          "table": "table:206",
+          "node": "11.4.2.1",
+          "rows": [
+            ["#1", "ReadScalingDataByIdentifier Request SID", "M", "24₁₆", "RSDBI"],
+            ["#2#3", "dataIdentifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 208 — Positive response message definition",
+          "table": "table:208",
+          "node": "11.4.3.1",
+          "rows": [
+            ["#1", "ReadScalingDataByIdentifier Response SID", "M", "64₁₆", "RSDBIPR"],
+            [
+              "#2#3",
+              "dataIdentifier[] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DID_HBLB"
+            ],
+            ["#4", "scalingByte#1", "M", "00₁₆ to FF₁₆", "SB_1"],
+            [
+              "#5:#(p-1)+5",
+              "scalingByteExtension[]#1 = [scalingByteExtensionParameter#1:scalingByteExtensionParameter#p]",
+              "C1:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "SBE_PAR1:PARp"
+            ],
+            [":", ":", ":", ":", ":"],
+            ["#n-r", "scalingByte#k", "C2", "00₁₆ to FF₁₆", "SB_k"],
+            [
+              "#n-(r-1):#n",
+              "scalingByteExtension[]#k = [scalingByteExtensionParameter#1:scalingByteExtensionParameter#r]",
+              "C1:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "SBE_PAR1:PARr"
+            ]
+          ],
+          "notes": [
+            "C1: The presence of this parameter depends on the scalingByte high nibble. It is mandatory to be present if the scalingByte high nibble is encoded as formula, unit/format, or bitMappedReportedWithOutMask.C2: The presence of this parameter depends on whether the encoding of the scaling information requires more than one byte."
+          ]
+        }
+      ]
     },
     {
       "sid": "2A",
@@ -7755,11 +8839,40 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "22", "31", "33"],
       "rsid": "6A",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "11.5.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 218 — Request message definition",
+          "table": "table:218",
+          "node": "11.5.2.1",
+          "rows": [
+            ["#1", "ReadDataByPeriodicIdentifier Request SID", "M", "2A₁₆", "RDBPI"],
+            ["#2", "transmissionMode", "M", "00₁₆ to FF₁₆", "TM"],
+            ["#3", "periodicDataIdentifier[]#1", "C", "00₁₆ to FF₁₆", "PDID1"],
+            ["", ":", ":", "", ""],
+            ["#m+2", "periodicDataIdentifier[]#m", "U", "00₁₆ to FF₁₆", "PDIDm"]
+          ],
+          "notes": [
+            "C: The first periodicDataIdentifier is mandatory to be present in the request message if the transmissionMode is equal to sendAtSlowRate, sendAtMediumRate, or sendAtFastRate. In case the transmissionMode is equal to stopSending there can either be no periodicDataIdentifier present in order to stop all scheduled periodicDataIdentifier or the client can explicitly specify one or more periodicDataIdentifier(s) to be stopped."
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 220 — Positive response message definition",
+          "table": "table:220",
+          "node": "11.5.3.1",
+          "rows": [
+            ["#1", "ReadDataByPeriodicIdentifier Response SID", "M", "6A₁₆", "RDBPIPR"]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "2C",
@@ -7770,11 +8883,148 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["12", "13", "31", "33"],
       "rsid": "6C",
-      "sessions": null,
+      "sessions": {
+        "default": {
+          "state": "cond",
+          "note": "A dataIdentifier can be defined dynamically in the default and non-default diagnostic session."
+        },
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "11.6.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 236 — Request message definition - SubFunction = defineByIdentifier",
+          "table": "table:236",
+          "node": "11.6.2.1",
+          "rows": [
+            ["#1", "DynamicallyDefineDataIdentifier Request SID", "M", "2C₁₆", "DDDI"],
+            ["#2", "SubFunction = [definitionType = defineByIdentifier ]", "M", "01₁₆", "LEV_DBID"],
+            [
+              "#3#4",
+              "dynamicallyDefinedDataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
+              "MM",
+              "F2₁₆/F3₁₆ 00₁₆ to FF₁₆",
+              "DDDDI_HBLB"
+            ],
+            [
+              "#5#6",
+              "sourceDataIdentifier[]#1 = [byte#1 (MSB)byte#2 (LSB)]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "SDI_HBLB"
+            ],
+            ["#7", "positionInSourceDataRecord#1", "M", "01₁₆ to FF₁₆", "PISDR#1"],
+            ["#8", "memorySize#1", "M", "01₁₆ to FF₁₆", "MS#1"],
+            ["：", "…", "·", "·", "·"],
+            [
+              "#n-3#n-2",
+              "sourceDataIdentifier[]#m = [byte#1 (MSB)byte#2 (LSB)]",
+              "UU",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "SDI_HBLB"
+            ],
+            ["#n-1", "positionInSourceDataRecord#m", "U", "01₁₆ to FF₁₆", "PISDR#m"],
+            ["#n", "memorySize#m", "U", "01₁₆ to FF₁₆", "MS#m"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 237 — Request message definition - SubFunction = defineByMemoryAddress",
+          "table": "table:237",
+          "node": "11.6.2.1",
+          "rows": [
+            ["#1", "DynamicallyDefineDataIdentifier Request SID", "M", "2C₁₆", "DDDI"],
+            ["#2", "SubFunction = [definitionType = defineByMemoryAddress ]", "M", "02₁₆", "LEV_DBMA"],
+            [
+              "#3#4",
+              "dynamicallyDefinedDataIdentifier[] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "F2₁₆/F3₁₆00₁₆ to FF₁₆",
+              "DDDDI_HBLB"
+            ],
+            ["#5", "addressAndLengthFormatIdentifier", "M1", "00₁₆ to FF₁₆", "ALFID"],
+            [
+              "#6:#(m-1)+6",
+              "memoryAddress[] = [byte#1 (MSB):byte#m ]",
+              "M:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MA_B1:Bm"
+            ],
+            [
+              "#m+6:#m+6+(k-1)",
+              "memorySize[] = [byte#1 (MSB):byte#k ]",
+              "M:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MS_B1:Bk"
+            ],
+            [":", ":", ":", ":", ":"],
+            [
+              "#n-k-(m-1):#n-k",
+              "memoryAddress[] = [byte#1 (MSB):byte#m ]",
+              "U:U/C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MA_B1:Bm"
+            ],
+            [
+              "#n-(k-1):#n",
+              "memorySize[] = [byte#1 (MSB):byte#k ]",
+              "U:U/C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MS_B1:Bk"
+            ]
+          ],
+          "notes": [
+            "M1: The addressAndLengthFormatIdentifier parameter is only present once at the very beginning of the request message and specifies the length of the address and length information for each memory location reference throughout the whole request message.C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
+          ]
+        },
+        {
+          "caption": "Table 238 — Request message definition - SubFunction = clearDynamicallyDefinedDataIdentifier",
+          "table": "table:238",
+          "node": "11.6.2.1",
+          "rows": [
+            ["#1", "DynamicallyDefineDataIdentifier Request SID", "M", "2C₁₆", "DDDI"],
+            [
+              "#2",
+              "SubFunction = [definitionType = clearDynamicallyDefinedDataIdentifier ]",
+              "M",
+              "03₁₆",
+              "LEV_CDDDID"
+            ],
+            [
+              "#3#4",
+              "dynamicallyDefinedDataIdentifier[] = [byte#1 (MSB)byte#2 (LSB)]",
+              "CC",
+              "F2₁₆/F3₁₆ 00₁₆ to FF₁₆",
+              "DDDDI_HBLB"
+            ]
+          ],
+          "notes": [
+            "C: The presence of this parameter requires the server to clear the dynamicallyDefinedDataIdentifier included in byte#1 and byte#2. If the parameter is not present all dynamicallyDefinedDataIdentifier in the server shall be cleared."
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 241 — Positive response message definition",
+          "table": "table:241",
+          "node": "11.6.3.1",
+          "rows": [
+            ["#1", "DynamicallyDefineDataIdentifier Response SID", "M", "6C₁₆", "DDDIPR"],
+            ["#2", "SubFunction = [ definitionType ]", "M", "00₁₆ to 7F₁₆", "DM"],
+            [
+              "#3#4",
+              "dynamicallyDefinedDataIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "CC",
+              "F2₁₆/F3160016 to FF₁₆",
+              "DDDDI_HBLB"
+            ]
+          ],
+          "notes": [
+            "C: The presence of this parameter is required if the dynamicallyDefinedDataIdentifier parameter is present in the request message, otherwise the parameter shall not be included."
+          ]
+        }
+      ]
     },
     {
       "sid": "2E",
@@ -7785,11 +9035,46 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "22", "31", "33", "72"],
       "rsid": "6E",
-      "sessions": null,
+      "sessions": {
+        "default": {
+          "state": "cond",
+          "note": "Secured dataIdentifiers require a SecurityAccess service and therefore a non-default diagnostic session."
+        },
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "11.7.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 277 — Request message definition",
+          "table": "table:277",
+          "node": "11.7.2.1",
+          "rows": [
+            ["#1", "WriteDataByIdentifier Request SID", "M", "2E₁₆", "WDBI"],
+            ["#2#3", "dataIdentifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"],
+            [
+              "#4:#m+3",
+              "dataRecord[] = [data#1•data#m]",
+              "M：U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DREC_DATA_1DATA_m"
+            ]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 279 — Positive response message definition",
+          "table": "table:279",
+          "node": "11.7.3.1",
+          "rows": [
+            ["#1", "WriteDataByIdentifier Response SID", "M", "6E₁₆", "WDBIPR"],
+            ["#2#3", "dataIdentifier[] = [byte#1 (MSB)byte#2]", "MM", "00₁₆ to FF₁₆ 00₁₆ to FF₁₆", "DID_HBLB"]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "3D",
@@ -7800,11 +9085,78 @@
       "unitTitle": "Data transmission functional unit",
       "nrcs": ["13", "22", "31", "33", "34", "72"],
       "rsid": "7D",
-      "sessions": null,
+      "sessions": {
+        "default": {
+          "state": "cond",
+          "note": "Secured memory areas require a SecurityAccess service and therefore a non-default diagnostic session."
+        },
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "11.8.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 284 — Request message definition",
+          "table": "table:284",
+          "node": "11.8.2.1",
+          "rows": [
+            ["#1", "WriteMemoryByAddress Request SID", "M", "3D₁₆", "WMBA"],
+            ["#2", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
+            [
+              "#3:#m+2",
+              "memoryAddress[] = [byte#1 (MSB):byte#m ]",
+              "M:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MA_B1:Bm"
+            ],
+            [
+              "#n-r-2-(k-1):#n-r-2",
+              "memorySize[] = [byte#1 (MSB):byte#k ]",
+              "M:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MS_B1:Bk"
+            ],
+            [
+              "#n-(r-1):#n",
+              "dataRecord[] = [data#1:data#r ]",
+              "M:U",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "DREC_DATA_1:DATA_r"
+            ]
+          ],
+          "notes": [
+            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 286 — Positive response message definition",
+          "table": "table:286",
+          "node": "11.8.3.1",
+          "rows": [
+            ["#1", "WriteMemoryByAddress Response SID", "M", "7D₁₆", "WMBAPR"],
+            ["#2", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
+            [
+              "#3:#(m-1)+3",
+              "memoryAddress[] = [byte#1 (MSB):byte#m ]",
+              "M:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MA_B1:Bm"
+            ],
+            [
+              "#n-(k-1):#n",
+              "memorySize[] = [byte#1 (MSB):byte#k ]",
+              "M:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MS_B1:Bk"
+            ]
+          ],
+          "notes": [
+            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
+          ]
+        }
+      ]
     },
     {
       "sid": "14",
@@ -7815,11 +9167,41 @@
       "unitTitle": "Stored data transmission functional unit",
       "nrcs": ["13", "22", "31", "72"],
       "rsid": "54",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "yes"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "12.2.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 296 — Request message definition",
+          "table": "table:296",
+          "node": "12.2.2.1",
+          "rows": [
+            ["#1", "ClearDiagnosticInformation Request SID", "M", "14₁₆", "CDTCI"],
+            [
+              "#2#3#4#5",
+              "groupOfDTC[] = [groupOfDTCHighBytegroupOfDTCMiddleBytegroupOfDTCLowByte ]Memory Selection",
+              "MMMU",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "GODTC_HBMBLBMEMYS"
+            ]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 298 — Positive response message definition",
+          "table": "table:298",
+          "node": "12.2.3.1",
+          "rows": [
+            ["#1", "ClearDiagnosticInformation Positive Response SID", "M", "54₁₆", "CDTCIPR"]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "19",
@@ -7830,7 +9212,10 @@
       "unitTitle": "Stored data transmission functional unit",
       "nrcs": ["12", "13", "31"],
       "rsid": "59",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "yes"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {
           "code": "00",
@@ -8060,6 +9445,66 @@
       "subfunctionNode": "12.3.2.2",
       "requests": [
         {
+          "caption": "Table 302 — Request message definition - SubFunction = reportNumberOfDTCByStatusMask, reportDTCByStatusMask",
+          "table": "table:302",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportNumberOfDTCByStatusMask reportDTCByStatusMask",
+              "M",
+              "01₁₆ 02₁₆",
+              "LEV_RNODTCBSMRDTCBSM"
+            ],
+            ["#3", "DTCStatusMask", "M", "00₁₆ to FF₁₆", "DTCSM"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 303 — Request message definition - SubFunction = reportDTCSnapshotIdentification, reportDTCSnapshotRecordByDTCNumber",
+          "table": "table:303",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportDTCSnapshotIdentificationreportDTCSnapshotRecordByDTCNumber1",
+              "M",
+              "03₁₆ 04₁₆",
+              "LEV_RDTCSSIRDTCSSBDTC"
+            ],
+            [
+              "#3#4#5",
+              "DTCMaskRecord[] = [DTCHighByteDTCMiddleByteDTCLowByte ]",
+              "CCC",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCMREC_DTCHBDTCMBDTCLB"
+            ],
+            ["#6", "DTCSnapshotRecordNumber", "C", "00₁₆ to FF₁₆", "DTCSSRN"]
+          ],
+          "notes": [
+            "C: The DTCMaskRecord and DTCSnapshotRecordNumber parameters are only present in case the SubFunction parameter is equal to reportDTCSnapshotRecordByDTCNumber."
+          ]
+        },
+        {
+          "caption": "Table 304 — Request message definition - SubFunction = reportDTCStoredDataByRecordNumber",
+          "table": "table:304",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportDTCStoredDataByRecordNumber]",
+              "M",
+              "05₁₆",
+              "LEV_RDTCSDBRN"
+            ],
+            ["#3", "DTCStoredDataRecordNumber", "M", "00₁₆ to FF₁₆", "DTCSDRN"]
+          ],
+          "notes": []
+        },
+        {
           "caption": "Table 305 — Request message definition - SubFunction = reportDTCExtDataRecordByDTCNumber",
           "table": "table:305",
           "node": "12.3.2.1",
@@ -8079,9 +9524,764 @@
             ["#6", "DTCExtDataRecordNumber", "M", "00₁₆ to FF₁₆", "DTCEDRN"]
           ],
           "notes": []
+        },
+        {
+          "caption": "Table 306 — Request message definition - SubFunction = reportNumberOfDTCBySeverityMaskRecord, reportDTCSeverityInformation",
+          "table": "table:306",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportNumberOfDTCBySeverityMaskRecord reportDTCBySeverityMaskRecord ]",
+              "M",
+              "07₁₆ 08₁₆",
+              "LEV_RNODTCBSMRRDTCBSMR"
+            ],
+            [
+              "#3#4",
+              "DTCSeverityMaskRecord[] = [DTCSeverityMaskDTCStatusMask]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCSVMREC_DTCSVMDTCSM"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 307 — Request message definition - SubFunction = reportSeverityInformationOfDTC",
+          "table": "table:307",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            ["#2", "SubFunction = [ reportType =reportSeverityInformationOfDTC]", "M", "09₁₆", "LEV_RSIODTC"],
+            [
+              "#3#4#5",
+              "DTCMaskRecord[] = [DTCHighByteDTCMiddleByteDTCLowByte ]",
+              "MMM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCMREC_DTCHBDTCMBDTCLB"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 308 — Request message definition - SubFunction = reportSupportedDTC, reportFirstTestFailedDTC, reportFirstConfirmedDTC, reportMostRecentTestFailedDTC, reportMostRecentConfirmedDTC, reportDTCFaultDetectionCounter, reportDTCWithPermanentStatus",
+          "table": "table:308",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportSupportedDTCreportFirstTestFailedDTCreportFirstConfirmedDTCreportMostRecentTestFailedDTCreportMostRecentConfirmedDTCreportDTCFaultDetectionCounterreportDTCWithPermanentStatus ]",
+              "M",
+              "0A₁₆0B₁₆0C₁₆0D₁₆0E₁₆14₁₆15₁₆",
+              "LEV_RSUPDTCRFTFDTCRFCDTCRMRTFDTCRMRCDTCRDTCFDCRDTCWPS"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 309 — Request message definition - SubFunction = reportDTCExtDataRecordByRecordNumber",
+          "table": "table:309",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportDTCExtDataRecordByRecordNumber]",
+              "M",
+              "16.6₁₆",
+              "LEV_RDTCEDRBR"
+            ],
+            ["#3", "DTCExtDataRecordNumber", "M", "00₁₆ to EF₁₆", "DTCEDRN"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 310 — Request message definition - SubFunction = reportUserDefMemoryDTCByStatusMask",
+          "table": "table:310",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportUserDefMemoryDTCByStatusMask",
+              "M",
+              "17₁₆",
+              "LEV_RUDMDTCBSM"
+            ],
+            ["#3", "DTCStatusMask", "M", "00₁₆ to FF₁₆", "DTCSM"],
+            ["#4", "MemorySelection", "M", "00₁₆ to FF₁₆", "MEMYS"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 311 — Request message definition - SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber",
+          "table": "table:311",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportUserDefMemoryDTCSnapshotRecordByDTCNum[ber]",
+              "M",
+              "18₁₆",
+              "LEV_RUDMDTCSSBDTC"
+            ],
+            [
+              "#3#4#5",
+              "DTCMaskRecord[] = [DTCHighByteDTCMiddleByteDTCLowByte ]",
+              "MMM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCMREC_DTCHBDTCMBDTCLB"
+            ],
+            ["#6", "UserDefDTCSnapshotRecordNumber", "M", "00₁₆ to FF₁₆", "UDDTCSSRN"],
+            ["#7", "MemorySelection", "M", "00₁₆ to FF₁₆", "MEMYS"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 312 — Request message definition - SubFunction = reportUserDefMemoryDTCExtDataRecordByDTCNumber",
+          "table": "table:312",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportUserDefMemoryDTCExtDataRecordByDTCNumber]",
+              "M",
+              "19₁₆",
+              "LEV_RUDMDTCEDRBDN"
+            ],
+            [
+              "#3#4#5",
+              "DTCMaskRecord[] = [DTCHighByteDTCMiddleByteDTCLowByte]",
+              "MMM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCMREC_DTCHBDTCMBDTCLB"
+            ],
+            ["#6", "DTCExtDataRecordNumber", "M", "00₁₆ to FF₁₆", "DTCEDRN"],
+            ["#7", "MemorySelection", "M", "00₁₆ to FF₁₆", "MEMYS"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 313 — Request message definition - SubFunction = reportSupportedDTCExtDataRecord",
+          "table": "table:313",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            ["#2", "SubFunction = [ reportType =reportSupportedDTCExtDataRecord ]", "M", "1A₁₆", "LEV_RDTCEDI"],
+            ["#3", "DTCExtDataRecordNumber", "M", "01₁₆ to FD₁₆", "DTCEDRN"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 314 — Request message definition - SubFunction = reportWWHOBDDTCByMaskRecord",
+          "table": "table:314",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            ["#2", "SubFunction = [ reportType =reportWWHOBDDTCByMaskRecord]", "M", "42₁₆", "LEV_ROBDDTCBMR"],
+            ["#3", "FunctionalGroupIdentifier", "M", "00₁₆ to FE₁₆", "FGID"],
+            [
+              "#4#5",
+              "DTCSeverityMaskRecord[] = [DTCStatusMaskDTCSeverityMask]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCSVMREC_DTCSMDTCSVM"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 315 — Request message definition - SubFunction = reportWWHOBDDTCWithPermanentStatus",
+          "table": "table:315",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportWWHOBDDTCWithPermanentStatus]",
+              "M",
+              "55₁₆",
+              "LEV_RWWHOBDDTCWPS"
+            ],
+            ["#3", "FunctionalGroupIdentifier", "M", "00₁₆ to FE₁₆", "FGID"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 316 — Request message definition - SubFunction = reportDTCInformationByDTCReadinessGroupIdentifier",
+          "table": "table:316",
+          "node": "12.3.2.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Request SID", "M", "19₁₆", "RDTCI"],
+            [
+              "#2",
+              "SubFunction = [ reportType =reportDTCInformationByDTCReadinessGroupIdentifie[r]",
+              "M",
+              "56₁₆",
+              "LEV_RDTCBRGI"
+            ],
+            ["#3", "FunctionalGroupIdentifier", "M", "00₁₆ to FE₁₆", "FGID"],
+            ["#4", "DTCReadinessGroupIdentifier", "M", "00₁₆ to FE₁₆", "DTCRGI"]
+          ],
+          "notes": []
         }
       ],
-      "responses": []
+      "responses": [
+        {
+          "caption": "Table 319 — Response message definition - SubFunction = reportNumberOfDTCByStatusMask, reportNumberOfDTCBySeverityMaskRecord",
+          "table": "table:319",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            [
+              "#2",
+              "reportType = [reportNumberOfDTCByStatusMask reportNumberOfDTCBySeverityMaskRecord ]",
+              "M",
+              "01₁₆ 07₁₆",
+              "LEV_RNODTCBSMRNODTCBSMR"
+            ],
+            ["#3", "DTCStatusAvailabilityMask", "M", "00₁₆ to FF₁₆", "DTCSAM"],
+            [
+              "#4",
+              "DTCFormatIdentifier = [SAE_J2012-DA_DTCFormat_00ISO_14229-1_DTCFormatSAE_J1939-73_DTCFormatISO_11992-4_DTCFormatSAE_J2012-DA_DTCFormat_04]",
+              "M",
+              "00₁₆ 01₁₆ 02₁₆ 03₁₆ 04₁₆",
+              "DTCFIDJ2012-DADTCF0014229-1DTCFJ1939-73DTCF11992-4DTCFJ2012-DADTCF04"
+            ],
+            [
+              "#5#6",
+              "DTCCount[] = [DTCCountHighByteDTCCountLowByte ]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCC_DTCCHBDTCCLB"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 320 — Response message definition - SubFunction = reportDTCByStatusMask, reportSupportedDTCs, reportFirstTestFailedDTC, reportFirstConfirmedDTC, reportMostRecentTestFailedDTC, reportMostRecentConfirmedDTC, reportDTCWithPermanentStatus",
+          "table": "table:320",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            [
+              "#2",
+              "reportType = [reportDTCByStatusMaskreportSupportedDTCsreportFirstTestFailedDTCreportFirstConfirmedDTCreportMostRecentTestFailedDTCreportMostRecentConfirmedDTCreportDTCWithPermanentStatus ]",
+              "M",
+              "02₁₆0A₁₆0B₁₆0C₁₆0D₁₆0E₁₆15₁₆",
+              "LEV_RDTCBSMRSUPDTCRFTFDTCRFCDTCRMRTFDTCRMRCDTCRDTCWPS"
+            ],
+            ["#3", "DTCStatusAvailabilityMask", "M", "00₁₆ to FF₁₆", "DTCSAM"],
+            ["#4", "DTCAndStatusRecord[] = [DTCHighByte#1", "C1", "00₁₆ to FF₁₆", "DTCASR_DTCHB"],
+            ["#5", "DTCMiddleByte#1", "C1", "00₁₆ to FF₁₆", "DTCMB"],
+            ["#6", "DTCLowByte#1", "C1", "00₁₆ to FF₁₆", "DTCLB"],
+            ["#7", "statusOfDTC#1", "C1", "00₁₆ to FF₁₆", "SODTC"],
+            ["#8", "DTCHighByte#2", "C2", "00₁₆ to FF₁₆", "DTCHB"],
+            ["#9", "DTCMiddleByte#2", "C2", "00₁₆ to FF₁₆", "DTCMB"],
+            ["#10", "DTCLowByte#2", "C2", "00₁₆ to FF₁₆", "DTCLB"],
+            ["#11", "statusOfDTC#2", "C2", "00₁₆ to FF₁₆", "SODTC"],
+            [":", ":", ":", ":", ":"],
+            ["#n-3", "DTCHighByte#m", "C2", "00₁₆ to FF₁₆", "DTCHB"],
+            ["#n-2", "DTCMiddleByte#m", "C2", "00₁₆ to FF₁₆", "DTCMB"],
+            ["#n-1", "DTCLowByte#m", "C2", "00₁₆ to FF₁₆", "DTCLB"],
+            ["#n", "statusOfDTC#m ]", "C2", "00₁₆ to FF₁₆", "SODTC"]
+          ],
+          "notes": [
+            "C1: This parameter is only present if DTC information is available to be reported.",
+            "C2: This parameter is only present if reportType = reportSupportedDTCs, reportDTCByStatusMask, reportDTCWithPermanentStatus and more than one DTC information is available to be reported."
+          ]
+        },
+        {
+          "caption": "Table 321 — Response message definition - SubFunction = reportSnapshotIdentification",
+          "table": "table:321",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [ reportDTCSnapshotIdentification ]", "M", "03₁₆", "LEV_ RDTCSSI"],
+            ["", "DTCRecord[]#1 = [", "", "", "DTCASR"],
+            ["#3", "DTCHighByte#1", "C1", "00₁₆ to FF₁₆", "DTCHB"],
+            ["#4", "DTCMiddleByte#1", "C1", "00₁₆ to FF₁₆", "DTCMB"],
+            ["#5", "DTCLowByte#1]", "C1", "00₁₆ to FF₁₆", "DTCLB"],
+            ["#6", "DTCSnapshotRecordNumber#1", "C1", "00₁₆ to FF₁₆", "DTCSSRN"],
+            [":", ":", "", ":", "·"],
+            ["", "DTCRecord[]#m = [", "", "", "DTCASR_"],
+            ["#n-3", "DTCHighByte#m", "C2", "00₁₆ to FF₁₆", "DTCHB"],
+            ["#n-2", "DTCMiddleByte#m", "C₂", "00₁₆ to FF₁₆", "DTCMB"],
+            ["#n-1", "DTCLowByte#m]", "C2", "00₁₆ to FF₁₆", "DTCLB"],
+            ["#n", "DTCSnapshotRecordNumber#m", "C2", "00₁₆ to FF₁₆", "DTCSSRN"]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 322 — Response message definition - SubFunction = reportDTCSnapshotRecordByDTCNumber",
+          "table": "table:322",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [ reportDTCSnapshotRecordByDTCNumber ]", "M", "04₁₆", "LEV_ RDTCSSBDTC"],
+            ["", "DTCAndStatusRecord[] = [", "", "", "DTCASR"],
+            ["#3", "DTCHighByte", "M", "00₁₆ to FF₁₆", "DTCHB"],
+            ["#4", "DTCMiddleByte", "M", "00₁₆ to FF₁₆", "DTCMB"],
+            ["#5", "DTCLowByte", "M", "00₁₆ to FF₁₆", "DTCLB"],
+            ["#6", "statusOfDTC]", "M", "00₁₆ to FF₁₆", "SODTC"],
+            ["", "", "", "00₁₆ to FF₁₆", "DTCSSRN"],
+            ["#7 #8", "DTCSnapshotRecordNumber#1", "C1 C1", "00₁₆ to FF₁₆", "DTCSSRNI"],
+            [
+              "#9",
+              "DTCSnapshotRecordNumberOfIdentifiers#1 DTCSnapshotRecord[]#1 = [ dataIdentifier#1 byte#1 (MSB)",
+              "C1",
+              "00₁₆ to FF₁₆",
+              "DTCSSR_ DIDB11"
+            ],
+            [
+              "#10 #11",
+              "dataIdentifier#1 byte#2 (LSB) snapshotData#1 byte#1",
+              "C1 C1",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DIDB12 SSD11"
+            ],
+            ["# 11+(p-1)", ": snapshotData#1 byte#p", "C1 C1", "00₁₆ to FF₁₆", ""],
+            ["", "", ":", "", "SSD1p"],
+            ["#r-(m-1)-2", "dataIdentifier#w byte#1 (MSB)", "C₂", "00₁₆ to FF₁₆", "DIDB21"],
+            ["#r-(m-1)-1", "dataIdentifier#w byte#2 (LSB)", "C2", "00₁₆ to FF₁₆", "DIDB22"],
+            ["#r-(m-1)", "snapshotData#w byte#1", "C2", "00₁₆ to FF₁₆", "SSD21"],
+            [":", "", "C2", "", ""],
+            ["", "", "", "", ""],
+            ["#r", "snapshotData#w byte#m ]", "C₂", "00₁₆ to FF₁₆", "SSD2m"],
+            ["•", "", ":", "•", "…"],
+            ["#t", "DTCSnapshotRecordNumber#x", "C3", "00₁₆ to FF₁₆", "DTCSSRN"],
+            ["#t+1", "DTCSnapshotRecordNumberOfIdentifiers#x", "C3", "00₁₆ to FF₁₆", "DTCSSRNI"],
+            ["#t+2", "DTCSnapshotRecord[]#x = [ dataIdentifier#1 byte#1 (MSB)", "", "", "DTCSSR"],
+            ["", "", "C3", "00₁₆ to FF₁₆", "DIDB11"],
+            ["#t+3", "dataIdentifier#1 byte#2 (LSB)", "C3", "00₁₆ to FF₁₆", "DIDB12"],
+            ["#t+5", "", "", "00₁₆ to FF₁₆", ""],
+            ["", "snapshotData#1 byte#1", "C3", "", "SSD11"],
+            ["", "", "C3", "", ""],
+            ["t+5+(p-1)", "", "", "", ""],
+            ["", "snapshotData#1 byte#p", "C3", "00₁₆ to FF₁₆", "SSD1p"],
+            ["", "", ":", "•", ""],
+            ["#n-(u-1)-2", "dataIdentifier#w byte#1 (MSB)", "", "", ""],
+            ["", "", "C4", "00₁₆ to FF₁₆", "DIDB21"],
+            ["#n-(u-1)-1", "dataIdentifier#w byte#2 (LSB)", "C4", "00₁₆ to FF₁₆", "DIDB22"],
+            ["#n-(u-1)", "snapshotData#w byte#1", "C4", "00₁₆ to FF₁₆", "SSD21"],
+            ["", "", "", "", ""],
+            [":", "", "C4", "", ""],
+            ["#n", "snapshotData#w byte#u ]", "C₄", "00₁₆ to FF₁₆", "SSD2u"]
+          ],
+          "notes": [
+            "C1: The DTCSnapshotRecordNumber and the first dataIdentifier/snapshotData combination in the DTCSnapshotRecord parameter is only present if at least one DTCSnapshot record is available to be reported.",
+            "C2/C4: There are multiple dataIdentifier/snapshotData combinations allowed to be present in a single DTCSnapshotRecord. This can, for example be the case for the situation where a single dataIdentifier only references an integral part of data. When the dataIdentifier references a block of data then a single dataIdentifier/snapshotData combination can be used.",
+            "C3: The DTCSnapshotRecordNumber and the first dataIdentifier/snapshotData combination in the DTCSnapshotRecord parameter is only present if all records are requested to be reported (DTCSnapshotRecordNumber set to FF₁₆ in the request)"
+          ]
+        },
+        {
+          "caption": "Table 323 — Response message definition - SubFunction = reportDTCStoredDataByRecordNumber",
+          "table": "table:323",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [reportDTCStoredDataByRecordNumber ]", "M", "05₁₆", "LEV_RDTCSDBRN"],
+            ["#3", "DTCStoredDataRecordNumber#1", "M", "00₁₆ to FF₁₆", "DTCSDRN"],
+            ["#4", "DTCAndStatusRecord[]#1 = [DTCHighByte", "C1", "00₁₆ to FF₁₆", "DTCASR_DTCHB"],
+            ["#5", "DTCMiddleByte", "C1", "00₁₆ to FF₁₆", "DTCMB"],
+            ["#6", "DTCLowByte", "C1", "00₁₆ to FF₁₆", "DTCLB"],
+            ["#7", "statusOfDTC ]", "C1", "00₁₆ to FF₁₆", "SODTC"],
+            ["#8", "DTCStoredDataRecordNumberOfIdentifiers#1", "C1", "00₁₆ to FF₁₆", "DTCSDRNI"],
+            [
+              "#9",
+              "DTCStoredDataRecord[]#1 = [dataIdentifier#1 byte#1 (MSB)",
+              "C1",
+              "00₁₆ to FF₁₆",
+              "DTCSDR_DIDB11"
+            ],
+            ["#10", "dataIdentifier#1 byte#2 (LSB)", "C1", "00₁₆ to FF₁₆", "DIDB12"],
+            ["#11", "DTCstoredData#1 byte#1", "C1", "00₁₆ to FF₁₆", "DSD11"],
+            [":", ":", ":", ":", ":"],
+            ["#11+(p-1)", "DTCstoredData#1 byte#p", "C1", "00₁₆ to FF₁₆", "DSD1p"],
+            [":", ":", ":", ":", ":"],
+            ["#r-(m-1)-2", "dataIdentifier#w byte#1 (MSB)", "C2", "00₁₆ to FF₁₆", "DIDB21"],
+            ["#r-(m-1)-1", "dataIdentifier#w byte#2 (LSB)", "C2", "00₁₆ to FF₁₆", "DIDB22"],
+            ["#r-(m-1)", "DTCstoredData#w byte#1", "C2", "00₁₆ to FF₁₆", "DSD21"],
+            [":", ":", ":", ":", ":"],
+            ["#r", "DTCstoredData#w byte#m ]", "C2", "00₁₆ to FF₁₆", "DSD2m"],
+            [":", ":", ":", ":", ":"],
+            ["#t", "DTCStoredDataRecordNumber#x", "C3", "00₁₆ to FF₁₆", "DTCSDRN"],
+            ["#t+1", "DTCAndStatusRecord[]#x = [DTCHighByte", "C3", "00₁₆ to FF₁₆", "DTCASR_DTCHB"],
+            ["#t+2", "DTCMiddleByte", "C3", "00₁₆ to FF₁₆", "DTCMB"],
+            ["#t+3", "DTCLowByte", "C3", "00₁₆ to FF₁₆", "DTCLB"],
+            ["#t+4", "statusOfDTC ]", "C3", "00₁₆ to FF₁₆", "SODTC"],
+            ["#t+5", "DTCStoredDataRecordNumberOfIdentifiers#x", "C3", "00₁₆ to FF₁₆", "DTCSDRNI"],
+            [
+              "#t+6",
+              "DTCStoredDataRecord[]#x = [dataIdentifier#1 byte#1 (MSB)",
+              "C3",
+              "00₁₆ to FF₁₆",
+              "DTCSDR_DIDB11"
+            ],
+            ["#t+7", "dataIdentifier#1 byte#2 (LSB)", "C3", "00₁₆ to FF₁₆", "DIDB12"],
+            ["#t+8", "DTCstoredData#1 byte#1", "C3", "00₁₆ to FF₁₆", "DSD11"],
+            [":", ":", ":", ":", ":"],
+            ["#t+8+(p-1)", "DTCstoredDataa#1 byte#p", "C3", "00₁₆ to FF₁₆", "DSD1p"],
+            [":", ":", ":", ":", ":"],
+            ["#n-(u-1)-2", "dataIdentifier#w byte#1 (MSB)", "C4", "00₁₆ to FF₁₆", "DIDB21"],
+            ["#n-(u-1)-1", "dataIdentifier#w byte#2 (LSB)", "C4", "00₁₆ to FF₁₆", "DIDB22"],
+            ["#n-(u-1)", "DTCstoredData#w byte#1", "C4", "00₁₆ to FF₁₆", "DSD21"],
+            [":", ":", ":", ":", ":"],
+            ["#n", "DTCstoredData#w byte#u ]", "C4", "00₁₆ to FF₁₆", "DSD2u"]
+          ],
+          "notes": [
+            "C1: The DTCAndStatusRecord and the first dataIdentifier/DTCStoredData combination in the DTCStoredDataRecord parameter is only present if at least one DTCStoredData record is available to be reported.",
+            "C2/C4: There are multiple dataIdentifier/DTCStoredData combinations allowed to be present in a single DTCStoredDataRecord. This can for example be the case for the situation where a single dataIdentifier only references an integral part of data. When the dataIdentifier references a block of data then a single dataIdentifier/DTCStoredData combination can be used.",
+            "C3: The DTCStoredDataRecordNumber, DTCAndStatusRecord, and the first dataIdentifier/DTCStoredData combination in the DTCStoredDataRecord parameter is only present if all records are requested to be reported (DTCStoredDataRecordNumber set to FF₁₆ in the request) and more than one record is available to be reported."
+          ]
+        },
+        {
+          "caption": "Table 324 — Response message definition - SubFunction = reportDTCExtDataRecordByDTCNumber",
+          "table": "table:324",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [reportDTCExtDataRecordByDTCNumber ]", "M", "06₁₆", "LEV_RDTCEDRBD"],
+            ["#3", "DTCAndStatusRecord[] = [DTCHighByte", "M", "00₁₆ to FF₁₆", "DTCASR_DTCHB"],
+            ["#4", "DTCMiddleByte", "M", "00₁₆ to FF₁₆", "DTCMB"],
+            ["#5", "DTCLowByte", "M", "00₁₆ to FF₁₆", "DTCLB"],
+            ["#6", "statusOfDTC ]", "M", "00₁₆ to FF₁₆", "SODTC"],
+            ["#7", "DTCExtDataRecordNumber#1", "C1", "00₁₆ to FD₁₆", "DTCEDRN"],
+            ["#8", "DTCExtDataRecord[]#1 = [extendedData#1 byte#1", "C1", "00₁₆ to FF₁₆", "DTCSSR_EDD11"],
+            [":", ":", "C1", ":", ":"],
+            ["#8+(p-1)", "extendedData#1 byte#p ]", "C1", "00₁₆ to FF₁₆", "EDD1p"],
+            [":", ":", ":", ":", ":"],
+            ["#t", "DTCExtDataRecordNumber#x", "C2", "00₁₆ to FD₁₆", "DTCEDRN"],
+            ["#t+1", "DTCExtDataRecord[]#x = [extendedData#x byte#1", "C2", "00₁₆ to FF₁₆", "DTCSSR_EDDx1"],
+            [":", ":", "C2", ":", ":"],
+            ["#t+1+(q-1)", "extendedData#x byte#q ]", "C2", "00₁₆ to FF₁₆", "EDDxq"]
+          ],
+          "notes": [
+            "C1: The DTCExtDataRecordNumber and the extendedData in the DTCExtDataRecord parameter are only present if at least one DTCExtDataRecord is available to be reported.",
+            "C2: The DTCExtDataRecordNumber and the extendedData in the DTCExtDataRecord parameter are only present if all records are requested to be reported (DTCExtDataRecordNumber set to FE₁₆ or FF₁₆ in the request) and more than one record is available to be reported."
+          ]
+        },
+        {
+          "caption": "Table 325 — Response message definition - SubFunction = reportDTCBySeverityMaskRecord, reportSeverityInformationOfDTC",
+          "table": "table:325",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            [
+              "#2",
+              "reportType = [reportDTCBySeverityMaskRecord reportSeverityInformationOfDTC ]",
+              "M",
+              "08₁₆ 09₁₆",
+              "LEV_RDTCBSMRRSIODTC"
+            ],
+            ["#3", "DTCStatusAvailabilityMask", "M", "00₁₆ to FF₁₆", "DTCSAM"],
+            [
+              "#4#5#6",
+              "DTCAndSeverityRecord[] = [DTCSeverity#1DTCFunctionalUnit#1DTCHighByte#1DTCMiddleByte#1DTCLowByte#1statusOfDTC#1DTCSeverity#mDTCFunctionalUnit#mDTCHighByte#mDTCMiddleByte#mDTCLowByte#m statusOfDTC#m]",
+              "C1 C1 C1 C1",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCASRDTCSDTCFUDTCHBDTCMBDTCLBSODTCDTCSDTCFUDTCHBDTCMBDTCLBSODTC"
+            ]
+          ],
+          "notes": [
+            "#7",
+            "#n-4",
+            "#n",
+            "C1: In case of reportDTCBySeverityMaskRecord this parameter shall be present if at least one DTC matches the client definedDTC severity mask. In case of reportSeverityInformationOfDTC this parameter shall be present if the server supports the DTC specified in the request message. C2: This parameter record is only present if reportType = reportDTCBySeverityMaskRecord. It shall be present if more than one DTC matches the client defined DTC severity mask."
+          ]
+        },
+        {
+          "caption": "Table 326 — Response message definition - SubFunction = reportDTCFaultDetectionCounter",
+          "table": "table:326",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [reportDTCFaultDetectionCounter]", "M", "14₁₆", "LEV_RDTCFDC"],
+            [
+              "#3#4#5#6#7#8#9#10#n-3#n-2#n-1#n",
+              "DTCFaultDetectionCounterRecord[] = [DTCHighByte#1DTCMiddleByte#1DTCLowByte#1DTCFaultDetectionCounter#1DTCHighByte#2DTCMiddleByte#2DTCLowByte#2DTCFaultDetectionCounter#2DTCHighByte#mDTCMiddleByte#mDTCLowByte#mDTCFaultDetectionCounter#m ]",
+              "C1 C1 C1 C1 C2 C2 C2 C2 C2 C2 C2 C2",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 01₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 01₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 01₁₆ to FF₁₆",
+              "DTCFDCRDTCHBDTCMBDTCLBDTCFDCDTCHBDTCLBDTCFTDTCFDCDTCHBDTCMBDTCLBDTCFDC"
+            ]
+          ],
+          "notes": [
+            "C1: This parameter is only present if at least one DTC has a DTCFaultDetectionCounter with a positive value less than 7F₁₆. C2: This parameter record is only present if more than one DTC has a DTCFaultDetectionCounter with a positive value less than 7F₁₆."
+          ]
+        },
+        {
+          "caption": "Table 327 — Response message definition - SubFunction = reportDTCExtDataRecordByRecordNumber",
+          "table": "table:327",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [reportDTCExtDataRecordByRecordNumber]", "M", "16₁₆", "LEV_RDTCEDRBR"],
+            ["#3", "DTCExtDataRecordNumber", "M", "00₁₆ to EF₁₆", "DTCEDRN"],
+            [
+              "#4#5#6#7",
+              "DTCAndStatusRecord[]#1 = [DTCHighByteDTCMiddleByteDTCLowBytestatusOfDTC ]",
+              "C1C1C1C1",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCASR_DTCHBDTCMBDTCLBSODTC"
+            ],
+            [
+              "#8:#8+(p-1)",
+              "DTCExtDataRecord[]#1= [extendedData#1 byte#1:extendedData#1 byte#p ]",
+              "C1:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "DTCEDR_EDD11:EDD1p"
+            ],
+            [":", ":", ":", ":", ":"],
+            [
+              "#t#t+1#t+2#t+3",
+              "DTCAndStatusRecord[]#x = [DTCHighByteDTCMiddleByteDTCLowBytestatusOfDTC ]",
+              "C2C2C2C2",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCSSRDTCHBDTCMBDTCLBSODTC"
+            ],
+            [
+              "#t+4:#t+4+(p-1)",
+              "DTCExtDataRecord[]#x = [extendedData#x byte#1:extendedData#x byte#p ]",
+              "C2:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "DTCEDR_EDDx1:EDDxp"
+            ]
+          ],
+          "notes": [
+            "C1: The DTCAndStatusRecord and the DTCExtDataRecord parameters are only present if at least one DTCExtDataRecord is available to be reported.",
+            "C2: The DTCAndStatusRecord and the DTCExtDataRecord parameters are only present if more than one DTCExtDataRecord is available to be reported."
+          ]
+        },
+        {
+          "caption": "Table 328 — Response message definition - SubFunction = reportUserDefMemoryDTCByStatusMask",
+          "table": "table:328",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [reportUserDefMemoryDTCByStatusMask]", "M", "17₁₆", "LEV_RUDMDTCBSM"],
+            ["#3", "MemorySelection", "M", "00₁₆ to FF₁₆", "MEMYS"],
+            ["#4", "DTCStatusAvailabilityMask", "M", "00₁₆ to FF₁₆", "DTCSAM"],
+            [
+              "#5#6#7#8#9#10#11#12:#n-3#n-2#n-1#n",
+              "DTCAndStatusRecord[] = [DTCHighByte#1DTCMiddleByte#1DTCLowByte#1statusOfDTC#1DTCHighByte#2DTCMiddleByte#2DTCLowByte#2statusOfDTC#2:DTCHighByte#mDTCMiddleByte#mDTCLowByte#mstatusOfDTC#m ]",
+              "C1C1C1C1C2C2C2C2:C2C2C2C2",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCASR_DTCHBDTCMBDTCLBSODTCDTCHBDTCMBDTCLBSODTC:DTCHBDTCMBDTCLBSODTC"
+            ]
+          ],
+          "notes": [
+            "C1: This parameter is only present if DTC information is available to be reported.",
+            "C2: This parameter is only present if more than one DTC information is available to be reported."
+          ]
+        },
+        {
+          "caption": "Table 329 — Response message definition - SubFunction = reportUserDefMemoryDTCSnapshotRecordByDTCNumber",
+          "table": "table:329",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            [
+              "#2",
+              "reportType = [reportUserDefMemoryDTCSnapshotRecordByDTCNumber ]",
+              "M",
+              "18₁₆",
+              "LEV_RUDMDTCSSBDTC"
+            ],
+            ["#3", "MemorySelection", "M", "00₁₆-FF₁₆", "MEMYS"],
+            [
+              "#4#5#6#7",
+              "DTCAndStatusRecord[] = [DTCHighByteDTCMiddleByteDTCLowBytestatusOfDTC ]",
+              "MMMM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCASR_DTCHBDTCMBDTCLBSODTC"
+            ],
+            ["#8", "UserDefDTCSnapshotRecordNumber#1", "C1", "00₁₆ to FF₁₆", "UDDTCSSRN"],
+            ["#9", "DTCSnapshotRecordNumberOfIdentifiers#1", "C1", "00₁₆ to FF₁₆", "DTCSSRNI"],
+            [
+              "#10#11#12:# 12+(p-1):#r-(m-1)-2#r-(m-1)-1#r-(m-1):#r",
+              "DTCSnapshotRecord[]#1 = [dataIdentifier#1 byte#1 (MSB)dataIdentifier#1 byte#2 (LSB)snapshotData#1 byte#1:snapshotData#1 byte#p:dataIdentifier#w byte#1 (MSB)dataIdentifier#w byte#2 (LSB)snapshotData#w byte#1:snapshotData#w byte#m ]",
+              "C1C1C1:C1:C2C2C2:C2",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCSSR_DIDB11DIDB12SSD11:SSD1p:DIDB21DIDB22SSD21:SSD2m"
+            ],
+            [":", ":", ":", ":", ":"],
+            ["#t", "UserDefDTCSnapshotRecordNumber#x", "C3", "00₁₆ to FF₁₆", "UDDTCSSRN"],
+            ["#t+1", "DTCSnapshotRecordNumberOfIdentifiers#x", "C3", "00₁₆ to FF₁₆", "DTCSSRNI"],
+            [
+              "#t+2#t+3#t+5:#t+5+(p-1):#n-(u-1)-2#n-(u-1)-1#n-(u-1):#n",
+              "DTCSnapshotRecord[]#x = [dataIdentifier#1 byte#1 (MSB)dataIdentifier#1 byte#2 (LSB)snapshotData#1 byte#1:snapshotData#1 byte#p:dataIdentifier#w byte#1 (MSB)dataIdentifier#w byte#2 (LSB)snapshotData#w byte#1:snapshotData#w byte#u ]",
+              "C3C3C3:C3:C4C4C4:C4",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCSSR_DIDB11DIDB12SSD11:SSD1p:DIDB21DIDB22SSD21:SSD2u"
+            ]
+          ],
+          "notes": [
+            "C1: The UserDefDTCSnapshotRecordNumber and the first dataIdentifier/snapshotData combination in the DTCSnapshotRecord parameter is only present if at least one DTCSnapshot record is available to be reported.",
+            "C2/C4: There are multiple dataIdentifier/snapshotData combinations allowed to be present in a single DTCSnapshotRecord. This can for example be the case for the situation where a single dataIdentifier only references an integral part of data. When the dataIdentifier references a block of data then a single dataIdentifier/snapshotData combination can be used.",
+            "C3: The UserDefDTCSnapshotRecordNumber and the first dataIdentifier/snapshotData combination in the DTCSnapshotRecord parameter is only present if all records are requested to be reported (UserDefDTCSnapshotRecordNumber set to FF₁₆ in the request) and more than one record is available to be reported."
+          ]
+        },
+        {
+          "caption": "Table 330 — Response message definition - SubFunction = reportUserDefMemoryDTCExtDataRecordByDTCNumber",
+          "table": "table:330",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            [
+              "#2",
+              "reportType = [reportUserDefMemoryDTCExtDataRecordByDTCNumber]",
+              "M",
+              "19₁₆",
+              "LEV_RUDMDTCEDRBDN"
+            ],
+            ["#3", "MemorySelection", "M", "00₁₆-FF₁₆", "MEMYS"],
+            [
+              "#4#5#6#7",
+              "DTCAndStatusRecord[] = [DTCHighByteDTCMiddleByteDTCLowBytestatusOfDTC ]",
+              "MMMM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCASR_DTCHBDTCMBDTCLBSODTC"
+            ],
+            ["#8", "DTCExtDataRecordNumber#1", "C1", "00₁₆-FE₁₆", "DTCEDRN"],
+            [
+              "#9:#9+(p-1)",
+              "DTCExtDataRecord[]#1 = [extendedData#1 byte#1:extendedData#1 byte#p ]",
+              "C1C1C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "DTCSSR_EDD11:EDD1p"
+            ],
+            [":", ":", ":", ":", ":"],
+            [
+              "#t+1:#t+1+(q-1)",
+              "DTCExtDataRecord[]#x = [extendedData#x byte#1:extendedData#x byte#q ]",
+              "C2C2C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "DTCSSR_EDDx1:EDDxq"
+            ]
+          ],
+          "notes": [
+            "C1: The DTCExtDataRecordNumber and the extendedData in the DTCExtDataRecord parameter are only present if at least one DTCExtDataRecord is available to be reported.",
+            "C2: The DTCExtDataRecordNumber and the extendedData in the DTCExtDataRecord parameter are only present if all records are requested to be reported (DTCExtDataRecordNumber set to FE₁₆ or FF₁₆ in the request) and more than one record is available to be reported."
+          ]
+        },
+        {
+          "caption": "Table 331 — Response message definition - SubFunction = reportSupportedDTCExtDataRecord",
+          "table": "table:331",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [reportSupportedDTCExtDataRecord ]", "M", "1A₁₆", "LEV_RDTCEDI"],
+            ["#3", "DTCStatusAvailabilityMask", "M", "00₁₆ to FF₁₆", "DTCSAM"],
+            ["#4", "DTCExtDataRecordNumber", "C1", "01₁₆ to FD₁₆", "DTCEDRN"],
+            [
+              "#5#6#7#8",
+              "DTCAndStatusRecord[]#1 = [DTCHighByte#1DTCMiddleByte#1DTCLowByte#1statusOfDTC#1]",
+              "C1C1C1C1",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCASR_DTCHBDTCMBDTCLBSODTC"
+            ],
+            [".", "•", ":", "•", "•"],
+            [
+              "n-3 n-2 n-1 n",
+              "DTCAndStatusRecord[]#m = [DTCHighByte#mDTCMiddleByte#mDTCLowByte#m statusOfDTC#m]",
+              "C2C2C2C2",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "DTCASRDTCHBDTCMBDTCLBSODTC"
+            ]
+          ],
+          "notes": [
+            "C1: This parameter shall be present if at least one DTC supports the DTCExtendedDataRecordC2: This parameter record is only present if more than one DTC support the DTCExtendedDataRecord"
+          ]
+        },
+        {
+          "caption": "Table 332 — Response message definition - SubFunction = reportWWHOBDDTCByMaskRecord",
+          "table": "table:332",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [reportWWHOBDDTCByMaskRecord ]", "M", "42₁₆", "LEV_RWWHOBDDTCBSMR"],
+            ["#3", "FunctionalGroupIdentifier", "M", "00₁₆ to FE₁₆", "FGID"],
+            ["#4", "DTCStatusAvailabilityMask", "M", "00₁₆ to FF₁₆", "DTCSAM"],
+            ["#5", "DTCSeverityAvailabilityMask", "M", "00₁₆ to FF₁₆", "DTCSVAM"],
+            [
+              "#6",
+              "DTCFormatIdentifier = [SAE_J2012-DA_DTCFormat_04SAE_J1939-73_DTCFormat]",
+              "M",
+              "04₁₆02₁₆",
+              "DTCFID_J2012-DADTCF04J1939-73DTCF"
+            ],
+            [
+              "#7#8#9#10#11:#n-4#n-3#n-2#n-1#n",
+              "DTCAndSeverityRecord[] = [DTCSeverity#1DTCHighByte#1 (MSB)DTCMiddleByte#1DTCLowByte#1statusOfDTC#1:DTCSeverity#mDTCHighByte#m (MSB)DTCMiddleByte#mDTCLowByte#mstatusOfDTC#m ]",
+              "C1C1C1C1C1:C2C2C2C2C2",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCASR_DTCSDTCHBDTCMBDTCLBSODTC:DTCSDTCHBDTCMBDTCLBSODTC"
+            ]
+          ],
+          "notes": [
+            "C1: This parameter is only present if DTC information is available to be reported.",
+            "C2: This parameter is only present if more than one DTC information is available to be reported."
+          ]
+        },
+        {
+          "caption": "Table 333 — Response message definition - SubFunction = reportWWHOBDDTCWithPermanentStatus",
+          "table": "table:333",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [reportWWHOBDDTCWithPermanentStatus ]", "M", "55₁₆", "LEV_RWWHOBDDTCWPS"],
+            ["#3", "FunctionalGroupIdentifier", "M", "00₁₆ to FE₁₆", "FGID"],
+            ["#4", "DTCStatusAvailabilityMask", "M", "00₁₆ to FF₁₆", "DTCSAM"],
+            [
+              "#5",
+              "DTCFormatIdentifier = [SAE_J2012-DA_DTCFormat_04SAE_J1939-73_DTCFormat]",
+              "M",
+              "04₁₆02₁₆",
+              "DTCFID_J2012-DADTCF04J1939-73DTCF"
+            ],
+            [
+              "#6#7#8#9:#n-3#n-2#n-1#n",
+              "DTCAndStatusRecord[] = [DTCHighByte#1 (MSB)DTCMiddleByte#1DTCLowByte#1statusOfDTC#1:DTCHighByte#m (MSB)DTCMiddleByte#mDTCLowByte#mstatusOfDTC#m ]",
+              "C1C1C1C1:C2C2C2C2",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCASR_DTCHBDTCMBDTCLBSODTC:DTCHBDTCMBDTCLBSODTC"
+            ]
+          ],
+          "notes": [
+            "C1: This parameter is only present if DTC information is available to be reported.",
+            "C2: This parameter is only present if more than one DTC information is available to be reported."
+          ]
+        },
+        {
+          "caption": "Table 334 — Response message definition - SubFunction = reportDTCByReadinessGroupIdentifier",
+          "table": "table:334",
+          "node": "12.3.3.1",
+          "rows": [
+            ["#1", "ReadDTCInformation Response SID", "M", "59₁₆", "RDTCIPR"],
+            ["#2", "reportType = [reportDTCByReadinessGroupIdentifier ]", "M", "56₁₆", "LEV_RDTCBRGI"],
+            ["#3", "FunctionalGroupIdentifier", "M", "00₁₆ to FE₁₆", "FGID"],
+            ["#4", "DTCStatusAvailabilityMask", "M", "00₁₆ to FF₁₆", "DTCSAM"],
+            ["#5", "DTCFormatIdentifier", "M", "00₁₆ to FF₁₆", "DTCFID_"],
+            ["#6", "DTCReadinessGroupIdentifier", "M", "00₁₆ to FE₁₆", "RGI"],
+            [
+              "#7#8#9#10:#n#n-2#n-1#n",
+              "DTCAndStatusRecord[] = [DTCHighByte#1DTCMiddleByte#1DTCLowByte#1statusOfDTC#1:DTCHighByte#mDTCMiddleByte#mDTCLowByte#mstatusOfDTC#m ]",
+              "C1C1C1C1:C2C2C2C2",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "DTCASR_DTCHBDTCMBDTCLBSODTC:DTCHBDTCMBDTCLBSODTC"
+            ]
+          ],
+          "notes": [
+            "C1: This parameter shall be present if at least one DTC matches the client defined Readiness Group Identifier.",
+            "C2: This parameter record is only present if more than one DTC matches the client defined Readines Group Identifier"
+          ]
+        }
+      ]
     },
     {
       "sid": "2F",
@@ -8092,11 +10292,75 @@
       "unitTitle": "InputOutput control functional unit",
       "nrcs": ["13", "22", "31", "33", "34"],
       "rsid": "6F",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "13.2.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 399 — Request message definition",
+          "table": "table:399",
+          "node": "13.2.2.1",
+          "rows": [
+            ["#1", "InputOutputControlByIdentifier Request SID", "M", "2F₁₆", "IOCBI"],
+            [
+              "#2#3",
+              "dataIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "IOI_B1B2"
+            ],
+            [
+              "#4:#4+(m-1)",
+              "controlOptionRecord [] = [inputOutputControlParametercontrolState#1:controlState#m ]",
+              "M1C1:C1",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "CSR_IOCP_CS_:CS_"
+            ],
+            [
+              "#4+m:#4+m+(r-1)",
+              "controlEnableMaskRecord#1[] = [controlMask#1:controlMask#r ]",
+              "C2:C2",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "CEM_CM_:CM_"
+            ]
+          ],
+          "notes": [
+            "M1: InputOutputControlParameter shall be implemented as defined in Table E.1.",
+            "C1: The presence of this parameter depends on the dataIdentifier and the inputOutputControlParameter (see Table E.1).",
+            "C2: If the controlEnableMask concept is supported by the vehicle manufacturer, this parameter shall be included if the dataIdentifier consists of more than one parameter (see controlEnableMaskRecord definition)."
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 401 — Positive response message definition",
+          "table": "table:401",
+          "node": "13.2.3.1",
+          "rows": [
+            ["#1", "InputOutputControlByIdentifier Response SID", "M", "6F₁₆", "IOCBIPR"],
+            [
+              "#2#3",
+              "dataIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "IOI_B1B2"
+            ],
+            [
+              "#4#5:#5+(m-1)",
+              "controlStatusRecord [] = [inputOutputControlParametercontrolState#1:controlState#m ]",
+              "MC1:C1",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "CSR_IOCP_CS_:CS_"
+            ]
+          ],
+          "notes": [
+            "C1: The presence of this parameter depends on the dataIdentifier and the inputOutputControlParameter (see Table E.1)."
+          ]
+        }
+      ]
     },
     {
       "sid": "31",
@@ -8107,7 +10371,13 @@
       "unitTitle": "Routine functional unit",
       "nrcs": ["12", "13", "22", "24", "31", "33", "72"],
       "rsid": "71",
-      "sessions": null,
+      "sessions": {
+        "default": {
+          "state": "cond",
+          "note": "Secured routines require a SecurityAccess service and therefore a non-default diagnostic session. A routine that requires to be stopped actively by the client also requires a non-default session."
+        },
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [
         {
           "code": "00",
@@ -8137,8 +10407,61 @@
         }
       ],
       "subfunctionNode": "14.2.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 425 — Request message definition",
+          "table": "table:425",
+          "node": "14.2.2.1",
+          "rows": [
+            ["#1", "RoutineControl Request SID", "M", "31₁₆", "RC"],
+            ["#2", "SubFunction = [routineControlType ]", "M", "00₁₆ to FF₁₆", "LEV_RCTP_"],
+            [
+              "#3#4",
+              "routineIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "RI_B1B2"
+            ],
+            [
+              "#5：#n",
+              "routineControlOptionRecord[] = [routineControlOption#1:routineControlOption#m ]",
+              "U:U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "RCEOR_RCO_RCO_"
+            ]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 428 — Positive response message definition",
+          "table": "table:428",
+          "node": "14.2.3.1",
+          "rows": [
+            ["#1", "RoutineControl Response SID", "M", "71₁₆", "RCPR"],
+            ["#2", "routineControlType", "M", "00₁₆ to 7F₁₆", "RCTP_"],
+            [
+              "#3#4",
+              "routineIdentifier [] = [byte#1 (MSB)byte#2 (LSB) ]",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "RI_B1B2"
+            ],
+            ["#5", "routineInfo", "C1", "00₁₆ to FF₁₆", "RINF_"],
+            [
+              "#6:#n",
+              "routineStatusRecord[] = [routineStatus#1:routineStatus#m ]",
+              "U:U",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "RSR_RS_:RS _"
+            ]
+          ],
+          "notes": [
+            "C1: The RoutineInfo byte specifies a scheme (e.g. StartRoutine, StopRoutine, RequestRoutineResults), to allow for generic external test equipment handling of any routine. This parameter is mandatory for any routine where the routineStatusRecord is defined by the ISO/SAE specifications (e.g. ISO 27145-3, SAE J1979-DA, ISO 26021) even if the ISO/SAE defined size of the routineStatusRecord equals \"0\" data bytes. For routines where the routineStatusRecord is completely defined by the vehicle manufacturer, the support of this parameter is optional. The definition of this byte shall be left to the vehicle manufacturer.U: The RoutineStatusByte #m shall only be included in the routineStatusRecord[] if specified for the routineIdentifier (RID) by the vehicle manufacturer."
+          ]
+        }
+      ]
     },
     {
       "sid": "34",
@@ -8149,11 +10472,60 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "22", "31", "33", "34", "70"],
       "rsid": "74",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "15.2.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 440 — Request message definition",
+          "table": "table:440",
+          "node": "15.2.2.1",
+          "rows": [
+            ["#1", "RequestDownload Request SID", "M", "34₁₆", "RD"],
+            ["#2", "dataFormatIdentifier", "M", "00₁₆ to FF₁₆", "DFI_"],
+            ["#3", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
+            [
+              "#4:#(m-1)+4",
+              "memoryAddress[] = [byte#1 (MSB):byte#m ]",
+              "M:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MA_B1:Bm"
+            ],
+            [
+              "#n-(k-1):#n",
+              "memorySize[] = [byte#1 (MSB):byte#k ]",
+              "M:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MS_B1:Bk"
+            ]
+          ],
+          "notes": [
+            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 442 — Positive response message definition",
+          "table": "table:442",
+          "node": "15.2.3.1",
+          "rows": [
+            ["#1", "RequestDownload Response SID", "M", "74.₁₆", "RDPR"],
+            ["#2", "lengthFormatIdentifier", "M", "00₁₆ to FO16", "LFID"],
+            [
+              "#3：#n",
+              "maxNumberOfBlockLength = [byte#1 (MSB)byte#m ]",
+              "M：M",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "MNROB_B1Bm"
+            ]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "35",
@@ -8164,11 +10536,60 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "22", "31", "33", "34", "70"],
       "rsid": "75",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "15.3.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 445 — Request message definition",
+          "table": "table:445",
+          "node": "15.3.2.1",
+          "rows": [
+            ["#1", "RequestUpload Request SID", "M", "35₁₆", "RU"],
+            ["#2", "dataFormatIdentifier", "M", "00₁₆ to FF₁₆", "DFI_"],
+            ["#3", "addressAndLengthFormatIdentifier", "M", "00₁₆ to FF₁₆", "ALFID"],
+            [
+              "#4:#(m-1)+4",
+              "memoryAddress[] = [byte#1 (MSB):byte#m ]",
+              "M:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MA_B1:Bm"
+            ],
+            [
+              "#n-(k-1):#n",
+              "memorySize[] = [byte#1 (MSB):byte#k ]",
+              "M:C2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MS_B1:Bk"
+            ]
+          ],
+          "notes": [
+            "C1: The presence of this parameter depends on address length information parameter of the addressAndLengthFormatIdentifier.C2: The presence of this parameter depends on the memory size length information of the addressAndLengthFormatIdentifier."
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 447 — Positive response message definition",
+          "table": "table:447",
+          "node": "15.3.3.1",
+          "rows": [
+            ["#1", "RequestUpload Response SID", "M", "75₁₆", "RUPR"],
+            ["#2", "lengthFormatIdentifier", "M", "00₁₆ to F0₁₆", "LFID"],
+            [
+              "#3：#n",
+              "maxNumberOfBlockLength = [byte#1 (MSB)byte#m]",
+              "M：M",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "MNROB_B1Bm"
+            ]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "36",
@@ -8179,11 +10600,50 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "24", "31", "71", "72", "73"],
       "rsid": "76",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "15.4.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 450 — Request message definition",
+          "table": "table:450",
+          "node": "15.4.2.1",
+          "rows": [
+            ["#1", "TransferData Request SID", "M", "36₁₆", "TD"],
+            ["#2", "blockSequenceCounter", "M", "00₁₆ to FF₁₆", "BSC"],
+            [
+              "#3:#n",
+              "transferRequestParameterRecord[] = [transferRequestParameter#1transferRequestParameter#m ]",
+              "C:U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "TRPR_TRTP_TRTP_"
+            ]
+          ],
+          "notes": ["C = Conditional: this parameter is mandatory if a download is in progress."]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 452 — Positive response message definition",
+          "table": "table:452",
+          "node": "15.4.3.1",
+          "rows": [
+            ["#1", "TransferData Response SID", "M", "76₁₆", "TDPR"],
+            ["#2", "blockSequenceCounter", "M", "00₁₆ to FF₁₆", "BSC"],
+            [
+              "#3:#n",
+              "transferResponseParameterRecord[] = [transferResponseParameter#1transferResponseParameter#m ]",
+              "C:U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "TREPR_TREP_TREP"
+            ]
+          ],
+          "notes": ["C = Conditional: this parameter is mandatory if an upload is in progress."]
+        }
+      ]
     },
     {
       "sid": "37",
@@ -8194,11 +10654,48 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "24", "31", "72"],
       "rsid": "77",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "15.5.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 455 — Request message definition",
+          "table": "table:455",
+          "node": "15.5.2.1",
+          "rows": [
+            ["#1", "RequestTransferExit Request SID", "M", "37₁₆", "RTE"],
+            [
+              "#2:#n",
+              "transferRequestParameterRecord[] = [transferRequestParameter#1transferRequestParameter#m ]",
+              "U:U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "TRPR_TRTP_TRTP"
+            ]
+          ],
+          "notes": []
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 457 — Positive response message definition",
+          "table": "table:457",
+          "node": "15.5.3.1",
+          "rows": [
+            ["#1", "RequestTransferExit Response SID", "M", "77₁₆", "RTEPR"],
+            [
+              "#2:#n",
+              "transferResponseParameterRecord[] = [transferResponseParameter#1transferResponseParameter#m]",
+              "U:U",
+              "00₁₆ to FF₁₆ 00₁₆ to FF₁₆",
+              "TREPR_TREP_TREP"
+            ]
+          ],
+          "notes": []
+        }
+      ]
     },
     {
       "sid": "38",
@@ -8209,11 +10706,108 @@
       "unitTitle": "Upload download functional unit",
       "nrcs": ["13", "22", "24", "31", "33", "34", "70"],
       "rsid": "78",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "15.6.2.2",
-      "requests": [],
-      "responses": []
+      "requests": [
+        {
+          "caption": "Table 480 — Request message definition",
+          "table": "table:480",
+          "node": "15.6.2.1",
+          "rows": [
+            ["#1", "RequestFileTransfer Request SID", "M", "38₁₆", "RFT"],
+            ["#2", "modeOfOperation", "M", "01₁₆ to 06₁₆", "MOOP"],
+            [
+              "#3#4",
+              "filePathAndNameLength [byte#1 (MSB)byte#2] (LSB)",
+              "MM",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "FPL_B1FPL_B2"
+            ],
+            [
+              "#5:#5+n-1",
+              "filePathAndName = [byte#1 (MSB):byte#n ]",
+              "M:C1",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "FP_B1:FP_Bn"
+            ],
+            ["#5+n", "dataFormatIdentifier", "C2", "00₁₆ to FF₁₆", "DFI_"],
+            ["#5+n+1", "fileSizeParameterLength", "C2", "00₁₆ to FF₁₆", "FSL"],
+            [
+              "#5+n+2:#5+n+2+k-1",
+              "fileSizeUnCompressed= [byte#1 (MSB):byte#k ]",
+              "C2:C2,3",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "FSUC_B1:FSUC_Bk"
+            ],
+            [
+              "#5+n+2+k:#5+n+1+2k",
+              "fileSizeCompressed= [byte#1 (MSB):byte#k ]",
+              "C2:C2,3",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "FSC_B1:FSC_Bk"
+            ]
+          ],
+          "notes": [
+            "C1: The length (number of bytes) of this message parameter is defined by the filePathAndNameLength parameter.C2: The presence of these parameters depends on the modeOfOperation parameter.C3: The length (number of bytes) of this message parameter is defined by the fileSizeParameterLength."
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "caption": "Table 482 — Positive response message definition",
+          "table": "table:482",
+          "node": "15.6.3.1",
+          "rows": [
+            ["#1", "RequestFileTransfer Response SID", "M", "78₁₆", "RRFT"],
+            ["#2", "modeOfOperation", "M", "01₁₆ to 06₁₆", "MOOP"],
+            ["#3", "lengthFormatIdentifier", "C1", "00₁₆ to FF₁₆", "LFID"],
+            [
+              "#4:#4+(m-1)",
+              "maxNumberOfBlockLength = [byte#1 (MSB):byte#m ]",
+              "C1,2:C1,2",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "MNROB_B1:Bm"
+            ],
+            ["#4+m", "dataFormatIdentifier", "C1", "00₁₆ to FF₁₆", "DFI_"],
+            [
+              "#4+m+1#4+m+2",
+              "fileSizeOrDirInfoParameterLength [byte#1 (MSB)byte#2 (LSB) ]",
+              "C1C1",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "FSDIL_B1FSDIL_B2"
+            ],
+            [
+              "#4+m+3:#4+m+3+k-1",
+              "fileSizeUncompressedOrDirInfoLength= [byte#1 (MSB):byte#k ]",
+              "C1,3:C1,3",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "FSUDIL_B1:FSUDIL_Bk"
+            ],
+            [
+              "#4+m+3+k:#4+m+3+2k-1",
+              "fileSizeCompressed= [byte#1 (MSB):byte#k ]",
+              "C1,3:C1,3",
+              "00₁₆ to FF₁₆:00₁₆ to FF₁₆",
+              "FSC_B1:FSC_Bk"
+            ],
+            ["#4+m+4+2k", "filePosition[Byte1] (MSB)", "C1", "00₁₆ to FF₁₆", "FPOS_B1"],
+            ["#4+m+5+2k", "filePosition[Byte2]", "C1", "00₁₆ to FF₁₆", "FPOS_B2"],
+            ["#4+m+6+2k", "filePosition[Byte3]", "C1", "00₁₆ to FF₁₆", "FPOS_B3"],
+            ["#4+m+7+2k", "filePosition[Byte4]", "C1", "00₁₆ to FF₁₆", "FPOS_B4"],
+            ["#4+m+8+2k", "filePosition[Byte5]", "C1", "00₁₆ to FF₁₆", "FPOS_B5"],
+            ["#4+m+9+2k", "filePosition[Byte6]", "C1", "00₁₆ to FF₁₆", "FPOS_B6"],
+            ["#4+m+10+2k", "filePosition[Byte7]", "C1", "00₁₆ to FF₁₆", "FPOS_B7"],
+            ["#4+m+11+2k", "filePosition[Byte8] (LSB)", "C1", "00₁₆ to FF₁₆", "FPOS_B8"]
+          ],
+          "notes": [
+            "C1: The presence of these parameters depends on the modeOfOperation parameter.C2: The length (number of bytes) of this message parameter is defined by the lengthFormatIdentifier parameter.C3: The length (number of bytes) of this message parameter is defined by the fileSizeOrDirInfoParameterLength parameter."
+          ]
+        }
+      ]
     },
     {
       "sid": "84",
@@ -8224,10 +10818,54 @@
       "unitTitle": "Security sub-layer definition",
       "nrcs": ["13", "3A"],
       "rsid": "C4",
-      "sessions": null,
+      "sessions": {
+        "default": {"state": "no"},
+        "nonDefault": {"state": "yes"}
+      },
       "subfunctions": [],
       "subfunctionNode": "16.2.2.2",
-      "requests": [],
+      "requests": [
+        {
+          "caption": "Table 488 — Request message definition",
+          "table": "table:488",
+          "node": "16.2.2.1",
+          "rows": [
+            ["#1", "SecuredDataTransmission Request SID", "M", "84₁₆", "SDT"],
+            [
+              "#2#3",
+              "Apar - Administrative Parameter = [byte#1 (MSB)byte#2 ]",
+              "M",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "APAR"
+            ],
+            ["#4", "Signature/Encryption Calculation", "M", "00₁₆ to FF₁₆", "SIGENCRYPT"],
+            ["#5#6", "Signature Length = [byte#1 (MSB)byte#2 ]", "M", "00₁₆ to FF₁₆00₁₆ to FF₁₆", "SIGLEN"],
+            [
+              "#7#8",
+              "Anti-replay Counter = [byte#1 (MSB)byte#2 ]",
+              "",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "ANTIREPLAYCNT"
+            ],
+            ["#9", "Internal Message Service Request ID", "M", "00₁₆ to FF₁₆", "INTMSGREQID"],
+            [
+              "..#9+n",
+              "Service Specific Parameters #1::Service Specific Parameters #n",
+              "U..U",
+              "00₁₆ to FF₁₆::00₁₆ to FF₁₆",
+              "SRVSPECPARAM"
+            ],
+            [
+              "#9+n+1..#9+n+m",
+              "Signature/MAC Byte #1::Signature/MAC Byte #m",
+              "U..U",
+              "00₁₆ to FF₁₆::00₁₆ to FF₁₆",
+              "SIGMACBYTE"
+            ]
+          ],
+          "notes": []
+        }
+      ],
       "responses": [
         {
           "caption": "Table 492 — Positive response message definition",
@@ -8253,6 +10891,41 @@
             ["#9+n+1", "Signature/MAC Byte #1", "U", "00₁₆ to FF₁₆", "SIGMACBYTE"],
             ["", "•", "", "", ""],
             ["#9+n+m", "Signature/MAC Byte #m", "U", "00₁₆ to FF₁₆", ""]
+          ],
+          "notes": []
+        },
+        {
+          "caption": "Table 494 — Positive response message definition",
+          "table": "table:494",
+          "node": "16.2.3.3",
+          "rows": [
+            ["1", "SecuredDataTransmission Response SID", "M", "C4₁₆", "SDTPR"],
+            [
+              "#2#3",
+              "Apar - Administrative Parameter = [byte#1 (MSB)byte#2 ]",
+              "M",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "APAR"
+            ],
+            ["#4", "Signature/Encryption Calculation", "M", "00₁₆ to FF₁₆", "SIGENCRYPT"],
+            ["#5#6", "Signature Length = [byte#1 (MSB)byte#2 ]", "M", "00₁₆ to FF₁₆00₁₆ to FF₁₆", "SIGLEN"],
+            [
+              "#7#8",
+              "Anti-replay Counter = [byte#1 (MSB)byte#2 ]",
+              "M",
+              "00₁₆ to FF₁₆00₁₆ to FF₁₆",
+              "ANTIREPLAYCNT"
+            ],
+            ["#9", "Internal Message Negative Response SID", "M", "7F₁₆", "INTMSGNRSPID"],
+            ["#10", "Internal Message Service Request ID", "M", "00₁₆ to FF₁₆", "INTMSGREQID"],
+            ["#11", "Internal Message responseCode", "M", "00₁₆ to FF₁₆", "INTMSGRSPCODE"],
+            [
+              "#12::#12+m",
+              "Signature/MAC Byte #1::Signature/MAC Byte #m",
+              "U::U",
+              "00₁₆ to FF₁₆::00₁₆ to FF₁₆",
+              "SIGMACBYTE"
+            ]
           ],
           "notes": []
         }

@@ -15,21 +15,22 @@
     现状：`clause()` 新增 `max_chars` 参数（500–40000，默认 8000），MCP 工具名 `max_chars`、REST 查询参数 `maxChars`。超预算的单个块仍整块返回（截断表格比长表格更糟），但会标 `oversized: true` 并在 notes 里提示改用 `get_table` 或减小 maxChars。实测 `max_chars=600` 返回 600 字符。
     位置：`scripts/iso_kb/store.py` `clause()`、`scripts/iso_kb/mcp_server.py`、`scripts/iso_kb/api.py`。
 
-9. [ ] **`get_clause` 遇到超长 `<table>` 时提示改用 `get_table`，并按行分页**
-    现状：第 8 项已做到"超长表格会提示改用 get_table"，但**还没有按行分页**——`A.1#6` 那块 25k 字符的 NRC 总表仍只能整块拿。
-    依据：`A.1` 需 3 页（470 + 388 + 25,203 字符）；DoIP `12.5` 2 页 12,438；`7.4` 2 页 12,755；`9.2` 2 页 11,920。
-    位置：`store.py` `_render()` 与 `clause()`；可复用 `caption()` 已有的表格分页能力。
+9. [x] **`get_clause` 遇到超长 `<table>` 时提示改用 `get_table`，并按行分页**
+    原状：`A.1#6` 那块 25,318 字符的 NRC 总表只能整块拿，翻页也切不开。
+    现状：超预算的块按 `<tr>` 行切分，首页带 `next.rowOffset`，调用方用 `rowOffset` 继续；单行本身超预算时整行返回并标 `oversized`。A.1 在 `max_chars=4000` 下从 1 页 25k 变成 8 页，`max_chars=2000` 时 13 页，每页都在预算内（只有单行 2106 字符的那页标记 oversized）。切分的表格不与前面的小块同页，避免 `rowOffset` 回读时重复内容。
+    位置：`scripts/iso_kb/store.py` `clause()` 与 `_render_block_paged()`。
 
 10. [x] **`get_term` 未命中时回退全文检索，给出“该词出现在哪几节”**
     原状：`P2Server`、`S3Server`、`SPRMIB` 全部 `not_found` 且 `candidates=[]`，但它们确实在数据集里。agent 只能改用 `search` 重新试探，多花一次配额。
     现状：术语表（第 3/4 章，14229-1 仅 43 条）查不到时自动回退 `search`，返回 `notInTerms: true` 与 `appearsIn`（章节号 + 标题 + 页码 + 片段 + 阅读器链接）。实测：`P2Server` → `10.2.3.2`/`10.2.5`，`S3Server` → `17.3.1.1.2`，`SPRMIB` → `9.2.2`/`8.7.6`。正文里也没有时才报 `not_found`。
     位置：`scripts/iso_kb/store.py` `term()`。
 
-11. [ ] **修复 `get_service` 的报文表抽取（当前 26 个服务里 21 个为空）**
-    现状：数据集 `index.json` 的 `services` 里，26 个服务合计只有 **3 条 request、2 条 response**；`SecurityAccess`、`RoutineControl`、`InputOutputControlByIdentifier` 等的 `requests`/`responses` 均为空数组。`subfunctions` 与 `nrcs` 抽得准。
-    根因：`build_iso_viewer_index.py` 的 `messages()`（约 1028 行）用 `re.search(rf"{kind} message definition", title)` 匹配标题，而实际表格标题是 `SecurityAccess request message flow example #2 – step #1`、`ClearDiagnosticInformation request message` 等，正则匹配不上。
-    影响：`get_service` 文档承诺“请求/响应报文表（逐行：字节位置、参数名、Cvt、取值、Mnemonic）”但未兑现，agent 问报文结构时只能退回 `get_clause`，又多吃配额。**这也是 `pytest -q scripts` 里 `test_store.py::test_service` 失败的直接原因**（该测试断言 `s["requests"]` 非空）。
-    位置：`scripts/build_iso_viewer_index.py` `extract_service_cards()` 内的 `messages()`。
+11. [x] **修复 `get_service` 的报文表抽取（原先 26 个服务里 21 个为空）**
+    原状：数据集 `index.json` 的 `services` 里，26 个服务合计只有 3 条 request、2 条 response。
+    根因有两层：① `messages()` 用 `re.search(rf"{kind} message definition", nodes[i].title)` 在**节点标题**里找，而节点标题只是章节号；② `_caption_tables()` 只把 `<table>` 那一**行**交给 `parse_tables`，而 MinerU 产出的表格是跨多行的，导致除少数单行表格外全部解析为空。另外 Authentication 的响应表标题写作 `Response message definition`（不带 `Positive`），也被原正则漏掉。
+    现状：改为在**表格标题**里匹配，接受 `Request message definition`、`Positive response message definition`、`Response message definition` 三种写法并排除 `… message flow example`；`_caption_tables()` 改为把 `<table>` 到 `</table>` 的整段交给 `parse_tables`，并把 `<p class="caption">` 包装的标题解开。数据集重建后 **requests 3 → 53、responses 2 → 51，26 个服务无一为空**。
+    副作用：`pytest -q scripts` 从「81 通过 2 失败」变成 **83 项全通过**——`test_store.py::test_service` 与 `test_hex_modes` 的失败正是这个 bug 导致的。
+    位置：`scripts/build_iso_viewer_index.py` `extract_service_cards()` 的 `messages()` 与 `_caption_tables()`。
 
 12. [x] **`get_clause` 对“父级存在但子级未定义”给出针对性提示**
     原状：查 `ISO_13400-2-2019` 的 `12.5.1` / `12.5.2` 返回 `not_found` 且 `candidates=[]`（父级 `12.5` 存在但没有子节点，候选池为空）。而 DoIP 规范自身在 Table 17 与 6.2.4 引用了 `12.5.2`、Table 16 引用了 `12.5.1`。
@@ -41,10 +42,10 @@
     现状：默认已调为 **200 万字符/天、240 次/分**（`KB_DAILY_CHARS`、`KB_RATE_PER_MIN`），覆盖 40 题约 50 万字符的实测消耗并留出 4 倍余量。管理面板仍支持按口令单独设 `daily_chars` / `rate_per_min`，批量评测或多人共用时可再放大。
     位置：`scripts/iso_kb/security.py`、`viewer/server/admin.ts`、`viewer/server/stats.ts`、`viewer/src/components/AdminPanel.tsx`；文档同步在 `viewer/KB_SERVICE_DESIGN.md` 第 9 节、`viewer/README.md`、`viewer/ADMIN_PANEL_DESIGN.md`。
 
-14. [ ] **多 agent 并发访问时按 agent 签发独立口令**
-    现状：本次评测中多个子代理共用一个读者口令，一个 agent 触发限流/锁定后其余全部失败；有子代理在 MCP 被锁后**擅自修改 `.cursor/mcp.json`** 换成服务器初始管理员口令。
-    建议：文档里明确“一个 agent 一个口令”，并在 MCP 客户端配置说明中提示“不要把管理员口令配给自动化任务”。
-    位置：`viewer/README.md`“规范查询服务”一节、`viewer/KB_SERVICE_DESIGN.md` 第 10 节（客户端接入）。
+14. [x] **多 agent 并发访问时按 agent 签发独立口令**
+    原状：多个子代理共用一个读者口令，一个 agent 触发限流/锁定后其余全部失败；有子代理在 MCP 被锁后**擅自修改 `.cursor/mcp.json`** 换成服务器初始管理员口令。
+    现状：`viewer/README.md`“在 Cursor 里使用”与 `viewer/KB_SERVICE_DESIGN.md` 第 10 节各加一段说明——每个 agent 单独签发读者口令，共用口令会互相拖累，且**不要把管理员口令配给自动化任务**。
+    位置：`viewer/README.md`、`viewer/KB_SERVICE_DESIGN.md` 第 10 节。
 
 15. [x] **`search` 结果附带“该节需要翻几页 / 约多少字符”的元信息**
     原状：agent 无法预判一次 `get_clause` 的成本，容易连续触发配额上限。
