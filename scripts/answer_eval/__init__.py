@@ -15,9 +15,15 @@ Workflow (see `python -m answer_eval` for the full list):
   uv run --project scripts python -m answer_eval blind
   uv run --project scripts python -m answer_eval join
 
+Deployment smoke tests for the query service itself (run against a live viewer):
+
+  python -m answer_eval check-service --token <token> [--port 28888]
+  uv run --project scripts --extra kb python -m answer_eval check-mcp --url <url> --token <token>
+
 Design notes and results: autosar/dm/analysis/ISO_KB_MCP_Answer_Quality_Eval.md
 """
 
 from __future__ import annotations
 
-__all__ = ["paths", "prompts", "refs", "grade", "blind", "join", "write_prompts", "pending", "show"]
+__all__ = ["paths", "prompts", "refs", "grade", "blind", "join", "write_prompts", "pending", "show",
+           "check_service", "check_mcp"]
