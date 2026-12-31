@@ -35,17 +35,13 @@ def payload(res) -> dict:
     return json.loads(res.content[0].text) if res.content else {}
 
 
-async def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://127.0.0.1:28888/mcp")
-    ap.add_argument("--token", required=True)
-    a = ap.parse_args()
-
-    headers = {"Authorization": f"Bearer {a.token}"}
+async def run(url: str, token: str) -> int:
+    """Async body so `__main__` (which is sync) can drive it with asyncio.run."""
+    headers = {"Authorization": f"Bearer {token}"}
     UDS, DOIP = "ISO_14229-1-2020", "ISO_13400-2-2019"
 
     async with httpx2.AsyncClient(headers=headers) as http:
-        async with streamable_http_client(a.url, http_client=http) as (r, w):
+        async with streamable_http_client(url, http_client=http) as (r, w):
             async with ClientSession(r, w) as s:
                 init = await s.initialize()
                 print(f"\n[0] 握手 {init.server_info.name} v{init.server_info.version}")
@@ -130,5 +126,13 @@ async def main() -> int:
     return 0
 
 
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--url", default="http://127.0.0.1:28888/mcp")
+    ap.add_argument("--token", required=True)
+    a = ap.parse_args()
+    return asyncio.run(run(a.url, a.token))
+
+
 if __name__ == "__main__":
-    sys.exit(asyncio.run(main()))
+    sys.exit(main())
